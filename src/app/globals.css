@@ -66,34 +66,49 @@
 }
 
 /* ============================================================
-   Crispol Liquid Glass System (Until Labs Inspired)
+   Crispol Liquid Glass System (Synchronized Warm Optical Material)
    ============================================================ */
 
 /* Dark smoked glass for placement over hero video, renders, and dark photography */
 .glass-dark {
-  background: linear-gradient(
-    135deg,
-    rgba(26, 24, 21, 0.5) 0%,
-    rgba(15, 14, 13, 0.34) 100%
-  );
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background:
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.12),
+      transparent 38%,
+      rgb(255 255 255 / 0.02) 68%,
+      rgb(255 255 255 / 0.08)
+    ),
+    color-mix(in srgb, #eee9df 18%, rgba(20, 16, 12, 0.56));
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.34);
   box-shadow:
-    0 12px 36px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.52),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+    inset 0 1px 1px rgb(255 255 255 / 0.62),
+    inset 1px 0 2px rgb(255 255 255 / 0.24),
+    inset -1px -1px 2px rgb(255 255 255 / 0.38),
+    inset 0 -4px 8px rgba(13, 10, 7, 0.22),
+    0 14px 36px -14px rgba(12, 9, 6, 0.38);
 }
 
 /* Interpolatable Dynamic Island glass states for silky 700ms dark <-> light morphing */
 .island-glass-dark {
-  background-color: rgba(20, 18, 16, 0.48);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background-color: color-mix(in srgb, #eee9df 14%, rgba(22, 18, 14, 0.52));
+  background-image: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.12),
+    transparent 38%,
+    rgb(255 255 255 / 0.08)
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.36);
   box-shadow:
-    0 14px 38px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    inset 0 1px 1px rgb(255 255 255 / 0.64),
+    inset 1px 0 2px rgb(255 255 255 / 0.22),
+    inset -1px -1px 2px rgb(255 255 255 / 0.36),
+    inset 0 -4px 8px rgba(13, 10, 7, 0.18),
+    0 14px 38px -12px rgba(10, 8, 5, 0.3);
   transition:
     background-color 700ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 700ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -102,14 +117,23 @@
 }
 
 .island-glass-light {
-  background-color: rgba(255, 255, 255, 0.64);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  background-color: color-mix(in srgb, #eee9df 42%, rgba(255, 255, 255, 0.58));
+  background-image: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.22),
+    transparent 38%,
+    rgb(255 255 255 / 0.12)
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.78);
   box-shadow:
-    0 12px 34px rgba(15, 15, 15, 0.08),
-    0 0 0 1px rgba(15, 15, 15, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    inset 0 1px 1px rgb(255 255 255 / 0.88),
+    inset 1px 0 2px rgb(255 255 255 / 0.35),
+    inset -1px -1px 2px rgb(255 255 255 / 0.52),
+    inset 0 -4px 8px rgba(15, 13, 10, 0.06),
+    0 12px 34px -12px rgba(15, 13, 10, 0.12),
+    0 0 0 1px rgba(15, 15, 15, 0.08);
   transition:
     background-color 700ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 700ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -119,50 +143,67 @@
 
 /* Light frosted glass for floating UI over #F7F5EE parchment & light cards */
 .glass-light {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.66) 0%,
-    rgba(247, 245, 238, 0.5) 100%
-  );
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background:
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.16),
+      transparent 38%,
+      rgb(255 255 255 / 0.08)
+    ),
+    color-mix(in srgb, #eee9df 56%, rgba(255, 255, 255, 0.52));
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.74);
   box-shadow:
-    0 12px 34px rgba(15, 15, 15, 0.08),
-    0 0 0 1px rgba(15, 15, 15, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    inset 0 1px 1px rgb(255 255 255 / 0.86),
+    inset 1px 0 2px rgb(255 255 255 / 0.3),
+    inset -1px -1px 2px rgb(255 255 255 / 0.45),
+    inset 0 -4px 8px rgba(15, 13, 10, 0.06),
+    0 12px 32px -12px rgba(15, 13, 10, 0.1),
+    0 0 0 1px rgba(15, 15, 15, 0.08);
 }
 
 /* Compact frosted glass pills overlaid directly on interior photos */
 .glass-pill-photo {
-  background: linear-gradient(
-    135deg,
-    rgba(20, 18, 16, 0.48) 0%,
-    rgba(15, 14, 13, 0.36) 100%
-  );
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.36);
+  background:
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.12),
+      transparent 38%,
+      rgb(255 255 255 / 0.08)
+    ),
+    color-mix(in srgb, #eee9df 18%, rgba(20, 16, 12, 0.54));
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.38);
   box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    inset 0 1px 1px rgb(255 255 255 / 0.58),
+    inset -1px -1px 2px rgb(255 255 255 / 0.3),
+    inset 0 -4px 8px rgba(13, 10, 7, 0.18),
+    0 6px 20px rgba(0, 0, 0, 0.18);
   color: #FFFFFF;
 }
 
 /* Translucent parchment surface for modals and slide-over panels */
 .glass-modal {
-  background: linear-gradient(
-    155deg,
-    rgba(247, 245, 238, 0.9) 0%,
-    rgba(255, 255, 255, 0.82) 100%
-  );
-  -webkit-backdrop-filter: blur(26px) saturate(175%);
-  backdrop-filter: blur(26px) saturate(175%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background:
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.14),
+      transparent 38%,
+      rgb(255 255 255 / 0.08)
+    ),
+    color-mix(in srgb, #eee9df 62%, rgba(247, 245, 238, 0.88));
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.78);
   box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.9),
+    inset 1px 0 2px rgb(255 255 255 / 0.34),
+    inset -1px -1px 2px rgb(255 255 255 / 0.45),
+    inset 0 -4px 8px rgba(15, 13, 10, 0.07),
     0 24px 64px rgba(15, 15, 15, 0.2),
-    0 0 0 1px rgba(15, 15, 15, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 0 0 1px rgba(15, 15, 15, 0.1);
 }
 
 /* Custom subtle hairline scrollbar inside galleries/drawers */

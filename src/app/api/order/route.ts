@@ -36,13 +36,21 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Partial<OrderPayload>;
 
-    const name = body.customer?.name?.trim() ?? "";
+    const type = body.type ?? "cart";
+    const locale = body.locale === "ro" ? "ro" : "ru";
+    const rawName = body.customer?.name?.trim() ?? "";
     const phone = body.customer?.phone?.trim() ?? "";
     const contactMethod = body.customer?.contactMethod ?? "phone";
-    const locale = body.locale === "ro" ? "ro" : "ru";
-    const type = body.type ?? "cart";
 
-    if (name.length < 2 || phone.length < 6) {
+    const name =
+      type === "callback" && rawName.length < 2
+        ? locale === "ro"
+          ? "Apel din subsol"
+          : "Обратный звонок (футер)"
+        : rawName;
+
+    const digitCount = phone.replace(/\D/g, "").length;
+    if (name.length < 2 || digitCount < 6) {
       return NextResponse.json(
         {
           ok: false,

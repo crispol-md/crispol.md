@@ -88,7 +88,7 @@ export interface OrderItemInput {
 }
 
 export interface OrderPayload {
-  type: "cart" | "quick-book" | "consultation";
+  type: "cart" | "quick-book" | "consultation" | "callback";
   locale: Locale;
   customer: {
     name: string;

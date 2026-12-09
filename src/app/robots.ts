@@ -1,11 +1,16 @@
-import type { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { BRAND } from "@/data/brand";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
-    sitemap: 'https://crispol.md/sitemap.xml',
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+    ],
+    sitemap: `${BRAND.siteUrl}/sitemap.xml`,
+    host: BRAND.siteUrl,
   };
 }

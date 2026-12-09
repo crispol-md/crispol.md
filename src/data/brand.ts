@@ -1,0 +1,26 @@
+export const BRAND = {
+  name: "Crispol",
+  legalName: "Crispol Furniture SRL",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://crispol.md",
+  domain: "crispol.md",
+  phoneDisplay: "+373 78 128 316",
+  phoneRaw: "+37378128316",
+  telHref: "tel:+37378128316",
+  whatsappUrl: "https://wa.me/37378128316",
+  telegramUrl: "https://t.me/cernavation",
+  viberUrl: "viber://chat?number=%2B37378128316",
+  catalog999Ru: "https://999.md/ru/profile/crispol-md",
+  catalog999Ro: "https://999.md/ro/profile/crispol-md",
+  instagramUrl: "https://www.instagram.com/crispol.md/",
+  facebookUrl: "https://www.facebook.com/crispol.mobila/",
+  tiktokUrl: "https://www.tiktok.com/@crispol.md",
+  youtubeUrl: "https://www.youtube.com/channel/UCbCcRUMVsXPtKYZlRueMrxg",
+  city: {
+    ru: "Кишинёв, Молдова",
+    ro: "Chișinău, Moldova",
+  },
+  workingHours: {
+    ru: "Пн–Сб: 09:00 – 19:00",
+    ro: "Lun–Sâm: 09:00 – 19:00",
+  },
+} as const;

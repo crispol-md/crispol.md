@@ -1,95 +1,74 @@
-import type { Metadata } from 'next';
-import { Onest, JetBrains_Mono } from 'next/font/google';
-import './globals.css';
-import { I18nProvider } from '@/lib/I18nProvider';
+import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Onest } from "next/font/google";
+import "./globals.css";
+import { AppProviders } from "@/context/AppProviders";
+import { DynamicIslandHeader } from "@/components/layout/DynamicIslandHeader";
+import { Footer } from "@/components/layout/Footer";
+import { CartDrawer } from "@/components/commerce/CartDrawer";
+import { QuickBookModal } from "@/components/commerce/QuickBookModal";
+import { BRAND } from "@/data/brand";
+import { buildLocalBusinessJsonLd } from "@/lib/seo";
 
 const onest = Onest({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-onest',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
+  subsets: ["cyrillic", "latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  variable: "--font-onest",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["cyrillic", "latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-mono',
-  weight: ['400', '500', '600'],
-  display: 'swap',
+  subsets: ["cyrillic", "latin", "latin-ext"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://crispol.md'),
-  alternates: { canonical: 'https://crispol.md' },
-  title:
-    'CRISPOL (Крис Пол) — Фабрика мягкой мебели в Молдове | Кровати и диваны на заказ (crispol.md)',
+  metadataBase: new URL(BRAND.siteUrl),
+  title: {
+    default: "Crispol — Диваны и кровати от производителя в Молдове",
+    template: "%s",
+  },
   description:
-    'Официальный сайт мебельной фабрики CRISPOL (Молдова, Кишинев, Бельцы). Производство двуспальных кроватей с подъемным механизмом и диванов на заказ без наценок салонов. Fabrica de mobilă tapițată Crispol Moldova.',
-  keywords:
-    'crispol, crispol.md, крис пол мебель, crispol mobila, crispol srl, фабрика мебели молдова, кровати на заказ кишинев, мебель бельцы, paturi la comanda chisinau',
-  openGraph: {
-    title:
-      'CRISPOL (Крис Пол) — Фабрика мягкой мебели в Молдове | Кровати и диваны на заказ',
-    description:
-      'Официальный сайт мебельной фабрики CRISPOL. Кровати и диваны на заказ напрямую с фабрики без наценок салонов. Доставка по Кишинёву и всей Молдове.',
-    url: 'https://crispol.md',
-    siteName: 'CRISPOL',
-    locale: 'ru_MD',
-    type: 'website',
+    "Мебельная фабрика Crispol в Кишинёве: 31 модель диванов и кроватей по прямой цене в MDL без салонной наценки.",
+  icons: {
+    icon: "/logo.svg",
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'CRISPOL — Кровати и диваны на заказ | Фабрика мягкой мебели',
-    description:
-      'Производство мягкой мебели на заказ. Напрямую с фабрики без наценок салонов. Молдова, Кишинев.',
-  },
-  robots: { index: true, follow: true },
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': ['FurnitureStore', 'Organization', 'WebSite'],
-  name: 'CRISPOL',
-  alternateName: [
-    'Crispol Mobila',
-    'Крис Пол Мебель',
-    'CRISPOL SRL',
-    'crispol.md',
-  ],
-  url: 'https://crispol.md',
-  logo: 'https://crispol.md/logo.svg',
-  telephone: '+37378128316',
-  address: [
-    {
-      '@type': 'PostalAddress',
-      addressLocality: 'Chișinău',
-      addressCountry: 'MD',
-    },
-    {
-      '@type': 'PostalAddress',
-      addressLocality: 'Bălți',
-      addressCountry: 'MD',
-    },
-  ],
-  sameAs: [
-    'https://999.md/ru/profile/crispol-md',
-    'https://www.instagram.com/crispol.md/',
-    'https://www.facebook.com/crispol.mobila/',
-    'https://www.youtube.com/channel/UCbCcRUMVsXPtKYZlRueMrxg',
-    'https://x.com/crispol_md',
-  ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const localBusinessLd = buildLocalBusinessJsonLd("ru");
+
   return (
-    <html lang="ru" className={`${onest.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased bg-[#F4EFE6] text-[#161311] selection:bg-[#C59B6D]/20 overflow-x-hidden min-h-screen">
+    <html
+      lang="ru"
+      className={`${onest.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#F7F5EE] text-[#0F0F0F] antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessLd).replace(/</g, "\\u003c"),
+          }}
         />
-        <I18nProvider>{children}</I18nProvider>
+        <AppProviders>
+          <DynamicIslandHeader />
+          <main className="min-h-[75vh]">{children}</main>
+          <Footer />
+          <CartDrawer />
+          <QuickBookModal />
+        </AppProviders>
       </body>
     </html>
   );

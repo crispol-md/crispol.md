@@ -1,19 +1,9 @@
-'use client';
+import type { Metadata } from "next";
+import { HomePageView } from "@/components/pages/HomePageView";
+import { buildHomeMetadata } from "@/lib/seo";
 
-import HeroSection from '@/components/HeroSection';
-import VideoShowcase from '@/components/VideoShowcase';
-import BentoFeatures from '@/components/BentoFeatures';
-import ContactFooter from '@/components/ContactFooter';
+export const metadata: Metadata = buildHomeMetadata("ru");
 
-export default function Home() {
-  return (
-    <>
-      <main className="overflow-x-hidden">
-        <HeroSection />
-        <VideoShowcase />
-        <BentoFeatures />
-      </main>
-      <ContactFooter />
-    </>
-  );
+export default function HomePage() {
+  return <HomePageView locale="ru" />;
 }

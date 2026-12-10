@@ -18,6 +18,9 @@ import {
   Expand,
   Languages,
   MapPin,
+  Minus,
+  Plus,
+  RotateCcw,
   Star,
   Truck,
 } from "lucide-react";
@@ -89,8 +92,12 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
   const [translatedIds, setTranslatedIds] = useState<Record<string, boolean>>({});
   const [paused, setPaused] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [isInteracting, setIsInteracting] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const mapViewportRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const pinRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -101,6 +108,26 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
 
   const manualHoldTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cardTouchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const zoomRef = useRef(1);
+  const panRef = useRef({ x: 0, y: 0 });
+  const dragRef = useRef<{
+    pointerId?: number;
+    startX: number;
+    startY: number;
+    originX: number;
+    originY: number;
+    moved: boolean;
+  } | null>(null);
+  const pinchRef = useRef<{
+    startDist: number;
+    startZoom: number;
+    startPanX: number;
+    startPanY: number;
+    startMidX: number;
+    startMidY: number;
+  } | null>(null);
+  const lastTapRef = useRef(0);
+  const suppressClickRef = useRef(false);
 
   const activeIndex = useMemo(() => {
     if (!selectedId) return 0;
@@ -153,9 +180,10 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     [orderedItems, holdAutoplay]
   );
 
-  // Sync dynamic SVG leader line from active client pin rim to review card (mobile vertical + desktop horizontal)
+  // Sync dynamic SVG leader line from active client pin rim to review card (mobile upward + desktop horizontal)
   const syncLeaderLine = useCallback(() => {
     const stageEl = stageRef.current;
+    const vpEl = mapViewportRef.current;
     const cardEl = cardRef.current;
     const pinEl = pinRefs.current[activeItem.id];
     const pathEl = leaderPathRef.current;
@@ -168,8 +196,25 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     }
 
     const stageRect = stageEl.getBoundingClientRect();
+    const vpRect = vpEl?.getBoundingClientRect();
     const pinRect = pinEl.getBoundingClientRect();
     const cardRect = cardEl.getBoundingClientRect();
+
+    const pinCenterX = pinRect.left + pinRect.width / 2;
+    const pinCenterY = pinRect.top + pinRect.height / 2;
+    if (
+      vpRect &&
+      (pinCenterX < vpRect.left - 2 ||
+        pinCenterX > vpRect.right + 2 ||
+        pinCenterY < vpRect.top - 2 ||
+        pinCenterY > vpRect.bottom + 2)
+    ) {
+      pathEl.setAttribute("opacity", "0");
+      glowEl.setAttribute("opacity", "0");
+      startDot.setAttribute("opacity", "0");
+      endDot.setAttribute("opacity", "0");
+      return;
+    }
 
     let x1: number;
     let y1: number;
@@ -187,14 +232,17 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       const dx = Math.max(44, (x2 - x1) * 0.48);
       d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx * 0.72).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
     } else {
-      // Mobile/Tablet stacked: smooth vertical curve from bottom rim of active pin down to top edge of review card
-      x1 = pinRect.left + pinRect.width / 2 - stageRect.left;
-      y1 = pinRect.bottom - stageRect.top + 3;
+      // Mobile/Tablet stacked (Review Card ABOVE Map): smooth S-curve from top rim of pin up to bottom edge of card
+      x1 = pinCenterX - stageRect.left;
+      y1 = Math.max(
+        vpRect ? vpRect.top - stageRect.top + 2 : -9999,
+        pinRect.top - stageRect.top - 3
+      );
       x2 = cardRect.left + cardRect.width * 0.5 - stageRect.left;
-      y2 = cardRect.top - stageRect.top;
+      y2 = cardRect.bottom - stageRect.top;
 
-      const dy = Math.max(26, (y2 - y1) * 0.55);
-      d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${(y1 + dy).toFixed(1)}, ${x2.toFixed(1)} ${(y2 - dy * 0.65).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      const dy = Math.max(24, (y1 - y2) * 0.52);
+      d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${(y1 - dy).toFixed(1)}, ${x2.toFixed(1)} ${(y2 + dy * 0.65).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
     }
 
     pathEl.setAttribute("d", d);
@@ -208,6 +256,171 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     endDot.setAttribute("cy", y2.toFixed(1));
     endDot.setAttribute("opacity", "1");
   }, [activeItem.id]);
+
+  const clampPan = useCallback((nextX: number, nextY: number, nextZoom: number) => {
+    if (nextZoom <= 1.01) return { x: 0, y: 0 };
+    const rect = mapViewportRef.current?.getBoundingClientRect();
+    if (!rect) return { x: nextX, y: nextY };
+    const maxX = (rect.width * (nextZoom - 1)) / 2 + 24;
+    const maxY = (rect.height * (nextZoom - 1)) / 2 + 24;
+    return {
+      x: Math.max(-maxX, Math.min(maxX, nextX)),
+      y: Math.max(-maxY, Math.min(maxY, nextY)),
+    };
+  }, []);
+
+  const applyZoomPan = useCallback(
+    (rawZoom: number, rawX: number, rawY: number) => {
+      const nextZoom = Math.max(1, Math.min(2.4, Number(rawZoom.toFixed(3))));
+      const clamped = clampPan(rawX, rawY, nextZoom);
+      zoomRef.current = nextZoom;
+      panRef.current = clamped;
+      setZoom(nextZoom);
+      setPan(clamped);
+    },
+    [clampPan]
+  );
+
+  const zoomIn = useCallback(() => {
+    holdAutoplay();
+    applyZoomPan(zoomRef.current + 0.4, panRef.current.x, panRef.current.y);
+  }, [applyZoomPan, holdAutoplay]);
+
+  const zoomOut = useCallback(() => {
+    holdAutoplay();
+    applyZoomPan(zoomRef.current - 0.4, panRef.current.x, panRef.current.y);
+  }, [applyZoomPan, holdAutoplay]);
+
+  const resetZoom = useCallback(() => {
+    applyZoomPan(1, 0, 0);
+  }, [applyZoomPan]);
+
+  // Native non-passive touch & pinch-wheel listeners for smooth zoom/pan without breaking page vertical scroll
+  useEffect(() => {
+    const vp = mapViewportRef.current;
+    if (!vp) return;
+
+    const isControlOrPin = (target: EventTarget | null) =>
+      target instanceof Element &&
+      Boolean(target.closest("button[data-client-pin], [data-map-controls]"));
+
+    const getTouchDist = (t1: Touch, t2: Touch) =>
+      Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        setIsInteracting(true);
+        holdAutoplay();
+        const t1 = e.touches[0];
+        const t2 = e.touches[1];
+        dragRef.current = null;
+        pinchRef.current = {
+          startDist: Math.max(12, getTouchDist(t1, t2)),
+          startZoom: zoomRef.current,
+          startPanX: panRef.current.x,
+          startPanY: panRef.current.y,
+          startMidX: (t1.clientX + t2.clientX) / 2,
+          startMidY: (t1.clientY + t2.clientY) / 2,
+        };
+      } else if (e.touches.length === 1 && !isControlOrPin(e.target)) {
+        const t = e.touches[0];
+        dragRef.current = {
+          startX: t.clientX,
+          startY: t.clientY,
+          originX: panRef.current.x,
+          originY: panRef.current.y,
+          moved: false,
+        };
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 2 && pinchRef.current) {
+        e.preventDefault();
+        const t1 = e.touches[0];
+        const t2 = e.touches[1];
+        const dist = getTouchDist(t1, t2);
+        const midX = (t1.clientX + t2.clientX) / 2;
+        const midY = (t1.clientY + t2.clientY) / 2;
+        const nextZoom = pinchRef.current.startZoom * (dist / pinchRef.current.startDist);
+        applyZoomPan(
+          nextZoom,
+          pinchRef.current.startPanX + (midX - pinchRef.current.startMidX),
+          pinchRef.current.startPanY + (midY - pinchRef.current.startMidY)
+        );
+      } else if (
+        e.touches.length === 1 &&
+        dragRef.current &&
+        zoomRef.current > 1.02
+      ) {
+        const t = e.touches[0];
+        const dx = t.clientX - dragRef.current.startX;
+        const dy = t.clientY - dragRef.current.startY;
+        if (!dragRef.current.moved && Math.hypot(dx, dy) > 6) {
+          dragRef.current.moved = true;
+          setIsInteracting(true);
+          holdAutoplay();
+        }
+        if (dragRef.current.moved) {
+          e.preventDefault();
+          applyZoomPan(
+            zoomRef.current,
+            dragRef.current.originX + dx,
+            dragRef.current.originY + dy
+          );
+        }
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) {
+        pinchRef.current = null;
+      }
+      if (e.touches.length === 0) {
+        const wasTap =
+          dragRef.current && !dragRef.current.moved && !isControlOrPin(e.target);
+        if (wasTap) {
+          const now = Date.now();
+          if (now - lastTapRef.current < 280) {
+            holdAutoplay();
+            if (zoomRef.current > 1.15) {
+              applyZoomPan(1, 0, 0);
+            } else {
+              applyZoomPan(1.75, panRef.current.x, panRef.current.y);
+            }
+            lastTapRef.current = 0;
+          } else {
+            lastTapRef.current = now;
+          }
+        }
+        dragRef.current = null;
+        setIsInteracting(false);
+      }
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      holdAutoplay();
+      const nextZoom = zoomRef.current * (1 - e.deltaY * 0.008);
+      applyZoomPan(nextZoom, panRef.current.x, panRef.current.y);
+    };
+
+    vp.addEventListener("touchstart", onTouchStart, { passive: false });
+    vp.addEventListener("touchmove", onTouchMove, { passive: false });
+    vp.addEventListener("touchend", onTouchEnd, { passive: true });
+    vp.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    vp.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+      vp.removeEventListener("touchstart", onTouchStart);
+      vp.removeEventListener("touchmove", onTouchMove);
+      vp.removeEventListener("touchend", onTouchEnd);
+      vp.removeEventListener("touchcancel", onTouchEnd);
+      vp.removeEventListener("wheel", onWheel);
+    };
+  }, [applyZoomPan, holdAutoplay]);
 
   useEffect(() => {
     const rafId = window.requestAnimationFrame(syncLeaderLine);
@@ -224,7 +437,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       window.removeEventListener("resize", syncLeaderLine);
       ro.disconnect();
     };
-  }, [syncLeaderLine, isTranslated, locale]);
+  }, [syncLeaderLine, isTranslated, locale, zoom, pan]);
 
   const toggleTranslation = () => {
     holdAutoplay();
@@ -298,8 +511,8 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
               className="font-display mt-1.5 text-[28px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-2 sm:text-[40px] lg:text-[44px]"
             >
               {isRo
-                ? "Case reale din sectoarele Chișinăului"
-                : "Живые отзывы по районам Кишинёва"}
+                ? "Recenzii reale din Chișinău"
+                : "Живые отзывы из Кишинёва"}
             </h2>
             <p className="mt-1.5 text-[13px] leading-snug text-[#5A574F] sm:mt-2.5 sm:text-[15px] sm:leading-relaxed lg:text-[16px]">
               {isRo
@@ -375,161 +588,287 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
           />
         </svg>
 
-        {/* Left Column: Clean Frameless Transparent PNG Map (Compact on Mobile so Map + Card Fit Together) */}
-        <div className="min-w-0 lg:col-span-7">
+        {/* Left Column on Desktop (Below Card on Mobile): Zoomable Tight-Cropped Chișinău & Bălți Map */}
+        <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
           <div
-            className="relative mx-auto -mt-2 -mb-5 w-full max-w-[244px] sm:my-0 sm:max-w-[340px] lg:max-w-[540px]"
-            style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
-          >
-            <Image
-              src="/media/map/moldova-chisinau-map.png"
-              alt={
-                isRo
-                  ? "Harta Moldovei cu lupa asupra sectoarelor din Chișinău și fabrica Crispol din Bălți"
-                  : "Карта Молдовы с лупой районов Кишинёва и фабрикой Crispol в Бельцах"
+            ref={mapViewportRef}
+            data-map-viewport
+            onPointerDown={(e) => {
+              if (e.pointerType !== "mouse" || e.button !== 0 || zoomRef.current <= 1.02) return;
+              if (
+                e.target instanceof Element &&
+                e.target.closest("button[data-client-pin], [data-map-controls]")
+              ) {
+                return;
               }
-              fill
-              sizes="(max-width: 640px) 244px, (max-width: 1024px) 340px, 540px"
-              className="pointer-events-none object-contain select-none"
-            />
-
-            {/* Single Dynamic Delivery Trajectory: Bălți Factory -> Currently Hovered/Active Client */}
-            <svg
-              viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+              e.currentTarget.setPointerCapture(e.pointerId);
+              dragRef.current = {
+                pointerId: e.pointerId,
+                startX: e.clientX,
+                startY: e.clientY,
+                originX: panRef.current.x,
+                originY: panRef.current.y,
+                moved: false,
+              };
+            }}
+            onPointerMove={(e) => {
+              if (e.pointerType !== "mouse" || !dragRef.current) return;
+              const dx = e.clientX - dragRef.current.startX;
+              const dy = e.clientY - dragRef.current.startY;
+              if (!dragRef.current.moved && Math.hypot(dx, dy) > 4) {
+                dragRef.current.moved = true;
+                setIsInteracting(true);
+                holdAutoplay();
+              }
+              if (dragRef.current.moved) {
+                applyZoomPan(
+                  zoomRef.current,
+                  dragRef.current.originX + dx,
+                  dragRef.current.originY + dy
+                );
+              }
+            }}
+            onPointerUp={(e) => {
+              if (e.pointerType !== "mouse") return;
+              if (dragRef.current?.moved) {
+                suppressClickRef.current = true;
+                window.setTimeout(() => {
+                  suppressClickRef.current = false;
+                }, 80);
+              }
+              dragRef.current = null;
+              setIsInteracting(false);
+            }}
+            onPointerCancel={() => {
+              dragRef.current = null;
+              setIsInteracting(false);
+            }}
+            onDoubleClick={(e) => {
+              if (suppressClickRef.current) return;
+              if (
+                e.target instanceof Element &&
+                e.target.closest("button[data-client-pin], [data-map-controls]")
+              ) {
+                return;
+              }
+              holdAutoplay();
+              if (zoomRef.current > 1.15) {
+                applyZoomPan(1, 0, 0);
+              } else {
+                applyZoomPan(1.75, panRef.current.x, panRef.current.y);
+              }
+            }}
+            style={{ touchAction: zoom > 1.02 ? "none" : "pan-y" }}
+            className={`relative mx-auto w-full max-w-[440px] aspect-[343/396] overflow-hidden rounded-[24px] border border-[#0F0F0F]/10 bg-[#F4F1E8]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] select-none lg:max-w-[540px] lg:aspect-[3/4] lg:rounded-[28px] lg:border-transparent lg:bg-transparent lg:shadow-none ${
+              zoom > 1.02 ? (isInteracting ? "cursor-grabbing" : "cursor-grab") : ""
+            }`}
+          >
+            {/* Interactive Zoom & Pan Transform Layer */}
+            <div
+              data-map-zoom-layer
+              className="absolute inset-0 will-change-transform"
+              style={{
+                transform: `translate3d(${pan.x.toFixed(1)}px, ${pan.y.toFixed(1)}px, 0) scale(${zoom.toFixed(3)})`,
+                transformOrigin: "50% 50%",
+                transition: isInteracting
+                  ? "none"
+                  : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+              }}
             >
-              <defs>
-                <linearGradient id="activeRouteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#0F0F0F" stopOpacity="0.92" />
-                  <stop offset="100%" stopColor="#9A6344" stopOpacity="1" />
-                </linearGradient>
-              </defs>
-
-              <path
-                data-active-trajectory={activeItem.id}
-                d={activeTrajectoryPath}
-                fill="none"
-                stroke="#F7F5EE"
-                strokeWidth="7"
-                strokeLinecap="round"
-                strokeOpacity="0.78"
-              />
-              <motion.path
-                key={activeItem.id}
-                d={activeTrajectoryPath}
-                fill="none"
-                stroke="url(#activeRouteGrad)"
-                strokeWidth="3.2"
-                strokeDasharray="7 6"
-                strokeLinecap="round"
-                initial={reducedMotion ? false : { pathLength: 0.15, opacity: 0.35 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-              />
-              {!reducedMotion && (
-                <circle
-                  key={`dot-${activeItem.id}`}
-                  r="5.2"
-                  fill="#9A6344"
-                  stroke="#F7F5EE"
-                  strokeWidth="1.6"
-                >
-                  <animateMotion dur="2.6s" repeatCount="indefinite" path={activeTrajectoryPath} />
-                </circle>
-              )}
-            </svg>
-
-            {/* Interactive Pins Layer */}
-            <div className="absolute inset-0 z-20">
-              {/* Factory Marker: Bălți */}
+              {/* Inner 768:1024 Coordinate-Locked Map Canvas (Tightly Cropped Around Bălți + Chișinău on Mobile/Tablet) */}
               <div
-                data-factory-pin
-                style={{
-                  left: `${FACTORY_PIN.x}%`,
-                  top: `${FACTORY_PIN.y}%`,
-                }}
-                className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
+                className="absolute top-1/2 left-1/2 w-[180%] -translate-x-[53%] -translate-y-[43.8%] lg:static lg:top-auto lg:left-auto lg:w-full lg:translate-x-0 lg:translate-y-0"
+                style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
               >
-                <span
-                  className={`absolute -inset-1.5 rounded-full border border-[#9A6344]/65 sm:-inset-2 ${
-                    reducedMotion ? "" : "animate-ping"
-                  }`}
-                  style={{ animationDuration: "2.8s" }}
+                <Image
+                  src="/media/map/moldova-chisinau-map.png"
+                  alt={
+                    isRo
+                      ? "Harta Moldovei cu lupa asupra sectoarelor din Chișinău și fabrica Crispol din Bălți"
+                      : "Карта Молдовы с лупой районов Кишинёва и фабрикой Crispol в Бельцах"
+                  }
+                  fill
+                  unoptimized
+                  className="pointer-events-none object-contain select-none"
                 />
-                <div className="relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#F7F5EE] shadow-md sm:h-8 sm:w-8 lg:h-9 lg:w-9">
-                  <CrispolMark className="h-2.5 w-auto sm:h-3 lg:h-3.5" />
-                </div>
-                <div className="glass-light absolute bottom-[calc(100%+5px)] left-1/2 -translate-x-[24%] whitespace-nowrap rounded-full px-2 py-0.5 text-[8.5px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:bottom-[calc(100%+7px)] sm:left-[calc(50%-6px)] sm:translate-x-0 sm:px-3 sm:py-1 sm:text-[10.5px]">
-                  <span className="sm:hidden">{factoryShortLabel}</span>
-                  <span className="hidden sm:inline">{factoryLabel}</span>
+
+                {/* Single Dynamic Delivery Trajectory: Bălți Factory -> Currently Hovered/Active Client */}
+                <svg
+                  viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+                >
+                  <defs>
+                    <linearGradient id="activeRouteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#0F0F0F" stopOpacity="0.92" />
+                      <stop offset="100%" stopColor="#9A6344" stopOpacity="1" />
+                    </linearGradient>
+                  </defs>
+
+                  <path
+                    data-active-trajectory={activeItem.id}
+                    d={activeTrajectoryPath}
+                    fill="none"
+                    stroke="#F7F5EE"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    strokeOpacity="0.78"
+                  />
+                  <motion.path
+                    key={activeItem.id}
+                    d={activeTrajectoryPath}
+                    fill="none"
+                    stroke="url(#activeRouteGrad)"
+                    strokeWidth="3.2"
+                    strokeDasharray="7 6"
+                    strokeLinecap="round"
+                    initial={reducedMotion ? false : { pathLength: 0.15, opacity: 0.35 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                  {!reducedMotion && (
+                    <circle
+                      key={`dot-${activeItem.id}`}
+                      r="5.2"
+                      fill="#9A6344"
+                      stroke="#F7F5EE"
+                      strokeWidth="1.6"
+                    >
+                      <animateMotion dur="2.6s" repeatCount="indefinite" path={activeTrajectoryPath} />
+                    </circle>
+                  )}
+                </svg>
+
+                {/* Interactive Pins Layer */}
+                <div className="absolute inset-0 z-20">
+                  {/* Factory Marker: Bălți */}
+                  <div
+                    data-factory-pin
+                    style={{
+                      left: `${FACTORY_PIN.x}%`,
+                      top: `${FACTORY_PIN.y}%`,
+                    }}
+                    className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
+                  >
+                    <span
+                      className={`absolute -inset-1.5 rounded-full border border-[#9A6344]/65 sm:-inset-2 ${
+                        reducedMotion ? "" : "animate-ping"
+                      }`}
+                      style={{ animationDuration: "2.8s" }}
+                    />
+                    <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#F7F5EE] shadow-md sm:h-9 sm:w-9">
+                      <CrispolMark className="h-3 w-auto lg:h-3.5" />
+                    </div>
+                    <div className="glass-light absolute bottom-[calc(100%+5px)] left-1/2 -translate-x-[24%] whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:bottom-[calc(100%+7px)] sm:left-[calc(50%-6px)] sm:translate-x-0 sm:px-3 sm:py-1 sm:text-[10.5px]">
+                      <span className="sm:hidden">{factoryShortLabel}</span>
+                      <span className="hidden sm:inline">{factoryLabel}</span>
+                    </div>
+                  </div>
+
+                  {/* 8 Interactive Chișinău Client Pins with Real Human Portraits */}
+                  {orderedItems.map((item, idx) => {
+                    const isActive = item.id === activeItem.id;
+                    return (
+                      <button
+                        key={item.id}
+                        ref={(el) => {
+                          pinRefs.current[item.id] = el;
+                        }}
+                        type="button"
+                        data-client-pin={item.id}
+                        onClick={() => goToIndex(idx)}
+                        onMouseEnter={() => {
+                          setSelectedId(item.id);
+                          holdAutoplay();
+                        }}
+                        onFocus={() => {
+                          setSelectedId(item.id);
+                          holdAutoplay();
+                        }}
+                        style={{
+                          left: `${item.mapX}%`,
+                          top: `${item.mapY}%`,
+                        }}
+                        aria-pressed={isActive}
+                        aria-label={`${isRo ? "Recenzie de la" : "Отзыв от"} ${item.authorName}, ${item.city[locale]}`}
+                        className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-[#9A6344] ${
+                          isActive
+                            ? "z-30 scale-115 lg:scale-125"
+                            : "z-20 scale-100 hover:z-30 hover:scale-112"
+                        }`}
+                      >
+                        {isActive && !reducedMotion && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute -inset-1 rounded-full border-2 border-[#9A6344]/85 animate-ping sm:-inset-1.5"
+                            style={{ animationDuration: "2.1s" }}
+                          />
+                        )}
+                        <span
+                          style={{ backgroundColor: item.avatarBg }}
+                          className={`relative block h-9 w-9 overflow-hidden rounded-full border-2 shadow-md transition-all sm:h-10 sm:w-10 lg:h-10 lg:w-10 ${
+                            isActive
+                              ? "border-[#F7F5EE] ring-2 ring-[#9A6344]"
+                              : "border-[#F7F5EE]/95 opacity-95 group-hover:opacity-100"
+                          }`}
+                        >
+                          <Image
+                            src={item.avatarUrl}
+                            alt={item.authorName}
+                            width={120}
+                            height={120}
+                            className="h-full w-full object-cover"
+                          />
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
+            </div>
 
-              {/* 8 Interactive Chișinău Client Pins with Real Human Portraits */}
-              {orderedItems.map((item, idx) => {
-                const isActive = item.id === activeItem.id;
-                return (
-                  <button
-                    key={item.id}
-                    ref={(el) => {
-                      pinRefs.current[item.id] = el;
-                    }}
-                    type="button"
-                    data-client-pin={item.id}
-                    onClick={() => goToIndex(idx)}
-                    onMouseEnter={() => {
-                      setSelectedId(item.id);
-                      holdAutoplay();
-                    }}
-                    onFocus={() => {
-                      setSelectedId(item.id);
-                      holdAutoplay();
-                    }}
-                    style={{
-                      left: `${item.mapX}%`,
-                      top: `${item.mapY}%`,
-                    }}
-                    aria-pressed={isActive}
-                    aria-label={`${isRo ? "Recenzie de la" : "Отзыв от"} ${item.authorName}, ${item.city[locale]}`}
-                    className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-[#9A6344] ${
-                      isActive
-                        ? "z-30 scale-115 lg:scale-125"
-                        : "z-20 scale-100 hover:z-30 hover:scale-112"
-                    }`}
-                  >
-                    {isActive && !reducedMotion && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -inset-1 rounded-full border-2 border-[#9A6344]/85 animate-ping sm:-inset-1.5"
-                        style={{ animationDuration: "2.1s" }}
-                      />
-                    )}
-                    <span
-                      style={{ backgroundColor: item.avatarBg }}
-                      className={`relative block h-6 w-6 overflow-hidden rounded-full border-2 shadow-md transition-all sm:h-8 sm:w-8 lg:h-10 lg:w-10 ${
-                        isActive
-                          ? "border-[#F7F5EE] ring-2 ring-[#9A6344]"
-                          : "border-[#F7F5EE]/95 opacity-95 group-hover:opacity-100"
-                      }`}
-                    >
-                      <Image
-                        src={item.avatarUrl}
-                        alt={item.authorName}
-                        width={80}
-                        height={80}
-                        className="h-full w-full object-cover"
-                      />
-                    </span>
-                  </button>
-                );
-              })}
+            {/* Floating Liquid Glass Zoom Controls Pill */}
+            <div
+              data-map-controls
+              className="glass-light absolute right-3 bottom-3 z-30 flex items-center gap-1 rounded-full p-1 shadow-sm"
+            >
+              <button
+                type="button"
+                data-map-zoom-out
+                onClick={zoomOut}
+                disabled={zoom <= 1.01}
+                aria-label={isRo ? "Micșorează harta" : "Уменьшить карту"}
+                className="flex h-7 w-7 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F]/8 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                data-map-zoom-reset
+                onClick={resetZoom}
+                disabled={zoom <= 1.01}
+                aria-label={isRo ? "Resetează scara hărții" : "Сбросить масштаб"}
+                className="font-mono-tech inline-flex h-7 items-center gap-1 rounded-full px-2 text-[11px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F]/8 disabled:cursor-default disabled:hover:bg-transparent"
+              >
+                <span>{Math.round(zoom * 100)}%</span>
+                {zoom > 1.01 && <RotateCcw className="h-3 w-3 text-[#9A6344]" />}
+              </button>
+              <button
+                type="button"
+                data-map-zoom-in
+                onClick={zoomIn}
+                disabled={zoom >= 2.39}
+                aria-label={isRo ? "Mărește harta" : "Приблизить карту"}
+                className="flex h-7 w-7 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F]/8 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Editorial Review Card Connected by Leader Line */}
-        <div className="min-w-0 lg:col-span-5">
+        {/* Right Column on Desktop (Above Map on Mobile): Editorial Review Card Connected by Leader Line */}
+        <div className="order-1 min-w-0 lg:order-2 lg:col-span-5">
           <div
             ref={cardRef}
             onTouchStart={handleCardTouchStart}

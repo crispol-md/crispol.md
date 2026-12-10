@@ -275,8 +275,8 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                         <Image
                           src={product.renders[nextPreloadIdx]}
                           alt=""
-                          width={1800}
-                          height={1012}
+                          width={1440}
+                          height={803}
                           quality={85}
                           sizes="(max-width: 1024px) 100vw, 680px"
                         />
@@ -284,8 +284,8 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                           <Image
                             src={product.renders[prevPreloadIdx]}
                             alt=""
-                            width={1800}
-                            height={1012}
+                            width={1440}
+                            height={803}
                             quality={85}
                             sizes="(max-width: 1024px) 100vw, 680px"
                           />

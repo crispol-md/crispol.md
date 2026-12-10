@@ -206,7 +206,7 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
             <ProductCard
               key={product.slug}
               product={product}
-              priority={index < 3}
+              priority={index < 6}
               index={index}
             />
           ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
@@ -21,9 +22,15 @@ export function HeroSection({ locale }: HeroSectionProps) {
   const prefersReduced = useReducedMotion();
 
   const [activeScene, setActiveScene] = useState<"siena" | "moderna">("siena");
+  const [preloadModerna, setPreloadModerna] = useState(false);
   const sienaVideoRef = useRef<HTMLVideoElement>(null);
   const modernaVideoRef = useRef<HTMLVideoElement>(null);
   const hasMountedRef = useRef(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setPreloadModerna(true), 3500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const incoming =
@@ -80,14 +87,25 @@ export function HeroSection({ locale }: HeroSectionProps) {
         transition={{ duration: prefersReduced ? 0.01 : 1.15, ease: CRISPOL_EASE }}
         className="pointer-events-none absolute inset-0"
       >
+        <Image
+          src="/media/renders/siena/01.jpg"
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          quality={80}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
         <video
           ref={sienaVideoRef}
           data-hero-video="siena"
           autoPlay
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/media/renders/siena/01.jpg"
+          onCanPlayThrough={() => setPreloadModerna(true)}
           onEnded={() => setActiveScene("moderna")}
           onError={() => setActiveScene("moderna")}
           className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-out ${
@@ -102,7 +120,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
           data-hero-video="moderna"
           muted
           playsInline
-          preload="auto"
+          preload={preloadModerna || activeScene === "moderna" ? "auto" : "none"}
           poster="/media/renders/moderna/01.jpg"
           onEnded={() => setActiveScene("siena")}
           onError={() => setActiveScene("siena")}

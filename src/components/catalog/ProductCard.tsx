@@ -23,6 +23,7 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
   const { locale, addItem } = useApp();
   const t = UI_COPY[locale];
   const [justAdded, setJustAdded] = useState(false);
+  const [hoverReady, setHoverReady] = useState(false);
 
   const href = localizePath(`/catalog/${product.slug}`, locale);
   const categoryWord = getCategoryLabel(product.category, locale);
@@ -46,8 +47,13 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
       }}
       className="h-full"
     >
-      <article className="glass-card-light group flex h-full flex-col rounded-[20px] p-2.5 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(15,15,15,0.1)]">
-      {/* Large 4:3 Passe-partout Photo Frame with live crossfade to 2nd render on hover */}
+      <article
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setHoverReady(true);
+        }}
+        className="glass-card-light group flex h-full flex-col rounded-[20px] p-2.5 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(15,15,15,0.1)]"
+      >
+      {/* Large 4:3 Passe-partout Photo Frame with on-hover lazy mount of 2nd render */}
       <Link
         href={href}
         className="relative block aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]"
@@ -57,15 +63,15 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
           alt={`${categoryWord} ${product.name}`}
           fill
           priority={priority}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-        {secondRender && (
+        {secondRender && hoverReady && (
           <Image
             src={secondRender}
             alt={`${categoryWord} ${product.name} — 2`}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
             className="object-cover opacity-0 transition-all duration-400 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
           />
         )}

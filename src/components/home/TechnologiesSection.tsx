@@ -27,19 +27,12 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
   const t = UI_COPY[locale];
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
-  const isDesktopRef = useRef(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const isManualLockedRef = useRef(false);
   const lockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const updateMatch = () => {
-      isDesktopRef.current = mq.matches;
-    };
-    updateMatch();
-    mq.addEventListener("change", updateMatch);
     return () => {
-      mq.removeEventListener("change", updateMatch);
       if (lockTimerRef.current !== null) {
         clearTimeout(lockTimerRef.current);
       }
@@ -52,7 +45,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (!isDesktopRef.current || isManualLockedRef.current) return;
+    if (isManualLockedRef.current) return;
     const total = TECHNOLOGIES.length;
     const clamped = Math.min(0.9999, Math.max(0, latest));
     const nextIdx = Math.floor(clamped * total);
@@ -64,7 +57,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
     setActiveIdx(clampedIdx);
 
     const el = containerRef.current;
-    if (el && window.innerWidth >= 1024) {
+    if (el) {
       isManualLockedRef.current = true;
       if (lockTimerRef.current !== null) {
         clearTimeout(lockTimerRef.current);
@@ -93,6 +86,27 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
     handleStepClick((activeIdx + 1) % TECHNOLOGIES.length);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    touchStartRef.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStartRef.current) return;
+    const touch = e.changedTouches[0];
+    if (!touch) {
+      touchStartRef.current = null;
+      return;
+    }
+    const dx = touchStartRef.current.x - touch.clientX;
+    const dy = touchStartRef.current.y - touch.clientY;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx > 0) stepNext();
+      else stepPrev();
+    }
+  };
+
   const activeStep = TECHNOLOGIES[activeIdx] ?? TECHNOLOGIES[0];
   const techHref = localizePath("/technologies", locale);
   const prevLabel = locale === "ru" ? "Предыдущий шаг" : "Pasul anterior";
@@ -100,14 +114,16 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
 
   return (
     <section id="technologies" className="pt-20 sm:pt-28 lg:pt-24">
-      <div ref={containerRef} className="relative w-full lg:h-[420vh]">
+      <div ref={containerRef} className="relative h-[360vh] w-full lg:h-[420vh]">
         {/* Edge-to-Edge Frameless Full-Viewport Split Showcase */}
         <div
           data-tech-sticky
-          className="grid w-full grid-cols-1 border-y border-[#0F0F0F]/10 bg-[#F7F5EE] lg:sticky lg:top-0 lg:h-screen lg:grid-cols-2"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="sticky top-0 flex h-[100svh] w-full flex-col overflow-hidden border-y border-[#0F0F0F]/10 bg-[#F7F5EE] lg:grid lg:h-screen lg:grid-cols-2"
         >
-          {/* Right Visual Edge-to-Edge Half (Full Screen Bleed on Desktop, Edge-to-Edge 4:3 on Mobile) */}
-          <div className="relative order-1 aspect-[4/3] min-h-[270px] w-full overflow-hidden bg-[#1D1B18] lg:order-2 lg:aspect-auto lg:h-full lg:min-h-screen">
+          {/* Right Visual Edge-to-Edge Half (Full Screen Bleed on Desktop, Clean Header-Safe Frame on Mobile) */}
+          <div className="relative order-1 mt-[68px] h-[34svh] min-h-[195px] w-full shrink-0 overflow-hidden bg-[#1D1B18] lg:order-2 lg:mt-0 lg:h-full lg:min-h-screen">
             <AnimatePresence initial={false} mode="sync">
               <motion.div
                 key={activeStep.index}
@@ -130,8 +146,9 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
                     src={activeStep.image}
                     alt={activeStep.alt[locale]}
                     fill
+                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center"
+                    className={`object-cover ${activeStep.imagePosition ?? "object-center"}`}
                   />
                 )}
               </motion.div>
@@ -139,31 +156,31 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/45 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent lg:h-32"
             />
 
-            <span className="glass-dark font-mono-tech absolute bottom-5 left-5 z-10 max-w-[calc(100%-40px)] truncate rounded-full px-4 py-1.5 text-[12px] font-medium text-white">
+            <span className="glass-dark font-mono-tech absolute bottom-3 left-3 z-10 max-w-[calc(100%-24px)] truncate rounded-full px-3 py-1 text-[11px] font-medium text-white lg:bottom-5 lg:left-5 lg:max-w-[calc(100%-40px)] lg:px-4 lg:py-1.5 lg:text-[12px]">
               {activeStep.spec}
             </span>
           </div>
 
           {/* Left Editorial Half: Strictly Shows ONLY ONE Active Step At a Time */}
-          <div className="order-2 flex flex-col justify-between px-4 py-8 sm:px-8 sm:py-12 lg:order-1 lg:h-full lg:px-12 lg:pt-24 lg:pb-12 xl:px-16 2xl:pl-24">
+          <div className="order-2 flex min-h-0 flex-1 flex-col justify-between px-4 pt-3 pb-4 sm:px-8 sm:py-6 lg:order-1 lg:h-full lg:px-12 lg:pt-24 lg:pb-12 xl:px-16 2xl:pl-24">
             {/* Minimal Header Eyebrow + Detail Link */}
             <Reveal y={16} duration={0.6}>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F0F0F]/10 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F0F0F]/10 pb-2.5 lg:pb-4">
                 <div>
                   <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[#9A6344] uppercase sm:text-[12px]">
                     {t.home.techEyebrow}
                   </span>
-                  <h2 className="font-display mt-0.5 text-[22px] font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[26px]">
+                  <h2 className="font-display mt-0.5 text-[18px] font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[22px] lg:text-[26px]">
                     {t.home.techTitle}
                   </h2>
                 </div>
 
                 <span
                   data-tech-counter
-                  className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-3.5 py-1 text-[13px] font-medium tracking-wider text-[#9A6344]"
+                  className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-3 py-0.5 text-[12px] font-medium tracking-wider text-[#9A6344] lg:px-3.5 lg:py-1 lg:text-[13px]"
                 >
                   {activeStep.index} / 0{TECHNOLOGIES.length}
                 </span>
@@ -171,7 +188,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
             </Reveal>
 
             {/* Single Focused Active Principle */}
-            <div className="my-auto py-8 lg:py-0">
+            <div className="my-auto py-2 sm:py-4 lg:py-0">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStep.index}
@@ -181,19 +198,19 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
                   transition={{ duration: 0.34, ease: TECH_EASE }}
                   className="max-w-xl"
                 >
-                  <span className="font-mono-tech inline-flex items-center rounded-full border border-[#9A6344]/25 bg-[#9A6344]/8 px-3 py-1 text-[11px] font-medium text-[#9A6344]">
+                  <span className="font-mono-tech inline-flex items-center rounded-full border border-[#9A6344]/25 bg-[#9A6344]/8 px-2.5 py-0.5 text-[10px] font-medium text-[#9A6344] sm:px-3 sm:py-1 sm:text-[11px]">
                     {activeStep.spec}
                   </span>
 
-                  <h3 className="font-display mt-4 text-[30px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px] xl:text-[46px]">
+                  <h3 className="font-display mt-2.5 text-[22px] leading-[1.08] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-4 sm:text-[34px] xl:text-[46px]">
                     {activeStep.title[locale]}
                   </h3>
 
-                  <p className="mt-4 text-[16px] leading-relaxed font-medium text-[#0F0F0F]/90 sm:text-[18px]">
+                  <p className="mt-2 text-[14px] leading-snug font-medium text-[#0F0F0F]/90 sm:mt-4 sm:text-[18px] sm:leading-relaxed">
                     {activeStep.summary[locale]}
                   </p>
 
-                  <p className="mt-3 text-[14px] leading-relaxed text-[#5A574F] sm:text-[16px]">
+                  <p className="mt-1.5 line-clamp-3 text-[13px] leading-relaxed text-[#5A574F] sm:mt-3 sm:line-clamp-none sm:text-[16px]">
                     {activeStep.detail[locale]}
                   </p>
                 </motion.div>
@@ -201,7 +218,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
             </div>
 
             {/* Clean Bottom Controls: 5 Progress Bars (No Stacked Titles) + Prev/Next + CTA */}
-            <div className="space-y-4 border-t border-[#0F0F0F]/10 pt-5">
+            <div className="space-y-3 border-t border-[#0F0F0F]/10 pt-3 lg:space-y-4 lg:pt-5">
               {/* Thin Clickable 5-Segment Progress Bar */}
               <div className="grid grid-cols-5 gap-2" role="tablist" aria-label={t.home.techTitle}>
                 {TECHNOLOGIES.map((step, idx) => {

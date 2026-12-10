@@ -158,6 +158,7 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
                 src={item.src}
                 alt={isRo ? item.captionRo : item.captionRu}
                 fill
+                quality={90}
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               />

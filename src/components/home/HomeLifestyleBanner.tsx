@@ -18,8 +18,8 @@ export function HomeLifestyleBanner({ locale }: HomeLifestyleBannerProps) {
   return (
     <div className="pt-20 sm:pt-28">
       <FullBleedBanner
-        videoSrc="/media/clips/dog-comfort.mp4"
-        posterSrc="/media/clips/dog-comfort-poster.jpg"
+        videoSrc="/media/clips/family-story.mp4"
+        posterSrc="/media/clips/family-story-poster.jpg"
         imageAlt={
           isRo
             ? "Confort zilnic acasă alături de familie și animalele de companie pe canapelele Crispol"

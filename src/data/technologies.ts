@@ -7,6 +7,7 @@ export interface TechnologyStep {
   summary: LocalizedText;
   detail: LocalizedText;
   image: string;
+  imagePosition?: string;
   video?: string;
   poster?: string;
   alt: LocalizedText;
@@ -96,6 +97,7 @@ export const TECHNOLOGIES: TechnologyStep[] = [
       ro: "Nu trebuie să înghesui camera în formate standard: producem paturi pentru saltele 140×200, 160×200, 180×200, 200×200 cm și adaptăm gabaritul canapelelor la centimetru.",
     },
     image: "/media/renders/plana/05.jpg",
+    imagePosition: "object-[58%_center]",
     alt: {
       ru: "Семья в солнечной спальне с кроватью Plana по индивидуальным размерам",
       ro: "Familie într-un dormitor luminos cu patul Plana adaptat camerei",

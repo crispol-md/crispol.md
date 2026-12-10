@@ -71,8 +71,9 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
                     src={step.image}
                     alt={step.alt[locale]}
                     fill
-                    sizes="(max-width: 768px) 100vw, 560px"
-                    className="object-cover"
+                    unoptimized
+                    sizes="(max-width: 768px) 100vw, 680px"
+                    className={`object-cover ${step.imagePosition ?? "object-center"}`}
                   />
                 )}
                 <span className="glass-pill-photo font-mono-tech absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-medium">

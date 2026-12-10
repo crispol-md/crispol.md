@@ -148,7 +148,7 @@ export function DynamicIslandHeader() {
           <CrispolLogo className="h-3.5 w-auto" />
         </Link>
 
-        {/* Smoothly expanding center navigation + sliding language toggle */}
+        {/* Smoothly expanding center navigation + language toggle */}
         <motion.div
           initial={false}
           animate={{
@@ -189,9 +189,9 @@ export function DynamicIslandHeader() {
             })}
           </nav>
 
-          {/* Sliding RU / RO toggle */}
+          {/* RU / RO toggle */}
           <div
-            className={`relative mr-2 ml-1 flex items-center rounded-full border p-0.5 text-[12px] font-medium transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`mr-2 ml-1 flex shrink-0 items-center rounded-full border p-0.5 text-[12px] font-medium transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               overDarkHero
                 ? "border-white/25 bg-white/12"
                 : "border-[#0F0F0F]/12 bg-[#0F0F0F]/6"
@@ -207,25 +207,16 @@ export function DynamicIslandHeader() {
                   type="button"
                   tabIndex={isExpanded ? 0 : -1}
                   onClick={() => switchLocale(lang)}
-                  className={`relative z-10 rounded-full px-2.5 py-1 uppercase transition-colors duration-300 ${
+                  className={`rounded-full px-2.5 py-1 uppercase transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     active
                       ? overDarkHero
-                        ? "text-[#0F0F0F]"
-                        : "text-white"
+                        ? "bg-white text-[#0F0F0F]"
+                        : "bg-[#0F0F0F] text-white"
                       : overDarkHero
                       ? "text-white/80 hover:text-white"
                       : "text-[#5A574F] hover:text-[#0F0F0F]"
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="header-lang-pill"
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className={`absolute inset-0 -z-10 rounded-full ${
-                        overDarkHero ? "bg-white" : "bg-[#0F0F0F]"
-                      }`}
-                    />
-                  )}
                   {lang.toUpperCase()}
                 </button>
               );

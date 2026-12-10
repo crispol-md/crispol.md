@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { CRISPOL_EASE, Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { UI_COPY } from "@/data/i18n";
@@ -139,12 +139,19 @@ export function HeroSection({ locale }: HeroSectionProps) {
       />
 
       {/* Editorial bottom-left Hero content */}
-      <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-[1200px] flex-col justify-end px-4 pt-28 pb-10 sm:min-h-[92svh] sm:px-6 sm:pb-14">
+      <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-[1200px] flex-col justify-end px-4 pt-28 pb-12 sm:min-h-[92svh] sm:px-6 sm:pb-16">
         <div className="max-w-3xl">
           <Reveal mode="mount" delay={0.05} y={16} duration={0.6}>
-            <span className="glass-dark font-mono-tech inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] tracking-[0.08em] text-white/95 uppercase sm:text-[12px]">
-              {t.hero.eyebrow}
-            </span>
+            <p
+              data-hero-eyebrow
+              className="font-mono-tech inline-flex items-center gap-3 text-[11px] leading-snug font-medium tracking-[0.16em] text-[#F7F5EE] uppercase [text-shadow:0_2px_14px_rgba(15,15,15,0.65)] sm:text-[12px]"
+            >
+              <span
+                aria-hidden="true"
+                className="h-[1.5px] w-7 shrink-0 rounded-full bg-gradient-to-r from-[#D59B76] to-white/80"
+              />
+              <span>{t.hero.eyebrow}</span>
+            </p>
           </Reveal>
 
           <Reveal mode="mount" delay={0.14} y={24} duration={0.72}>
@@ -184,19 +191,6 @@ export function HeroSection({ locale }: HeroSectionProps) {
             </div>
           </Reveal>
         </div>
-
-        {/* Clean single-focus bottom scroll affordance (scene switcher removed for higher CTA focus) */}
-        <Reveal mode="mount" delay={0.44} y={12} duration={0.6}>
-          <div className="mt-8 flex items-center justify-end border-t border-white/22 pt-4 text-white/90">
-            <a
-              href="#categories"
-              className="glass-dark font-mono-tech inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] tracking-[0.06em] text-white/95 uppercase sm:text-[12px]"
-            >
-              <span>{t.hero.scrollHint}</span>
-              <ArrowDown className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

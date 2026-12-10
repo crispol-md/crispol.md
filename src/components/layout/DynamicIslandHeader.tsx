@@ -12,7 +12,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import { CrispolLogo } from "@/components/brand/CrispolLogo";
+import { CrispolLogo, CrispolMark } from "@/components/brand/CrispolLogo";
 import { useApp } from "@/context/AppProviders";
 import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
@@ -170,7 +170,7 @@ export function DynamicIslandHeader() {
 
       <header
         ref={headerRef}
-        className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center px-3 sm:top-4 sm:px-6"
+        className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center px-2.5 min-[380px]:px-3 sm:top-4 sm:px-6"
       >
       {/* Desktop Until-Labs Dynamic Island Pill */}
       <motion.div
@@ -313,26 +313,28 @@ export function DynamicIslandHeader() {
         </motion.button>
       </motion.div>
 
-      {/* Mobile Floating Glass Pill (375px–767px) */}
+      {/* Mobile Floating Glass Pill (280px–767px) */}
       <div className="pointer-events-auto flex w-full max-w-[460px] flex-col md:hidden">
         <div
-          className={`flex items-center justify-between gap-2 rounded-full px-3 py-1.5 ${mobileGlassSurfaceClass}`}
+          data-mobile-island
+          className={`flex w-full min-w-0 items-center justify-between gap-1.5 overflow-hidden rounded-full px-2 py-1.5 min-[380px]:gap-2 min-[380px]:px-3 ${mobileGlassSurfaceClass}`}
         >
           <Link
             href={homeHref}
             aria-label="Crispol"
-            className={`flex min-h-[40px] items-center rounded-full px-2 transition-colors duration-700 ${
+            className={`flex min-h-[36px] min-w-0 shrink items-center rounded-full px-1.5 transition-colors duration-700 min-[380px]:min-h-[40px] min-[380px]:px-2 ${
               mobileDarkPill ? "text-white" : "text-[#0F0F0F]"
             }`}
           >
-            <CrispolLogo className="h-3.5 w-auto" />
+            <CrispolMark className="h-4 w-auto min-[345px]:hidden" />
+            <CrispolLogo className="hidden h-[11px] w-auto min-[345px]:block min-[380px]:h-3 min-[410px]:h-3.5" />
           </Link>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1 min-[380px]:gap-1.5">
             <Link
               href={catalogHref}
               onClick={() => setMobileMenuPath(null)}
-              className={`inline-flex min-h-[38px] items-center rounded-full px-3 text-[13px] font-medium transition-all duration-300 active:scale-95 ${
+              className={`inline-flex h-9 items-center rounded-full px-2.5 text-[12px] font-medium whitespace-nowrap transition-all duration-300 active:scale-95 min-[380px]:h-[38px] min-[380px]:px-3 min-[380px]:text-[13px] ${
                 mobileDarkPill
                   ? "glass-menu-tile text-white"
                   : "glass-btn-light"
@@ -348,20 +350,23 @@ export function DynamicIslandHeader() {
                 setCartOpen(true);
               }}
               aria-label={t.nav.cart}
-              className={`relative inline-flex min-h-[38px] min-w-[42px] items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-all duration-300 active:scale-95 ${
+              className={`relative inline-flex h-9 min-w-[38px] shrink-0 items-center justify-center gap-1 rounded-full px-2.5 text-[12px] font-medium transition-all duration-300 active:scale-95 min-[380px]:h-[38px] min-[380px]:min-w-[42px] min-[380px]:gap-1.5 min-[380px]:px-3 min-[380px]:text-[13px] ${
                 mobileDarkPill ? "glass-btn-white" : "glass-btn-dark"
               }`}
             >
-              <ShoppingBag className="h-4 w-4" />
-              <span className="font-mono-tech text-[12px]">{totalCount}</span>
+              <ShoppingBag className="h-3.5 w-3.5 min-[380px]:h-4 min-[380px]:w-4" />
+              <span className="font-mono-tech text-[11.5px] min-[380px]:text-[12px]">
+                {totalCount}
+              </span>
             </button>
 
             <button
               type="button"
+              data-mobile-menu-toggle
               onClick={() => setMobileMenuPath((v) => (v === pathname ? null : pathname))}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? t.nav.close : t.nav.menu}
-              className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full transition-all duration-300 active:scale-95 ${
+              className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 active:scale-95 min-[380px]:h-[38px] min-[380px]:w-[38px] ${
                 mobileDarkPill
                   ? "glass-menu-tile text-white"
                   : "glass-btn-light"
@@ -380,9 +385,9 @@ export function DynamicIslandHeader() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.97 }}
               transition={{ duration: 0.34, ease: ISLAND_EASE }}
-              className="glass-menu-sheet mt-2.5 rounded-[26px] p-4"
+              className="glass-menu-sheet mt-2.5 rounded-[26px] p-3.5 min-[380px]:p-4"
             >
-              <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-2.5">
+              <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-2 min-[380px]:gap-2.5">
                 {mobileNavItems.map((item, idx) => {
                   const isActive = pathname === item.href;
                   return (
@@ -401,7 +406,7 @@ export function DynamicIslandHeader() {
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuPath(null)}
-                        className={`glass-menu-tile group flex min-h-[48px] items-center justify-between rounded-[16px] px-3.5 text-[14px] font-medium text-white ${
+                        className={`glass-menu-tile group flex min-h-[46px] items-center justify-between rounded-[16px] px-3 text-[13px] font-medium text-white min-[380px]:min-h-[48px] min-[380px]:px-3.5 min-[380px]:text-[14px] ${
                           isActive ? "glass-menu-tile-active" : ""
                         }`}
                       >
@@ -413,8 +418,8 @@ export function DynamicIslandHeader() {
                 })}
               </nav>
 
-              <div className="mt-3.5 flex items-center justify-between gap-2.5 border-t border-white/15 pt-3.5">
-                <div className="flex items-center rounded-full border border-white/22 bg-white/10 p-0.5 text-[13px] font-medium">
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3.5 min-[380px]:gap-2.5">
+                <div className="flex items-center rounded-full border border-white/22 bg-white/10 p-0.5 text-[12.5px] font-medium min-[380px]:text-[13px]">
                   {(["ru", "ro"] as const).map((lang) => {
                     const active = locale === lang;
                     return (
@@ -422,7 +427,7 @@ export function DynamicIslandHeader() {
                         key={lang}
                         type="button"
                         onClick={() => switchLocale(lang)}
-                        className={`min-h-[36px] rounded-full px-3.5 transition-all duration-200 active:scale-95 ${
+                        className={`min-h-[34px] rounded-full px-3 transition-all duration-200 active:scale-95 min-[380px]:min-h-[36px] min-[380px]:px-3.5 ${
                           active
                             ? "glass-btn-white"
                             : "text-white/80 hover:text-white"
@@ -438,10 +443,10 @@ export function DynamicIslandHeader() {
                   href={BRAND.telHref}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.96 }}
-                  className="glass-btn-white font-mono-tech inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-4 text-[12px] font-medium"
+                  className="glass-btn-white font-mono-tech inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-[11.5px] font-medium min-[380px]:min-h-[42px] min-[380px]:px-4 min-[380px]:text-[12px]"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#9A6344]" />
-                  {BRAND.phoneDisplay}
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
+                  <span>{BRAND.phoneDisplay}</span>
                 </motion.a>
               </div>
             </motion.div>

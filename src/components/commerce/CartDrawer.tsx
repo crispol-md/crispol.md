@@ -341,7 +341,7 @@ export function CartDrawer() {
                   {/* Frosted Glass Checkout Form */}
                   <form
                     onSubmit={handleSubmit}
-                    className="rounded-[22px] border border-white/24 bg-white/10 p-4 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.34)] backdrop-blur-md sm:p-5"
+                    className="rounded-[22px] border-[0.75px] border-white/24 bg-white/10 p-4 text-white backdrop-blur-[32px] sm:p-5"
                   >
                     <h3 className="font-display text-[17px] font-medium text-white">
                       {t.cart.formTitle}

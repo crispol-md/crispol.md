@@ -271,7 +271,7 @@ export function QuickBookModal() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.cart.namePlaceholder}
-                    className="min-h-[44px] w-full rounded-[14px] border border-white/22 bg-white/12 px-3.5 text-[14px] text-white caret-[#EFE3DA] outline-none backdrop-blur-md transition-colors placeholder:text-white/45 focus:border-white/65 focus:bg-white/18"
+                    className="min-h-[44px] w-full rounded-[14px] border-[0.75px] border-white/24 bg-white/12 px-3.5 text-[14px] text-white caret-[#EFE3DA] outline-none backdrop-blur-[32px] transition-colors placeholder:text-white/45 focus:border-white/50 focus:bg-white/18"
                   />
                 </div>
 
@@ -285,7 +285,7 @@ export function QuickBookModal() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={t.cart.phonePlaceholder}
-                    className="font-mono-tech min-h-[44px] w-full rounded-[14px] border border-white/22 bg-white/12 px-3.5 text-[14px] text-white caret-[#EFE3DA] outline-none backdrop-blur-md transition-colors placeholder:text-white/45 focus:border-white/65 focus:bg-white/18"
+                    className="font-mono-tech min-h-[44px] w-full rounded-[14px] border-[0.75px] border-white/24 bg-white/12 px-3.5 text-[14px] text-white caret-[#EFE3DA] outline-none backdrop-blur-[32px] transition-colors placeholder:text-white/45 focus:border-white/50 focus:bg-white/18"
                   />
                 </div>
 
@@ -320,7 +320,7 @@ export function QuickBookModal() {
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder={t.cart.commentPlaceholder}
-                    className="w-full rounded-[14px] border border-white/22 bg-white/12 px-3.5 py-2.5 text-[14px] text-white caret-[#EFE3DA] outline-none backdrop-blur-md transition-colors placeholder:text-white/45 focus:border-white/65 focus:bg-white/18"
+                    className="w-full rounded-[14px] border-[0.75px] border-white/24 bg-white/12 px-3.5 py-2.5 text-[14px] text-white caret-[#EFE3DA] outline-none backdrop-blur-[32px] transition-colors placeholder:text-white/45 focus:border-white/50 focus:bg-white/18"
                   />
                 </div>
 

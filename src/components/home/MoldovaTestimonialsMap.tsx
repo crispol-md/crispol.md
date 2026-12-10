@@ -927,7 +927,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                         type="button"
                         data-review-translate
                         onClick={toggleTranslation}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#9A6344]/35 bg-[#9A6344]/12 px-2 py-0.5 text-[10px] font-medium text-[#7D4B30] backdrop-blur-md transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/20 sm:px-2.5 sm:text-[11px]"
+                        className="inline-flex items-center gap-1 rounded-full border-[0.75px] border-[#9A6344]/40 bg-[#9A6344]/14 px-2 py-0.5 text-[10px] font-medium text-[#7D4B30] backdrop-blur-[32px] transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/20 sm:px-2.5 sm:text-[11px]"
                       >
                         <Languages className="h-3 w-3 shrink-0" />
                         <span>
@@ -951,7 +951,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
 
                 {/* Social Proof Strip: Programmatic Lookup from catalog.ts + Real Photo */}
                 {activeProduct && (
-                  <div className="mt-3 flex h-[62px] items-center gap-2.5 rounded-[16px] border border-white/80 bg-white/55 p-2 ring-1 ring-[#0F0F0F]/8 backdrop-blur-md sm:mt-4 sm:h-[78px] sm:gap-3.5 sm:rounded-[18px] sm:p-3">
+                  <div className="mt-3 flex h-[62px] items-center gap-2.5 rounded-[16px] border-[0.75px] border-[#0F0F0F]/18 bg-white/38 p-2 backdrop-blur-[32px] sm:mt-4 sm:h-[78px] sm:gap-3.5 sm:rounded-[18px] sm:p-3">
                     <button
                       type="button"
                       data-review-photo-btn

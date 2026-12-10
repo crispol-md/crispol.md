@@ -100,12 +100,10 @@ const footerStyles = `
     color-mix(in srgb, var(--glass-tint) calc(var(--glass-opacity) * 100%), transparent);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)) var(--glass-refraction, blur(0px));
+  border: 0.75px solid rgb(255 255 255 / 0.24);
   box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / calc(var(--glass-edge) * 0.78)),
-    inset 1px 0 2px rgb(255 255 255 / calc(var(--glass-edge) * 0.28)),
-    inset -1px -1px 2px rgb(255 255 255 / calc(var(--glass-edge) * 0.5)),
-    inset 0 -5px 10px rgba(13, 10, 7, 0.24),
-    0 18px 42px -18px rgba(10, 8, 5, 0.56);
+    inset 0 0.5px 0 rgb(255 255 255 / calc(var(--glass-edge) * 0.45)),
+    0 18px 42px -18px rgba(10, 8, 5, 0.52);
 }
 .lgwf .g-visually-hidden {
   position: absolute;
@@ -170,8 +168,8 @@ const footerStyles = `
 }
 .lgwf .g-footer-rim > path {
   fill: none;
-  stroke: rgb(255 255 255 / calc(var(--glass-edge) * 0.75));
-  stroke-width: 1.2px;
+  stroke: rgb(255 255 255 / calc(var(--glass-edge) * 0.48));
+  stroke-width: 0.75px;
 }
 .lgwf .g-footer-ripple circle {
   fill: none;
@@ -234,11 +232,11 @@ const footerStyles = `
   display: flex;
   align-items: center;
   border-radius: 9999px;
-  background: rgba(15, 12, 9, 0.36);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    inset 0 1px 3px rgba(0, 0, 0, 0.25),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.14);
+  background: rgba(15, 12, 9, 0.30);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  backdrop-filter: blur(32px) saturate(150%);
+  border: 0.75px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
   padding: 3px 4px;
 }
 .lgwf .g-footer-input input {
@@ -381,8 +379,10 @@ const footerStyles = `
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: rgba(16, 12, 9, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 12, 9, 0.32);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  backdrop-filter: blur(32px) saturate(150%);
+  border: 0.75px solid rgba(255, 255, 255, 0.22);
   border-radius: 9999px;
   padding: 5px 12px;
 }

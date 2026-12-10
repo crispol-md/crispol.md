@@ -383,7 +383,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 {specRows.map((row) => (
                   <div
                     key={row.label}
-                    className="rounded-[16px] border border-white/75 bg-white/55 px-4 py-3 ring-1 ring-[#0F0F0F]/8 backdrop-blur-md"
+                    className="rounded-[16px] border-[0.75px] border-[#0F0F0F]/18 bg-white/40 px-4 py-3 backdrop-blur-[32px]"
                   >
                     <dt className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
                       {row.label}
@@ -524,7 +524,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 })}
               </div>
 
-              <p className="mt-3 rounded-[14px] border border-white/75 bg-white/55 px-3.5 py-2.5 text-[12px] leading-relaxed text-[#5A574F] ring-1 ring-[#0F0F0F]/8 backdrop-blur-md">
+              <p className="mt-3 rounded-[14px] border-[0.75px] border-[#0F0F0F]/18 bg-white/40 px-3.5 py-2.5 text-[12px] leading-relaxed text-[#5A574F] backdrop-blur-[32px]">
                 {t.product.fabricReassurance}
               </p>
             </div>

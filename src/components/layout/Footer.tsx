@@ -129,10 +129,10 @@ export function Footer() {
           theme="dark"
           accent="#9A6344"
           glass={{
-            blur: 14,
+            blur: 34,
             opacity: 0.22,
-            saturation: 1.35,
-            edge: 0.85,
+            saturation: 1.45,
+            edge: 0.72,
             distortion: 36,
             tint: "#eee9df",
           }}

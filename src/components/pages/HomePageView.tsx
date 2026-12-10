@@ -5,6 +5,8 @@ import { LookbookSection } from "@/components/home/LookbookSection";
 import { TechnologiesSection } from "@/components/home/TechnologiesSection";
 import { VideoMotionSection } from "@/components/home/VideoMotionSection";
 import { MaterialsSection } from "@/components/home/MaterialsSection";
+import { MoldovaTestimonialsMap } from "@/components/home/MoldovaTestimonialsMap";
+import { FaqSection } from "@/components/home/FaqSection";
 import { ProductionAbout } from "@/components/home/ProductionAbout";
 import type { Locale } from "@/types/catalog";
 
@@ -21,6 +23,8 @@ export function HomePageView({ locale }: HomePageViewProps) {
       <TechnologiesSection locale={locale} />
       <VideoMotionSection locale={locale} />
       <MaterialsSection locale={locale} />
+      <MoldovaTestimonialsMap locale={locale} />
+      <FaqSection locale={locale} />
       <ProductionAbout locale={locale} />
     </>
   );

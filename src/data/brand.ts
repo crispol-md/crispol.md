@@ -1,6 +1,8 @@
 export const BRAND = {
   name: "Crispol",
-  legalName: "Crispol Furniture SRL",
+  legalName: "F.P.C. CRISPOL S.R.L.",
+  idno: "1003602009025",
+  foundedYear: 1997,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://crispol.md",
   domain: "crispol.md",
   phoneDisplay: "+373 78 128 316",
@@ -15,9 +17,22 @@ export const BRAND = {
   facebookUrl: "https://www.facebook.com/crispol.mobila/",
   tiktokUrl: "https://www.tiktok.com/@crispol.md",
   youtubeUrl: "https://www.youtube.com/channel/UCbCcRUMVsXPtKYZlRueMrxg",
+  xUrl: "https://x.com/crispol_md",
   city: {
-    ru: "Кишинёв, Молдова",
-    ro: "Chișinău, Moldova",
+    ru: "Бельцы · Кишинёв, Молдова",
+    ro: "Bălți · Chișinău, Moldova",
+  },
+  factoryAddress: {
+    ru: "г. Бельцы, ул. Пушкина 98А",
+    ro: "mun. Bălți, str. Pușkin 98A",
+  },
+  legalAddress: {
+    ru: "ул. Смольная 74 / ул. Пушкина 98А, мун. Бельцы",
+    ro: "str. Smolnaia 74 / str. Pușkin 98A, mun. Bălți",
+  },
+  freeDeliveryNote: {
+    ru: "Бесплатная доставка в Бельцы и Кишинёв · Доставка по всей Молдове",
+    ro: "Livrare gratuită în Bălți și Chișinău · Livrare în toată Moldova",
   },
   workingHours: {
     ru: "Пн–Сб: 09:00 – 19:00",

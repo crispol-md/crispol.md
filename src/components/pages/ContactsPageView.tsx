@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Clock, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Check, Clock, MapPin, Phone, Send } from "lucide-react";
+import { FaqSection } from "@/components/home/FaqSection";
 import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
 import { buildWhatsAppOrderUrl } from "@/lib/format";
@@ -71,8 +72,11 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
     }
   };
 
+  const isRo = locale === "ro";
+
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pt-28 pb-16 sm:px-6 sm:pt-36">
+    <div className="pb-16">
+      <div className="mx-auto max-w-[1200px] px-4 pt-28 sm:px-6 sm:pt-36">
       <div className="max-w-3xl border-b border-[#0F0F0F]/12 pb-10">
         <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
           {copy.eyebrow}
@@ -136,6 +140,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                 { label: "Facebook", href: BRAND.facebookUrl },
                 { label: "TikTok", href: BRAND.tiktokUrl },
                 { label: "YouTube", href: BRAND.youtubeUrl },
+                { label: "X (Twitter)", href: BRAND.xUrl },
               ].map((s) => (
                 <a
                   key={s.label}
@@ -155,15 +160,32 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
             <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
               {copy.scheduleTitle}
             </span>
-            <div className="mt-2 flex items-start gap-2.5 text-[15px] text-[#0F0F0F]">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
-              <div>
-                <p className="font-medium">
-                  {BRAND.city[locale]} · {BRAND.workingHours[locale]}
-                </p>
-                <p className="mt-1 text-[14px] text-[#5A574F]">
-                  {t.footer.deliveryNote}
-                </p>
+            <div className="mt-3 space-y-2.5 text-[15px] text-[#0F0F0F]">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
+                <div>
+                  <p className="font-medium">
+                    {isRo ? "Fabrică și showroom:" : "Фабрика и салон:"} {BRAND.factoryAddress[locale]}
+                  </p>
+                  <p className="mt-0.5 text-[13px] text-[#5A574F]">
+                    {BRAND.legalName} · IDNO {BRAND.idno} ·{" "}
+                    {isRo ? `Din ${BRAND.foundedYear}` : `С ${BRAND.foundedYear} года`}
+                  </p>
+                  <p className="mt-0.5 text-[13px] text-[#5A574F]">
+                    {isRo ? "Adresă juridică:" : "Юр. адрес:"} {BRAND.legalAddress[locale]}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5 border-t border-[#0F0F0F]/10 pt-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
+                <div>
+                  <p className="font-medium">
+                    {BRAND.workingHours[locale]}
+                  </p>
+                  <p className="mt-0.5 text-[13px] text-[#5A574F]">
+                    {BRAND.freeDeliveryNote[locale]}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -294,6 +316,10 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
           )}
         </div>
       </div>
+      </div>
+
+      {/* Frequently Asked Questions */}
+      <FaqSection locale={locale} />
     </div>
   );
 }

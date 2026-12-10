@@ -59,6 +59,8 @@ export function Footer() {
         { label: "Instagram", href: BRAND.instagramUrl, external: true },
         { label: "Facebook", href: BRAND.facebookUrl, external: true },
         { label: "TikTok", href: BRAND.tiktokUrl, external: true },
+        { label: "YouTube", href: BRAND.youtubeUrl, external: true },
+        { label: "X (Twitter)", href: BRAND.xUrl, external: true },
       ],
     },
   ];
@@ -148,8 +150,8 @@ export function Footer() {
           }
           description={
             isRo
-              ? "Chișinău și toată Moldova • +373 78 128 316 • Lasă numărul tău — revenim și alegem stofa și dimensiunile."
-              : "Кишинёв и вся Молдова • +373 78 128 316 • Оставьте номер — перезвоним и подберём ткань и размеры."
+              ? "Din 1997 în Moldova · Bălți, str. Pușkin 98A • +373 78 128 316 • Lasă numărul și alegem stofa și dimensiunile."
+              : "В Молдове с 1997 года · Бельцы, ул. Пушкина 98А • +373 78 128 316 • Оставьте номер и подберём ткань и размеры."
           }
           groups={groups}
           inputType="tel"
@@ -160,8 +162,8 @@ export function Footer() {
           submitAriaLabel={isRo ? "Solicită apel" : "Заказать звонок"}
           subscriptionNote={
             isRo
-              ? "Mostre reale de stofe în Chișinău • Achitare la primire"
-              : "Живые образцы тканей в Кишинёве • Оплата при получении"
+              ? "Livrare gratuită în Bălți și Chișinău • Achitare la primire"
+              : "Бесплатная доставка в Бельцы и Кишинёв • Оплата при получении"
           }
           statusMessages={
             isRo
@@ -179,8 +181,8 @@ export function Footer() {
           onSubscribe={handleCallbackSubmit}
           copyright={
             isRo
-              ? "© 2026 Crispol • Mobilier tapițat, Moldova"
-              : "© 2026 Crispol • Мягкая мебель, Молдова"
+              ? `© 2026 ${BRAND.legalName} · IDNO ${BRAND.idno} · Din ${BRAND.foundedYear}`
+              : `© 2026 ${BRAND.legalName} · IDNO ${BRAND.idno} · С ${BRAND.foundedYear} года`
           }
           bottomRight={
             <div className="flex items-center gap-2">

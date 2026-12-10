@@ -255,16 +255,21 @@ export function buildLocalBusinessJsonLd(locale: Locale) {
     "@context": "https://schema.org",
     "@type": "FurnitureStore",
     name: BRAND.name,
+    legalName: BRAND.legalName,
+    taxID: BRAND.idno,
+    foundingDate: "1997",
     url: BRAND.siteUrl,
     telephone: BRAND.phoneRaw,
     priceRange: "5500 MDL - 14500 MDL",
-    areaServed: {
-      "@type": "Country",
-      name: "Moldova",
-    },
+    areaServed: [
+      { "@type": "City", name: "Chișinău" },
+      { "@type": "City", name: "Bălți" },
+      { "@type": "Country", name: "Moldova" },
+    ],
     address: {
       "@type": "PostalAddress",
-      addressLocality: locale === "ro" ? "Chișinău" : "Кишинёв",
+      streetAddress: locale === "ro" ? "str. Pușkin 98A" : "ул. Пушкина 98А",
+      addressLocality: locale === "ro" ? "Bălți" : "Бельцы",
       addressCountry: "MD",
     },
     sameAs: [
@@ -272,6 +277,7 @@ export function buildLocalBusinessJsonLd(locale: Locale) {
       BRAND.facebookUrl,
       BRAND.tiktokUrl,
       BRAND.youtubeUrl,
+      BRAND.xUrl,
       BRAND.catalog999Ru,
     ],
   };

@@ -61,17 +61,17 @@ export const UI_COPY = {
       liveSampleLabel: "Живой образец",
       requestThisSample: "Запросить этот образец",
       requestSamples: "Запросить живые образцы",
-      aboutEyebrow: "О бренде Crispol",
-      aboutLead: "Собственное ателье мягкой мебели в Молдове",
+      aboutEyebrow: "О бренде Crispol · С 1997 года",
+      aboutLead: "Почти 30 лет собственного производства в Молдове",
       aboutBody:
-        "Мы соединяем архитектурную лаконичность с честной производственной ценой без лишних посредников — от точной геометрии каркаса до последней строчки.",
+        "С 1997 года фабрика F.P.C. CRISPOL S.R.L. в Бельцах (ул. Пушкина 98А) создаёт мягкую мебель без лишних посредников — с бесплатной доставкой в Бельцы и Кишинёв и отправкой по всей стране.",
       aboutStats: [
+        { value: "С 1997", label: "почти 30 лет опыта" },
         { value: "31", label: "модель в каталоге" },
-        { value: "50+", label: "оттенков тканей" },
-        { value: "±5 см", label: "адаптация размеров" },
+        { value: "0 MDL", label: "доставка Бельцы / Кишинёв" },
         { value: "100%", label: "оплата при получении" },
       ],
-      aboutCta: "Подробнее о производстве",
+      aboutCta: "История с 1997 года",
     },
     catalog: {
       eyebrow: "Каталог Crispol",
@@ -145,10 +145,10 @@ export const UI_COPY = {
         ctaConsult: "Обсудить размеры с мастером",
       },
       about: {
-        eyebrow: "О бренде Crispol",
-        title: "Мебель, собранная с вниманием к тишине и форме",
+        eyebrow: "О бренде Crispol · С 1997 года",
+        title: "Мебель, за которой стоит почти 30 лет опыта",
         subtitle:
-          "Crispol — собственное производство мягкой мебели в Молдове. Мы убрали лишние звенья и салонные наценки, чтобы инвестировать каждый лей в материалы, фурнитуру и аккуратную сборку.",
+          "F.P.C. CRISPOL S.R.L. производит мягкую мебель с 1997 года на собственной фабрике в Бельцах (ул. Пушкина 98А). Почти три десятилетия мы развиваем конструктив, держим честные цены и доставляем бесплатно в Бельцы и Кишинёв.",
         stagesTitle: "От эскиза до вашей гостиной — 4 этапа",
         stages: [
           {
@@ -169,12 +169,12 @@ export const UI_COPY = {
           {
             step: "04",
             title: "Доставка по Молдове и осмотр",
-            desc: "Привозим в Кишинёв, Бельцы и любой регион. Вы спокойно осматриваете мебель дома и только затем оплачиваете.",
+            desc: "Бесплатно доставляем в Бельцы и Кишинёв и привозим по всей Молдове. Вы осматриваете мебель дома и оплачиваете при получении.",
           },
         ],
-        deliveryTitle: "Доставка по всей Молдове и оплата при получении",
+        deliveryTitle: "Бесплатная доставка в Бельцы и Кишинёв · Работаем официально",
         deliveryBody:
-          "Работаем без предоплатных рисков: доставка в Кишинёв, Бельцы и регионы страны, официальная гарантия производителя и консультация до и после покупки.",
+          "Официальный производитель F.P.C. CRISPOL S.R.L. (IDNO 1003602009025, основаны в 1997 году). Без предоплатных рисков: бесплатная доставка с фабрики в Бельцах в Кишинёв и по Бельцам, доставка по всей Молдове и гарантия.",
         galleryTitle: "Эстетика Crispol в интерьерах",
         ctaCatalog: "Открыть каталог моделей",
         ctaContacts: "Связаться с нами",
@@ -250,7 +250,7 @@ export const UI_COPY = {
       about: "О нас и производстве",
       contactsPage: "Контакты",
       contactsHeading: "Связь и мессенджеры",
-      deliveryNote: "Доставка по Кишинёву, Бельцам и всей Молдове · Оплата при получении",
+      deliveryNote: "Бесплатная доставка в Бельцы и Кишинёв · Доставка по всей Молдове · Оплата при получении",
       marketplacesLabel: "Мы в соцсетях и на 999.md",
       rights: "Crispol · Мягкая мебель, Молдова",
     },
@@ -322,17 +322,17 @@ export const UI_COPY = {
       liveSampleLabel: "Mostră live",
       requestThisSample: "Solicită această mostră",
       requestSamples: "Solicită mostre reale",
-      aboutEyebrow: "Despre brandul Crispol",
-      aboutLead: "Atelier propriu de mobilier tapițat în Moldova",
+      aboutEyebrow: "Despre brandul Crispol · Din 1997",
+      aboutLead: "Aproape 30 de ani de producție proprie în Moldova",
       aboutBody:
-        "Îmbinăm minimalismul arhitectural cu prețul corect de producție fără intermediari — de la geometria precisă a carcasei până la ultima cusătură.",
+        "Din 1997, fabrica F.P.C. CRISPOL S.R.L. din Bălți (str. Pușkin 98A) produce mobilier tapițat fără intermediari — cu livrare gratuită în Bălți și Chișinău și livrare în toată țara.",
       aboutStats: [
+        { value: "Din 1997", label: "aproape 30 ani experiență" },
         { value: "31", label: "modele în catalog" },
-        { value: "50+", label: "nuanțe de stofă" },
-        { value: "±5 cm", label: "adaptare dimensiuni" },
+        { value: "0 MDL", label: "livrare Bălți / Chișinău" },
         { value: "100%", label: "achitare la livrare" },
       ],
-      aboutCta: "Detalii despre producție",
+      aboutCta: "Istoria noastră din 1997",
     },
     catalog: {
       eyebrow: "Catalog Crispol",
@@ -406,10 +406,10 @@ export const UI_COPY = {
         ctaConsult: "Discută dimensiunile cu un specialist",
       },
       about: {
-        eyebrow: "Despre brandul Crispol",
-        title: "Mobilă asamblată cu grijă pentru liniște și formă",
+        eyebrow: "Despre brandul Crispol · Din 1997",
+        title: "Mobilă susținută de aproape 30 de ani de experiență",
         subtitle:
-          "Crispol produce mobilier tapițat în Moldova. Eliminăm verigile inutile și adaosurile comerciale pentru a investi fiecare leu în materiale durabile, feronerie și finisaj.",
+          "F.P.C. CRISPOL S.R.L. produce mobilier tapițat din 1997 la propria fabrică din Bălți (str. Pușkin 98A). De aproape trei decenii perfecționăm structura, păstrăm prețuri corecte și livrăm gratuit în Bălți și Chișinău.",
         stagesTitle: "De la schiță la livingul tău — 4 etape",
         stages: [
           {
@@ -430,12 +430,12 @@ export const UI_COPY = {
           {
             step: "04",
             title: "Livrare în Moldova și verificare",
-            desc: "Livrăm în Chișinău, Bălți și în toată țara. Inspectezi mobila acasă și achiți doar la primire.",
+            desc: "Livrăm gratuit în Bălți și Chișinău și în toată Moldova. Inspectezi mobila acasă și achiți doar la primire.",
           },
         ],
-        deliveryTitle: "Livrare în toată Moldova și achitare la primire",
+        deliveryTitle: "Livrare gratuită în Bălți și Chișinău · Producător oficial",
         deliveryBody:
-          "Fără riscuri de avans: livrare la domiciliu în Chișinău, Bălți și raioane, garanție oficială și suport complet din partea echipei.",
+          "Producător oficial F.P.C. CRISPOL S.R.L. (IDNO 1003602009025, fondată în 1997). Fără riscuri de avans: livrare gratuită de la fabrica din Bălți spre Chișinău și în Bălți, livrare națională și garanție.",
         galleryTitle: "Estetica Crispol în interioare reale",
         ctaCatalog: "Deschide catalogul",
         ctaContacts: "Contactează-ne",
@@ -511,7 +511,7 @@ export const UI_COPY = {
       about: "Despre noi și producție",
       contactsPage: "Contacte",
       contactsHeading: "Contacte și mesageri",
-      deliveryNote: "Livrare în Chișinău, Bălți și toată Moldova · Achitare la primire",
+      deliveryNote: "Livrare gratuită în Bălți și Chișinău · Livrare în toată Moldova · Achitare la primire",
       marketplacesLabel: "Rețele sociale și 999.md",
       rights: "Crispol · Mobilier tapițat, Moldova",
     },

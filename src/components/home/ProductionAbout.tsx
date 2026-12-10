@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
 import type { Locale } from "@/types/catalog";
@@ -43,6 +44,17 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
             <p className="text-[15px] leading-relaxed text-[#0F0F0F]/85">
               {t.home.aboutBody}
             </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-[12px] text-[#5A574F]">
+              <span className="rounded-full border border-[#0F0F0F]/12 bg-[#F7F5EE] px-3 py-1 font-medium text-[#0F0F0F]">
+                {BRAND.legalName}
+              </span>
+              <span className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#F7F5EE] px-3 py-1">
+                IDNO {BRAND.idno}
+              </span>
+              <span className="rounded-full border border-[#0F0F0F]/12 bg-[#F7F5EE] px-3 py-1">
+                {BRAND.factoryAddress[locale]}
+              </span>
+            </div>
             <Link
               href={aboutHref}
               className="group mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#0F0F0F] bg-white px-5 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F] hover:text-white"

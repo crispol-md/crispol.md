@@ -40,8 +40,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       ro: "Se pot adapta dimensiunile canapelei sau patului pentru camera mea?",
     },
     answer: {
-      ru: "Да, благодаря собственному производству мы адаптируем длину, глубину, ширину спального места, угол оттоманки или высоту изголовья с шагом от 5 см. Просто укажите нужные габариты при бронировании или напишите в WhatsApp/Telegram.",
-      ro: "Da, datorită producției proprii putem adapta lungimea, adâncimea, suprafața de dormit, partea colțarului sau înălțimea tăbliei cu pas de la 5 cm. Menționați dimensiunile dorite la rezervare sau pe WhatsApp/Telegram.",
+      ru: "Да, благодаря собственному производству мы адаптируем длину, глубину, ширину спального места, угол оттоманки или высоту изголовья с шагом от 5 см. Просто укажите нужные габариты при бронировании или напишите в Telegram / WhatsApp.",
+      ro: "Da, datorită producției proprii putem adapta lungimea, adâncimea, suprafața de dormit, partea colțarului sau înălțimea tăbliei cu pas de la 5 cm. Menționați dimensiunile dorite la rezervare sau pe Telegram / WhatsApp.",
     },
   },
   {

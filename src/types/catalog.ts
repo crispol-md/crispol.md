@@ -78,7 +78,7 @@ export interface CartItem {
   quantity: number;
 }
 
-export type ContactMethod = "phone" | "whatsapp" | "telegram" | "viber";
+export type ContactMethod = "telegram" | "phone" | "whatsapp" | "viber";
 
 export interface OrderItemInput {
   slug: string;
@@ -88,13 +88,15 @@ export interface OrderItemInput {
 }
 
 export interface OrderPayload {
-  type: "cart" | "quick-book" | "consultation" | "callback";
+  type: "cart" | "quick-book" | "consultation" | "callback" | "bot";
   locale: Locale;
   customer: {
     name: string;
     phone: string;
     contactMethod: ContactMethod;
     comment?: string;
+    telegramUsername?: string;
+    telegramChatId?: number;
   };
   items: OrderItemInput[];
 }

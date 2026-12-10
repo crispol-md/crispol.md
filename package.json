@@ -6,7 +6,9 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "bot:dev": "node scripts/telegram-bot-polling.mjs",
+    "bot:webhook": "node scripts/telegram-set-webhook.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

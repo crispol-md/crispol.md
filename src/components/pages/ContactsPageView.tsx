@@ -7,10 +7,10 @@ import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
-import { buildWhatsAppOrderUrl } from "@/lib/format";
+import { buildTelegramOrderUrl, buildWhatsAppOrderUrl } from "@/lib/format";
 import type { ContactMethod, Locale, OrderPayload, OrderResponse } from "@/types/catalog";
 
-const CONTACT_METHODS: ContactMethod[] = ["phone", "whatsapp", "telegram", "viber"];
+const CONTACT_METHODS: ContactMethod[] = ["telegram", "phone", "whatsapp", "viber"];
 
 interface ContactsPageViewProps {
   locale: Locale;
@@ -23,7 +23,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [contactMethod, setContactMethod] = useState<ContactMethod>("whatsapp");
+  const [contactMethod, setContactMethod] = useState<ContactMethod>("telegram");
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -36,7 +36,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
     e.preventDefault();
     setErrorMsg("");
 
-    if (name.trim().length < 2 || phone.trim().length < 6) {
+    if (name.trim().length < 2 || phone.replace(/\D/g, "").length < 6) {
       setErrorMsg(t.cart.validationError);
       return;
     }
@@ -118,8 +118,9 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
               </span>
               <div className="mt-3 flex flex-col gap-2">
                 {[
-                  { label: "WhatsApp", href: BRAND.whatsappUrl },
                   { label: "Telegram", href: BRAND.telegramUrl },
+                  { label: isRo ? "Bot Telegram (catalog)" : "Telegram-бот", href: BRAND.telegramBotUrl },
+                  { label: "WhatsApp", href: BRAND.whatsappUrl },
                   { label: "Viber", href: BRAND.viberUrl },
                 ].map((m) => (
                   <a
@@ -228,7 +229,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
 
               <div className="mt-5 flex flex-col gap-2.5">
                 <a
-                  href={buildWhatsAppOrderUrl(
+                  href={buildTelegramOrderUrl(
                     confirmed.response.orderId,
                     confirmed.payload,
                     confirmed.response.totalMdl
@@ -238,6 +239,18 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                   className="glass-btn-dark inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium"
                 >
                   <Send className="h-4 w-4" />
+                  {t.cart.sendTelegramOrder}
+                </a>
+                <a
+                  href={buildWhatsAppOrderUrl(
+                    confirmed.response.orderId,
+                    confirmed.payload,
+                    confirmed.response.totalMdl
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-btn-light inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-[14px] font-medium"
+                >
                   {t.cart.sendWhatsApp}
                 </a>
                 <button

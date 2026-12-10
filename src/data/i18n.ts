@@ -215,11 +215,12 @@ export const UI_COPY = {
       successTitle: "Заявка принята",
       successSubtitle: "Менеджер Crispol свяжется с вами в ближайшее время для подтверждения деталей и оттенка ткани.",
       orderNumber: "Номер заявки",
-      sendWhatsApp: "Отправить этот заказ в WhatsApp",
+      sendTelegramOrder: "Отправить заявку в Telegram",
+      sendWhatsApp: "Отправить в WhatsApp",
       sendTelegram: "Написать в Telegram",
       closeAndContinue: "Продолжить просмотр",
       validationError: "Пожалуйста, укажите имя и корректный номер телефона.",
-      submitError: "Не удалось отправить заявку. Попробуйте ещё раз или свяжитесь с нами в WhatsApp.",
+      submitError: "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram.",
     },
     quickBook: {
       bookTitle: "Быстрая бронь в 1 клик",
@@ -232,9 +233,9 @@ export const UI_COPY = {
       submitConsult: "Получить подборку",
     },
     contactMethods: {
+      telegram: "Telegram",
       phone: "Звонок",
       whatsapp: "WhatsApp",
-      telegram: "Telegram",
       viber: "Viber",
     } satisfies Record<ContactMethod, string>,
     footer: {
@@ -476,11 +477,12 @@ export const UI_COPY = {
       successTitle: "Cererea a fost înregistrată",
       successSubtitle: "Managerul Crispol vă va contacta în curând pentru confirmarea detaliilor și a stofei.",
       orderNumber: "Număr cerere",
-      sendWhatsApp: "Trimite comanda pe WhatsApp",
+      sendTelegramOrder: "Trimite comanda pe Telegram",
+      sendWhatsApp: "Trimite pe WhatsApp",
       sendTelegram: "Scrie pe Telegram",
       closeAndContinue: "Continuă navigarea",
       validationError: "Vă rugăm să introduceți numele și un număr de telefon valid.",
-      submitError: "Nu am putut trimite cererea. Încercați din nou sau scrieți-ne pe WhatsApp.",
+      submitError: "Nu am putut trimite cererea. Încercați din nou sau scrieți-ne pe Telegram.",
     },
     quickBook: {
       bookTitle: "Rezervare rapidă în 1 click",
@@ -493,9 +495,9 @@ export const UI_COPY = {
       submitConsult: "Solicită recomandare",
     },
     contactMethods: {
+      telegram: "Telegram",
       phone: "Apel",
       whatsapp: "WhatsApp",
-      telegram: "Telegram",
       viber: "Viber",
     } satisfies Record<ContactMethod, string>,
     footer: {

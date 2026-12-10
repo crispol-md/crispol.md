@@ -163,11 +163,11 @@ export function buildContactsMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
   const canonical = `${BRAND.siteUrl}${localizePath("/contacts", locale)}`;
   const title = isRo
-    ? "Contacte Crispol Moldova — Telefon +373 78 128 316, WhatsApp, Telegram, 999.md"
-    : "Контакты Crispol Молдова — Телефон +373 78 128 316, WhatsApp, Telegram, 999.md";
+    ? "Contacte Crispol Moldova — Telefon +373 78 128 316, Telegram, WhatsApp, 999.md"
+    : "Контакты Crispol Молдова — Телефон +373 78 128 316, Telegram, WhatsApp, 999.md";
   const description = isRo
-    ? "Contactează echipa Crispol în Chișinău și Moldova pentru consultare, dimensiuni individuale și mostre de stofă: +373 78 128 316."
-    : "Свяжитесь с Crispol в Кишинёве и Молдове: +373 78 128 316, WhatsApp, Telegram, Viber, 999.md. Закажите живые образцы тканей или расчёт размеров.";
+    ? "Contactează echipa Crispol în Chișinău și Moldova pentru consultare, dimensiuni individuale și mostre de stofă: +373 78 128 316, Telegram, WhatsApp, Viber."
+    : "Свяжитесь с Crispol в Кишинёве и Молдове: +373 78 128 316, Telegram, WhatsApp, Viber, 999.md. Закажите живые образцы тканей или расчёт размеров.";
 
   return {
     title,

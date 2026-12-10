@@ -59,12 +59,12 @@ export function FaqSection({ locale }: FaqSectionProps) {
                 <span>{isRo ? "Adresează o întrebare" : "Задать свой вопрос"}</span>
               </button>
               <a
-                href={BRAND.whatsappUrl}
+                href={BRAND.telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glass-btn-light inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 text-[14px] font-medium"
               >
-                <span>WhatsApp</span>
+                <span>Telegram</span>
                 <ArrowUpRight className="h-4 w-4 text-[#9A6344]" />
               </a>
             </div>

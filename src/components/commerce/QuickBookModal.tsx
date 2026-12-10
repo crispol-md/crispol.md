@@ -5,14 +5,17 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Send, X } from "lucide-react";
 import { useApp } from "@/context/AppProviders";
-import { BRAND } from "@/data/brand";
 import { getCategoryLabel } from "@/data/catalog";
 import { getColorById, getTextureById } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
-import { buildWhatsAppOrderUrl, formatPriceMdl } from "@/lib/format";
+import {
+  buildTelegramOrderUrl,
+  buildWhatsAppOrderUrl,
+  formatPriceMdl,
+} from "@/lib/format";
 import type { ContactMethod, OrderPayload, OrderResponse } from "@/types/catalog";
 
-const CONTACT_METHODS: ContactMethod[] = ["phone", "whatsapp", "telegram", "viber"];
+const CONTACT_METHODS: ContactMethod[] = ["telegram", "phone", "whatsapp", "viber"];
 const MODAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function QuickBookModal() {
@@ -21,7 +24,7 @@ export function QuickBookModal() {
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [contactMethod, setContactMethod] = useState<ContactMethod>("whatsapp");
+  const [contactMethod, setContactMethod] = useState<ContactMethod>("telegram");
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -65,7 +68,7 @@ export function QuickBookModal() {
     e.preventDefault();
     setErrorMsg("");
 
-    if (name.trim().length < 2 || phone.trim().length < 6) {
+    if (name.trim().length < 2 || phone.replace(/\D/g, "").length < 6) {
       setErrorMsg(t.cart.validationError);
       return;
     }
@@ -181,7 +184,7 @@ export function QuickBookModal() {
 
                 <div className="mt-4 flex flex-col gap-2.5">
                   <a
-                    href={buildWhatsAppOrderUrl(
+                    href={buildTelegramOrderUrl(
                       confirmed.response.orderId,
                       confirmed.payload,
                       confirmed.response.totalMdl
@@ -191,15 +194,19 @@ export function QuickBookModal() {
                     className="glass-btn-white inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium active:scale-[0.98]"
                   >
                     <Send className="h-4 w-4" />
-                    {t.cart.sendWhatsApp}
+                    {t.cart.sendTelegramOrder}
                   </a>
                   <a
-                    href={BRAND.telegramUrl}
+                    href={buildWhatsAppOrderUrl(
+                      confirmed.response.orderId,
+                      confirmed.payload,
+                      confirmed.response.totalMdl
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="glass-menu-tile inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-[14px] font-medium text-white active:scale-[0.98]"
                   >
-                    {t.cart.sendTelegram}
+                    {t.cart.sendWhatsApp}
                   </a>
                 </div>
               </div>

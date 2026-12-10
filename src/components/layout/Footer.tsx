@@ -52,8 +52,9 @@ export function Footer() {
       title: isRo ? "Contact & Social" : "Связь и соцсети",
       links: [
         { label: BRAND.phoneDisplay, href: BRAND.telHref },
-        { label: "WhatsApp", href: BRAND.whatsappUrl, external: true },
         { label: "Telegram", href: BRAND.telegramUrl, external: true },
+        { label: isRo ? "Bot Telegram (catalog)" : "Telegram-бот", href: BRAND.telegramBotUrl, external: true },
+        { label: "WhatsApp", href: BRAND.whatsappUrl, external: true },
         { label: "Viber", href: BRAND.viberUrl, external: true },
         { label: "999.md", href: catalog999, external: true },
         { label: "Instagram", href: BRAND.instagramUrl, external: true },

@@ -6,6 +6,7 @@ import { DynamicIslandHeader } from "@/components/layout/DynamicIslandHeader";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
 import { QuickBookModal } from "@/components/commerce/QuickBookModal";
+import { GlobalGlassCursor } from "@/components/ui/GlobalGlassCursor";
 import { BRAND } from "@/data/brand";
 import { buildLocalBusinessJsonLd } from "@/lib/seo";
 
@@ -68,6 +69,7 @@ export default function RootLayout({
           <Footer />
           <CartDrawer />
           <QuickBookModal />
+          <GlobalGlassCursor />
         </AppProviders>
       </body>
     </html>

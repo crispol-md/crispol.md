@@ -122,8 +122,8 @@ export function Footer() {
       {/* >= 32px surrounding breathing space on desktop for elastic glass edges */}
       <div className="relative z-10 mx-auto max-w-[1264px] px-4 pt-12 pb-10 sm:px-10 sm:pt-20 sm:pb-14 lg:px-12">
         <LiquidGlassWordmarkFooter
-          wordmark="CRISPOL"
-          brand="CRISPOL"
+          wordmark="Crispol"
+          brand="Crispol"
           brandHref={homeHref}
           brandIcon={<CrispolMark className="h-[18px] w-auto" />}
           theme="dark"
@@ -140,7 +140,7 @@ export function Footer() {
           motionIntensity={1}
           rippleStrength={1}
           cursorSize={32}
-          showCursor
+          showCursor={false}
           refractionImage={FOOTER_SCENE_IMAGE}
           refractionTargetRef={sceneRef}
           refractionOverlay={FOOTER_SCENE_OVERLAY}

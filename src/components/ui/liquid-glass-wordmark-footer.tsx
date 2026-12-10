@@ -202,7 +202,7 @@ const footerStyles = `
   font-family: var(--font-display), sans-serif;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
 }
 .lgwf .g-footer-brand-icon {
   display: grid;
@@ -480,6 +480,12 @@ const typeface = {
     O: { x_min: 0, x_max: 994, ha: 1094, o: "m 497 -29 q 133 127 272 -29 q 0 505 0 277 q 131 883 0 733 q 497 1040 270 1040 q 860 883 721 1040 q 994 505 994 733 q 862 127 994 277 q 497 -29 723 -29 m 497 154 q 710 266 631 154 q 780 506 780 365 q 710 745 780 647 q 497 857 631 857 q 283 747 361 857 q 213 506 213 647 q 282 266 213 365 q 497 154 361 154 " },
     P: { x_min: 0, x_max: 771, ha: 838, o: "m 208 361 l 208 0 l 0 0 l 0 1013 l 450 1013 q 682 919 593 1013 q 771 682 771 826 q 687 452 771 544 q 466 361 604 361 l 208 361 m 421 837 l 208 837 l 208 544 l 410 544 q 525 579 480 544 q 571 683 571 615 q 527 792 571 747 q 421 837 484 837 " },
     R: { x_min: 0, x_max: 836.109375, ha: 947, o: "m 836 0 l 608 0 q 588 53 596 20 q 581 144 581 86 q 581 179 581 162 q 581 215 581 197 q 553 345 581 306 q 428 393 518 393 l 208 393 l 208 0 l 0 0 l 0 1013 l 491 1013 q 720 944 630 1013 q 819 734 819 869 q 778 584 819 654 q 664 485 738 513 q 757 415 727 463 q 794 231 794 358 l 794 170 q 800 84 794 116 q 836 31 806 51 l 836 0 m 462 838 l 208 838 l 208 572 l 452 572 q 562 604 517 572 q 612 704 612 640 q 568 801 612 765 q 462 838 525 838 " },
+    r: { x_min: 0, x_max: 431.9375, ha: 513, o: "m 431 564 q 269 536 320 564 q 200 395 200 498 l 200 0 l 0 0 l 0 748 l 183 748 l 183 618 q 285 731 224 694 q 431 768 345 768 l 431 564 " },
+    i: { x_min: 14, x_max: 214, ha: 326, o: "m 214 830 l 14 830 l 14 1013 l 214 1013 l 214 830 m 214 0 l 14 0 l 14 748 l 214 748 l 214 0 " },
+    s: { x_min: 0, x_max: 681, ha: 775, o: "m 681 229 q 568 33 681 105 q 340 -29 471 -29 q 107 39 202 -29 q 0 245 0 114 l 201 245 q 252 155 201 189 q 358 128 295 128 q 436 144 401 128 q 482 205 482 166 q 363 284 482 255 q 143 348 181 329 q 25 533 25 408 q 129 716 25 647 q 340 778 220 778 q 554 710 465 778 q 658 522 643 643 l 463 522 q 419 596 458 570 q 327 622 380 622 q 255 606 290 622 q 221 556 221 590 q 339 473 221 506 q 561 404 528 420 q 681 229 681 344 " },
+    p: { x_min: 0, x_max: 722, ha: 824, o: "m 415 -26 q 287 4 346 -26 q 192 92 228 34 l 192 -298 l 0 -298 l 0 750 l 192 750 l 192 647 q 289 740 230 706 q 416 775 347 775 q 649 645 566 775 q 722 375 722 534 q 649 106 722 218 q 415 -26 564 -26 m 363 603 q 232 529 278 603 q 192 375 192 465 q 230 222 192 286 q 360 146 276 146 q 487 221 441 146 q 526 371 526 285 q 488 523 526 458 q 363 603 443 603 " },
+    o: { x_min: 0, x_max: 764, ha: 871, o: "m 380 -26 q 105 86 211 -26 q 0 371 0 199 q 104 660 0 545 q 380 775 209 775 q 658 659 552 775 q 764 371 764 544 q 658 86 764 199 q 380 -26 552 -26 m 379 141 q 515 216 466 141 q 557 373 557 280 q 515 530 557 465 q 379 607 466 607 q 245 530 294 607 q 204 373 204 465 q 245 217 204 282 q 379 141 294 141 " },
+    l: { x_min: 41, x_max: 240, ha: 363, o: "m 240 0 l 41 0 l 41 1013 l 240 1013 l 240 0 " },
     A: { x_min: 0, x_max: 966.671875, ha: 1069, o: "m 966 0 l 747 0 l 679 208 l 286 208 l 218 0 l 0 0 l 361 1013 l 600 1013 l 966 0 m 623 376 l 480 810 l 340 376 l 623 376 " },
     B: { x_min: 0, x_max: 835, ha: 938, o: "m 674 547 q 791 450 747 518 q 835 304 835 383 q 718 75 835 158 q 461 0 612 0 l 0 0 l 0 1013 l 477 1013 q 697 951 609 1013 q 797 754 797 880 q 765 630 797 686 q 674 547 734 575 m 438 621 q 538 646 495 621 q 590 730 590 676 q 537 814 590 785 q 436 838 494 838 l 199 838 l 199 621 l 438 621 m 445 182 q 561 211 513 182 q 618 311 618 247 q 565 410 618 375 q 444 446 512 446 l 199 446 l 199 182 l 445 182 " },
     D: { x_min: 0, x_max: 864, ha: 968, o: "m 400 1013 q 736 874 608 1013 q 864 523 864 735 q 717 146 864 293 q 340 0 570 0 l 0 0 l 0 1013 l 400 1013 m 398 837 l 206 837 l 206 182 l 372 182 q 584 276 507 182 q 657 504 657 365 q 594 727 657 632 q 398 837 522 837 " },
@@ -1274,8 +1280,10 @@ function FooterGlassWordmark({
     const group = new THREE.Group();
     const letters: THREE.Mesh<TextGeometry, THREE.MeshPhysicalMaterial>[] = [];
     let advance = 0;
+    let minY = Infinity;
+    let maxY = -Infinity;
 
-    for (const character of (text.trim() || "CRISPOL").slice(0, 12)) {
+    for (const character of (text.trim() || "Crispol").slice(0, 12)) {
       const geometry = new TextGeometry(character, {
         font,
         size: 1,
@@ -1287,15 +1295,19 @@ function FooterGlassWordmark({
         bevelThickness: 0.065,
       });
       geometry.computeBoundingBox();
-      const size = geometry.boundingBox!.getSize(new THREE.Vector3());
+      const box = geometry.boundingBox!;
+      const size = box.getSize(new THREE.Vector3());
+      minY = Math.min(minY, box.min.y);
+      maxY = Math.max(maxY, box.max.y);
       const mesh = new THREE.Mesh(geometry, material);
-      mesh.position.set(advance, -0.5, 0);
+      mesh.position.set(advance, 0, 0);
       advance += size.x + 0.045;
       letters.push(mesh);
       group.add(mesh);
     }
 
-    group.position.x = -advance / 2;
+    const totalHeight = Math.max(1, maxY - minY);
+    group.position.set(-advance / 2, -(minY + maxY) / 2 + 0.04, 0);
     const pivot = new THREE.Group();
     pivot.rotation.x = -0.055;
     pivot.add(group);
@@ -1427,12 +1439,14 @@ void main(){gl_FragColor=vec4(texture2D(color,vUv).rgb,texture2D(mask,vUv).r);
       colorTarget.setSize(Math.round(width * dpr), Math.round(height * dpr));
       maskTarget.setSize(Math.round(width * dpr), Math.round(height * dpr));
       camera.aspect = width / height;
+      const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(14));
       camera.position.set(
         0,
         0.035,
         Math.max(
           2.9,
-          advance / (2 * Math.tan(THREE.MathUtils.degToRad(14)) * camera.aspect)
+          (totalHeight * 1.26) / (2 * tanHalfFov),
+          advance / (2 * tanHalfFov * camera.aspect)
         ) *
           1.04 +
           depth +
@@ -1586,8 +1600,8 @@ export type LiquidGlassWordmarkFooterProps = GlassProps & {
 };
 
 export function LiquidGlassWordmarkFooter({
-  wordmark = "CRISPOL",
-  brand = "CRISPOL",
+  wordmark = "Crispol",
+  brand = "Crispol",
   brandIcon,
   brandHref = "/",
   refractionImage,

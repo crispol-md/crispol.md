@@ -41,9 +41,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "Долго искали нормальный диван в зал на Ботанике, чтобы раскладывался без возни. Привезли прямо из Бельц бесплатно, занесли, дали всё осмотреть и проверить, и только потом мы рассчитались. Спать на нём оказалось очень удобно, места хватает с запасом, и бежевый велюр вживую смотрится тепло и уютно.",
+      "Долго искали диван в зал на Ботанике, чтобы раскладывался без усилий. Привезли из Бельц бесплатно, дали всё осмотреть и только потом мы рассчитались. Спать удобно, бежевый велюр очень приятный.",
     translatedText:
-      "Am căutat mult o canapea bună pentru living la Botanica, care să se extindă ușor, fără efort. Au adus-o gratuit tocmai din Bălți, au urcat-o în apartament, ne-au lăsat să verificăm totul și abia apoi am achitat. Se doarme foarte comod pe ea, este loc din plin, iar velurul bej arată cald și plăcut.",
+      "Am căutat o canapea pentru living la Botanica să se desfacă ușor. Au adus-o gratis din Bălți, ne-au lăsat să o verificăm și abia apoi am achitat. Se doarme comod, iar velurul bej arată cald.",
     productSlug: "nova",
     reviewPhoto: "/media/reviews/nova.jpg",
     rating: 5,
@@ -68,9 +68,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "Дома живёт британец, поэтому сразу просили самую плотную ткань от когтей. Выбрали кровать Siena в сером цвете, за несколько месяцев кот к обивке вообще интерес потерял, ни одной зацепки. Поднимается матрас легко, а в ящик снизу у нас сразу ушли все зимние одеяла и два чемодана.",
+      "Дома живёт британец, поэтому сразу просили плотную ткань от когтей. Взяли серую кровать Siena, за три месяца ни одной зацепки. Поднимается легко, а в ящик снизу поместились все зимние одеяла.",
     translatedText:
-      "Avem un motan acasă, așa că am cerut din start cea mai rezistentă stofă anti-gheare. Am ales patul Siena pe gri și în câteva luni motanul nici nu s-a mai atins de el, nicio urmă sau agățare. Salteaua se ridică ușor, iar în lada de jos au încăput toate plăpumile de iarnă și două valize.",
+      "Avem un motan acasă și am cerut o stofă tare anti-gheare. Am ales patul Siena gri, în trei luni nicio agățare pe el. Salteaua se ridică ușor, iar în lada de jos au încăput toate plăpumile de iarnă.",
     productSlug: "siena",
     reviewPhoto: "/media/reviews/siena.jpg",
     rating: 5,
@@ -95,9 +95,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "У нас в спальне узкий простенок у окна, обычные кровати торчали бы в проходе. Менеджер предложил сделать Alba короче на 5 сантиметров под нашу стену. Встала идеально, строчка на изголовье ровная, и короб снизу открывается мягко и без скрипа.",
+      "У нас в спальне узкий простенок у окна, и обычные кровати не влезали. Менеджер предложил сделать Alba короче на 5 см. Встала идеально, строчка ровная, и ящик снизу открывается мягко и без скрипа.",
     translatedText:
-      "În dormitor aveam un perete mai îngust lângă fereastră și modelele obișnuite nu încăpeau bine. Managerul ne-a propus să facem patul Alba cu 5 cm mai scurt, exact pe măsura camerei. A intrat perfect, cusăturile de pe tăblie sunt drepte, iar lada de jos se deschide lin și silențios.",
+      "Aveam un perete mai îngust lângă fereastră și paturile standard nu încăpeau. Am făcut Alba cu 5 cm mai scurtă la comandă. A intrat perfect, cusăturile sunt drepte, iar lada se ridică silențios.",
     productSlug: "alba",
     reviewPhoto: "/media/reviews/alba.jpg",
     rating: 5,
@@ -122,9 +122,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "Хотелось глубокий диван, на котором можно вечером вытянуть ноги всей семьёй. Заказывали Giga на Чеканы, ребята перед отправкой даже сняли видео ткани при дневном свете и заранее уточнили размер нашего лифта. Посадка очень мягкая, а в два ящика влезло вообще всё лишнее из комнаты.",
+      "Хотелось глубокий диван для всей семьи на Чеканы. Ребята перед отправкой сняли видео ткани при дневном свете и заранее уточнили размер нашего лифта. Посадка мягкая, а в два ящика влезло всё лишнее.",
     translatedText:
-      "Ne doream o canapea adâncă pe care să ne întindem comod toată familia seara. Am comandat Giga la Ciocana, iar băieții ne-au trimis chiar și un video cu stofa la lumină naturală și au verificat dimensiunea liftului. Șezutul este foarte moale, iar în cele două lăzi a încăput tot ce ne încurca prin cameră.",
+      "Ne doream o canapea adâncă pentru living la Ciocana. Băieții ne-au trimis video cu stofa la lumină naturală și au verificat liftul din timp. Șezutul este moale, iar în cele două lăzi a încăput tot.",
     productSlug: "giga",
     reviewPhoto: "/media/reviews/giga.jpg",
     rating: 5,
@@ -149,9 +149,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "С маленьким ребёнком искали кровать без острых углов, чтобы не страшно было, когда малыш бегает по комнате. Взяли Linea, бока мягкие, каркас вообще не скрипит и стоит монолитно. Привезли на Телецентр без предоплаты, всё собрали и проверили при нас.",
+      "С малышом искали кровать без острых углов на Телецентр. Выбрали Linea, бока мягкие, каркас вообще не скрипит и стоит монолитно. Привезли без предоплаты, всё собрали и проверили прямо при нас.",
     translatedText:
-      "Cu copil mic acasă căutam un pat fără colțuri tari, ca să nu ne facem griji când aleargă prin cameră. Am luat Linea, lateralele sunt moi, iar cadrul nu scârțâie deloc și stă foarte fix. L-au adus la Telecentru fără avans, au montat și am achitat abia după verificare.",
+      "Cu copil mic căutam un pat fără colțuri tari la Telecentru. Am luat Linea cu margini moi, cadrul nu scârțâie și stă foarte fix. L-au adus fără avans, au montat totul și am achitat după verificare.",
     productSlug: "linea",
     reviewPhoto: "/media/reviews/linea.jpg",
     rating: 5,
@@ -176,9 +176,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ro",
     originalText:
-      "Am ales canapeaua Cloud pentru că voiam ceva rotunjit și moale pentru livingul nostru din Buiucani. Mecanismul iese ușor în față fără să zgârie parchetul, sub șezut încap pernele, iar când fetița a scăpat suc pe braț, l-am șters pur și simplu cu un șervețel.",
+      "Am ales canapeaua Cloud pentru formele moi în livingul din Buiucani. Se desface ușor fără să zgârie parchetul, are loc pentru perne, iar când fetița a scăpat suc pe braț, l-am șters cu un șervețel.",
     translatedText:
-      "Выбрали диван Cloud, потому что хотелось чего-то мягкого и без острых форм для гостиной на Буюканах. Раскладывается он аккуратно, не царапает паркет, под сиденьем есть удобное место для подушек, а когда дочка пролила сок на подлокотник, всё убралось обычной салфеткой.",
+      "Выбрали диван Cloud для гостиной на Буюканах из-за мягких скруглённых форм. Раскладывается легко и не царапает паркет, а когда дочка пролила сок на подлокотник, всё убралось обычной салфеткой.",
     productSlug: "cloud",
     reviewPhoto: "/media/reviews/cloud.jpg",
     rating: 5,
@@ -203,9 +203,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ro",
     originalText:
-      "Pentru apartamentul nostru mic de la Poșta Veche aveam nevoie de o canapea compactă, care să nu încarce camera. Luna în bucle alb-lăptos a arătat super aerisit, iar seara o desfacem în două mișcări când vin oaspeții. Livrarea din Bălți a fost gratuită, chiar nu mă așteptam la așa serviciu.",
+      "Pentru apartamentul nostru mic de la Poșta Veche aveam nevoie de o canapea compactă. Luna în bucle alb-lăptos arată super aerisit, o desfacem ușor pentru oaspeți, iar livrarea din Bălți a fost gratis.",
     translatedText:
-      "Для нашей небольшой квартиры на Старой Почте нужен был аккуратный диван, который не съест всё пространство. Взяли Luna в молочном букле, смотрится очень легко, а вечером за пару секунд раскладываем его, если остаются гости. Доставка из Бельц вышла бесплатной, даже не ожидали такого сервиса.",
+      "Для небольшой квартиры на Старой Почте искали компактный диван. Взяли Luna в молочном букле, смотрится очень легко, раскладывается за пару секунд для гостей, а доставка из Бельц вышла бесплатной.",
     productSlug: "luna",
     reviewPhoto: "/media/reviews/luna.jpg",
     rating: 5,
@@ -230,9 +230,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ro",
     originalText:
-      "Am luat patul Riva la Sculeni și chiar ne place spătarul moale, e foarte comod să stai seara cu cartea sau cu laptopul. Sub saltea este o ladă adâncă unde ținem lenjeria de sezon. Livrarea din Bălți a fost gratis și prețul a ieșit vizibil mai bun decât prin saloanele din oraș.",
+      "Am luat patul Riva la Sculeni și chiar ne place spătarul moale, e foarte comod cu cartea sau laptopul. Sub saltea este o ladă mare pentru lenjerie, iar livrarea din Bălți a fost complet gratuită.",
     translatedText:
-      "Заказали кровать Riva на Скулянку, и больше всего нравится мягкое изголовье, очень удобно сидеть вечером с книгой или ноутбуком. Под матрасом просторный короб, туда сразу убрали все запасные пледы и подушки. Из Бельц привезли бесплатно, да и по цене вышло ощутимо приятнее, чем в салонах.",
+      "Заказали кровать Riva на Скулянку, и больше всего нравится мягкое изголовье для чтения с ноутбуком. Под матрасом просторный короб для белья, привезли из Бельц бесплатно, цена отличная.",
     productSlug: "riva",
     reviewPhoto: "/media/reviews/riva.jpg",
     rating: 5,

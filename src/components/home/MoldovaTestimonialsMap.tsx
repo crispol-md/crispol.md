@@ -100,6 +100,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
   const leaderEndDotRef = useRef<SVGCircleElement>(null);
 
   const manualHoldTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cardTouchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const activeIndex = useMemo(() => {
     if (!selectedId) return 0;
@@ -243,6 +244,27 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     }
   };
 
+  const handleCardTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    cardTouchStartRef.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  };
+
+  const handleCardTouchEnd = (e: React.TouchEvent) => {
+    if (!cardTouchStartRef.current) return;
+    const touch = e.changedTouches[0];
+    if (!touch) {
+      cardTouchStartRef.current = null;
+      return;
+    }
+    const dx = cardTouchStartRef.current.x - touch.clientX;
+    const dy = cardTouchStartRef.current.y - touch.clientY;
+    cardTouchStartRef.current = null;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx > 0) goToIndex(activeIndex + 1);
+      else goToIndex(activeIndex - 1);
+    }
+  };
+
   const factoryShortLabel = isRo ? "Fabrica Crispol · Bălți" : "Фабрика Crispol · Бельцы";
   const factoryLabel = isRo
     ? "Fabrica Crispol • Bălți, Pușkin 98A"
@@ -354,7 +376,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
         </svg>
 
         {/* Left Column: Clean Frameless Transparent PNG Map (Compact on Mobile so Map + Card Fit Together) */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div
             className="relative mx-auto -mt-2 -mb-5 w-full max-w-[244px] sm:my-0 sm:max-w-[340px] lg:max-w-[540px]"
             style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
@@ -507,10 +529,12 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
         </div>
 
         {/* Right Column: Editorial Review Card Connected by Leader Line */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <div
             ref={cardRef}
-            className="glass-light relative rounded-[20px] p-3.5 sm:rounded-[24px] sm:p-6 lg:p-7"
+            onTouchStart={handleCardTouchStart}
+            onTouchEnd={handleCardTouchEnd}
+            className="glass-light relative overflow-hidden rounded-[20px] p-3.5 sm:rounded-[24px] sm:p-6 lg:p-7"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -519,10 +543,11 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.22 }}
+                className="min-w-0"
               >
-                {/* Card Top Meta: Real Portrait, Author, Sector & Original Language Badge */}
-                <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
-                  <div className="flex items-center gap-2.5 sm:gap-3">
+                {/* Fixed-Height Card Top Meta: Real Portrait, Author, Sector & In-Header Translate Pill */}
+                <div className="flex h-[44px] items-start justify-between gap-2 sm:h-[50px] sm:gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                     <div
                       style={{ backgroundColor: activeItem.avatarBg }}
                       className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#0F0F0F]/15 sm:h-12 sm:w-12"
@@ -535,21 +560,21 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <div>
-                      <p className="font-display text-[15px] font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[18px]">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-display truncate text-[14.5px] leading-tight font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[18px]">
                         {activeItem.authorName}
                       </p>
-                      <p className="flex items-center gap-1 text-[12px] text-[#5A574F] sm:text-[13px]">
-                        <MapPin className="h-3 w-3 text-[#9A6344] sm:h-3.5 sm:w-3.5" />
-                        <span>{activeItem.city[locale]}</span>
-                        <span className="text-[#0F0F0F]/30">·</span>
-                        <span>{activeItem.dateLabel[locale]}</span>
+                      <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[11.5px] text-[#5A574F] sm:text-[13px]">
+                        <MapPin className="h-3 w-3 shrink-0 text-[#9A6344] sm:h-3.5 sm:w-3.5" />
+                        <span className="truncate">
+                          {activeItem.city[locale]} · {activeItem.dateLabel[locale]}
+                        </span>
                       </p>
                     </div>
                   </div>
 
-                  {/* Star Rating + Original Language Pill */}
-                  <div className="flex flex-col items-end gap-1 sm:gap-1.5">
+                  {/* Star Rating + Interactive Translate Control (Inside Fixed Header Slot so Arrows Never Shift) */}
+                  <div className="flex shrink-0 flex-col items-end justify-center gap-1">
                     <div
                       className="flex items-center gap-0.5 text-[#9A6344]"
                       aria-label="5/5"
@@ -559,50 +584,35 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                       ))}
                     </div>
                     {isCrossLanguage && (
-                      <span className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-2 py-0.5 text-[9.5px] font-medium text-[#5A574F] uppercase sm:px-2.5 sm:text-[10px]">
-                        {activeItem.originalLang === "ro"
-                          ? isRo
-                            ? "Original · RO"
-                            : "Оригинал · RO"
-                          : isRo
-                          ? "Original · RU"
-                          : "Оригинал · RU"}
-                      </span>
+                      <button
+                        type="button"
+                        data-review-translate
+                        onClick={toggleTranslation}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#9A6344]/35 bg-[#9A6344]/10 px-2 py-0.5 text-[10px] font-medium text-[#7D4B30] transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/18 sm:px-2.5 sm:text-[11px]"
+                      >
+                        <Languages className="h-3 w-3 shrink-0" />
+                        <span>
+                          {isRo
+                            ? isTranslated
+                              ? "Original (RU)"
+                              : "Tradu RO"
+                            : isTranslated
+                            ? "Оригинал (RO)"
+                            : "Перевести"}
+                        </span>
+                      </button>
                     )}
                   </div>
                 </div>
 
-                {/* Review Quote */}
-                <blockquote className="mt-3 min-h-[68px] text-[13.5px] leading-snug text-[#0F0F0F] sm:mt-5 sm:min-h-[115px] sm:text-[16px] sm:leading-relaxed">
+                {/* Uniform Fixed-Height Review Quote */}
+                <blockquote className="mt-3 h-[106px] overflow-hidden text-[13.5px] leading-[1.42] text-[#0F0F0F] sm:mt-4 sm:h-[124px] sm:text-[15.5px] sm:leading-[1.52] lg:h-[138px] lg:text-[16px] lg:leading-[1.55]">
                   “{displayedQuote}”
                 </blockquote>
 
-                {/* Bilingual Instant Translation Toggle */}
-                {isCrossLanguage && (
-                  <div className="mt-2 sm:mt-3">
-                    <button
-                      type="button"
-                      data-review-translate
-                      onClick={toggleTranslation}
-                      className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[#9A6344]/35 bg-[#9A6344]/10 px-3 text-[11.5px] font-medium text-[#7D4B30] transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/16 sm:min-h-[36px] sm:gap-2 sm:px-3.5 sm:text-[12px]"
-                    >
-                      <Languages className="h-3.5 w-3.5" />
-                      <span>
-                        {isRo
-                          ? isTranslated
-                            ? "Arată originalul (RU)"
-                            : "Tradu în română"
-                          : isTranslated
-                          ? "Показать оригинал (RO)"
-                          : "Перевести на русский"}
-                      </span>
-                    </button>
-                  </div>
-                )}
-
                 {/* Social Proof Strip: Programmatic Lookup from catalog.ts + Real Photo */}
                 {activeProduct && (
-                  <div className="mt-3 flex items-center gap-2.5 rounded-[16px] border border-[#0F0F0F]/10 bg-[#F7F5EE] p-2 sm:mt-5 sm:gap-3.5 sm:rounded-[18px] sm:p-3">
+                  <div className="mt-3 flex h-[62px] items-center gap-2.5 rounded-[16px] border border-[#0F0F0F]/10 bg-[#F7F5EE] p-2 sm:mt-4 sm:h-[78px] sm:gap-3.5 sm:rounded-[18px] sm:p-3">
                     <button
                       type="button"
                       data-review-photo-btn

@@ -67,7 +67,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
         <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
           {t.home.materialsEyebrow}
         </span>
-        <h2 className="font-display mt-2 text-[30px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[40px]">
+        <h2 className="font-display mt-2 text-[30px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[40px]">
           {t.home.materialsTitle}
         </h2>
         <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F]">

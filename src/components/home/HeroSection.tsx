@@ -130,7 +130,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
           </Reveal>
 
           <Reveal mode="mount" delay={0.14} y={24} duration={0.72}>
-            <h1 className="font-display mt-4 text-[40px] leading-[0.96] font-medium tracking-[-0.035em] text-white sm:text-[58px] lg:text-[68px]">
+            <h1 className="font-display mt-4 text-[40px] leading-[1.15] font-medium tracking-[-0.035em] text-white sm:text-[58px] lg:text-[68px]">
               {t.hero.title}
             </h1>
           </Reveal>

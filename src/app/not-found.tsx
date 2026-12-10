@@ -17,7 +17,7 @@ export default function NotFound() {
         <span className="font-mono-tech text-[12px] tracking-[0.06em] text-[#9A6344] uppercase">
           {t.notFound.eyebrow}
         </span>
-        <h1 className="font-display mt-3 text-[32px] leading-[1.08] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
+        <h1 className="font-display mt-3 text-[32px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
           {t.notFound.title}
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F]">

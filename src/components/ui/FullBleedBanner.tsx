@@ -102,7 +102,7 @@ export function FullBleedBanner({
               </Reveal>
             )}
             <Reveal mode={mode} delay={0.14} y={22} duration={0.68}>
-              <HeadingTag className="font-display mt-3 text-[34px] leading-[1.02] font-medium tracking-[-0.03em] text-white sm:text-[48px] lg:text-[54px]">
+              <HeadingTag className="font-display mt-3 text-[34px] leading-[1.14] font-medium tracking-[-0.03em] text-white sm:text-[48px] lg:text-[54px]">
                 {title}
               </HeadingTag>
             </Reveal>

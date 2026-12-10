@@ -84,7 +84,7 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
               <span className="glass-dark font-mono-tech inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] tracking-[0.08em] text-white/95 uppercase sm:text-[12px]">
                 {t.home.aboutEyebrow}
               </span>
-              <h2 className="font-display mt-3 text-[34px] leading-[1.02] font-medium tracking-[-0.03em] text-white sm:text-[46px] lg:text-[52px]">
+              <h2 className="font-display mt-3 text-[34px] leading-[1.14] font-medium tracking-[-0.03em] text-white sm:text-[46px] lg:text-[52px]">
                 {t.home.aboutLead}
               </h2>
               <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/88 sm:text-[17px]">

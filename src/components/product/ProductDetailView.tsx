@@ -433,7 +433,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
               Crispol · {categoryWord}
             </span>
 
-            <h1 className="font-display mt-1.5 text-[34px] leading-[1.05] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[42px]">
+            <h1 className="font-display mt-1.5 text-[34px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[42px]">
               {fullModelTitle}
             </h1>
 

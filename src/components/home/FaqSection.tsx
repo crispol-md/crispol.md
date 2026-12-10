@@ -37,7 +37,7 @@ export function FaqSection({ locale }: FaqSectionProps) {
             </span>
             <h2
               id="faq-heading"
-              className="font-display mt-2 text-[32px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[42px]"
+              className="font-display mt-2 text-[32px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[42px]"
             >
               {isRo
                 ? "Tot ce merită să știi înainte de comandă"

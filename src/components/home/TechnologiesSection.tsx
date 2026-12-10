@@ -202,7 +202,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
                     {activeStep.spec}
                   </span>
 
-                  <h3 className="font-display mt-2.5 text-[22px] leading-[1.08] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-4 sm:text-[34px] xl:text-[46px]">
+                  <h3 className="font-display mt-2.5 text-[22px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-4 sm:text-[34px] xl:text-[46px]">
                     {activeStep.title[locale]}
                   </h3>
 

@@ -295,7 +295,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
             </span>
             <h2
               id="moldova-reviews-heading"
-              className="font-display mt-1.5 text-[28px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-2 sm:text-[40px] lg:text-[44px]"
+              className="font-display mt-1.5 text-[28px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-2 sm:text-[40px] lg:text-[44px]"
             >
               {isRo
                 ? "Case reale din sectoarele Chișinăului"

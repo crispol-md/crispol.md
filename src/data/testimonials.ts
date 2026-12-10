@@ -41,9 +41,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "Заказывали диван Nova в бежевом велюре с доставкой на Ботанику. Привезли из Бельц бесплатно, подняли и занесли в комнату, мы всё осмотрели и только потом рассчитались. Выкатной механизм работает мягко, а широкое спальное место 1.85×2.00 м ощущается как полноценная кровать.",
+      "Долго искали нормальный диван в зал на Ботанике, чтобы раскладывался без возни. Привезли прямо из Бельц бесплатно, занесли, дали всё осмотреть и проверить, и только потом мы рассчитались. Спать на нём оказалось очень удобно, места хватает с запасом, и бежевый велюр вживую смотрится тепло и уютно.",
     translatedText:
-      "Am comandat canapeaua Nova în velur bej cu livrare la Botanica. Au adus-o gratuit din Bălți, au urcat-o în cameră, am verificat-o complet și abia apoi am achitat. Mecanismul extensibil înainte lucrează lin, iar suprafața generoasă de 1.85×2.00 m se simte ca un pat matrimonial.",
+      "Am căutat mult o canapea bună pentru living la Botanica, care să se extindă ușor, fără efort. Au adus-o gratuit tocmai din Bălți, au urcat-o în apartament, ne-au lăsat să verificăm totul și abia apoi am achitat. Se doarme foarte comod pe ea, este loc din plin, iar velurul bej arată cald și plăcut.",
     productSlug: "nova",
     reviewPhoto: "/media/reviews/nova.jpg",
     rating: 5,
@@ -68,9 +68,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "Выбирали кровать Siena 160×200 в серой антикоготь-ткани, потому что дома кот. За три месяца ни одной зацепки, ткань выглядит как новая. Газлифт 1200N поднимает матрас плавно, а глубокий ламинированный короб спокойно вместил все зимние одеяла и чемоданы.",
+      "Дома живёт британец, поэтому сразу просили самую плотную ткань от когтей. Выбрали кровать Siena в сером цвете, за несколько месяцев кот к обивке вообще интерес потерял, ни одной зацепки. Поднимается матрас легко, а в ящик снизу у нас сразу ушли все зимние одеяла и два чемодана.",
     translatedText:
-      "Am ales patul Siena 160×200 în stofă gri anti-gheare, deoarece avem motan acasă. În trei luni nu a apărut nicio agățare, țesătura arată ca nouă. Pistoanele 1200N ridică salteaua ușor, iar lada laminată încape toate plăpumile de iarnă și valizele.",
+      "Avem un motan acasă, așa că am cerut din start cea mai rezistentă stofă anti-gheare. Am ales patul Siena pe gri și în câteva luni motanul nici nu s-a mai atins de el, nicio urmă sau agățare. Salteaua se ridică ușor, iar în lada de jos au încăput toate plăpumile de iarnă și două valize.",
     productSlug: "siena",
     reviewPhoto: "/media/reviews/siena.jpg",
     rating: 5,
@@ -95,9 +95,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "В спальне была ниша нестандартной длины, и менеджер предложил уменьшить габариты кровати Alba на 5 см под наш размер. Всё встало миллиметр в миллиметр. Швы на мягком изголовье ровные, а короб с газлифтом 1200N открывается без усилий.",
+      "У нас в спальне узкий простенок у окна, обычные кровати торчали бы в проходе. Менеджер предложил сделать Alba короче на 5 сантиметров под нашу стену. Встала идеально, строчка на изголовье ровная, и короб снизу открывается мягко и без скрипа.",
     translatedText:
-      "În dormitor aveam o nișă cu lungime nestandardă, iar managerul ne-a ajutat să ajustăm dimensiunile patului Alba cu 5 cm exact după spațiul nostru. S-a încadrat milimetric, cusăturile pe tăblie sunt perfecte, iar lada cu pistoane 1200N se ridică ușor.",
+      "În dormitor aveam un perete mai îngust lângă fereastră și modelele obișnuite nu încăpeau bine. Managerul ne-a propus să facem patul Alba cu 5 cm mai scurt, exact pe măsura camerei. A intrat perfect, cusăturile de pe tăblie sunt drepte, iar lada de jos se deschide lin și silențios.",
     productSlug: "alba",
     reviewPhoto: "/media/reviews/alba.jpg",
     rating: 5,
@@ -122,9 +122,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "Искали глубокий прямой диван для гостиной без лишней салонной наценки — выбрали Giga в молочном велюре. Порадовало, что заранее прислали живые фото оттенков и уточнили проём лифта. Удобная глубокая посадка и два независимых ящика для хранения.",
+      "Хотелось глубокий диван, на котором можно вечером вытянуть ноги всей семьёй. Заказывали Giga на Чеканы, ребята перед отправкой даже сняли видео ткани при дневном свете и заранее уточнили размер нашего лифта. Посадка очень мягкая, а в два ящика влезло вообще всё лишнее из комнаты.",
     translatedText:
-      "Căutam o canapea dreaptă adâncă pentru living fără adaosuri de showroom și am ales Giga în velur crem. Ne-a plăcut că ne-au trimis din timp poze reale ale nuanțelor și au verificat dimensiunea liftului. Șezut adânc comod și două lăzi independente.",
+      "Ne doream o canapea adâncă pe care să ne întindem comod toată familia seara. Am comandat Giga la Ciocana, iar băieții ne-au trimis chiar și un video cu stofa la lumină naturală și au verificat dimensiunea liftului. Șezutul este foarte moale, iar în cele două lăzi a încăput tot ce ne încurca prin cameră.",
     productSlug: "giga",
     reviewPhoto: "/media/reviews/giga.jpg",
     rating: 5,
@@ -149,9 +149,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ru",
     originalText:
-      "Понравился строгий вертикальный ритм изголовья кровати Linea — заказали в тёплом серо-тауповом велюре с коробом на газлифте 1200N. Каркас не скрипит, мягкая царга безопасна с маленьким ребёнком. Оплатили при получении после проверки.",
+      "С маленьким ребёнком искали кровать без острых углов, чтобы не страшно было, когда малыш бегает по комнате. Взяли Linea, бока мягкие, каркас вообще не скрипит и стоит монолитно. Привезли на Телецентр без предоплаты, всё собрали и проверили при нас.",
     translatedText:
-      "Ne-a plăcut ritmul vertical clar al tăbliei patului Linea și l-am comandat în velur cald taupe-gri cu ladă și pistoane 1200N. Carcasa nu scârțâie deloc, iar cadrul tapițat moale este sigur cu copil mic. Am achitat la livrare după verificare.",
+      "Cu copil mic acasă căutam un pat fără colțuri tari, ca să nu ne facem griji când aleargă prin cameră. Am luat Linea, lateralele sunt moi, iar cadrul nu scârțâie deloc și stă foarte fix. L-au adus la Telecentru fără avans, au montat și am achitat abia după verificare.",
     productSlug: "linea",
     reviewPhoto: "/media/reviews/linea.jpg",
     rating: 5,
@@ -176,9 +176,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ro",
     originalText:
-      "Am ales canapeaua Cloud cu forme moi și paspoal contrastant pentru livingul nostru din Buiucani. Mecanismul pantograf pas cu pas protejează parchetul la extindere, are ladă încăpătoare sub șezut, iar stofa Waterproof respinge imediat apa.",
+      "Am ales canapeaua Cloud pentru că voiam ceva rotunjit și moale pentru livingul nostru din Buiucani. Mecanismul iese ușor în față fără să zgârie parchetul, sub șezut încap pernele, iar când fetița a scăpat suc pe braț, l-am șters pur și simplu cu un șervețel.",
     translatedText:
-      "Выбрали диван Cloud с мягкими скруглёнными формами и контрастным кантом для гостиной на Буюканах. Шаговый механизм пантограф бережёт паркет при раскладывании, под сиденьем удобный короб, а ткань Waterproof легко отталкивает влагу.",
+      "Выбрали диван Cloud, потому что хотелось чего-то мягкого и без острых форм для гостиной на Буюканах. Раскладывается он аккуратно, не царапает паркет, под сиденьем есть удобное место для подушек, а когда дочка пролила сок на подлокотник, всё убралось обычной салфеткой.",
     productSlug: "cloud",
     reviewPhoto: "/media/reviews/cloud.jpg",
     rating: 5,
@@ -203,9 +203,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ro",
     originalText:
-      "Pentru garsonieră aveam nevoie de o canapea compactă de 0.90 m adâncime și fără colțuri dure. Luna în bucle alb-lăptos a eliberat mult spațiu în cameră, iar sistemul Eurocarte formează un loc comod de dormit 1.45×2.00 m. Livrarea spre Chișinău a fost gratuită.",
+      "Pentru apartamentul nostru mic de la Poșta Veche aveam nevoie de o canapea compactă, care să nu încarce camera. Luna în bucle alb-lăptos a arătat super aerisit, iar seara o desfacem în două mișcări când vin oaspeții. Livrarea din Bălți a fost gratuită, chiar nu mă așteptam la așa serviciu.",
     translatedText:
-      "Для студии нужен был компактный диван глубиной 0.90 м и без жёстких углов. Модель Luna в молочном букле освободила место в комнате, а система Еврокнижка раскладывается в ровное спальное место 1.45×2.00 м. Доставка в Кишинёв была бесплатной.",
+      "Для нашей небольшой квартиры на Старой Почте нужен был аккуратный диван, который не съест всё пространство. Взяли Luna в молочном букле, смотрится очень легко, а вечером за пару секунд раскладываем его, если остаются гости. Доставка из Бельц вышла бесплатной, даже не ожидали такого сервиса.",
     productSlug: "luna",
     reviewPhoto: "/media/reviews/luna.jpg",
     rating: 5,
@@ -230,9 +230,9 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     regionGroup: "chisinau",
     originalLang: "ro",
     originalText:
-      "Am comandat patul Riva 160×200 la Sculeni și ne-a convins somiera metalică cu lamele ortopedice și pistoanele pe gaz 1200N. Tăblia moale este comodă pentru citit seara, iar lada laminată e foarte spațioasă. Livrare gratuită din Bălți și preț corect față de magazine.",
+      "Am luat patul Riva la Sculeni și chiar ne place spătarul moale, e foarte comod să stai seara cu cartea sau cu laptopul. Sub saltea este o ladă adâncă unde ținem lenjeria de sezon. Livrarea din Bălți a fost gratis și prețul a ieșit vizibil mai bun decât prin saloanele din oraș.",
     translatedText:
-      "Заказали кровать Riva 160×200 на Скулянку — впечатлила металлическая рама с ортопедическими ламелями и мощный газлифт 1200N. На мягкое изголовье удобно опираться при чтении, а ламинированный короб очень вместительный. Доставка из Бельц бесплатная.",
+      "Заказали кровать Riva на Скулянку, и больше всего нравится мягкое изголовье, очень удобно сидеть вечером с книгой или ноутбуком. Под матрасом просторный короб, туда сразу убрали все запасные пледы и подушки. Из Бельц привезли бесплатно, да и по цене вышло ощутимо приятнее, чем в салонах.",
     productSlug: "riva",
     reviewPhoto: "/media/reviews/riva.jpg",
     rating: 5,

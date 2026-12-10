@@ -152,7 +152,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     [orderedItems, holdAutoplay]
   );
 
-  // Sync dynamic SVG leader line from outer right rim of active client pin to left border of review card
+  // Sync dynamic SVG leader line from active client pin rim to review card (mobile vertical + desktop horizontal)
   const syncLeaderLine = useCallback(() => {
     const stageEl = stageRef.current;
     const cardEl = cardRef.current;
@@ -166,25 +166,35 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       return;
     }
 
-    if (window.innerWidth < 1024) {
-      pathEl.setAttribute("opacity", "0");
-      glowEl.setAttribute("opacity", "0");
-      startDot.setAttribute("opacity", "0");
-      endDot.setAttribute("opacity", "0");
-      return;
-    }
-
     const stageRect = stageEl.getBoundingClientRect();
     const pinRect = pinEl.getBoundingClientRect();
     const cardRect = cardEl.getBoundingClientRect();
 
-    const x1 = pinRect.right - stageRect.left + 3;
-    const y1 = pinRect.top + pinRect.height / 2 - stageRect.top;
-    const x2 = cardRect.left - stageRect.left;
-    const y2 = cardRect.top + Math.min(cardRect.height * 0.42, 180) - stageRect.top;
+    let x1: number;
+    let y1: number;
+    let x2: number;
+    let y2: number;
+    let d: string;
 
-    const dx = Math.max(44, (x2 - x1) * 0.48);
-    const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx * 0.72).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    if (window.innerWidth >= 1024) {
+      // Desktop side-by-side: curve from right rim of active pin to left border of review card
+      x1 = pinRect.right - stageRect.left + 3;
+      y1 = pinRect.top + pinRect.height / 2 - stageRect.top;
+      x2 = cardRect.left - stageRect.left;
+      y2 = cardRect.top + Math.min(cardRect.height * 0.42, 180) - stageRect.top;
+
+      const dx = Math.max(44, (x2 - x1) * 0.48);
+      d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx * 0.72).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    } else {
+      // Mobile/Tablet stacked: smooth vertical curve from bottom rim of active pin down to top edge of review card
+      x1 = pinRect.left + pinRect.width / 2 - stageRect.left;
+      y1 = pinRect.bottom - stageRect.top + 3;
+      x2 = cardRect.left + cardRect.width * 0.5 - stageRect.left;
+      y2 = cardRect.top - stageRect.top;
+
+      const dy = Math.max(26, (y2 - y1) * 0.55);
+      d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${(y1 + dy).toFixed(1)}, ${x2.toFixed(1)} ${(y2 - dy * 0.65).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    }
 
     pathEl.setAttribute("d", d);
     pathEl.setAttribute("opacity", "1");
@@ -200,6 +210,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
 
   useEffect(() => {
     const rafId = window.requestAnimationFrame(syncLeaderLine);
+    const settleTimer = window.setTimeout(syncLeaderLine, 320);
     const ro = new ResizeObserver(() => {
       window.requestAnimationFrame(syncLeaderLine);
     });
@@ -208,6 +219,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     window.addEventListener("resize", syncLeaderLine);
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.clearTimeout(settleTimer);
       window.removeEventListener("resize", syncLeaderLine);
       ro.disconnect();
     };
@@ -231,6 +243,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     }
   };
 
+  const factoryShortLabel = isRo ? "Fabrica Crispol · Bălți" : "Фабрика Crispol · Бельцы";
   const factoryLabel = isRo
     ? "Fabrica Crispol • Bălți, Pușkin 98A"
     : "Фабрика Crispol • Бельцы, Пушкина 98А";
@@ -249,32 +262,32 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       id="reviews"
       aria-labelledby="moldova-reviews-heading"
       onKeyDown={handleKeyDown}
-      className="mx-auto max-w-[1260px] px-4 pt-20 sm:px-6 sm:pt-28"
+      className="mx-auto max-w-[1260px] px-4 pt-14 sm:px-6 sm:pt-24 lg:pt-28"
     >
       {/* Section Header */}
       <Reveal y={20}>
-        <div className="flex flex-col justify-between gap-4 border-b border-[#0F0F0F]/12 pb-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-3 border-b border-[#0F0F0F]/12 pb-4 sm:gap-4 lg:flex-row lg:items-end lg:pb-6">
           <div className="max-w-2xl">
-            <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
+            <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[#9A6344] uppercase sm:text-[12px]">
               {isRo ? "Geografia livrărilor Crispol" : "География доставок Crispol"}
             </span>
             <h2
               id="moldova-reviews-heading"
-              className="font-display mt-2 text-[32px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[44px]"
+              className="font-display mt-1.5 text-[28px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-2 sm:text-[40px] lg:text-[44px]"
             >
               {isRo
                 ? "Case reale din sectoarele Chișinăului"
                 : "Живые отзывы по районам Кишинёва"}
             </h2>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-[#5A574F] sm:text-[16px]">
+            <p className="mt-1.5 text-[13px] leading-snug text-[#5A574F] sm:mt-2.5 sm:text-[15px] sm:leading-relaxed lg:text-[16px]">
               {isRo
-                ? "Producem la Bălți din 1997 și livrăm gratuit spre Chișinău. Atinge un client de pe hartă pentru a vedea traseul livrării, fotografia reală și recenzia."
-                : "Производим мебель в Бельцах с 1997 года и бесплатно доставляем в Кишинёв. Наведите на любого клиента на карте — траектория доставки протянется прямо к нему."}
+                ? "Producem la Bălți din 1997 și livrăm gratuit spre Chișinău. Atinge un client de pe hartă pentru traseu și recenzie."
+                : "Производим мебель в Бельцах с 1997 года и бесплатно доставляем в Кишинёв. Нажмите на клиента на карте, чтобы увидеть маршрут и отзыв."}
             </p>
           </div>
 
-          <div className="glass-light inline-flex shrink-0 items-center gap-2 self-start rounded-full px-4 py-2 text-[12px] font-medium text-[#0F0F0F] md:self-auto">
-            <Truck className="h-4 w-4 text-[#9A6344]" />
+          <div className="glass-light inline-flex shrink-0 items-center gap-2 self-start rounded-full px-3.5 py-1.5 text-[11px] font-medium text-[#0F0F0F] sm:px-4 sm:py-2 sm:text-[12px] lg:self-auto">
+            <Truck className="h-3.5 w-3.5 text-[#9A6344] sm:h-4 sm:w-4" />
             <span>
               {isRo
                 ? "Chișinău · 8 sectoare · Livrare gratuită din Bălți"
@@ -287,6 +300,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       {/* Main 2-Column Unframed Stage */}
       <motion.div
         ref={stageRef}
+        data-reviews-stage
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={REVEAL_VIEWPORT}
@@ -294,12 +308,12 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
         onAnimationComplete={syncLeaderLine}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="relative mt-6 grid items-center gap-6 lg:mt-8 lg:grid-cols-12 lg:gap-8"
+        className="relative mt-3 grid items-center gap-4 sm:mt-6 sm:gap-5 lg:mt-8 lg:grid-cols-12 lg:gap-8"
       >
-        {/* Dynamic Desktop SVG Leader Line Connecting Active Pin Outer Rim to Review Card */}
+        {/* Dynamic SVG Leader Line Connecting Active Pin Rim to Review Card (Mobile + Desktop) */}
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full overflow-visible lg:block"
+          className="pointer-events-none absolute inset-0 z-20 block h-full w-full overflow-visible"
         >
           <path
             ref={leaderGlowRef}
@@ -312,6 +326,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
           />
           <path
             ref={leaderPathRef}
+            data-leader-path
             fill="none"
             stroke="#9A6344"
             strokeOpacity="0.92"
@@ -338,10 +353,10 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
           />
         </svg>
 
-        {/* Left Column: Clean Frameless Transparent PNG Map (Scaled Larger Without Card Box) */}
+        {/* Left Column: Clean Frameless Transparent PNG Map (Compact on Mobile so Map + Card Fit Together) */}
         <div className="lg:col-span-7">
           <div
-            className="relative mx-auto w-full max-w-[540px]"
+            className="relative mx-auto -mt-2 -mb-5 w-full max-w-[244px] sm:my-0 sm:max-w-[340px] lg:max-w-[540px]"
             style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
           >
             <Image
@@ -352,7 +367,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                   : "Карта Молдовы с лупой районов Кишинёва и фабрикой Crispol в Бельцах"
               }
               fill
-              sizes="(max-width: 1024px) 96vw, 540px"
+              sizes="(max-width: 640px) 244px, (max-width: 1024px) 340px, 540px"
               className="pointer-events-none object-contain select-none"
             />
 
@@ -364,7 +379,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
             >
               <defs>
                 <linearGradient id="activeRouteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#0F0F0F" stopOpacity="0.9" />
+                  <stop offset="0%" stopColor="#0F0F0F" stopOpacity="0.92" />
                   <stop offset="100%" stopColor="#9A6344" stopOpacity="1" />
                 </linearGradient>
               </defs>
@@ -374,16 +389,16 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                 d={activeTrajectoryPath}
                 fill="none"
                 stroke="#F7F5EE"
-                strokeWidth="6"
+                strokeWidth="7"
                 strokeLinecap="round"
-                strokeOpacity="0.72"
+                strokeOpacity="0.78"
               />
               <motion.path
                 key={activeItem.id}
                 d={activeTrajectoryPath}
                 fill="none"
                 stroke="url(#activeRouteGrad)"
-                strokeWidth="2.6"
+                strokeWidth="3.2"
                 strokeDasharray="7 6"
                 strokeLinecap="round"
                 initial={reducedMotion ? false : { pathLength: 0.15, opacity: 0.35 }}
@@ -393,7 +408,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
               {!reducedMotion && (
                 <circle
                   key={`dot-${activeItem.id}`}
-                  r="4.8"
+                  r="5.2"
                   fill="#9A6344"
                   stroke="#F7F5EE"
                   strokeWidth="1.6"
@@ -415,16 +430,17 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                 className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
               >
                 <span
-                  className={`absolute -inset-2 rounded-full border border-[#9A6344]/65 ${
+                  className={`absolute -inset-1.5 rounded-full border border-[#9A6344]/65 sm:-inset-2 ${
                     reducedMotion ? "" : "animate-ping"
                   }`}
                   style={{ animationDuration: "2.8s" }}
                 />
-                <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#F7F5EE] shadow-md sm:h-9 sm:w-9">
-                  <CrispolMark className="h-3.5 w-auto" />
+                <div className="relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#F7F5EE] shadow-md sm:h-8 sm:w-8 lg:h-9 lg:w-9">
+                  <CrispolMark className="h-2.5 w-auto sm:h-3 lg:h-3.5" />
                 </div>
-                <div className="glass-light absolute bottom-[calc(100%+7px)] left-1/2 -translate-x-[24%] whitespace-nowrap rounded-full px-2.5 py-0.5 text-[9.5px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:left-[calc(50%-6px)] sm:translate-x-0 sm:px-3 sm:py-1 sm:text-[10.5px]">
-                  {factoryLabel}
+                <div className="glass-light absolute bottom-[calc(100%+5px)] left-1/2 -translate-x-[24%] whitespace-nowrap rounded-full px-2 py-0.5 text-[8.5px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:bottom-[calc(100%+7px)] sm:left-[calc(50%-6px)] sm:translate-x-0 sm:px-3 sm:py-1 sm:text-[10.5px]">
+                  <span className="sm:hidden">{factoryShortLabel}</span>
+                  <span className="hidden sm:inline">{factoryLabel}</span>
                 </div>
               </div>
 
@@ -456,20 +472,20 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                     aria-label={`${isRo ? "Recenzie de la" : "Отзыв от"} ${item.authorName}, ${item.city[locale]}`}
                     className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-[#9A6344] ${
                       isActive
-                        ? "z-30 scale-125"
+                        ? "z-30 scale-115 lg:scale-125"
                         : "z-20 scale-100 hover:z-30 hover:scale-112"
                     }`}
                   >
                     {isActive && !reducedMotion && (
                       <span
                         aria-hidden="true"
-                        className="absolute -inset-1.5 rounded-full border-2 border-[#9A6344]/85 animate-ping"
+                        className="absolute -inset-1 rounded-full border-2 border-[#9A6344]/85 animate-ping sm:-inset-1.5"
                         style={{ animationDuration: "2.1s" }}
                       />
                     )}
                     <span
                       style={{ backgroundColor: item.avatarBg }}
-                      className={`relative block h-8 w-8 overflow-hidden rounded-full border-2 shadow-md transition-all sm:h-10 sm:w-10 ${
+                      className={`relative block h-6 w-6 overflow-hidden rounded-full border-2 shadow-md transition-all sm:h-8 sm:w-8 lg:h-10 lg:w-10 ${
                         isActive
                           ? "border-[#F7F5EE] ring-2 ring-[#9A6344]"
                           : "border-[#F7F5EE]/95 opacity-95 group-hover:opacity-100"
@@ -494,7 +510,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
         <div className="lg:col-span-5">
           <div
             ref={cardRef}
-            className="glass-light relative rounded-[24px] p-5 sm:p-7"
+            className="glass-light relative rounded-[20px] p-3.5 sm:rounded-[24px] sm:p-6 lg:p-7"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -505,11 +521,11 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                 transition={{ duration: 0.22 }}
               >
                 {/* Card Top Meta: Real Portrait, Author, Sector & Original Language Badge */}
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
                     <div
                       style={{ backgroundColor: activeItem.avatarBg }}
-                      className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#0F0F0F]/15"
+                      className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#0F0F0F]/15 sm:h-12 sm:w-12"
                     >
                       <Image
                         src={activeItem.avatarUrl}
@@ -520,11 +536,11 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                       />
                     </div>
                     <div>
-                      <p className="font-display text-[18px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
+                      <p className="font-display text-[15px] font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[18px]">
                         {activeItem.authorName}
                       </p>
-                      <p className="flex items-center gap-1 text-[13px] text-[#5A574F]">
-                        <MapPin className="h-3.5 w-3.5 text-[#9A6344]" />
+                      <p className="flex items-center gap-1 text-[12px] text-[#5A574F] sm:text-[13px]">
+                        <MapPin className="h-3 w-3 text-[#9A6344] sm:h-3.5 sm:w-3.5" />
                         <span>{activeItem.city[locale]}</span>
                         <span className="text-[#0F0F0F]/30">·</span>
                         <span>{activeItem.dateLabel[locale]}</span>
@@ -533,17 +549,17 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                   </div>
 
                   {/* Star Rating + Original Language Pill */}
-                  <div className="flex flex-col items-end gap-1.5">
+                  <div className="flex flex-col items-end gap-1 sm:gap-1.5">
                     <div
                       className="flex items-center gap-0.5 text-[#9A6344]"
                       aria-label="5/5"
                     >
                       {Array.from({ length: activeItem.rating }).map((_, sIdx) => (
-                        <Star key={sIdx} className="h-3.5 w-3.5 fill-current" />
+                        <Star key={sIdx} className="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5" />
                       ))}
                     </div>
                     {isCrossLanguage && (
-                      <span className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-2.5 py-0.5 text-[10px] font-medium text-[#5A574F] uppercase">
+                      <span className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-2 py-0.5 text-[9.5px] font-medium text-[#5A574F] uppercase sm:px-2.5 sm:text-[10px]">
                         {activeItem.originalLang === "ro"
                           ? isRo
                             ? "Original · RO"
@@ -557,18 +573,18 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                 </div>
 
                 {/* Review Quote */}
-                <blockquote className="mt-5 min-h-[120px] text-[15px] leading-relaxed text-[#0F0F0F] sm:text-[16px]">
+                <blockquote className="mt-3 min-h-[68px] text-[13.5px] leading-snug text-[#0F0F0F] sm:mt-5 sm:min-h-[115px] sm:text-[16px] sm:leading-relaxed">
                   “{displayedQuote}”
                 </blockquote>
 
                 {/* Bilingual Instant Translation Toggle */}
                 {isCrossLanguage && (
-                  <div className="mt-3">
+                  <div className="mt-2 sm:mt-3">
                     <button
                       type="button"
                       data-review-translate
                       onClick={toggleTranslation}
-                      className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-[#9A6344]/35 bg-[#9A6344]/10 px-3.5 text-[12px] font-medium text-[#7D4B30] transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/16"
+                      className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[#9A6344]/35 bg-[#9A6344]/10 px-3 text-[11.5px] font-medium text-[#7D4B30] transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/16 sm:min-h-[36px] sm:gap-2 sm:px-3.5 sm:text-[12px]"
                     >
                       <Languages className="h-3.5 w-3.5" />
                       <span>
@@ -586,7 +602,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
 
                 {/* Social Proof Strip: Programmatic Lookup from catalog.ts + Real Photo */}
                 {activeProduct && (
-                  <div className="mt-5 flex items-center gap-3.5 rounded-[18px] border border-[#0F0F0F]/10 bg-[#F7F5EE] p-3">
+                  <div className="mt-3 flex items-center gap-2.5 rounded-[16px] border border-[#0F0F0F]/10 bg-[#F7F5EE] p-2 sm:mt-5 sm:gap-3.5 sm:rounded-[18px] sm:p-3">
                     <button
                       type="button"
                       data-review-photo-btn
@@ -596,22 +612,22 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                           ? `Mărește fotografia reală ${activeProduct.name}`
                           : `Открыть реальное фото модели ${activeProduct.name}`
                       }
-                      className="group relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#0F0F0F]/15 bg-[#EFECE4]"
+                      className="group relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#0F0F0F]/15 bg-[#EFECE4] sm:h-14 sm:w-14"
                     >
                       <Image
                         src={activeItem.reviewPhoto}
-                        alt={`${activeCategoryName} ${activeProduct.name} — ${activeItem.city[locale]}`}
+                        alt={`${activeCategoryName} ${activeProduct.name} ${activeItem.city[locale]}`}
                         width={112}
                         height={112}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
-                      <span className="absolute right-1 bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#0F0F0F]/75 text-white backdrop-blur-xs transition-transform group-hover:scale-110">
+                      <span className="absolute right-0.5 bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#0F0F0F]/75 text-white backdrop-blur-xs transition-transform group-hover:scale-110 sm:right-1 sm:bottom-1 sm:h-5 sm:w-5">
                         <Expand className="h-2.5 w-2.5" />
                       </span>
                     </button>
 
                     <div className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-medium text-[#5A574F]">
+                      <span className="block text-[10.5px] font-medium text-[#5A574F] sm:text-[11px]">
                         {isRo
                           ? "Fotografie reală · Model comandat"
                           : "Реальное фото · Заказанная модель"}
@@ -620,10 +636,10 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                         href={localizePath(`/catalog/${activeProduct.slug}`, locale)}
                         className="group/link mt-0.5 flex items-center justify-between gap-2 text-[#0F0F0F] hover:text-[#9A6344]"
                       >
-                        <span className="font-display truncate text-[16px] font-medium">
+                        <span className="font-display truncate text-[14px] font-medium sm:text-[16px]">
                           {activeCategoryName} {activeProduct.name}
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1 font-mono-tech text-[12px] font-semibold text-[#0F0F0F] group-hover/link:text-[#9A6344]">
+                        <span className="inline-flex shrink-0 items-center gap-1 font-mono-tech text-[11.5px] font-semibold text-[#0F0F0F] group-hover/link:text-[#9A6344] sm:text-[12px]">
                           {formatPriceMdl(activeProduct.priceMdl)}
                           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                         </span>
@@ -635,27 +651,27 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
             </AnimatePresence>
 
             {/* Bottom Prev/Next Navigation & Pin Selector */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#0F0F0F]/10 pt-4">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#0F0F0F]/10 pt-2.5 sm:mt-5 sm:gap-3 sm:pt-4">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   data-review-prev
                   onClick={() => goToIndex(activeIndex - 1)}
                   aria-label={isRo ? "Recenzia anterioară" : "Предыдущий отзыв"}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/15 bg-[#F7F5EE] text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0F0F0F]/15 bg-[#F7F5EE] text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white sm:h-10 sm:w-10"
                 >
-                  <ArrowLeft className="h-4 w-4" />
+                  <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </button>
                 <button
                   type="button"
                   data-review-next
                   onClick={() => goToIndex(activeIndex + 1)}
                   aria-label={isRo ? "Recenzia următoare" : "Следующий отзыв"}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/15 bg-[#F7F5EE] text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0F0F0F]/15 bg-[#F7F5EE] text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white sm:h-10 sm:w-10"
                 >
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </button>
-                <span className="font-mono-tech ml-2 text-[13px] font-medium text-[#0F0F0F]">
+                <span className="font-mono-tech ml-1.5 text-[12px] font-medium text-[#0F0F0F] sm:ml-2 sm:text-[13px]">
                   {activeIndex + 1} / {orderedItems.length}
                 </span>
               </div>

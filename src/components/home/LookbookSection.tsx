@@ -93,7 +93,7 @@ export function LookbookSection({ locale }: LookbookSectionProps) {
         <Reveal delay={0.1} y={16} className="shrink-0 self-start sm:self-auto">
           <Link
             href={catalogHref}
-            className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#0F0F0F]/20 bg-white px-5 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
+            className="glass-btn-light group inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-[14px] font-medium"
           >
             <span>{t.home.lookbookCta}</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -153,7 +153,7 @@ export function LookbookSection({ locale }: LookbookSectionProps) {
                     </span>
                   </div>
 
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#0F0F0F] transition-transform duration-300 group-hover:rotate-12">
+                  <span className="glass-btn-white flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-12">
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>

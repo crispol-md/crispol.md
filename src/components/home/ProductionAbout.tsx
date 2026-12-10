@@ -111,7 +111,7 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
 
               <Link
                 href={aboutHref}
-                className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white bg-white px-6 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#F7F5EE]"
+                className="glass-btn-white group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[14px] font-medium"
               >
                 <span>{t.home.aboutCta}</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

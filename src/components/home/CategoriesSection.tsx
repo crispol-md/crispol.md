@@ -59,7 +59,7 @@ export function CategoriesSection({ locale }: CategoriesSectionProps) {
           <RevealMedia key={cat.id} delay={idx * 0.1} y={22}>
             <Link
               href={cat.href}
-              className="group relative flex h-full flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-3 shadow-[0_2px_14px_rgba(15,15,15,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F0F0F]/35 hover:shadow-[0_14px_34px_rgba(15,15,15,0.08)]"
+              className="glass-card-light group relative flex h-full flex-col rounded-[20px] p-3 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(15,15,15,0.1)]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]">
                 <Image
@@ -89,7 +89,7 @@ export function CategoriesSection({ locale }: CategoriesSectionProps) {
                   </p>
                 </div>
 
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0F0F0F]/20 bg-[#F7F5EE] text-[#0F0F0F] transition-all duration-300 group-hover:rotate-12 group-hover:border-[#0F0F0F] group-hover:bg-[#0F0F0F] group-hover:text-white">
+                <span className="glass-btn-light glass-btn-light-group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-12">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </div>

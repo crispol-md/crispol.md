@@ -256,8 +256,8 @@ export function DynamicIslandHeader() {
                   className={`rounded-full px-2.5 py-1 uppercase transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     active
                       ? overDarkHero
-                        ? "bg-white text-[#0F0F0F]"
-                        : "bg-[#0F0F0F] text-white"
+                        ? "glass-btn-white"
+                        : "glass-btn-dark"
                       : overDarkHero
                       ? "text-white/80 hover:text-white"
                       : "text-[#5A574F] hover:text-[#0F0F0F]"
@@ -294,9 +294,7 @@ export function DynamicIslandHeader() {
           onClick={() => setCartOpen(true)}
           aria-label={t.nav.cart}
           className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[13px] font-medium transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            overDarkHero
-              ? "bg-white text-[#0F0F0F] shadow-sm hover:bg-[#F7F5EE]"
-              : "bg-[#0F0F0F] text-white hover:bg-[#232323]"
+            overDarkHero ? "glass-btn-white" : "glass-btn-dark"
           }`}
         >
           <ShoppingBag className="h-4 w-4" />
@@ -334,10 +332,10 @@ export function DynamicIslandHeader() {
             <Link
               href={catalogHref}
               onClick={() => setMobileMenuPath(null)}
-              className={`inline-flex min-h-[38px] items-center rounded-full border px-3 text-[13px] font-medium transition-all duration-300 active:scale-95 ${
+              className={`inline-flex min-h-[38px] items-center rounded-full px-3 text-[13px] font-medium transition-all duration-300 active:scale-95 ${
                 mobileDarkPill
-                  ? "border-white/25 bg-white/12 text-white hover:bg-white/20"
-                  : "border-[#0F0F0F]/15 bg-white/60 text-[#0F0F0F] hover:bg-white/85"
+                  ? "glass-menu-tile text-white"
+                  : "glass-btn-light"
               }`}
             >
               {t.nav.catalog}
@@ -351,9 +349,7 @@ export function DynamicIslandHeader() {
               }}
               aria-label={t.nav.cart}
               className={`relative inline-flex min-h-[38px] min-w-[42px] items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-all duration-300 active:scale-95 ${
-                mobileDarkPill
-                  ? "bg-white text-[#0F0F0F] hover:bg-[#F7F5EE]"
-                  : "bg-[#0F0F0F] text-white hover:bg-[#232323]"
+                mobileDarkPill ? "glass-btn-white" : "glass-btn-dark"
               }`}
             >
               <ShoppingBag className="h-4 w-4" />
@@ -365,10 +361,10 @@ export function DynamicIslandHeader() {
               onClick={() => setMobileMenuPath((v) => (v === pathname ? null : pathname))}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? t.nav.close : t.nav.menu}
-              className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full border transition-all duration-300 active:scale-95 ${
+              className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full transition-all duration-300 active:scale-95 ${
                 mobileDarkPill
-                  ? "border-white/25 bg-white/12 text-white hover:bg-white/20"
-                  : "border-[#0F0F0F]/15 bg-white/60 text-[#0F0F0F] hover:bg-white/85"
+                  ? "glass-menu-tile text-white"
+                  : "glass-btn-light"
               }`}
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -428,7 +424,7 @@ export function DynamicIslandHeader() {
                         onClick={() => switchLocale(lang)}
                         className={`min-h-[36px] rounded-full px-3.5 transition-all duration-200 active:scale-95 ${
                           active
-                            ? "bg-white text-[#0F0F0F] shadow-sm"
+                            ? "glass-btn-white"
                             : "text-white/80 hover:text-white"
                         }`}
                       >
@@ -442,7 +438,7 @@ export function DynamicIslandHeader() {
                   href={BRAND.telHref}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.96 }}
-                  className="font-mono-tech inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-4 text-[12px] font-medium text-[#0F0F0F] shadow-sm transition-colors hover:bg-[#F7F5EE]"
+                  className="glass-btn-white font-mono-tech inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-4 text-[12px] font-medium"
                 >
                   <Phone className="h-3.5 w-3.5 text-[#9A6344]" />
                   {BRAND.phoneDisplay}

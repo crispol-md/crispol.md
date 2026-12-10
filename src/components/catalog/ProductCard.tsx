@@ -46,7 +46,7 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
       }}
       className="h-full"
     >
-      <article className="group flex h-full flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-2.5 shadow-[0_2px_14px_rgba(15,15,15,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F0F0F]/30 hover:shadow-[0_14px_34px_rgba(15,15,15,0.08)]">
+      <article className="glass-card-light group flex h-full flex-col rounded-[20px] p-2.5 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(15,15,15,0.1)]">
       {/* Large 4:3 Passe-partout Photo Frame with live crossfade to 2nd render on hover */}
       <Link
         href={href}
@@ -118,10 +118,8 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
           <button
             type="button"
             onClick={handleQuickAdd}
-            className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition-all ${
-              justAdded
-                ? "border-[#9A6344] bg-[#9A6344] text-white"
-                : "border-[#0F0F0F]/20 bg-[#F7F5EE] text-[#0F0F0F] hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
+            className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium active:scale-95 ${
+              justAdded ? "glass-btn-accent" : "glass-btn-light"
             }`}
           >
             {justAdded ? (

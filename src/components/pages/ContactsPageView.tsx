@@ -97,7 +97,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
         {/* Left: Direct Contacts Grid */}
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
           <Reveal y={18} className="sm:col-span-2">
-            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5">
+            <div className="glass-card-light rounded-[20px] p-5">
               <span className="font-mono-tech text-[11px] tracking-wider text-[#9A6344] uppercase">
                 {copy.phoneTitle}
               </span>
@@ -112,7 +112,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
           </Reveal>
 
           <Reveal delay={0.06} y={18}>
-            <div className="h-full rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5">
+            <div className="glass-card-light h-full rounded-[20px] p-5">
               <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
                 {copy.messengersTitle}
               </span>
@@ -127,7 +127,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                     href={m.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center justify-between rounded-full border border-[#0F0F0F]/12 bg-white px-4 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F]"
+                    className="glass-btn-light inline-flex min-h-[42px] items-center justify-between rounded-full px-4 text-[14px] font-medium"
                   >
                     <span>{m.label}</span>
                     <ArrowUpRight className="h-4 w-4 text-[#9A6344]" />
@@ -138,7 +138,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
           </Reveal>
 
           <Reveal delay={0.12} y={18}>
-            <div className="h-full rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5">
+            <div className="glass-card-light h-full rounded-[20px] p-5">
               <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
                 {copy.socialsTitle}
               </span>
@@ -156,7 +156,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[38px] items-center justify-between rounded-full border border-[#0F0F0F]/12 bg-white px-4 text-[13px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F]"
+                    className="glass-btn-light inline-flex min-h-[38px] items-center justify-between rounded-full px-4 text-[13px] font-medium"
                   >
                     <span>{s.label}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#5A574F]" />
@@ -167,7 +167,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
           </Reveal>
 
           <Reveal delay={0.16} y={18} className="sm:col-span-2">
-            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5">
+            <div className="glass-card-light rounded-[20px] p-5">
               <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
                 {copy.scheduleTitle}
               </span>
@@ -205,7 +205,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
 
         {/* Right: Samples & Consultation Form */}
         <Reveal delay={0.1} y={22} className="lg:col-span-6">
-          <div className="rounded-[24px] border border-[#0F0F0F]/12 bg-white p-6 sm:p-8">
+          <div className="glass-card-light rounded-[24px] p-6 sm:p-8">
           <h2 className="font-display text-[26px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
             {copy.formTitle}
           </h2>
@@ -214,15 +214,15 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
           </p>
 
           {confirmed ? (
-            <div className="mt-6 rounded-[20px] bg-[#EFECE4] p-6 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#9A6344]">
+            <div className="glass-light mt-6 rounded-[20px] p-6 text-center">
+              <div className="glass-btn-light mx-auto flex h-12 w-12 items-center justify-center rounded-full !text-[#9A6344]">
                 <Check className="h-6 w-6" />
               </div>
               <h3 className="font-display mt-3 text-[22px] font-medium text-[#0F0F0F]">
                 {t.cart.successTitle}
               </h3>
               <p className="mt-1.5 text-[14px] text-[#5A574F]">{t.cart.successSubtitle}</p>
-              <p className="font-mono-tech mt-3 inline-block rounded-full bg-white px-4 py-1 text-[13px] font-medium text-[#0F0F0F]">
+              <p className="glass-btn-light font-mono-tech mt-3 inline-block rounded-full px-4 py-1 text-[13px] font-medium">
                 {confirmed.response.orderId}
               </p>
 
@@ -235,7 +235,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#0F0F0F] px-5 text-[14px] font-medium text-white"
+                  className="glass-btn-dark inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium"
                 >
                   <Send className="h-4 w-4" />
                   {t.cart.sendWhatsApp}
@@ -261,7 +261,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.cart.namePlaceholder}
-                  className="min-h-[46px] w-full rounded-[14px] border border-[#0F0F0F]/15 bg-[#F7F5EE] px-4 text-[14px] text-[#0F0F0F] outline-none focus:border-[#0F0F0F]"
+                  className="glass-input-light min-h-[46px] w-full rounded-[14px] px-4 text-[14px] outline-none placeholder:text-[#5A574F]/75"
                 />
               </div>
 
@@ -275,7 +275,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder={t.cart.phonePlaceholder}
-                  className="font-mono-tech min-h-[46px] w-full rounded-[14px] border border-[#0F0F0F]/15 bg-[#F7F5EE] px-4 text-[14px] text-[#0F0F0F] outline-none focus:border-[#0F0F0F]"
+                  className="glass-input-light font-mono-tech min-h-[46px] w-full rounded-[14px] px-4 text-[14px] outline-none placeholder:text-[#5A574F]/75"
                 />
               </div>
 
@@ -289,10 +289,8 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                       key={method}
                       type="button"
                       onClick={() => setContactMethod(method)}
-                      className={`min-h-[40px] rounded-full border px-2 text-[12px] font-medium transition-colors ${
-                        contactMethod === method
-                          ? "border-[#0F0F0F] bg-[#0F0F0F] text-white"
-                          : "border-[#0F0F0F]/15 bg-[#F7F5EE] text-[#0F0F0F]"
+                      className={`min-h-[40px] rounded-full px-2 text-[12px] font-medium active:scale-95 ${
+                        contactMethod === method ? "glass-btn-dark" : "glass-btn-light"
                       }`}
                     >
                       {t.contactMethods[method]}
@@ -310,7 +308,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder={t.cart.commentPlaceholder}
-                  className="w-full rounded-[14px] border border-[#0F0F0F]/15 bg-[#F7F5EE] px-4 py-3 text-[14px] text-[#0F0F0F] outline-none focus:border-[#0F0F0F]"
+                  className="glass-input-light w-full rounded-[14px] px-4 py-3 text-[14px] outline-none placeholder:text-[#5A574F]/75"
                 />
               </div>
 
@@ -321,7 +319,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex min-h-[50px] w-full items-center justify-center rounded-full bg-[#0F0F0F] px-6 text-[15px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="glass-btn-dark inline-flex min-h-[50px] w-full items-center justify-center rounded-full px-6 text-[15px] font-medium disabled:opacity-60"
               >
                 {submitting ? t.cart.submitting : copy.formSubmit}
               </button>

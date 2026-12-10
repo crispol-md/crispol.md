@@ -117,7 +117,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
         {/* 1997–2026 Factory Heritage & Official Company Credentials */}
         <section className="grid gap-6 lg:grid-cols-12">
           <Reveal y={22} className="lg:col-span-7">
-            <div className="h-full rounded-[24px] border border-[#0F0F0F]/12 bg-white p-6 sm:p-8">
+            <div className="glass-card-light h-full rounded-[24px] p-6 sm:p-8">
               <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
                 {isRo ? "1997 — 2026 · Aproape 30 de ani" : "1997 — 2026 · Почти 30 лет на рынке"}
               </span>
@@ -135,7 +135,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
           </Reveal>
 
           <Reveal delay={0.1} y={22} className="lg:col-span-5">
-            <div className="h-full rounded-[24px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-6 sm:p-8">
+            <div className="glass-card-light h-full rounded-[24px] p-6 sm:p-8">
               <div className="flex items-center gap-2 text-[#9A6344]">
                 <Building2 className="h-4 w-4" />
                 <span className="font-mono-tech text-[11px] font-medium tracking-[0.08em] uppercase">
@@ -204,7 +204,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={REVEAL_VIEWPORT}
                 transition={{ duration: 0.6, delay: i * 0.07, ease: CRISPOL_EASE }}
-                className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-6"
+                className="glass-card-light rounded-[20px] p-6"
               >
                 <span className="font-mono-tech text-[13px] font-medium text-[#9A6344]">
                   {stage.step}
@@ -227,10 +227,10 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         {/* Moldova Delivery & Warranty Banner */}
         <Reveal y={20}>
-          <section className="mt-20 rounded-[24px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-6 sm:p-10">
+          <section className="glass-card-light mt-20 rounded-[24px] p-6 sm:p-10">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#9A6344]">
+                <div className="glass-btn-light inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-medium !text-[#9A6344]">
                   <Truck className="h-4 w-4" />
                   <span>Bălți · Chișinău · Moldova</span>
                 </div>
@@ -245,14 +245,14 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href={catalogHref}
-                  className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0F0F0F] px-6 text-[14px] font-medium text-white"
+                  className="glass-btn-dark group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[14px] font-medium"
                 >
                   <span>{copy.ctaCatalog}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href={contactsHref}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#0F0F0F] bg-white px-6 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F] hover:text-white"
+                  className="glass-btn-light inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[14px] font-medium"
                 >
                   <CheckCircle2 className="h-4 w-4 text-[#9A6344]" />
                   <span>{copy.ctaContacts}</span>

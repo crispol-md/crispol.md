@@ -53,16 +53,16 @@ export function FaqSection({ locale }: FaqSectionProps) {
               <button
                 type="button"
                 onClick={() => openConsultation()}
-                className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0F0F0F] px-5 text-[14px] font-medium text-[#F7F5EE] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="glass-btn-dark group inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 text-[14px] font-medium hover:scale-[1.02] active:scale-[0.98]"
               >
-                <MessageSquareText className="h-4 w-4 text-[#9A6344]" />
+                <MessageSquareText className="h-4 w-4 text-[#EFE3DA]" />
                 <span>{isRo ? "Adresează o întrebare" : "Задать свой вопрос"}</span>
               </button>
               <a
                 href={BRAND.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-light inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F]/40"
+                className="glass-btn-light inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 text-[14px] font-medium"
               >
                 <span>WhatsApp</span>
                 <ArrowUpRight className="h-4 w-4 text-[#9A6344]" />
@@ -89,10 +89,8 @@ export function FaqSection({ locale }: FaqSectionProps) {
                   delay: idx * 0.045,
                   ease: CRISPOL_EASE,
                 }}
-                className={`overflow-hidden rounded-[20px] border transition-colors duration-200 ${
-                  isOpen
-                    ? "glass-light border-[#9A6344]/35"
-                    : "border-[#0F0F0F]/10 bg-[#EFECE4]/65 hover:border-[#0F0F0F]/22"
+                className={`glass-card-light overflow-hidden rounded-[20px] ${
+                  isOpen ? "!border-[#9A6344]/45" : ""
                 }`}
               >
                 <button
@@ -113,10 +111,8 @@ export function FaqSection({ locale }: FaqSectionProps) {
                     </span>
                   </div>
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                      isOpen
-                        ? "rotate-45 border-[#0F0F0F] bg-[#0F0F0F] text-[#F7F5EE]"
-                        : "border-[#0F0F0F]/15 bg-[#F7F5EE] text-[#0F0F0F]"
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                      isOpen ? "glass-btn-dark rotate-45" : "glass-btn-light"
                     }`}
                   >
                     <Plus className="h-4 w-4" />

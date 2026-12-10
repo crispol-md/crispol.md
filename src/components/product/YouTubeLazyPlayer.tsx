@@ -64,7 +64,7 @@ export function YouTubeLazyPlayer({
             <div className="absolute inset-0 bg-[#0F0F0F]/32 transition-colors duration-300 group-hover:bg-[#0F0F0F]/42" />
 
             <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/80 bg-white text-[#0F0F0F] shadow-xl transition-transform duration-300 group-hover:scale-110">
+              <span className="glass-btn-white flex h-16 w-16 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110">
                 <Play className="ml-0.5 h-6 w-6 fill-current" />
               </span>
               <span className="glass-dark mt-4 rounded-full px-4 py-1.5 text-[14px] font-medium text-white">

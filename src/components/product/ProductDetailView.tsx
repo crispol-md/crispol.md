@@ -173,16 +173,16 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
         {/* Left Column: Fluid 16:9 Media Gallery + Specs + Highlights */}
         <div className="min-w-0 space-y-6 lg:col-span-7">
           <Reveal mode="mount" delay={0.08} y={18} duration={0.62}>
-            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-3 sm:p-4">
+            <div className="glass-card-light rounded-[20px] p-3 sm:p-4">
             {/* Media Mode Toggle */}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center rounded-full border border-[#0F0F0F]/12 bg-[#F7F5EE] p-1">
+              <div className="glass-light inline-flex items-center rounded-full p-1">
                 <button
                   type="button"
                   onClick={() => setMediaTab("photos")}
                   className={`relative min-h-[38px] rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
                     mediaTab === "photos"
-                      ? "text-white"
+                      ? "text-[#F7F5EE]"
                       : "text-[#5A574F] hover:text-[#0F0F0F]"
                   }`}
                 >
@@ -190,7 +190,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                     <motion.span
                       layoutId="product-media-tab-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#0F0F0F]"
+                      className="glass-btn-dark absolute inset-0 rounded-full"
                     />
                   )}
                   <span className="relative z-10">
@@ -202,7 +202,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                   onClick={() => setMediaTab("video")}
                   className={`relative inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
                     mediaTab === "video"
-                      ? "text-white"
+                      ? "text-[#F7F5EE]"
                       : "text-[#5A574F] hover:text-[#0F0F0F]"
                   }`}
                 >
@@ -210,7 +210,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                     <motion.span
                       layoutId="product-media-tab-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#0F0F0F]"
+                      className="glass-btn-dark absolute inset-0 rounded-full"
                     />
                   )}
                   <Play className="relative z-10 h-3.5 w-3.5 fill-current" />
@@ -223,7 +223,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                   whileTap={{ scale: 0.96 }}
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#0F0F0F]/15 bg-[#F7F5EE] px-3.5 text-[12px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F]"
+                  className="glass-btn-light inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium"
                 >
                   <Expand className="h-3.5 w-3.5 text-[#9A6344]" />
                   <span>{t.product.fullscreen}</span>
@@ -374,7 +374,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
 
           {/* Engineering Specifications Card */}
           <Reveal y={20}>
-            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5 sm:p-6">
+            <div className="glass-card-light rounded-[20px] p-5 sm:p-6">
               <h2 className="font-display text-[21px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
                 {t.product.specsTitle}
               </h2>
@@ -383,7 +383,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 {specRows.map((row) => (
                   <div
                     key={row.label}
-                    className="rounded-[16px] border border-[#0F0F0F]/10 bg-white px-4 py-3"
+                    className="rounded-[16px] border border-white/75 bg-white/55 px-4 py-3 ring-1 ring-[#0F0F0F]/8 backdrop-blur-md"
                   >
                     <dt className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
                       {row.label}
@@ -395,7 +395,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 ))}
               </dl>
 
-              <div className="mt-4 flex items-start gap-3 rounded-[16px] border border-[#9A6344]/30 bg-[#EFE3DA]/70 px-4 py-3.5 text-[13px] leading-relaxed text-[#0F0F0F]">
+              <div className="mt-4 flex items-start gap-3 rounded-[16px] border border-[#9A6344]/30 bg-[#EFE3DA]/70 px-4 py-3.5 text-[13px] leading-relaxed text-[#0F0F0F] backdrop-blur-md">
                 <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
                 <span>{t.product.customSizeBadge}</span>
               </div>
@@ -404,7 +404,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
 
           {/* Highlights */}
           <Reveal y={20}>
-            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5 sm:p-6">
+            <div className="glass-card-light rounded-[20px] p-5 sm:p-6">
               <h2 className="font-display text-[21px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
                 {t.product.highlightsTitle}
               </h2>
@@ -428,7 +428,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
         {/* Right Sticky Purchase Panel */}
         <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-5">
           <Reveal mode="mount" delay={0.14} y={20} duration={0.65}>
-            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5 shadow-[0_6px_26px_rgba(15,15,15,0.05)] sm:p-6">
+            <div className="glass-card-light rounded-[20px] p-5 sm:p-6">
             <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
               Crispol · {categoryWord}
             </span>
@@ -468,10 +468,8 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                       key={tex.id}
                       type="button"
                       onClick={() => setSelectedTextureId(tex.id)}
-                      className={`min-h-[42px] rounded-full border px-3 text-[13px] font-medium transition-colors ${
-                        active
-                          ? "border-[#0F0F0F] bg-[#0F0F0F] text-white"
-                          : "border-[#0F0F0F]/15 bg-[#F7F5EE] text-[#0F0F0F] hover:border-[#0F0F0F]"
+                      className={`min-h-[42px] rounded-full px-3 text-[13px] font-medium active:scale-[0.98] ${
+                        active ? "glass-btn-dark" : "glass-btn-light"
                       }`}
                     >
                       {tex.shortName[locale]}
@@ -526,7 +524,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 })}
               </div>
 
-              <p className="mt-3 rounded-[14px] bg-[#EFECE4] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#5A574F]">
+              <p className="mt-3 rounded-[14px] border border-white/75 bg-white/55 px-3.5 py-2.5 text-[12px] leading-relaxed text-[#5A574F] ring-1 ring-[#0F0F0F]/8 backdrop-blur-md">
                 {t.product.fabricReassurance}
               </p>
             </div>
@@ -538,7 +536,9 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 whileTap={{ scale: 0.985 }}
                 type="button"
                 onClick={handleAddToCart}
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border border-[#0F0F0F] bg-[#0F0F0F] px-6 text-[15px] font-medium text-white shadow-[0_8px_20px_-6px_rgba(15,15,15,0.28)] transition-colors hover:bg-[#1E1D1A]"
+                className={`inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium ${
+                  addedFeedback ? "glass-btn-accent" : "glass-btn-dark"
+                }`}
               >
                 {addedFeedback ? (
                   <>
@@ -560,7 +560,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 onClick={() =>
                   openQuickBook(product, selectedTextureId, selectedColorId)
                 }
-                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-[#0F0F0F] bg-white px-6 text-[15px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#EFECE4]"
+                className="glass-btn-light inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium"
               >
                 <Sparkles className="h-4 w-4 text-[#9A6344]" />
                 <span>{t.product.quickBook}</span>

@@ -50,7 +50,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={REVEAL_VIEWPORT}
               transition={{ duration: 0.64, delay: (i % 2) * 0.07, ease: CRISPOL_EASE }}
-              className={`flex flex-col rounded-[22px] border border-[#0F0F0F]/12 bg-white p-3.5 sm:p-4 ${
+              className={`glass-card-light flex flex-col rounded-[22px] p-3.5 sm:p-4 ${
                 i === 4 ? "md:col-span-2 md:grid md:grid-cols-12 md:items-center md:gap-6" : ""
               }`}
             >
@@ -119,13 +119,13 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
                 duration={0.58}
                 className="h-full"
               >
-                <div className="flex h-full flex-col justify-between rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5">
+                <div className="glass-card-light flex h-full flex-col justify-between rounded-[20px] p-5">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono-tech text-[12px] font-medium text-[#9A6344]">
                         0{idx + 1} · {mech.category[locale]}
                       </span>
-                      <span className="font-mono-tech rounded-full bg-white px-2.5 py-0.5 text-[11px] text-[#0F0F0F]">
+                      <span className="glass-btn-light font-mono-tech rounded-full px-2.5 py-0.5 text-[11px]">
                         {mech.spec}
                       </span>
                     </div>
@@ -158,7 +158,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
           <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {FABRIC_TEXTURES.map((tex, idx) => (
               <Reveal key={tex.id} delay={idx * 0.07} y={20} duration={0.58} className="h-full">
-                <div className="flex h-full flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-3">
+                <div className="glass-card-light flex h-full flex-col rounded-[20px] p-3">
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]">
                     <Image
                       src={tex.image}
@@ -203,7 +203,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
             <div className="flex flex-wrap gap-3">
               <Link
                 href={catalogHref}
-                className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#F7F5EE]"
+                className="glass-btn-white group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[14px] font-medium"
               >
                 <span>{copy.ctaCatalog}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -211,7 +211,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
               <button
                 type="button"
                 onClick={() => openConsultation()}
-                className="glass-dark inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[14px] font-medium text-white transition-colors hover:bg-white/20"
+                className="glass-dark inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[14px] font-medium text-white"
               >
                 <Ruler className="h-4 w-4 text-[#EFE3DA]" />
                 <span>{copy.ctaConsult}</span>

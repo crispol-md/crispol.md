@@ -117,17 +117,15 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => handleCategoryChange(tab.id)}
-                  className={`relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 text-[14px] font-medium transition-colors ${
-                    active
-                      ? "border-transparent text-white"
-                      : "border-[#0F0F0F]/15 bg-white text-[#0F0F0F] hover:border-[#0F0F0F]"
+                  className={`relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-[14px] font-medium transition-colors ${
+                    active ? "text-[#F7F5EE]" : "glass-btn-light"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="catalog-tab-pill"
                       transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-[#0F0F0F]"
+                      className="glass-btn-dark absolute inset-0 -z-10 rounded-full"
                     />
                   )}
                   <span>{tab.label}</span>
@@ -146,20 +144,20 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
           {/* Search + Sort */}
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <div className="relative flex-1 sm:w-64">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A574F]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 z-10 h-4 w-4 -translate-y-1/2 text-[#5A574F]" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.catalog.searchPlaceholder}
-                className="min-h-[44px] w-full rounded-full border border-[#0F0F0F]/15 bg-white pr-9 pl-10 text-[14px] text-[#0F0F0F] outline-none transition-colors placeholder:text-[#5A574F]/75 focus:border-[#0F0F0F]"
+                className="glass-input-light min-h-[44px] w-full rounded-full pr-9 pl-10 text-[14px] outline-none placeholder:text-[#5A574F]/75"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-3 -translate-y-1/2 text-[#5A574F] hover:text-[#0F0F0F]"
+                  className="absolute top-1/2 right-3 z-10 -translate-y-1/2 text-[#5A574F] hover:text-[#0F0F0F]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -167,12 +165,12 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
             </div>
 
             <div className="relative inline-flex items-center">
-              <ArrowDownUp className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#9A6344]" />
+              <ArrowDownUp className="pointer-events-none absolute left-3.5 z-10 h-4 w-4 text-[#9A6344]" />
               <select
                 aria-label={t.catalog.sortLabel}
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortOption)}
-                className="min-h-[44px] w-full appearance-none rounded-full border border-[#0F0F0F]/15 bg-white pr-9 pl-10 text-[14px] font-medium text-[#0F0F0F] outline-none transition-colors focus:border-[#0F0F0F] sm:w-auto"
+                className="glass-input-light min-h-[44px] w-full appearance-none rounded-full pr-9 pl-10 text-[14px] font-medium outline-none sm:w-auto"
               >
                 <option value="featured">{t.catalog.sortFeatured}</option>
                 <option value="price-asc">{t.catalog.sortPriceAsc}</option>
@@ -185,7 +183,7 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
 
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="mt-10 rounded-[24px] border border-[#0F0F0F]/12 bg-white px-6 py-16 text-center">
+        <div className="glass-card-light mt-10 rounded-[24px] px-6 py-16 text-center">
           <h2 className="font-display text-[24px] font-medium text-[#0F0F0F]">
             {t.catalog.emptyTitle}
           </h2>
@@ -197,7 +195,7 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
               handleCategoryChange("all");
               setSort("featured");
             }}
-            className="mt-6 inline-flex min-h-[44px] items-center rounded-full border border-[#0F0F0F] bg-[#0F0F0F] px-6 text-[14px] font-medium text-white"
+            className="glass-btn-dark mt-6 inline-flex min-h-[44px] items-center rounded-full px-6 text-[14px] font-medium"
           >
             {t.catalog.resetFilters}
           </button>

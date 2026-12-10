@@ -13,6 +13,7 @@ import { buildWhatsAppOrderUrl, formatPriceMdl } from "@/lib/format";
 import type { ContactMethod, OrderPayload, OrderResponse } from "@/types/catalog";
 
 const CONTACT_METHODS: ContactMethod[] = ["phone", "whatsapp", "telegram", "viber"];
+const MODAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function QuickBookModal() {
   const { locale, quickBook, closeQuickBook } = useApp();
@@ -38,6 +39,15 @@ export function QuickBookModal() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [quickBook.isOpen, closeQuickBook]);
+
+  useEffect(() => {
+    if (quickBook.isOpen) {
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [quickBook.isOpen]);
 
   const handleClose = () => {
     closeQuickBook();
@@ -110,29 +120,34 @@ export function QuickBookModal() {
           role="dialog"
           aria-modal="true"
         >
+          {/* Dimmed Blurred Backdrop Matching Cart & Mobile Burger Menu */}
           <motion.div
+            data-quickbook-backdrop
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease: MODAL_EASE }}
             onClick={handleClose}
-            className="fixed inset-0 bg-[#0F0F0F]/50 backdrop-blur-md"
+            className="fixed inset-0 bg-[#0F0F0F]/48 backdrop-blur-[8px]"
           />
 
+          {/* Smoked Liquid Glass Modal Sheet */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            data-quickbook-modal
+            initial={{ opacity: 0, scale: 0.96, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.2 }}
-            className="glass-modal relative z-10 w-full max-w-[460px] rounded-[24px] p-5 sm:p-6"
+            transition={{ duration: 0.34, ease: MODAL_EASE }}
+            className="glass-menu-sheet no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[460px] overflow-y-auto rounded-[28px] p-5 sm:p-6"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="font-display text-[22px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
+                <h2 className="font-display text-[22px] font-medium tracking-[-0.02em] text-white">
                   {quickBook.mode === "quick-book"
                     ? t.quickBook.bookTitle
                     : t.quickBook.consultTitle}
                 </h2>
-                <p className="mt-1 text-[14px] leading-snug text-[#5A574F]">
+                <p className="mt-1 text-[14px] leading-snug text-white/78">
                   {quickBook.mode === "quick-book"
                     ? t.quickBook.bookSubtitle
                     : t.quickBook.consultSubtitle}
@@ -142,29 +157,29 @@ export function QuickBookModal() {
                 type="button"
                 onClick={handleClose}
                 aria-label={t.nav.close}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#0F0F0F]/15 bg-white text-[#0F0F0F]"
+                className="glass-menu-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white active:scale-95"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {confirmed ? (
-              <div className="mt-5 rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5 text-center">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#EFE3DA] text-[#9A6344]">
+              <div className="glass-menu-tile mt-5 rounded-[22px] p-5 text-center text-white">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-[#9A6344]/40 text-white shadow-inner">
                   <Check className="h-5 w-5" />
                 </div>
-                <h3 className="font-display mt-3 text-[20px] font-medium text-[#0F0F0F]">
+                <h3 className="font-display mt-3 text-[21px] font-medium text-white">
                   {t.cart.successTitle}
                 </h3>
-                <p className="mt-1.5 text-[14px] text-[#5A574F]">{t.cart.successSubtitle}</p>
-                <p className="font-mono-tech mt-3 rounded-full bg-[#EFECE4] px-3 py-1.5 text-[13px] font-medium text-[#0F0F0F]">
+                <p className="mt-1.5 text-[14px] text-white/80">{t.cart.successSubtitle}</p>
+                <p className="font-mono-tech mt-3 inline-block rounded-full border border-white/22 bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white">
                   {confirmed.response.orderId}
                   {confirmed.response.totalMdl > 0
                     ? ` · ${formatPriceMdl(confirmed.response.totalMdl)}`
                     : ""}
                 </p>
 
-                <div className="mt-4 flex flex-col gap-2">
+                <div className="mt-4 flex flex-col gap-2.5">
                   <a
                     href={buildWhatsAppOrderUrl(
                       confirmed.response.orderId,
@@ -173,7 +188,7 @@ export function QuickBookModal() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#0F0F0F] px-5 text-[14px] font-medium text-white"
+                    className="glass-btn-white inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium active:scale-[0.98]"
                   >
                     <Send className="h-4 w-4" />
                     {t.cart.sendWhatsApp}
@@ -182,17 +197,17 @@ export function QuickBookModal() {
                     href={BRAND.telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#0F0F0F]/20 bg-white px-5 text-[14px] font-medium text-[#0F0F0F]"
+                    className="glass-menu-tile inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-[14px] font-medium text-white active:scale-[0.98]"
                   >
                     {t.cart.sendTelegram}
                   </a>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
+              <form onSubmit={handleSubmit} className="mt-4 space-y-3.5 text-white">
                 {product && (
-                  <div className="flex items-center gap-3 rounded-[18px] border border-[#0F0F0F]/12 bg-white p-2.5">
-                    <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-[12px] bg-[#EFECE4]">
+                  <div className="glass-menu-tile flex items-center gap-3 rounded-[18px] p-2.5">
+                    <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-[12px] bg-white/10 ring-1 ring-white/25">
                       <Image
                         src={product.renders[0]}
                         alt={product.name}
@@ -202,16 +217,16 @@ export function QuickBookModal() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="font-mono-tech text-[11px] text-[#9A6344] uppercase">
+                      <span className="font-mono-tech text-[11px] text-[#EFE3DA] uppercase">
                         {getCategoryLabel(product.category, locale)}
                       </span>
-                      <p className="font-display truncate text-[16px] font-medium text-[#0F0F0F]">
+                      <p className="font-display truncate text-[16px] font-medium text-white">
                         {product.name} · {formatPriceMdl(product.priceMdl)}
                       </p>
                       {texture && color && (
-                        <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-[#5A574F]">
+                        <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-white/80">
                           <span
-                            className="h-2.5 w-2.5 rounded-full border border-[#0F0F0F]/20"
+                            className="h-2.5 w-2.5 rounded-full border border-white/45"
                             style={{ backgroundColor: color.hex }}
                           />
                           <span>
@@ -224,9 +239,9 @@ export function QuickBookModal() {
                 )}
 
                 {!product && color && (
-                  <div className="flex items-center gap-2.5 rounded-[16px] border border-[#0F0F0F]/12 bg-white px-3.5 py-2.5 text-[13px] text-[#0F0F0F]">
+                  <div className="glass-menu-tile flex items-center gap-2.5 rounded-[16px] px-3.5 py-2.5 text-[13px] text-white">
                     <span
-                      className="h-4 w-4 rounded-full border border-[#0F0F0F]/20"
+                      className="h-4 w-4 shrink-0 rounded-full border border-white/50"
                       style={{ backgroundColor: color.hex }}
                     />
                     <span>
@@ -240,7 +255,7 @@ export function QuickBookModal() {
                 )}
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-medium text-[#5A574F]">
+                  <label className="mb-1 block text-[12px] font-medium text-white/80">
                     {t.cart.nameLabel} *
                   </label>
                   <input
@@ -249,12 +264,12 @@ export function QuickBookModal() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.cart.namePlaceholder}
-                    className="min-h-[44px] w-full rounded-[14px] border border-[#0F0F0F]/15 bg-white px-3.5 text-[14px] text-[#0F0F0F] outline-none focus:border-[#0F0F0F]"
+                    className="min-h-[44px] w-full rounded-[14px] border border-white/22 bg-white/12 px-3.5 text-[14px] text-white caret-[#EFE3DA] outline-none backdrop-blur-md transition-colors placeholder:text-white/45 focus:border-white/65 focus:bg-white/18"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-medium text-[#5A574F]">
+                  <label className="mb-1 block text-[12px] font-medium text-white/80">
                     {t.cart.phoneLabel} *
                   </label>
                   <input
@@ -263,12 +278,12 @@ export function QuickBookModal() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={t.cart.phonePlaceholder}
-                    className="font-mono-tech min-h-[44px] w-full rounded-[14px] border border-[#0F0F0F]/15 bg-white px-3.5 text-[14px] text-[#0F0F0F] outline-none focus:border-[#0F0F0F]"
+                    className="font-mono-tech min-h-[44px] w-full rounded-[14px] border border-white/22 bg-white/12 px-3.5 text-[14px] text-white caret-[#EFE3DA] outline-none backdrop-blur-md transition-colors placeholder:text-white/45 focus:border-white/65 focus:bg-white/18"
                   />
                 </div>
 
                 <div>
-                  <span className="mb-1.5 block text-[12px] font-medium text-[#5A574F]">
+                  <span className="mb-1.5 block text-[12px] font-medium text-white/80">
                     {t.cart.contactLabel}
                   </span>
                   <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
@@ -277,10 +292,10 @@ export function QuickBookModal() {
                         key={method}
                         type="button"
                         onClick={() => setContactMethod(method)}
-                        className={`min-h-[38px] rounded-full border px-2 text-[12px] font-medium transition-colors ${
+                        className={`min-h-[38px] rounded-full px-2 text-[12px] font-medium transition-all active:scale-95 ${
                           contactMethod === method
-                            ? "border-[#0F0F0F] bg-[#0F0F0F] text-white"
-                            : "border-[#0F0F0F]/15 bg-white text-[#0F0F0F]"
+                            ? "glass-btn-white"
+                            : "glass-menu-tile text-white/85"
                         }`}
                       >
                         {t.contactMethods[method]}
@@ -290,7 +305,7 @@ export function QuickBookModal() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-medium text-[#5A574F]">
+                  <label className="mb-1 block text-[12px] font-medium text-white/80">
                     {t.cart.commentLabel}
                   </label>
                   <textarea
@@ -298,25 +313,27 @@ export function QuickBookModal() {
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder={t.cart.commentPlaceholder}
-                    className="w-full rounded-[14px] border border-[#0F0F0F]/15 bg-white px-3.5 py-2.5 text-[14px] text-[#0F0F0F] outline-none focus:border-[#0F0F0F]"
+                    className="w-full rounded-[14px] border border-white/22 bg-white/12 px-3.5 py-2.5 text-[14px] text-white caret-[#EFE3DA] outline-none backdrop-blur-md transition-colors placeholder:text-white/45 focus:border-white/65 focus:bg-white/18"
                   />
                 </div>
 
                 {errorMsg && (
-                  <p className="text-[13px] font-medium text-[#9A6344]">{errorMsg}</p>
+                  <p className="text-[13px] font-medium text-[#EFE3DA]">{errorMsg}</p>
                 )}
 
-                <button
+                <motion.button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#0F0F0F] px-6 text-[14px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="glass-btn-white inline-flex min-h-[48px] w-full items-center justify-center rounded-full px-6 text-[14px] font-medium disabled:opacity-60"
                 >
                   {submitting
                     ? t.cart.submitting
                     : quickBook.mode === "quick-book"
                     ? t.quickBook.submitBook
                     : t.quickBook.submitConsult}
-                </button>
+                </motion.button>
               </form>
             )}
           </motion.div>

@@ -102,7 +102,7 @@ export function LightboxModal({
               type="button"
               onClick={onClose}
               aria-label={closeLabel}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/12 text-white transition-colors hover:bg-white hover:text-[#0F0F0F]"
+              className="glass-menu-tile flex h-10 w-10 items-center justify-center rounded-full text-white active:scale-95"
             >
               <X className="h-5 w-5" />
             </button>
@@ -143,7 +143,7 @@ export function LightboxModal({
                     stepTo((activeIndex - 1 + images.length) % images.length, -1)
                   }
                   aria-label={prevLabel}
-                  className="glass-dark absolute top-1/2 left-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white transition-colors hover:bg-white hover:text-[#0F0F0F]"
+                  className="glass-menu-tile absolute top-1/2 left-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white active:scale-95"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -151,7 +151,7 @@ export function LightboxModal({
                   type="button"
                   onClick={() => stepTo((activeIndex + 1) % images.length, 1)}
                   aria-label={nextLabel}
-                  className="glass-dark absolute top-1/2 right-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white transition-colors hover:bg-white hover:text-[#0F0F0F]"
+                  className="glass-menu-tile absolute top-1/2 right-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white active:scale-95"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

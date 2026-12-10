@@ -101,10 +101,10 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
               </div>
 
               <div
-                className={`flex flex-1 flex-col rounded-[20px] border bg-white p-2.5 transition-all duration-300 ${
+                className={`glass-card-light flex flex-1 flex-col rounded-[20px] p-2.5 transition-all duration-300 ${
                   isSelected
-                    ? "border-[#9A6344] ring-1 ring-[#9A6344]"
-                    : "border-[#0F0F0F]/15 group-hover:border-[#0F0F0F]/45"
+                    ? "!border-[#9A6344] ring-1 ring-[#9A6344]"
+                    : "group-hover:-translate-y-0.5"
                 }`}
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]">
@@ -138,7 +138,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
       <Reveal
         y={22}
         delay={0.08}
-        className="mt-6 grid gap-5 rounded-[24px] border border-[#0F0F0F]/12 bg-white p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-8"
+        className="glass-card-light mt-6 grid gap-5 rounded-[24px] p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-8"
       >
         {/* Large Live Swatch Studio Card */}
         <div
@@ -161,9 +161,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
             <div className="flex items-center justify-between gap-2">
               <span
                 className={`font-mono-tech rounded-full px-3 py-1 text-[11px] font-medium uppercase ${
-                  isLightColor
-                    ? "bg-[#0F0F0F]/8 text-[#0F0F0F]"
-                    : "bg-white/16 text-white backdrop-blur-xs"
+                  isLightColor ? "glass-light text-[#0F0F0F]" : "glass-dark text-white"
                 }`}
               >
                 {t.home.liveSampleLabel} · {activeTexture.shortName[locale]}
@@ -246,7 +244,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => openConsultation(selectedTextureId, selectedColorId)}
-              className="group inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#0F0F0F] bg-[#0F0F0F] px-6 text-[14px] font-medium text-white transition-colors hover:bg-[#232323]"
+              className="glass-btn-dark group inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-medium"
             >
               <span>{t.home.requestThisSample}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

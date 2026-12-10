@@ -588,7 +588,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                         type="button"
                         data-review-translate
                         onClick={toggleTranslation}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#9A6344]/35 bg-[#9A6344]/10 px-2 py-0.5 text-[10px] font-medium text-[#7D4B30] transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/18 sm:px-2.5 sm:text-[11px]"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#9A6344]/35 bg-[#9A6344]/12 px-2 py-0.5 text-[10px] font-medium text-[#7D4B30] backdrop-blur-md transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/20 sm:px-2.5 sm:text-[11px]"
                       >
                         <Languages className="h-3 w-3 shrink-0" />
                         <span>
@@ -612,7 +612,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
 
                 {/* Social Proof Strip: Programmatic Lookup from catalog.ts + Real Photo */}
                 {activeProduct && (
-                  <div className="mt-3 flex h-[62px] items-center gap-2.5 rounded-[16px] border border-[#0F0F0F]/10 bg-[#F7F5EE] p-2 sm:mt-4 sm:h-[78px] sm:gap-3.5 sm:rounded-[18px] sm:p-3">
+                  <div className="mt-3 flex h-[62px] items-center gap-2.5 rounded-[16px] border border-white/80 bg-white/55 p-2 ring-1 ring-[#0F0F0F]/8 backdrop-blur-md sm:mt-4 sm:h-[78px] sm:gap-3.5 sm:rounded-[18px] sm:p-3">
                     <button
                       type="button"
                       data-review-photo-btn
@@ -668,7 +668,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                   data-review-prev
                   onClick={() => goToIndex(activeIndex - 1)}
                   aria-label={isRo ? "Recenzia anterioară" : "Предыдущий отзыв"}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0F0F0F]/15 bg-[#F7F5EE] text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white sm:h-10 sm:w-10"
+                  className="glass-btn-light inline-flex h-8 w-8 items-center justify-center rounded-full active:scale-95 sm:h-10 sm:w-10"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </button>
@@ -677,7 +677,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                   data-review-next
                   onClick={() => goToIndex(activeIndex + 1)}
                   aria-label={isRo ? "Recenzia următoare" : "Следующий отзыв"}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0F0F0F]/15 bg-[#F7F5EE] text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white sm:h-10 sm:w-10"
+                  className="glass-btn-light inline-flex h-8 w-8 items-center justify-center rounded-full active:scale-95 sm:h-10 sm:w-10"
                 >
                   <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </button>

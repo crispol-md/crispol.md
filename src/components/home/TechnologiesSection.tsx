@@ -180,7 +180,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
 
                 <span
                   data-tech-counter
-                  className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-3 py-0.5 text-[12px] font-medium tracking-wider text-[#9A6344] lg:px-3.5 lg:py-1 lg:text-[13px]"
+                  className="glass-btn-light font-mono-tech rounded-full px-3 py-0.5 text-[12px] font-medium tracking-wider !text-[#9A6344] lg:px-3.5 lg:py-1 lg:text-[13px]"
                 >
                   {activeStep.index} / 0{TECHNOLOGIES.length}
                 </span>
@@ -263,7 +263,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
                     data-tech-prev
                     onClick={stepPrev}
                     aria-label={prevLabel}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/20 bg-white text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
+                    className="glass-btn-light flex h-10 w-10 items-center justify-center rounded-full active:scale-95"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -272,7 +272,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
                     data-tech-next
                     onClick={stepNext}
                     aria-label={nextLabel}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/20 bg-white text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
+                    className="glass-btn-light flex h-10 w-10 items-center justify-center rounded-full active:scale-95"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -280,7 +280,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
 
                 <Link
                   href={techHref}
-                  className="group inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#0F0F0F]/20 bg-white px-5 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
+                  className="glass-btn-light group inline-flex min-h-[40px] items-center gap-2 rounded-full px-5 text-[14px] font-medium active:scale-[0.98]"
                 >
                   <span>{t.home.techAllCta}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

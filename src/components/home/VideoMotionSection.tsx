@@ -59,7 +59,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
               <button
                 type="button"
                 onClick={() => setActiveVideoProduct(product)}
-                className="group flex h-full w-full flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-2.5 text-left shadow-[0_2px_14px_rgba(15,15,15,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F0F0F]/35 hover:shadow-[0_14px_34px_rgba(15,15,15,0.08)]"
+                className="glass-card-light group flex h-full w-full flex-col rounded-[20px] p-2.5 text-left hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(15,15,15,0.1)]"
               >
                 <div className="relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#1D1B18]">
                   <Image
@@ -116,7 +116,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="glass-dark mb-4 flex w-full max-w-4xl items-center justify-between gap-3 rounded-full px-4 py-2 text-white"
+              className="glass-menu-sheet mb-4 flex w-full max-w-4xl items-center justify-between gap-3 rounded-full px-4 py-2 text-white"
             >
               <div className="flex min-w-0 items-center gap-3">
                 <span className="font-display truncate text-[17px] font-medium">
@@ -132,7 +132,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
                 <Link
                   href={localizePath(`/catalog/${activeVideoProduct.slug}`, locale)}
                   onClick={() => setActiveVideoProduct(null)}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#F7F5EE]"
+                  className="glass-btn-white inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium"
                 >
                   <span>{t.home.videoMotion.openModelLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -141,7 +141,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
                   type="button"
                   onClick={() => setActiveVideoProduct(null)}
                   aria-label={t.nav.close}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/12 text-white hover:bg-white hover:text-[#0F0F0F]"
+                  className="glass-menu-tile flex h-9 w-9 items-center justify-center rounded-full text-white active:scale-95"
                 >
                   <X className="h-4 w-4" />
                 </button>

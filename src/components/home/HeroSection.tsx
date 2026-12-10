@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
@@ -21,13 +21,59 @@ export function HeroSection({ locale }: HeroSectionProps) {
   const prefersReduced = useReducedMotion();
 
   const [activeScene, setActiveScene] = useState<"siena" | "moderna">("siena");
+  const sienaVideoRef = useRef<HTMLVideoElement>(null);
+  const modernaVideoRef = useRef<HTMLVideoElement>(null);
+  const hasMountedRef = useRef(false);
+
+  useEffect(() => {
+    const incoming =
+      activeScene === "siena" ? sienaVideoRef.current : modernaVideoRef.current;
+    const outgoing =
+      activeScene === "siena" ? modernaVideoRef.current : sienaVideoRef.current;
+
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      incoming?.play().catch(() => {});
+      if (outgoing) {
+        outgoing.pause();
+        outgoing.currentTime = 0;
+      }
+      return;
+    }
+
+    if (incoming) {
+      incoming.currentTime = 0;
+      incoming.play().catch(() => {});
+    }
+
+    const pauseTimer = window.setTimeout(() => {
+      if (outgoing) {
+        outgoing.pause();
+        outgoing.currentTime = 0;
+      }
+    }, 1050);
+
+    return () => window.clearTimeout(pauseTimer);
+  }, [activeScene]);
+
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.visibilityState !== "visible") return;
+      const current =
+        activeScene === "siena" ? sienaVideoRef.current : modernaVideoRef.current;
+      current?.play().catch(() => {});
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, [activeScene]);
 
   return (
     <section
       id="hero-section"
       className="relative min-h-[88svh] w-full overflow-hidden bg-[#1D1B18] sm:min-h-[92svh]"
     >
-      {/* Dual instant-start ambient Hero videos with smooth depth settle & crossfade */}
+      {/* Dual back-to-back auto-alternating ambient Hero videos with smooth 1s crossfade */}
       <motion.div
         initial={prefersReduced ? false : { scale: 1.05, opacity: 0.9 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -35,12 +81,15 @@ export function HeroSection({ locale }: HeroSectionProps) {
         className="pointer-events-none absolute inset-0"
       >
         <video
+          ref={sienaVideoRef}
+          data-hero-video="siena"
           autoPlay
           muted
-          loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster="/media/renders/siena/01.jpg"
+          onEnded={() => setActiveScene("moderna")}
+          onError={() => setActiveScene("moderna")}
           className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-out ${
             activeScene === "siena" ? "opacity-100" : "opacity-0"
           }`}
@@ -49,12 +98,14 @@ export function HeroSection({ locale }: HeroSectionProps) {
         </video>
 
         <video
-          autoPlay
+          ref={modernaVideoRef}
+          data-hero-video="moderna"
           muted
-          loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster="/media/renders/moderna/01.jpg"
+          onEnded={() => setActiveScene("siena")}
+          onError={() => setActiveScene("siena")}
           className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-out ${
             activeScene === "moderna" ? "opacity-100" : "opacity-0"
           }`}
@@ -95,7 +146,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
                 <Link
                   href={catalogHref}
-                  className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-white bg-white px-7 text-[15px] font-medium text-[#0F0F0F] shadow-sm transition-colors hover:bg-[#F7F5EE] sm:w-auto"
+                  className="glass-btn-white group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium sm:w-auto"
                 >
                   <span>{t.hero.ctaCatalog}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -107,7 +158,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => openConsultation()}
-                className="glass-dark inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium text-white transition-colors hover:bg-white/20"
+                className="glass-dark inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium text-white"
               >
                 <Sparkles className="h-4 w-4 text-[#EFE3DA]" />
                 <span>{t.hero.ctaSelect}</span>
@@ -116,50 +167,16 @@ export function HeroSection({ locale }: HeroSectionProps) {
           </Reveal>
         </div>
 
-        {/* Bottom bar with glass scene switcher */}
+        {/* Clean single-focus bottom scroll affordance (scene switcher removed for higher CTA focus) */}
         <Reveal mode="mount" delay={0.44} y={12} duration={0.6}>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/22 pt-4 text-white/90">
-          <div
-            className="glass-dark inline-flex items-center rounded-full p-1 text-[11px] font-medium sm:text-[12px]"
-            role="group"
-            aria-label="Hero scene"
-          >
-            {(
-              [
-                { id: "siena", label: t.hero.sceneSiena },
-                { id: "moderna", label: t.hero.sceneModerna },
-              ] as const
-            ).map((scene) => {
-              const active = activeScene === scene.id;
-              return (
-                <button
-                  key={scene.id}
-                  type="button"
-                  onClick={() => setActiveScene(scene.id)}
-                  className={`font-mono-tech relative z-10 rounded-full px-3 py-1.5 transition-colors duration-300 ${
-                    active ? "text-[#0F0F0F]" : "text-white/80 hover:text-white"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="hero-scene-pill"
-                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-white"
-                    />
-                  )}
-                  {scene.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <a
-            href="#categories"
-            className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] tracking-[0.06em] uppercase transition-opacity hover:opacity-100 sm:text-[12px]"
-          >
-            <span>{t.hero.scrollHint}</span>
-            <ArrowDown className="h-3.5 w-3.5" />
-          </a>
+          <div className="mt-8 flex items-center justify-end border-t border-white/22 pt-4 text-white/90">
+            <a
+              href="#categories"
+              className="glass-dark font-mono-tech inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] tracking-[0.06em] text-white/95 uppercase sm:text-[12px]"
+            >
+              <span>{t.hero.scrollHint}</span>
+              <ArrowDown className="h-3.5 w-3.5" />
+            </a>
           </div>
         </Reveal>
       </div>

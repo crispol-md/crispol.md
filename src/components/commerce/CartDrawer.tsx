@@ -199,7 +199,7 @@ export function CartDrawer() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-white px-5 text-[14px] font-medium text-[#0F0F0F] shadow-sm transition-all hover:bg-[#F7F5EE] active:scale-[0.98]"
+                      className="glass-btn-white inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium active:scale-[0.98]"
                     >
                       <Send className="h-4 w-4" />
                       {t.cart.sendWhatsApp}
@@ -235,7 +235,7 @@ export function CartDrawer() {
                   <Link
                     href={catalogHref}
                     onClick={handleClose}
-                    className="mt-6 inline-flex min-h-[46px] items-center rounded-full bg-white px-6 text-[14px] font-medium text-[#0F0F0F] shadow-sm transition-all hover:bg-[#F7F5EE] active:scale-[0.98]"
+                    className="glass-btn-white mt-6 inline-flex min-h-[46px] items-center rounded-full px-6 text-[14px] font-medium active:scale-[0.98]"
                   >
                     {t.cart.goToCatalog}
                   </Link>
@@ -378,10 +378,10 @@ export function CartDrawer() {
                               key={method}
                               type="button"
                               onClick={() => setContactMethod(method)}
-                              className={`min-h-[38px] rounded-full border px-2 text-[12px] font-medium transition-all active:scale-95 ${
+                              className={`min-h-[38px] rounded-full px-2 text-[12px] font-medium transition-all active:scale-95 ${
                                 contactMethod === method
-                                  ? "border-white bg-white text-[#0F0F0F] shadow-sm"
-                                  : "glass-menu-tile border-white/22 text-white/85"
+                                  ? "glass-btn-white"
+                                  : "glass-menu-tile text-white/85"
                               }`}
                             >
                               {t.contactMethods[method]}
@@ -424,7 +424,7 @@ export function CartDrawer() {
                         disabled={submitting}
                         whileHover={{ scale: 1.01 }}
                         whileTap={{ scale: 0.98 }}
-                        className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-white px-6 text-[14px] font-medium text-[#0F0F0F] shadow-md transition-colors hover:bg-[#F7F5EE] disabled:opacity-60"
+                        className="glass-btn-white mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-full px-6 text-[14px] font-medium disabled:opacity-60"
                       >
                         {submitting ? t.cart.submitting : t.cart.submitOrder}
                       </motion.button>

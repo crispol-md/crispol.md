@@ -17,17 +17,17 @@ interface LookbookTileConfig {
   aspectClass: string;
 }
 
-// 7 atmospheric interior renders that do NOT overlap with Giga & Siena covers in CategoriesSection
+// 7 living interior + authentic family lifestyle frames (without overlapping Categories covers)
 const LOOKBOOK_TILES: LookbookTileConfig[] = [
   {
     slug: "nova",
-    image: "/media/renders/nova/01.jpg",
+    image: "/media/renders/nova/04.jpg",
     spanClass: "md:col-span-7 md:row-span-2",
     aspectClass: "min-h-[280px] sm:min-h-[340px] md:h-full md:min-h-[520px]",
   },
   {
     slug: "alba",
-    image: "/media/renders/alba/01.jpg",
+    image: "/media/renders/alba/05.jpg",
     spanClass: "md:col-span-5",
     aspectClass: "min-h-[240px] md:min-h-[250px]",
   },
@@ -39,13 +39,13 @@ const LOOKBOOK_TILES: LookbookTileConfig[] = [
   },
   {
     slug: "cloud",
-    image: "/media/renders/cloud/01.jpg",
+    image: "/media/renders/cloud/04.jpg",
     spanClass: "md:col-span-4",
     aspectClass: "min-h-[240px] sm:min-h-[280px]",
   },
   {
-    slug: "domino",
-    image: "/media/renders/domino/01.jpg",
+    slug: "luna",
+    image: "/media/renders/luna/04.jpg",
     spanClass: "md:col-span-4",
     aspectClass: "min-h-[240px] sm:min-h-[280px]",
   },
@@ -57,9 +57,9 @@ const LOOKBOOK_TILES: LookbookTileConfig[] = [
   },
   {
     slug: "linea",
-    image: "/media/renders/linea/01.jpg",
+    image: "/media/renders/linea/04.jpg",
     spanClass: "md:col-span-12",
-    aspectClass: "min-h-[260px] sm:min-h-[340px] lg:min-h-[400px]",
+    aspectClass: "min-h-[260px] sm:min-h-[340px] lg:min-h-[420px]",
   },
 ];
 

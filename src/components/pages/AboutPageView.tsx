@@ -6,18 +6,55 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Building2, CheckCircle2, MapPin, Truck } from "lucide-react";
 import { MoldovaTestimonialsMap } from "@/components/home/MoldovaTestimonialsMap";
+import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
 import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
 import type { Locale } from "@/types/catalog";
 
-const GALLERY_IMAGES = [
-  { src: "/media/renders/nova/01.jpg", slug: "nova", name: "Nova" },
-  { src: "/media/renders/siena/01.jpg", slug: "siena", name: "Siena" },
-  { src: "/media/renders/cloud/01.jpg", slug: "cloud", name: "Cloud" },
-  { src: "/media/renders/alba/01.jpg", slug: "alba", name: "Alba" },
-  { src: "/media/renders/cruz/01.jpg", slug: "cruz", name: "Cruz" },
-  { src: "/media/renders/giga/01.jpg", slug: "giga", name: "Giga" },
+const LIFESTYLE_GALLERY = [
+  {
+    src: "/media/renders/plana/05.jpg",
+    slug: "plana",
+    name: "Plana",
+    tagRu: "Утреннее тепло семьи",
+    tagRo: "Căldura dimineților în familie",
+  },
+  {
+    src: "/media/renders/nova/04.jpg",
+    slug: "nova",
+    name: "Nova",
+    tagRu: "Игры с детьми",
+    tagRo: "Joacă alături de copii",
+  },
+  {
+    src: "/media/renders/neo/04.jpg",
+    slug: "neo",
+    name: "Neo",
+    tagRu: "Уют с питомцем",
+    tagRo: "Confort cu animalul de companie",
+  },
+  {
+    src: "/media/renders/riva/06.jpg",
+    slug: "riva",
+    name: "Riva",
+    tagRu: "Запас прочности",
+    tagRo: "Rezistență pentru joacă",
+  },
+  {
+    src: "/media/renders/luna/04.jpg",
+    slug: "luna",
+    name: "Luna",
+    tagRu: "Сказки перед сном",
+    tagRo: "Povești înainte de somn",
+  },
+  {
+    src: "/media/renders/vesta/04.jpg",
+    slug: "vesta",
+    name: "Vesta",
+    tagRu: "Ткани Антикоготь",
+    tagRo: "Stofe Anti-gheare",
+  },
 ];
 
 interface AboutPageViewProps {
@@ -32,40 +69,20 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
   const contactsHref = localizePath("/contacts", locale);
 
   return (
-    <div className="pb-16">
-      <div className="mx-auto max-w-[1200px] px-4 pt-28 sm:px-6 sm:pt-36">
-        {/* Editorial Hero */}
-        <div className="max-w-3xl">
-          <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
-            {copy.eyebrow}
-          </span>
-          <h1 className="font-display mt-3 text-[36px] leading-[1.02] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[52px]">
-            {copy.title}
-          </h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-[#5A574F] sm:text-[18px]">
-            {copy.subtitle}
-          </p>
-        </div>
-
-        {/* Hero Video + Floating Stats */}
-        <div className="relative mt-10 flex h-[380px] w-full flex-col justify-end overflow-hidden rounded-[24px] border border-[#0F0F0F]/12 bg-[#1A1816] sm:h-[440px] lg:h-[480px]">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/media/renders/moderna/01.jpg"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          >
-            <source src="/media/hero/hero-moderna.mp4" type="video/mp4" />
-          </video>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F0F0F]/72 via-[#0F0F0F]/15 to-transparent"
-          />
-
-          <div className="relative z-10 grid grid-cols-2 gap-3 p-4 sm:gap-4 sm:p-6 lg:grid-cols-4">
+    <div>
+      {/* Full-Bleed Emotional Video Hero */}
+      <FullBleedBanner
+        id="page-hero-banner"
+        videoSrc="/media/clips/mom-toddler.mp4"
+        posterSrc="/media/clips/mom-toddler-poster.jpg"
+        imageAlt={copy.title}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        subtitle={copy.subtitle}
+        headingAs="h1"
+        heightClassName="min-h-[460px] sm:min-h-[540px] lg:min-h-[580px]"
+        bottomSlot={
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {t.home.aboutStats.map((stat) => (
               <div key={stat.label} className="glass-dark rounded-[18px] px-4 py-3.5 text-white">
                 <span className="font-display block text-[26px] font-medium tracking-[-0.03em] sm:text-[32px]">
@@ -77,10 +94,12 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
               </div>
             ))}
           </div>
-        </div>
+        }
+      />
 
+      <div className="mx-auto max-w-[1200px] px-4 pt-14 sm:px-6 sm:pt-16">
         {/* 1997–2026 Factory Heritage & Official Company Credentials */}
-        <section className="mt-16 grid gap-6 lg:grid-cols-12">
+        <section className="grid gap-6 lg:grid-cols-12">
           <div className="rounded-[24px] border border-[#0F0F0F]/12 bg-white p-6 sm:p-8 lg:col-span-7">
             <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
               {isRo ? "1997 — 2026 · Aproape 30 de ani" : "1997 — 2026 · Почти 30 лет на рынке"}
@@ -180,7 +199,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
         </section>
       </div>
 
-      {/* Interactive Moldova Delivery & Reviews Map */}
+      {/* Interactive Chișinău Reviews Map */}
       <MoldovaTestimonialsMap locale={locale} />
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
@@ -219,34 +238,40 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
           </div>
         </section>
 
-        {/* Interior Architecture Gallery */}
-        <section className="mt-20">
-          <h2 className="font-display text-[28px] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[34px]">
-            {copy.galleryTitle}
+        <div className="mt-20 mb-6 flex items-end justify-between gap-4">
+          <h2 className="font-display text-[28px] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
+            {isRo ? "Viață fericită pe mobilierul Crispol" : "Счастливые моменты на мебели Crispol"}
           </h2>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {GALLERY_IMAGES.map((item) => (
-              <Link
-                key={item.slug}
-                href={localizePath(`/catalog/${item.slug}`, locale)}
-                className="group relative aspect-[16/10] overflow-hidden rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4]"
-              >
-                <Image
-                  src={item.src}
-                  alt={item.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-                <span className="glass-dark font-display absolute bottom-3 left-3 rounded-full px-3.5 py-1 text-[14px] font-medium text-white">
-                  {item.name}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
+        </div>
       </div>
+
+      {/* Edge-to-Edge Real Family Life Full-Bleed Mosaic */}
+      <section className="grid w-full grid-cols-1 gap-1.5 bg-[#F7F5EE] sm:grid-cols-2 lg:grid-cols-3">
+        {LIFESTYLE_GALLERY.map((item) => (
+          <Link
+            key={item.slug}
+            href={localizePath(`/catalog/${item.slug}`, locale)}
+            className="group relative aspect-[16/10] overflow-hidden bg-[#1D1B18]"
+          >
+            <Image
+              src={item.src}
+              alt={`${item.name} — ${isRo ? item.tagRo : item.tagRu}`}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent"
+            />
+            <div className="glass-dark absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-medium text-white">
+              <span className="font-display text-[14px]">{item.name}</span>
+              <span className="text-white/50">·</span>
+              <span className="text-white/90">{isRo ? item.tagRo : item.tagRu}</span>
+            </div>
+          </Link>
+        ))}
+      </section>
     </div>
   );
 }

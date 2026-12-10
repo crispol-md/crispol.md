@@ -4,12 +4,13 @@ export interface MoldovaTestimonial {
   id: string;
   authorName: string;
   initials: string;
+  avatarUrl: string;
   avatarBg: string;
   city: {
     ru: string;
     ro: string;
   };
-  regionGroup: "chisinau" | "balti";
+  regionGroup: "chisinau";
   originalLang: "ru" | "ro";
   originalText: string;
   translatedText: string;
@@ -20,7 +21,7 @@ export interface MoldovaTestimonial {
     ru: string;
     ro: string;
   };
-  /** Percentage coordinates (0..100) aligned strictly to 768x1024 moldova-chisinau-map.png */
+  /** Percentage coordinates (0..100) calibrated inside Chisinau magnifier of 768x1024 PNG map */
   mapX: number;
   mapY: number;
   tone: TestimonialTone;
@@ -31,6 +32,7 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     id: "rev-botanica-nova",
     authorName: "Дмитрий и Елена Р.",
     initials: "ДР",
+    avatarUrl: "/media/avatars/client-1.jpg",
     avatarBg: "#3E3832",
     city: {
       ru: "Кишинёв, Ботаника",
@@ -57,6 +59,7 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     id: "rev-riscani-siena",
     authorName: "Алина Гросу",
     initials: "АГ",
+    avatarUrl: "/media/avatars/client-2.jpg",
     avatarBg: "#6F4E37",
     city: {
       ru: "Кишинёв, Рышкановка",
@@ -83,6 +86,7 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     id: "rev-centru-alba",
     authorName: "Виктор Чебану",
     initials: "ВЧ",
+    avatarUrl: "/media/avatars/client-3.jpg",
     avatarBg: "#5B6452",
     city: {
       ru: "Кишинёв, Центр",
@@ -109,6 +113,7 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     id: "rev-ciocana-giga",
     authorName: "Наталья Морару",
     initials: "НМ",
+    avatarUrl: "/media/avatars/client-4.jpg",
     avatarBg: "#8B5E42",
     city: {
       ru: "Кишинёв, Чеканы",
@@ -135,6 +140,7 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     id: "rev-telecentru-linea",
     authorName: "Олег и Мария К.",
     initials: "ОМ",
+    avatarUrl: "/media/avatars/client-5.jpg",
     avatarBg: "#2E353B",
     city: {
       ru: "Кишинёв, Телецентр",
@@ -158,35 +164,10 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     tone: 5,
   },
   {
-    id: "rev-balti-cruz",
-    authorName: "Сергей Лупу",
-    initials: "СЛ",
-    avatarBg: "#4B5548",
-    city: {
-      ru: "Бельцы, Дачия",
-      ro: "Bălți, Dacia",
-    },
-    regionGroup: "balti",
-    originalLang: "ru",
-    originalText:
-      "Мы сами из Бельц, заехали на фабрику на Пушкина 98А посмотреть ткани вживую и сразу оформили угловой диван Cruz. Механизм Дельфин раскладывается быстро, в оттоманке глубокий ящик с газлифтом, угол сделали под нашу планировку и доставили по городу бесплатно.",
-    translatedText:
-      "Suntem din Bălți, am trecut pe la fabrica de pe str. Pușkin 98A să vedem stofele pe viu și am comandat colțarul Cruz. Mecanismul Delfin se extinde rapid, în otomană este o ladă adâncă pe piston pe gaz, colțul a fost făcut pe camera noastră și livrat gratuit în oraș.",
-    productSlug: "cruz",
-    reviewPhoto: "/media/reviews/cruz.jpg",
-    rating: 5,
-    dateLabel: {
-      ru: "Июль 2026",
-      ro: "Iulie 2026",
-    },
-    mapX: 26.8,
-    mapY: 27.8,
-    tone: 1,
-  },
-  {
     id: "rev-buiucani-cloud",
     authorName: "Cristina Rusu",
     initials: "CR",
+    avatarUrl: "/media/avatars/client-6.jpg",
     avatarBg: "#7D563C",
     city: {
       ru: "Кишинёв, Буюканы",
@@ -207,12 +188,13 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     },
     mapX: 37.6,
     mapY: 49.0,
-    tone: 2,
+    tone: 1,
   },
   {
     id: "rev-postaveche-luna",
     authorName: "Andrei și Irina Sandu",
     initials: "AS",
+    avatarUrl: "/media/avatars/client-7.jpg",
     avatarBg: "#39443A",
     city: {
       ru: "Кишинёв, Старая Почта",
@@ -233,12 +215,13 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     },
     mapX: 49.2,
     mapY: 36.2,
-    tone: 3,
+    tone: 2,
   },
   {
     id: "rev-sculeni-riva",
     authorName: "Ion Rotaru",
     initials: "IR",
+    avatarUrl: "/media/avatars/client-8.jpg",
     avatarBg: "#6A4C3B",
     city: {
       ru: "Кишинёв, Скулянка",
@@ -259,32 +242,6 @@ export const MOLDOVA_TESTIMONIALS: MoldovaTestimonial[] = [
     },
     mapX: 40.0,
     mapY: 41.2,
-    tone: 4,
-  },
-  {
-    id: "rev-balti-verona",
-    authorName: "Doina Munteanu",
-    initials: "DM",
-    avatarBg: "#5C544B",
-    city: {
-      ru: "Бельцы, Центр",
-      ro: "Bălți, Centru",
-    },
-    regionGroup: "balti",
-    originalLang: "ro",
-    originalText:
-      "Cunoaștem fabrica Crispol din Bălți de mulți ani, așa că pentru apartamentul nou am comandat patul Verona în velur gri deschis. Matlasarea în romburi a tăbliei este făcută foarte îngrijit, pistoanele 1200N funcționează silențios, iar livrarea a venit punctual.",
-    translatedText:
-      "Знаем фабрику Crispol в Бельцах уже не первый год, поэтому в новую квартиру заказали кровать Verona в светло-сером велюре. Ромбовидная стяжка изголовья выполнена очень аккуратно, газлифт 1200N работает тихо, доставили по Бельцам бесплатно.",
-    productSlug: "verona",
-    reviewPhoto: "/media/reviews/verona.jpg",
-    rating: 5,
-    dateLabel: {
-      ru: "Ноябрь 2026",
-      ro: "Noiembrie 2026",
-    },
-    mapX: 31.8,
-    mapY: 35.2,
-    tone: 5,
+    tone: 3,
   },
 ];

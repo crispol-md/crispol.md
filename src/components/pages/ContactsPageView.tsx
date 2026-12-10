@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Check, Clock, MapPin, Phone, Send } from "lucide-react";
 import { FaqSection } from "@/components/home/FaqSection";
+import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
 import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
 import { buildWhatsAppOrderUrl } from "@/lib/format";
@@ -76,18 +77,20 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
 
   return (
     <div className="pb-16">
-      <div className="mx-auto max-w-[1200px] px-4 pt-28 sm:px-6 sm:pt-36">
-      <div className="max-w-3xl border-b border-[#0F0F0F]/12 pb-10">
-        <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
-          {copy.eyebrow}
-        </span>
-        <h1 className="font-display mt-3 text-[36px] leading-[1.02] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[52px]">
-          {copy.title}
-        </h1>
-        <p className="mt-4 text-[16px] leading-relaxed text-[#5A574F] sm:text-[18px]">
-          {copy.subtitle}
-        </p>
-      </div>
+      {/* Cropped Full-Bleed Family Video Hero */}
+      <FullBleedBanner
+        id="page-hero-banner"
+        videoSrc="/media/clips/mom-reading.mp4"
+        posterSrc="/media/clips/mom-reading-poster.jpg"
+        imageAlt={copy.title}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        subtitle={copy.subtitle}
+        headingAs="h1"
+        heightClassName="min-h-[300px] sm:min-h-[360px]"
+      />
+
+      <div className="mx-auto max-w-[1200px] px-4 pt-10 sm:px-6 sm:pt-12">
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
         {/* Left: Direct Contacts Grid */}

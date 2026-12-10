@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowDownUp, Search, X } from "lucide-react";
 import { ProductCard } from "@/components/catalog/ProductCard";
+import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
 import { getAllProducts } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
@@ -68,26 +69,27 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
   }, [allProducts, category, locale, query, sort]);
 
   return (
-    <section className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 sm:px-6 sm:pt-32">
-      {/* Header */}
-      <div className="flex flex-col gap-4 border-b border-[#0F0F0F]/12 pb-8 md:flex-row md:items-end md:justify-between">
-        <div>
-          <span className="font-mono-tech text-[12px] tracking-[0.06em] text-[#9A6344] uppercase">
-            {t.catalog.eyebrow}
-          </span>
-          <h1 className="font-display mt-2 text-[36px] leading-[1] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[52px]">
-            {t.catalog.title}
-          </h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#5A574F] sm:text-[16px]">
-            {t.catalog.subtitle}
-          </p>
-        </div>
+    <div className="pb-16">
+      {/* Cropped Full-Bleed Atmospheric Video Header */}
+      <FullBleedBanner
+        id="page-hero-banner"
+        videoSrc="/media/clips/couple-chess.mp4"
+        posterSrc="/media/clips/couple-chess-poster.jpg"
+        imageAlt={t.catalog.title}
+        eyebrow={t.catalog.eyebrow}
+        title={t.catalog.title}
+        subtitle={t.catalog.subtitle}
+        headingAs="h1"
+        heightClassName="min-h-[300px] sm:min-h-[360px]"
+        rightBadge={
+          <div className="glass-dark font-mono-tech inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12px] text-white">
+            <span>{t.catalog.foundCount}:</span>
+            <strong className="text-[#EFE3DA]">{filteredProducts.length}</strong>
+          </div>
+        }
+      />
 
-        <div className="font-mono-tech inline-flex items-center gap-2 self-start rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-4 py-2 text-[12px] text-[#0F0F0F]">
-          <span>{t.catalog.foundCount}:</span>
-          <strong className="text-[#9A6344]">{filteredProducts.length}</strong>
-        </div>
-      </div>
+      <section className="mx-auto max-w-[1200px] px-4 pt-8 sm:px-6 sm:pt-10">
 
       {/* Controls Bar */}
       <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -208,6 +210,7 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
           ))}
         </div>
       )}
-    </section>
+      </section>
+    </div>
   );
 }

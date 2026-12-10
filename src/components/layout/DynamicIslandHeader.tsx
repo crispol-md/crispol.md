@@ -18,7 +18,17 @@ export function DynamicIslandHeader() {
   const pathname = usePathname() || "/";
   const t = UI_COPY[locale];
 
-  const isHome = pathname === "/" || pathname === "/ro";
+  const isBannerRoute =
+    pathname === "/" ||
+    pathname === "/ro" ||
+    pathname === "/catalog" ||
+    pathname === "/ro/catalog" ||
+    pathname === "/technologies" ||
+    pathname === "/ro/technologies" ||
+    pathname === "/about" ||
+    pathname === "/ro/about" ||
+    pathname === "/contacts" ||
+    pathname === "/ro/contacts";
 
   const [scrollCollapsed, setScrollCollapsed] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -31,7 +41,7 @@ export function DynamicIslandHeader() {
   const lastScrollYRef = useRef(0);
 
   const overDarkHero =
-    overHeroMap && overHeroMap.path === pathname ? overHeroMap.val : isHome;
+    overHeroMap && overHeroMap.path === pathname ? overHeroMap.val : isBannerRoute;
   const mobileMenuOpen = mobileMenuPath === pathname;
   const isExpanded = !scrollCollapsed || isHovered;
 
@@ -53,9 +63,11 @@ export function DynamicIslandHeader() {
         lastScrollYRef.current = y;
       }
 
-      if (isHome) {
-        const heroEl = document.getElementById("hero-section");
-        const isOver = heroEl ? heroEl.getBoundingClientRect().bottom > 78 : y < 520;
+      if (isBannerRoute) {
+        const heroEl =
+          document.getElementById("hero-section") ||
+          document.getElementById("page-hero-banner");
+        const isOver = heroEl ? heroEl.getBoundingClientRect().bottom > 78 : y < 280;
         setOverHeroMap({ path: pathname, val: isOver });
       } else {
         setOverHeroMap({ path: pathname, val: false });
@@ -69,7 +81,7 @@ export function DynamicIslandHeader() {
       window.removeEventListener("scroll", evaluate);
       window.removeEventListener("resize", evaluate);
     };
-  }, [isHome, pathname]);
+  }, [isBannerRoute, pathname]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

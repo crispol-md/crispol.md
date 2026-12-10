@@ -10,6 +10,7 @@ import {
   useScroll,
 } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { AmbientVideo } from "@/components/ui/AmbientVideo";
 import { TECHNOLOGIES } from "@/data/technologies";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
@@ -97,209 +98,173 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
   const nextLabel = locale === "ru" ? "Следующий шаг" : "Pasul următor";
 
   return (
-    <section id="technologies" className="pt-20 sm:pt-28 lg:pt-12">
-      <div ref={containerRef} className="relative lg:h-[400vh]">
+    <section id="technologies" className="pt-20 sm:pt-28 lg:pt-24">
+      <div ref={containerRef} className="relative w-full lg:h-[420vh]">
+        {/* Edge-to-Edge Frameless Full-Viewport Split Showcase */}
         <div
           data-tech-sticky
-          className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:pt-16 lg:pb-6"
+          className="grid w-full grid-cols-1 border-y border-[#0F0F0F]/10 bg-[#F7F5EE] lg:sticky lg:top-0 lg:h-screen lg:grid-cols-2"
         >
-          {/* Section Header */}
-          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between lg:mb-6">
-            <div>
-              <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
-                {t.home.techEyebrow}
-              </span>
-              <h2 className="font-display mt-1 text-[28px] leading-[1.06] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[34px] lg:text-[36px]">
-                {t.home.techTitle}
-              </h2>
-            </div>
-
-            <Link
-              href={techHref}
-              className="group inline-flex min-h-[40px] shrink-0 items-center gap-2 self-start rounded-full border border-[#0F0F0F]/20 bg-white px-5 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
-            >
-              <span>{t.home.techAllCta}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </div>
-
-          {/* Mobile & Tablet Click-Only Controls (< 1024px) */}
-          <div className="mb-4 flex items-center justify-between gap-2 lg:hidden">
-            <div className="flex flex-wrap gap-1.5">
-              {TECHNOLOGIES.map((step, idx) => {
-                const active = idx === activeIdx;
-                return (
-                  <button
-                    key={step.index}
-                    type="button"
-                    data-tech-mobile-tab={step.index}
-                    onClick={() => handleStepClick(idx)}
-                    className={`font-mono-tech min-h-[38px] rounded-full border px-3.5 text-[12px] font-medium transition-colors ${
-                      active
-                        ? "border-[#0F0F0F] bg-[#0F0F0F] text-white"
-                        : "border-[#0F0F0F]/15 bg-white text-[#5A574F]"
-                    }`}
-                  >
-                    {step.index}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                data-tech-prev
-                onClick={stepPrev}
-                aria-label={prevLabel}
-                className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#0F0F0F]/15 bg-white text-[#0F0F0F] transition-colors active:bg-[#EFECE4]"
+          {/* Right Visual Edge-to-Edge Half (Full Screen Bleed on Desktop, Edge-to-Edge 4:3 on Mobile) */}
+          <div className="relative order-1 aspect-[4/3] min-h-[270px] w-full overflow-hidden bg-[#1D1B18] lg:order-2 lg:aspect-auto lg:h-full lg:min-h-screen">
+            <AnimatePresence initial={false} mode="sync">
+              <motion.div
+                key={activeStep.index}
+                initial={{ opacity: 0, scale: 1.035 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.55, ease: TECH_EASE }}
+                className="absolute inset-0 h-full w-full"
               >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                data-tech-next
-                onClick={stepNext}
-                aria-label={nextLabel}
-                className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#0F0F0F]/15 bg-white text-[#0F0F0F] transition-colors active:bg-[#EFECE4]"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* 50 / 50 Sticky Split Showcase */}
-          <div className="grid items-stretch gap-5 rounded-[24px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-3.5 sm:p-5 lg:grid-cols-12 lg:gap-7 lg:p-6">
-            {/* Right Visual Stage (shown top on mobile, right 50% on desktop) */}
-            <div className="relative order-1 aspect-[4/3] min-h-[250px] w-full overflow-hidden rounded-[20px] bg-[#1D1B18] lg:order-2 lg:col-span-6 lg:aspect-auto lg:h-[min(520px,calc(100vh-225px))] lg:min-h-[430px]">
-              <AnimatePresence initial={false} mode="sync">
-                <motion.div
-                  key={activeStep.index}
-                  initial={{ opacity: 0, scale: 1.035 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.985 }}
-                  transition={{ duration: 0.5, ease: TECH_EASE }}
-                  className="absolute inset-0"
-                >
+                {activeStep.video && activeStep.poster ? (
+                  <AmbientVideo
+                    src={activeStep.video}
+                    poster={activeStep.poster}
+                    priority={activeStep.index === "01"}
+                    label={activeStep.alt[locale]}
+                    className="h-full w-full object-cover object-center"
+                  />
+                ) : (
                   <Image
                     src={activeStep.image}
                     alt={activeStep.alt[locale]}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 560px"
-                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
                   />
-                </motion.div>
-              </AnimatePresence>
+                )}
+              </motion.div>
+            </AnimatePresence>
 
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 to-transparent"
-              />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/45 to-transparent"
+            />
 
-              <span className="glass-pill-photo font-mono-tech absolute bottom-3.5 left-3.5 z-10 max-w-[calc(100%-28px)] truncate rounded-full px-3.5 py-1.5 text-[12px] font-medium">
-                {activeStep.spec}
+            <span className="glass-dark font-mono-tech absolute bottom-5 left-5 z-10 max-w-[calc(100%-40px)] truncate rounded-full px-4 py-1.5 text-[12px] font-medium text-white">
+              {activeStep.spec}
+            </span>
+          </div>
+
+          {/* Left Editorial Half: Strictly Shows ONLY ONE Active Step At a Time */}
+          <div className="order-2 flex flex-col justify-between px-4 py-8 sm:px-8 sm:py-12 lg:order-1 lg:h-full lg:px-12 lg:pt-24 lg:pb-12 xl:px-16 2xl:pl-24">
+            {/* Minimal Header Eyebrow + Detail Link */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F0F0F]/10 pb-4">
+              <div>
+                <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[#9A6344] uppercase sm:text-[12px]">
+                  {t.home.techEyebrow}
+                </span>
+                <h2 className="font-display mt-0.5 text-[22px] font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[26px]">
+                  {t.home.techTitle}
+                </h2>
+              </div>
+
+              <span
+                data-tech-counter
+                className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-3.5 py-1 text-[13px] font-medium tracking-wider text-[#9A6344]"
+              >
+                {activeStep.index} / 0{TECHNOLOGIES.length}
               </span>
             </div>
 
-            {/* Left 50% Editorial Focus & Step Navigator */}
-            <div className="order-2 flex min-w-0 flex-col justify-between px-1 py-1 lg:order-1 lg:col-span-6 lg:px-2">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    data-tech-counter
-                    className="font-mono-tech text-[14px] font-medium tracking-wider text-[#9A6344]"
-                  >
-                    {activeStep.index} / 0{TECHNOLOGIES.length}
-                  </span>
-                  <span className="font-mono-tech rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#0F0F0F]">
+            {/* Single Focused Active Principle */}
+            <div className="my-auto py-8 lg:py-0">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeStep.index}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.34, ease: TECH_EASE }}
+                  className="max-w-xl"
+                >
+                  <span className="font-mono-tech inline-flex items-center rounded-full border border-[#9A6344]/25 bg-[#9A6344]/8 px-3 py-1 text-[11px] font-medium text-[#9A6344]">
                     {activeStep.spec}
                   </span>
-                </div>
 
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeStep.index}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.3, ease: TECH_EASE }}
-                    className="mt-3.5"
-                  >
-                    <h3 className="font-display text-[24px] leading-[1.08] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[30px] lg:text-[34px]">
-                      {activeStep.title[locale]}
-                    </h3>
+                  <h3 className="font-display mt-4 text-[30px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px] xl:text-[46px]">
+                    {activeStep.title[locale]}
+                  </h3>
 
-                    <p className="mt-3 text-[15px] leading-relaxed font-medium text-[#0F0F0F]/90 sm:text-[16px]">
-                      {activeStep.summary[locale]}
-                    </p>
+                  <p className="mt-4 text-[16px] leading-relaxed font-medium text-[#0F0F0F]/90 sm:text-[18px]">
+                    {activeStep.summary[locale]}
+                  </p>
 
-                    <p className="mt-2 text-[14px] leading-relaxed text-[#5A574F] sm:text-[15px]">
-                      {activeStep.detail[locale]}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
+                  <p className="mt-3 text-[14px] leading-relaxed text-[#5A574F] sm:text-[16px]">
+                    {activeStep.detail[locale]}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Clean Bottom Controls: 5 Progress Bars (No Stacked Titles) + Prev/Next + CTA */}
+            <div className="space-y-4 border-t border-[#0F0F0F]/10 pt-5">
+              {/* Thin Clickable 5-Segment Progress Bar */}
+              <div className="grid grid-cols-5 gap-2" role="tablist" aria-label={t.home.techTitle}>
+                {TECHNOLOGIES.map((step, idx) => {
+                  const isActive = idx === activeIdx;
+                  const isPassed = idx < activeIdx;
+                  return (
+                    <button
+                      key={step.index}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`${step.index}. ${step.title[locale]}`}
+                      data-tech-tab={step.index}
+                      onClick={() => handleStepClick(idx)}
+                      className="group flex flex-col gap-1.5 py-1 text-left"
+                    >
+                      <span
+                        className={`block h-1.5 w-full rounded-full transition-colors duration-300 ${
+                          isActive
+                            ? "bg-[#9A6344]"
+                            : isPassed
+                            ? "bg-[#0F0F0F]/45"
+                            : "bg-[#0F0F0F]/15 group-hover:bg-[#0F0F0F]/30"
+                        }`}
+                      />
+                      <span
+                        className={`font-mono-tech text-[11px] transition-colors ${
+                          isActive ? "font-semibold text-[#0F0F0F]" : "text-[#5A574F]"
+                        }`}
+                      >
+                        {step.index}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Click-Only 5-Step Progress Navigation (No Hover Triggers) */}
-              <div className="relative mt-6 border-t border-[#0F0F0F]/12 pt-4">
-                <div className="relative pl-4">
-                  {/* Continuous Vertical Progress Rail */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-2 bottom-2 left-0 w-[3px] overflow-hidden rounded-full bg-[#0F0F0F]/10"
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-tech-prev
+                    onClick={stepPrev}
+                    aria-label={prevLabel}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/20 bg-white text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
                   >
-                    <motion.div
-                      style={{ scaleY: scrollYProgress }}
-                      className="hidden h-full w-full origin-top rounded-full bg-[#9A6344] lg:block"
-                    />
-                    <motion.div
-                      animate={{ scaleY: (activeIdx + 1) / TECHNOLOGIES.length }}
-                      transition={{ type: "spring", stiffness: 280, damping: 30 }}
-                      className="h-full w-full origin-top rounded-full bg-[#9A6344] lg:hidden"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    {TECHNOLOGIES.map((step, idx) => {
-                      const active = idx === activeIdx;
-                      return (
-                        <button
-                          key={step.index}
-                          type="button"
-                          data-tech-step={step.index}
-                          onClick={() => handleStepClick(idx)}
-                          className={`relative flex w-full items-center gap-3 rounded-[14px] px-3 py-2 text-left transition-colors duration-300 ${
-                            active
-                              ? "bg-white text-[#0F0F0F] shadow-xs"
-                              : "text-[#5A574F]/75 hover:bg-white/55 hover:text-[#0F0F0F]"
-                          }`}
-                        >
-                          {active && (
-                            <motion.span
-                              layoutId="tech-step-indicator"
-                              transition={{ type: "spring", stiffness: 300, damping: 28 }}
-                              className="absolute top-2 bottom-2 left-1 w-1 rounded-full bg-[#9A6344]"
-                            />
-                          )}
-                          <span
-                            className={`font-mono-tech pl-2 text-[12px] font-medium ${
-                              active ? "text-[#9A6344]" : "text-[#5A574F]/65"
-                            }`}
-                          >
-                            {step.index}
-                          </span>
-                          <span
-                            className={`truncate text-[14px] ${
-                              active ? "font-semibold text-[#0F0F0F]" : "font-normal"
-                            }`}
-                          >
-                            {step.title[locale]}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    data-tech-next
+                    onClick={stepNext}
+                    aria-label={nextLabel}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/20 bg-white text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
                 </div>
+
+                <Link
+                  href={techHref}
+                  className="group inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#0F0F0F]/20 bg-white px-5 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-white"
+                >
+                  <span>{t.home.techAllCta}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
               </div>
             </div>
           </div>

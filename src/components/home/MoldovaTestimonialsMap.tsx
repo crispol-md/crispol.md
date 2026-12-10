@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 import { CrispolMark } from "@/components/brand/CrispolLogo";
 import { LightboxModal } from "@/components/product/LightboxModal";
-import { BRAND } from "@/data/brand";
 import { getCategoryLabel, getProductBySlug } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
 import {
@@ -36,7 +35,6 @@ import type { Locale } from "@/types/catalog";
 const MAP_WIDTH = 768;
 const MAP_HEIGHT = 1024;
 const FACTORY_PIN = { x: 37.5, y: 28.5 } as const;
-const CHISINAU_LENS_RIM = { x: 48.8, y: 31.8 } as const;
 
 const subscribeReducedMotion = (cb: () => void) => {
   if (typeof window === "undefined") return () => {};
@@ -50,6 +48,21 @@ const getReducedMotionSnapshot = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const getServerReducedMotion = () => false;
+
+function buildFactoryTrajectory(targetXPercent: number, targetYPercent: number): string {
+  const x0 = (FACTORY_PIN.x / 100) * MAP_WIDTH;
+  const y0 = (FACTORY_PIN.y / 100) * MAP_HEIGHT;
+  const x1 = (targetXPercent / 100) * MAP_WIDTH;
+  const y1 = (targetYPercent / 100) * MAP_HEIGHT;
+
+  // Sweep gracefully northeast-to-target so trajectory curves cleanly around Central Moldova into Chisinau sector
+  const midX = (x0 + x1) / 2;
+  const midY = (y0 + y1) / 2;
+  const cx = midX + 54;
+  const cy = midY - 46;
+
+  return `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+}
 
 interface MoldovaTestimonialsMapProps {
   locale: Locale;
@@ -138,7 +151,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     [orderedItems, holdAutoplay]
   );
 
-  // Sync dynamic SVG leader line from outer right rim of active pin to left border of review card
+  // Sync dynamic SVG leader line from outer right rim of active client pin to left border of review card
   const syncLeaderLine = useCallback(() => {
     const stageEl = stageRef.current;
     const cardEl = cardRef.current;
@@ -164,7 +177,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     const pinRect = pinEl.getBoundingClientRect();
     const cardRect = cardEl.getBoundingClientRect();
 
-    const x1 = pinRect.right - stageRect.left + 2;
+    const x1 = pinRect.right - stageRect.left + 3;
     const y1 = pinRect.top + pinRect.height / 2 - stageRect.top;
     const x2 = cardRect.left - stageRect.left;
     const y2 = cardRect.top + Math.min(cardRect.height * 0.42, 180) - stageRect.top;
@@ -218,10 +231,13 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
   };
 
   const factoryLabel = isRo
-    ? "Fabrica Crispol • Bălți, str. Pușkin 98A"
+    ? "Fabrica Crispol • Bălți, Pușkin 98A"
     : "Фабрика Crispol • Бельцы, Пушкина 98А";
 
-  const deliveryRoutePath = `M ${(FACTORY_PIN.x / 100) * MAP_WIDTH} ${(FACTORY_PIN.y / 100) * MAP_HEIGHT} Q 345 274 ${(CHISINAU_LENS_RIM.x / 100) * MAP_WIDTH} ${(CHISINAU_LENS_RIM.y / 100) * MAP_HEIGHT}`;
+  const activeTrajectoryPath = useMemo(
+    () => buildFactoryTrajectory(activeItem.mapX, activeItem.mapY),
+    [activeItem.mapX, activeItem.mapY]
+  );
 
   const activeCategoryName = activeProduct
     ? getCategoryLabel(activeProduct.category, locale)
@@ -232,7 +248,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       id="reviews"
       aria-labelledby="moldova-reviews-heading"
       onKeyDown={handleKeyDown}
-      className="mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
+      className="mx-auto max-w-[1260px] px-4 pt-20 sm:px-6 sm:pt-28"
     >
       {/* Section Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[#0F0F0F]/12 pb-6 md:flex-row md:items-end">
@@ -245,33 +261,34 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
             className="font-display mt-2 text-[32px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[44px]"
           >
             {isRo
-              ? "Case reale din Chișinău și Bălți"
-              : "Живые отзывы из Кишинёва и Бельц"}
+              ? "Case reale din sectoarele Chișinăului"
+              : "Живые отзывы по районам Кишинёва"}
           </h2>
           <p className="mt-2.5 text-[15px] leading-relaxed text-[#5A574F] sm:text-[16px]">
             {isRo
-              ? "Producem în Bălți din 1997 și livrăm gratuit spre Chișinău și în municipiul Bălți. Atinge un sector din lupă pentru a vedea fotografia reală și recenzia."
-              : "Производим мебель в Бельцах с 1997 года и бесплатно доставляем в Кишинёв и по Бельцам. Выберите район внутри лупы, чтобы увидеть реальное фото и отзыв."}
+              ? "Producem la Bălți din 1997 și livrăm gratuit spre Chișinău. Atinge un client de pe hartă pentru a vedea traseul livrării, fotografia reală și recenzia."
+              : "Производим мебель в Бельцах с 1997 года и бесплатно доставляем в Кишинёв. Наведите на любого клиента на карте — траектория доставки протянется прямо к нему."}
           </p>
         </div>
 
-        {/* Geographic Reach Pill */}
         <div className="glass-light inline-flex shrink-0 items-center gap-2 self-start rounded-full px-4 py-2 text-[12px] font-medium text-[#0F0F0F] md:self-auto">
           <Truck className="h-4 w-4 text-[#9A6344]" />
           <span>
-            {isRo ? "Chișinău (80%) · Bălți (20%)" : "Кишинёв (80%) · Бельцы (20%)"}
+            {isRo
+              ? "Chișinău · 8 sectoare · Livrare gratuită din Bălți"
+              : "Кишинёв · 8 районов · Бесплатная доставка из Бельц"}
           </span>
         </div>
       </div>
 
-      {/* Main 2-Column Map + Review Card Stage */}
+      {/* Main 2-Column Unframed Stage */}
       <div
         ref={stageRef}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="relative mt-8 grid items-center gap-6 lg:grid-cols-12 lg:gap-10"
+        className="relative mt-6 grid items-center gap-6 lg:mt-8 lg:grid-cols-12 lg:gap-8"
       >
-        {/* Dynamic Desktop SVG Leader Line Connecting Active Pin to Review Card */}
+        {/* Dynamic Desktop SVG Leader Line Connecting Active Pin Outer Rim to Review Card */}
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full overflow-visible lg:block"
@@ -280,8 +297,8 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
             ref={leaderGlowRef}
             fill="none"
             stroke="#F7F5EE"
-            strokeOpacity="0.9"
-            strokeWidth="4"
+            strokeOpacity="0.95"
+            strokeWidth="4.5"
             strokeLinecap="round"
             opacity="0"
           />
@@ -290,7 +307,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
             fill="none"
             stroke="#9A6344"
             strokeOpacity="0.92"
-            strokeWidth="1.6"
+            strokeWidth="1.75"
             strokeDasharray="4 4"
             strokeLinecap="round"
             opacity="0"
@@ -313,175 +330,160 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
           />
         </svg>
 
-        {/* Left Column: Transparent PNG Moldova + Chișinău Magnifier Map */}
-        <div className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-[24px] border border-[#0F0F0F]/12 bg-[#F7F5EE] p-3 sm:p-5">
-            {/* Subtle Map Metadata Bar */}
-            <div className="mb-1 flex items-center justify-between gap-2 px-1">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-[#9A6344]" />
-                <span className="font-mono-tech whitespace-nowrap text-[10px] tracking-[0.04em] text-[#5A574F] uppercase sm:text-[11px] sm:tracking-[0.06em]">
-                  Moldova · Bălți → Chișinău
-                </span>
-              </div>
-              <span className="font-mono-tech whitespace-nowrap rounded-full border border-[#0F0F0F]/10 bg-[#EFECE4]/80 px-2.5 py-0.5 text-[10px] text-[#0F0F0F]/80 sm:px-3 sm:py-1 sm:text-[11px]">
-                {isRo ? "10 recenzii" : "10 отзывов"}
-              </span>
-            </div>
+        {/* Left Column: Clean Frameless Transparent PNG Map (Scaled Larger Without Card Box) */}
+        <div className="lg:col-span-7">
+          <div
+            className="relative mx-auto w-full max-w-[540px]"
+            style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
+          >
+            <Image
+              src="/media/map/moldova-chisinau-map.png"
+              alt={
+                isRo
+                  ? "Harta Moldovei cu lupa asupra sectoarelor din Chișinău și fabrica Crispol din Bălți"
+                  : "Карта Молдовы с лупой районов Кишинёва и фабрикой Crispol в Бельцах"
+              }
+              fill
+              sizes="(max-width: 1024px) 96vw, 540px"
+              className="pointer-events-none object-contain select-none"
+            />
 
-            {/* Strict Proportional Container Matching 768x1024 PNG Aspect Ratio */}
-            <div
-              className="relative mx-auto w-full max-w-[460px]"
-              style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
+            {/* Single Dynamic Delivery Trajectory: Bălți Factory -> Currently Hovered/Active Client */}
+            <svg
+              viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full"
             >
-              <Image
-                src="/media/map/moldova-chisinau-map.png"
-                alt={
-                  isRo
-                    ? "Harta Moldovei cu lupa asupra sectoarelor din Chișinău și marca fabricii Crispol din Bălți"
-                    : "Карта Молдовы с лупой районов Кишинёва и фабрикой Crispol в Бельцах"
-                }
-                fill
-                sizes="(max-width: 640px) 92vw, 460px"
-                className="pointer-events-none object-contain select-none"
+              <defs>
+                <linearGradient id="activeRouteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#0F0F0F" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#9A6344" stopOpacity="1" />
+                </linearGradient>
+              </defs>
+
+              <path
+                data-active-trajectory={activeItem.id}
+                d={activeTrajectoryPath}
+                fill="none"
+                stroke="#F7F5EE"
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeOpacity="0.72"
               />
-
-              {/* Delivery Arc Overlay (Bălți Factory -> Upper Rim of Chișinău Magnifier) */}
-              <svg
-                viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-              >
-                <defs>
-                  <linearGradient id="baltiToChisinauGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#9A6344" stopOpacity="0.95" />
-                    <stop offset="100%" stopColor="#0F0F0F" stopOpacity="0.7" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d={deliveryRoutePath}
-                  fill="none"
+              <motion.path
+                key={activeItem.id}
+                d={activeTrajectoryPath}
+                fill="none"
+                stroke="url(#activeRouteGrad)"
+                strokeWidth="2.6"
+                strokeDasharray="7 6"
+                strokeLinecap="round"
+                initial={reducedMotion ? false : { pathLength: 0.15, opacity: 0.35 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {!reducedMotion && (
+                <circle
+                  key={`dot-${activeItem.id}`}
+                  r="4.8"
+                  fill="#9A6344"
                   stroke="#F7F5EE"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeOpacity="0.75"
-                />
-                <path
-                  d={deliveryRoutePath}
-                  fill="none"
-                  stroke="url(#baltiToChisinauGrad)"
-                  strokeWidth="2.4"
-                  strokeDasharray="6 6"
-                  strokeLinecap="round"
-                />
-                {!reducedMotion && (
-                  <circle r="4.5" fill="#9A6344" stroke="#F7F5EE" strokeWidth="1.5">
-                    <animateMotion dur="3.1s" repeatCount="indefinite" path={deliveryRoutePath} />
-                  </circle>
-                )}
-              </svg>
-
-              {/* Pins Layer Locked to Exact Image Coordinates */}
-              <div className="absolute inset-0 z-20">
-                {/* Factory Pin: Bălți */}
-                <div
-                  data-factory-pin
-                  style={{
-                    left: `${FACTORY_PIN.x}%`,
-                    top: `${FACTORY_PIN.y}%`,
-                  }}
-                  className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
+                  strokeWidth="1.6"
                 >
-                  <span
-                    className={`absolute -inset-2 rounded-full border border-[#9A6344]/65 ${
-                      reducedMotion ? "" : "animate-ping"
-                    }`}
-                    style={{ animationDuration: "2.8s" }}
-                  />
-                  <div className="relative flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#F7F5EE] shadow-md sm:h-8 sm:w-8">
-                    <CrispolMark className="h-3 w-auto" />
-                  </div>
-                  <div className="glass-light absolute bottom-[calc(100%+7px)] left-1/2 -translate-x-[24%] whitespace-nowrap rounded-full px-2.5 py-0.5 text-[9.5px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:left-[calc(50%-6px)] sm:translate-x-0 sm:px-3 sm:py-1 sm:text-[10.5px]">
-                    {factoryLabel}
-                  </div>
-                </div>
+                  <animateMotion dur="2.6s" repeatCount="indefinite" path={activeTrajectoryPath} />
+                </circle>
+              )}
+            </svg>
 
-                {/* 10 Interactive Client Pins (8 in Chișinău Magnifier + 2 near Bălți) */}
-                {orderedItems.map((item, idx) => {
-                  const isActive = item.id === activeItem.id;
-                  return (
-                    <button
-                      key={item.id}
-                      ref={(el) => {
-                        pinRefs.current[item.id] = el;
-                      }}
-                      type="button"
-                      data-client-pin={item.id}
-                      onClick={() => goToIndex(idx)}
-                      onMouseEnter={() => {
-                        if (window.innerWidth >= 1024) {
-                          setSelectedId(item.id);
-                          holdAutoplay();
-                        }
-                      }}
-                      style={{
-                        left: `${item.mapX}%`,
-                        top: `${item.mapY}%`,
-                      }}
-                      aria-pressed={isActive}
-                      aria-label={`${isRo ? "Recenzie de la" : "Отзыв от"} ${item.authorName}, ${item.city[locale]}`}
-                      className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-[#9A6344] ${
+            {/* Interactive Pins Layer */}
+            <div className="absolute inset-0 z-20">
+              {/* Factory Marker: Bălți */}
+              <div
+                data-factory-pin
+                style={{
+                  left: `${FACTORY_PIN.x}%`,
+                  top: `${FACTORY_PIN.y}%`,
+                }}
+                className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
+              >
+                <span
+                  className={`absolute -inset-2 rounded-full border border-[#9A6344]/65 ${
+                    reducedMotion ? "" : "animate-ping"
+                  }`}
+                  style={{ animationDuration: "2.8s" }}
+                />
+                <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#F7F5EE] shadow-md sm:h-9 sm:w-9">
+                  <CrispolMark className="h-3.5 w-auto" />
+                </div>
+                <div className="glass-light absolute bottom-[calc(100%+7px)] left-1/2 -translate-x-[24%] whitespace-nowrap rounded-full px-2.5 py-0.5 text-[9.5px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:left-[calc(50%-6px)] sm:translate-x-0 sm:px-3 sm:py-1 sm:text-[10.5px]">
+                  {factoryLabel}
+                </div>
+              </div>
+
+              {/* 8 Interactive Chișinău Client Pins with Real Human Portraits */}
+              {orderedItems.map((item, idx) => {
+                const isActive = item.id === activeItem.id;
+                return (
+                  <button
+                    key={item.id}
+                    ref={(el) => {
+                      pinRefs.current[item.id] = el;
+                    }}
+                    type="button"
+                    data-client-pin={item.id}
+                    onClick={() => goToIndex(idx)}
+                    onMouseEnter={() => {
+                      setSelectedId(item.id);
+                      holdAutoplay();
+                    }}
+                    onFocus={() => {
+                      setSelectedId(item.id);
+                      holdAutoplay();
+                    }}
+                    style={{
+                      left: `${item.mapX}%`,
+                      top: `${item.mapY}%`,
+                    }}
+                    aria-pressed={isActive}
+                    aria-label={`${isRo ? "Recenzie de la" : "Отзыв от"} ${item.authorName}, ${item.city[locale]}`}
+                    className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-[#9A6344] ${
+                      isActive
+                        ? "z-30 scale-125"
+                        : "z-20 scale-100 hover:z-30 hover:scale-112"
+                    }`}
+                  >
+                    {isActive && !reducedMotion && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute -inset-1.5 rounded-full border-2 border-[#9A6344]/85 animate-ping"
+                        style={{ animationDuration: "2.1s" }}
+                      />
+                    )}
+                    <span
+                      style={{ backgroundColor: item.avatarBg }}
+                      className={`relative block h-8 w-8 overflow-hidden rounded-full border-2 shadow-md transition-all sm:h-10 sm:w-10 ${
                         isActive
-                          ? "z-30 scale-125"
-                          : "z-20 scale-100 hover:z-30 hover:scale-110"
+                          ? "border-[#F7F5EE] ring-2 ring-[#9A6344]"
+                          : "border-[#F7F5EE]/95 opacity-95 group-hover:opacity-100"
                       }`}
                     >
-                      {isActive && !reducedMotion && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute -inset-1.5 rounded-full border-2 border-[#9A6344]/80 animate-ping"
-                          style={{ animationDuration: "2.1s" }}
-                        />
-                      )}
-                      <span
-                        style={{ backgroundColor: item.avatarBg }}
-                        className={`relative flex h-6 w-6 items-center justify-center rounded-full border-2 text-[9px] font-semibold tracking-tight text-[#F7F5EE] shadow-md transition-all sm:h-8 sm:w-8 sm:text-[10.5px] ${
-                          isActive
-                            ? "border-[#F7F5EE] ring-2 ring-[#9A6344]"
-                            : "border-[#F7F5EE]/95 opacity-95 group-hover:opacity-100"
-                        }`}
-                      >
-                        {item.initials}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Map Legend Footer */}
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#0F0F0F]/10 pt-3 text-[11px] text-[#5A574F]">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#0F0F0F]" />
-                  {isRo ? "Fabrica Crispol · Bălți" : "Фабрика Crispol · Бельцы"}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#9A6344]" />
-                  {isRo
-                    ? "Livrare gratuită Bălți — Chișinău"
-                    : "Бесплатная доставка Бельцы — Кишинёв"}
-                </span>
-              </div>
-              <span className="font-mono-tech text-[#0F0F0F]/70">
-                IDNO {BRAND.idno}
-              </span>
+                      <Image
+                        src={item.avatarUrl}
+                        alt={item.authorName}
+                        width={80}
+                        height={80}
+                        className="h-full w-full object-cover"
+                      />
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
         {/* Right Column: Editorial Review Card Connected by Leader Line */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-5">
           <div
             ref={cardRef}
             className="glass-light relative rounded-[24px] p-5 sm:p-7"
@@ -494,14 +496,20 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.22 }}
               >
-                {/* Card Top Meta: Author, Location & Language Badge */}
+                {/* Card Top Meta: Real Portrait, Author, Sector & Original Language Badge */}
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div
                       style={{ backgroundColor: activeItem.avatarBg }}
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0F0F0F]/10 text-[13px] font-semibold text-[#F7F5EE]"
+                      className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#0F0F0F]/15"
                     >
-                      {activeItem.initials}
+                      <Image
+                        src={activeItem.avatarUrl}
+                        alt={activeItem.authorName}
+                        width={96}
+                        height={96}
+                        className="h-full w-full object-cover"
+                      />
                     </div>
                     <div>
                       <p className="font-display text-[18px] font-medium tracking-[-0.02em] text-[#0F0F0F]">

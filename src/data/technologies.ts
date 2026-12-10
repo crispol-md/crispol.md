@@ -7,6 +7,8 @@ export interface TechnologyStep {
   summary: LocalizedText;
   detail: LocalizedText;
   image: string;
+  video?: string;
+  poster?: string;
   alt: LocalizedText;
 }
 
@@ -27,6 +29,8 @@ export const TECHNOLOGIES: TechnologyStep[] = [
       ro: "Microfibra fără bucle libere împiedică agățarea ghearelor, iar tratamentul hidrofob menține lichidele la suprafață astfel încât să poată fi șterse imediat cu un șervețel.",
     },
     image: "/media/renders/vesta/04.jpg",
+    video: "/media/clips/kitten-anticlaw.mp4",
+    poster: "/media/clips/kitten-anticlaw-poster.jpg",
     alt: {
       ru: "Ткань Антикоготь на диване Vesta в гостиной",
       ro: "Stofă Anti-gheare pe canapeaua Vesta în living",
@@ -68,10 +72,12 @@ export const TECHNOLOGIES: TechnologyStep[] = [
       ru: "Ламинированные короба выдерживают вес сезонных вещей, одеял и подушек, а жёсткий силовой каркас из плотного мебельного ЛДСП и стали держит геометрию при ежедневной нагрузке.",
       ro: "Lăzile laminate susțin cu ușurință pilotele și lucrurile de sezon, iar structura de rezistență din PAL de densitate înaltă și oțel păstrează geometria perfect stabilă.",
     },
-    image: "/media/renders/riva/04.jpg",
+    image: "/media/renders/riva/06.jpg",
+    video: "/media/clips/kids-jumping.mp4",
+    poster: "/media/clips/kids-jumping-poster.jpg",
     alt: {
-      ru: "Вместительный ламинированный короб для белья кровати Riva",
-      ro: "Ladă laminată spațioasă pentru depozitare la patul Riva",
+      ru: "Прочный каркас кровати Riva выдерживает активные игры детей",
+      ro: "Structura solidă a patului Riva rezistă jocului activ al copiilor",
     },
   },
   {
@@ -89,15 +95,15 @@ export const TECHNOLOGIES: TechnologyStep[] = [
       ru: "Не нужно подгонять интерьер под типовые рамки: собираем кровати под матрасы 140×200, 160×200, 180×200, 200×200 см и корректируем габариты диванов с точностью до нескольких сантиметров.",
       ro: "Nu trebuie să înghesui camera în formate standard: producem paturi pentru saltele 140×200, 160×200, 180×200, 200×200 cm și adaptăm gabaritul canapelelor la centimetru.",
     },
-    image: "/media/renders/siena/07.jpg",
+    image: "/media/renders/plana/05.jpg",
     alt: {
-      ru: "Точные пропорции кровати Siena в спальне",
-      ro: "Proporții exacte ale patului Siena în dormitor",
+      ru: "Семья в солнечной спальне с кроватью Plana по индивидуальным размерам",
+      ro: "Familie într-un dormitor luminos cu patul Plana adaptat camerei",
     },
   },
   {
     index: "05",
-    spec: "Made in Moldova · 100% ОТК",
+    spec: "С 1997 года · Made in Moldova",
     title: {
       ru: "Собрано в Молдове — контроль каждой строчки",
       ro: "Asamblat în Moldova — control al fiecărei cusături",
@@ -107,13 +113,15 @@ export const TECHNOLOGIES: TechnologyStep[] = [
       ro: "Producție locală atentă, livrare rapidă și achitare doar după verificare acasă.",
     },
     detail: {
-      ru: "Каждая модель собирается мастерами Crispol в Молдове, проходит проверку швов, механизмов и плотности наполнителя, а оплачивается при получении в Кишинёве, Бельцах и любом районе страны.",
-      ro: "Fiecare model este asamblat de echipa Crispol în Moldova, verificat la cusături și mecanisme și achitat la primire în Chișinău, Bălți și în orice localitate din țară.",
+      ru: "Каждая модель собирается мастерами Crispol в Бельцах с 1997 года, проходит проверку швов, механизмов и плотности наполнителя, а оплачивается при получении в Кишинёве и любом районе страны.",
+      ro: "Fiecare model este asamblat de echipa Crispol la Bălți din 1997, verificat la cusături și mecanisme și achitat la primire în Chișinău și în orice localitate din țară.",
     },
-    image: "/media/renders/linea/02.jpg",
+    image: "/media/renders/nova/04.jpg",
+    video: "/media/clips/dad-son-lego.mp4",
+    poster: "/media/clips/dad-son-lego-poster.jpg",
     alt: {
-      ru: "Детальная сборка и простёжка изголовья Crispol в Молдове",
-      ro: "Asamblare și cusături precise ale tăbliei Crispol în Moldova",
+      ru: "Семейный вечер на диване Nova, созданном в Молдове",
+      ro: "Seară în familie pe canapeaua Nova produsă în Moldova",
     },
   },
 ];

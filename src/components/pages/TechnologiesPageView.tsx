@@ -30,8 +30,8 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
       {/* Cropped Full-Bleed Video Hero */}
       <FullBleedBanner
         id="page-hero-banner"
-        videoSrc="/media/clips/kitten-anticlaw.mp4"
-        posterSrc="/media/clips/kitten-anticlaw-poster.jpg"
+        videoSrc="/media/clips/tech-architecture.mp4"
+        posterSrc="/media/clips/tech-architecture-poster.jpg"
         imageAlt={copy.title}
         eyebrow={copy.eyebrow}
         title={copy.title}

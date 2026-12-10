@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Droplets } from "lucide-react";
-import { CRISPOL_EASE, REVEAL_VIEWPORT, Reveal } from "@/components/ui/MotionReveal";
+import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
@@ -75,70 +75,64 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
         </p>
       </Reveal>
 
-      {/* 4 Tactile Material Cards */}
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {FABRIC_TEXTURES.map((texture, idx) => {
-          const isSelected = texture.id === selectedTextureId;
-          return (
-            <motion.button
-              key={texture.id}
-              type="button"
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={REVEAL_VIEWPORT}
-              transition={{ duration: 0.62, delay: idx * 0.07, ease: CRISPOL_EASE }}
-              whileTap={{ scale: 0.985 }}
-              onClick={() => setSelectedTextureId(texture.id)}
-              className="group flex flex-col text-left"
-            >
-              <div className="mb-2 flex items-center justify-between px-1">
-                <span className="font-mono-tech text-[12px] font-medium text-[#9A6344]">
-                  0{idx + 1}
-                </span>
-                <span className="font-mono-tech text-[11px] text-[#5A574F]">
-                  {texture.careNote[locale]}
-                </span>
-              </div>
-
-              <div
-                className={`glass-card-light flex flex-1 flex-col rounded-[20px] p-2.5 transition-all duration-300 ${
+      {/* Compact 2x2 Glass Square on Mobile, 4-Up Matrix on Desktop */}
+      <Reveal
+        y={20}
+        className="glass-card-light mt-7 rounded-[24px] p-2.5 sm:mt-8 sm:p-4"
+      >
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
+          {FABRIC_TEXTURES.map((texture, idx) => {
+            const isSelected = texture.id === selectedTextureId;
+            return (
+              <motion.button
+                key={texture.id}
+                type="button"
+                data-texture-tile={texture.id}
+                aria-pressed={isSelected}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setSelectedTextureId(texture.id)}
+                className={`group flex flex-col rounded-[16px] p-2 text-left transition-all duration-300 sm:rounded-[18px] sm:p-2.5 ${
                   isSelected
-                    ? "!border-[#9A6344] ring-1 ring-[#9A6344]"
-                    : "group-hover:-translate-y-0.5"
+                    ? "glass-card-light !border-[#9A6344] bg-white/82 ring-1 ring-[#9A6344]"
+                    : "border border-white/75 bg-white/46 ring-1 ring-[#0F0F0F]/8 hover:-translate-y-0.5 hover:bg-white/74"
                 }`}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]">
+                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[12px] bg-[#EFECE4] sm:aspect-[4/3]">
                   <Image
                     src={texture.image}
                     alt={texture.name[locale]}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 44vw, (max-width: 1024px) 45vw, 24vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
-                  <span className="glass-pill-photo font-mono-tech absolute bottom-2.5 left-2.5 rounded-full px-2.5 py-1 text-[10px] font-medium">
+                  <span className="glass-pill-photo font-mono-tech absolute top-1.5 left-1.5 rounded-full px-2 py-0.5 text-[9.5px] font-medium sm:top-2 sm:left-2 sm:px-2.5 sm:text-[10px]">
+                    0{idx + 1}
+                  </span>
+                  <span className="glass-pill-photo font-mono-tech absolute bottom-1.5 left-1.5 max-w-[calc(100%-12px)] truncate rounded-full px-1.5 py-0.5 text-[8.5px] font-medium tracking-[-0.02em] sm:bottom-2 sm:left-2 sm:px-2.5 sm:text-[10px] sm:tracking-normal">
                     {texture.specBadge}
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col px-1.5 pt-3 pb-1.5">
-                  <h3 className="font-display text-[19px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
-                    {texture.name[locale]}
+                <div className="mt-2 px-0.5 pb-0.5 sm:mt-2.5 sm:px-1">
+                  <h3 className="font-display truncate text-[14px] leading-tight font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[17px]">
+                    <span className="sm:hidden">{texture.shortName[locale]}</span>
+                    <span className="hidden sm:inline">{texture.name[locale]}</span>
                   </h3>
-                  <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-[#5A574F]">
-                    {texture.description[locale]}
+                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-[1.25] text-[#5A574F] sm:mt-1 sm:line-clamp-1 sm:text-[12.5px]">
+                    {texture.careNote[locale]}
                   </p>
                 </div>
-              </div>
-            </motion.button>
-          );
-        })}
-      </div>
+              </motion.button>
+            );
+          })}
+        </div>
+      </Reveal>
 
       {/* Live Swatch Preview + 10 Color Circles */}
       <Reveal
         y={22}
         delay={0.08}
-        className="glass-card-light mt-6 grid gap-5 rounded-[24px] p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-8"
+        className="glass-card-light mt-3.5 grid gap-4 rounded-[24px] p-3.5 sm:mt-5 sm:gap-5 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-8"
       >
         {/* Large Live Swatch Studio Card */}
         <div
@@ -146,7 +140,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
           data-swatch-hex={activeColor.hex}
           data-swatch-texture={activeTexture.id}
           style={{ backgroundColor: activeColor.hex }}
-          className={`relative overflow-hidden rounded-[20px] border border-[#0F0F0F]/12 p-5 transition-colors duration-400 ease-out sm:p-6 lg:col-span-5 ${
+          className={`relative overflow-hidden rounded-[18px] border border-[#0F0F0F]/12 p-4 transition-colors duration-400 ease-out sm:rounded-[20px] sm:p-6 lg:col-span-5 ${
             isLightColor ? "text-[#0F0F0F]" : "text-white"
           }`}
         >
@@ -157,10 +151,10 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
             className="pointer-events-none absolute inset-0 opacity-95 transition-opacity duration-300"
           />
 
-          <div className="relative z-10 flex min-h-[168px] flex-col justify-between">
+          <div className="relative z-10 flex min-h-[126px] flex-col justify-between sm:min-h-[168px]">
             <div className="flex items-center justify-between gap-2">
               <span
-                className={`font-mono-tech rounded-full px-3 py-1 text-[11px] font-medium uppercase ${
+                className={`font-mono-tech rounded-full px-3 py-1 text-[10.5px] font-medium uppercase sm:text-[11px] ${
                   isLightColor ? "glass-light text-[#0F0F0F]" : "glass-dark text-white"
                 }`}
               >
@@ -172,14 +166,14 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
               )}
             </div>
 
-            <div className="mt-6">
-              <span className="font-mono-tech block text-[11px] uppercase opacity-75">
+            <div className="mt-4 sm:mt-6">
+              <span className="font-mono-tech block text-[10.5px] uppercase opacity-75 sm:text-[11px]">
                 {activeColor.family[locale]} · {activeColor.hex}
               </span>
-              <p className="font-display mt-1 text-[26px] leading-tight font-medium tracking-[-0.02em] sm:text-[30px]">
+              <p className="font-display mt-0.5 text-[23px] leading-tight font-medium tracking-[-0.02em] sm:mt-1 sm:text-[30px]">
                 {activeColor.name[locale]}
               </p>
-              <span className="font-mono-tech mt-1.5 block text-[12px] opacity-80">
+              <span className="font-mono-tech mt-1 block text-[11px] opacity-80 sm:mt-1.5 sm:text-[12px]">
                 {activeTexture.specBadge} · {activeTexture.careNote[locale]}
               </span>
             </div>
@@ -187,16 +181,16 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
         </div>
 
         {/* Interactive 10 Color Swatch Circles + Request CTA */}
-        <div className="space-y-5 lg:col-span-7">
+        <div className="space-y-4 sm:space-y-5 lg:col-span-7">
           <div>
-            <span className="font-mono-tech text-[12px] tracking-wider text-[#5A574F] uppercase">
+            <span className="font-mono-tech text-[11.5px] tracking-wider text-[#5A574F] uppercase sm:text-[12px]">
               {t.home.selectedShade}:{" "}
               <strong className="text-[#0F0F0F]">
                 {activeTexture.shortName[locale]} · {activeColor.name[locale]}
               </strong>
             </span>
 
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            <div className="mt-3 flex flex-wrap items-center gap-2.5 sm:mt-4 sm:gap-3">
               {FABRIC_COLORS.map((color) => {
                 const active = color.id === selectedColorId;
                 const dotIsLight =
@@ -211,19 +205,19 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
                     onClick={() => setSelectedColorId(color.id)}
                     aria-label={color.name[locale]}
                     title={color.name[locale]}
-                    className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#0F0F0F]/20"
+                    className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#0F0F0F]/20 sm:h-11 sm:w-11"
                     style={{ backgroundColor: color.hex }}
                   >
                     {active && (
                       <motion.span
                         layoutId="materials-swatch-ring"
                         transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                        className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-[#9A6344]"
+                        className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[#9A6344] sm:-inset-1.5"
                       />
                     )}
                     {active && (
                       <Check
-                        className={`h-4 w-4 ${
+                        className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${
                           dotIsLight ? "text-[#0F0F0F]" : "text-white"
                         }`}
                       />
@@ -234,8 +228,8 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#0F0F0F]/10 pt-4">
-            <p className="max-w-sm text-[13px] leading-relaxed text-[#5A574F]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#0F0F0F]/10 pt-3.5 sm:gap-4 sm:pt-4">
+            <p className="max-w-sm text-[12.5px] leading-relaxed text-[#5A574F] sm:text-[13px]">
               {activeTexture.description[locale]}
             </p>
 
@@ -244,7 +238,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => openConsultation(selectedTextureId, selectedColorId)}
-              className="glass-btn-dark group inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-medium"
+              className="glass-btn-dark group inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-medium sm:min-h-[48px] sm:w-auto"
             >
               <span>{t.home.requestThisSample}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

@@ -18,6 +18,8 @@ interface HeroSectionProps {
 export function HeroSection({ locale }: HeroSectionProps) {
   const { openConsultation } = useApp();
   const t = UI_COPY[locale];
+  const [eyebrowBrand, ...eyebrowRest] = t.hero.eyebrow.split(" · ");
+  const eyebrowDetail = eyebrowRest.join(" · ");
   const catalogHref = localizePath("/catalog", locale);
   const prefersReduced = useReducedMotion();
 
@@ -144,13 +146,21 @@ export function HeroSection({ locale }: HeroSectionProps) {
           <Reveal mode="mount" delay={0.05} y={16} duration={0.6}>
             <p
               data-hero-eyebrow
-              className="font-mono-tech inline-flex items-center gap-3 text-[11px] leading-snug font-medium tracking-[0.16em] text-[#F7F5EE] uppercase [text-shadow:0_2px_14px_rgba(15,15,15,0.65)] sm:text-[12px]"
+              className="font-mono-tech flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] leading-snug font-medium tracking-[0.06em] text-[#F7F5EE] uppercase [text-shadow:0_2px_14px_rgba(15,15,15,0.72)] min-[375px]:text-[10.5px] min-[375px]:tracking-[0.07em] sm:inline-flex sm:flex-nowrap sm:gap-3 sm:text-[12px] sm:tracking-[0.15em]"
             >
               <span
                 aria-hidden="true"
-                className="h-[1.5px] w-7 shrink-0 rounded-full bg-gradient-to-r from-[#D59B76] to-white/80"
+                className="hidden h-[1.5px] w-7 shrink-0 rounded-full bg-gradient-to-r from-[#D59B76] to-white/80 sm:inline-block"
               />
-              <span>{t.hero.eyebrow}</span>
+              <span>
+                <span className="text-[#E6AF8C]">{eyebrowBrand}</span>
+                {eyebrowDetail && (
+                  <>
+                    <span className="mx-1.5 text-white/50 sm:mx-2">·</span>
+                    <span>{eyebrowDetail}</span>
+                  </>
+                )}
+              </span>
             </p>
           </Reveal>
 

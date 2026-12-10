@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Droplets } from "lucide-react";
+import { CRISPOL_EASE, REVEAL_VIEWPORT, Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
@@ -62,7 +63,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
       id="materials"
       className="mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
     >
-      <div className="max-w-2xl">
+      <Reveal y={20} className="max-w-2xl">
         <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
           {t.home.materialsEyebrow}
         </span>
@@ -72,7 +73,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
         <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F]">
           {t.home.materialsSubtitle}
         </p>
-      </div>
+      </Reveal>
 
       {/* 4 Tactile Material Cards */}
       <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -82,6 +83,10 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
             <motion.button
               key={texture.id}
               type="button"
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={{ duration: 0.62, delay: idx * 0.07, ease: CRISPOL_EASE }}
               whileTap={{ scale: 0.985 }}
               onClick={() => setSelectedTextureId(texture.id)}
               className="group flex flex-col text-left"
@@ -130,7 +135,11 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
       </div>
 
       {/* Live Swatch Preview + 10 Color Circles */}
-      <div className="mt-6 grid gap-5 rounded-[24px] border border-[#0F0F0F]/12 bg-white p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+      <Reveal
+        y={22}
+        delay={0.08}
+        className="mt-6 grid gap-5 rounded-[24px] border border-[#0F0F0F]/12 bg-white p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-8"
+      >
         {/* Large Live Swatch Studio Card */}
         <div
           data-live-swatch
@@ -244,7 +253,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
             </motion.button>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

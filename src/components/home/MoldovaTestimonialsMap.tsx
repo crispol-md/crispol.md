@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { CrispolMark } from "@/components/brand/CrispolLogo";
 import { LightboxModal } from "@/components/product/LightboxModal";
+import { CRISPOL_EASE, REVEAL_VIEWPORT, Reveal } from "@/components/ui/MotionReveal";
 import { getCategoryLabel, getProductBySlug } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
 import {
@@ -251,39 +252,46 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       className="mx-auto max-w-[1260px] px-4 pt-20 sm:px-6 sm:pt-28"
     >
       {/* Section Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#0F0F0F]/12 pb-6 md:flex-row md:items-end">
-        <div className="max-w-2xl">
-          <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
-            {isRo ? "Geografia livrărilor Crispol" : "География доставок Crispol"}
-          </span>
-          <h2
-            id="moldova-reviews-heading"
-            className="font-display mt-2 text-[32px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[44px]"
-          >
-            {isRo
-              ? "Case reale din sectoarele Chișinăului"
-              : "Живые отзывы по районам Кишинёва"}
-          </h2>
-          <p className="mt-2.5 text-[15px] leading-relaxed text-[#5A574F] sm:text-[16px]">
-            {isRo
-              ? "Producem la Bălți din 1997 și livrăm gratuit spre Chișinău. Atinge un client de pe hartă pentru a vedea traseul livrării, fotografia reală și recenzia."
-              : "Производим мебель в Бельцах с 1997 года и бесплатно доставляем в Кишинёв. Наведите на любого клиента на карте — траектория доставки протянется прямо к нему."}
-          </p>
-        </div>
+      <Reveal y={20}>
+        <div className="flex flex-col justify-between gap-4 border-b border-[#0F0F0F]/12 pb-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
+              {isRo ? "Geografia livrărilor Crispol" : "География доставок Crispol"}
+            </span>
+            <h2
+              id="moldova-reviews-heading"
+              className="font-display mt-2 text-[32px] leading-[1.04] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[44px]"
+            >
+              {isRo
+                ? "Case reale din sectoarele Chișinăului"
+                : "Живые отзывы по районам Кишинёва"}
+            </h2>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-[#5A574F] sm:text-[16px]">
+              {isRo
+                ? "Producem la Bălți din 1997 și livrăm gratuit spre Chișinău. Atinge un client de pe hartă pentru a vedea traseul livrării, fotografia reală și recenzia."
+                : "Производим мебель в Бельцах с 1997 года и бесплатно доставляем в Кишинёв. Наведите на любого клиента на карте — траектория доставки протянется прямо к нему."}
+            </p>
+          </div>
 
-        <div className="glass-light inline-flex shrink-0 items-center gap-2 self-start rounded-full px-4 py-2 text-[12px] font-medium text-[#0F0F0F] md:self-auto">
-          <Truck className="h-4 w-4 text-[#9A6344]" />
-          <span>
-            {isRo
-              ? "Chișinău · 8 sectoare · Livrare gratuită din Bălți"
-              : "Кишинёв · 8 районов · Бесплатная доставка из Бельц"}
-          </span>
+          <div className="glass-light inline-flex shrink-0 items-center gap-2 self-start rounded-full px-4 py-2 text-[12px] font-medium text-[#0F0F0F] md:self-auto">
+            <Truck className="h-4 w-4 text-[#9A6344]" />
+            <span>
+              {isRo
+                ? "Chișinău · 8 sectoare · Livrare gratuită din Bălți"
+                : "Кишинёв · 8 районов · Бесплатная доставка из Бельц"}
+            </span>
+          </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Main 2-Column Unframed Stage */}
-      <div
+      <motion.div
         ref={stageRef}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={REVEAL_VIEWPORT}
+        transition={{ duration: 0.72, ease: CRISPOL_EASE }}
+        onAnimationComplete={syncLeaderLine}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         className="relative mt-6 grid items-center gap-6 lg:mt-8 lg:grid-cols-12 lg:gap-8"
@@ -674,7 +682,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Full-Size Real Photo Lightbox */}
       <LightboxModal

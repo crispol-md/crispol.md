@@ -7,6 +7,12 @@ import { motion } from "framer-motion";
 import { ArrowRight, Building2, CheckCircle2, MapPin, Truck } from "lucide-react";
 import { MoldovaTestimonialsMap } from "@/components/home/MoldovaTestimonialsMap";
 import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
+import {
+  CRISPOL_EASE,
+  REVEAL_VIEWPORT,
+  Reveal,
+  RevealMedia,
+} from "@/components/ui/MotionReveal";
 import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
@@ -83,15 +89,25 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
         heightClassName="min-h-[460px] sm:min-h-[540px] lg:min-h-[580px]"
         bottomSlot={
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {t.home.aboutStats.map((stat) => (
-              <div key={stat.label} className="glass-dark rounded-[18px] px-4 py-3.5 text-white">
+            {t.home.aboutStats.map((stat, idx) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.52,
+                  delay: 0.34 + idx * 0.06,
+                  ease: CRISPOL_EASE,
+                }}
+                className="glass-dark rounded-[18px] px-4 py-3.5 text-white"
+              >
                 <span className="font-display block text-[26px] font-medium tracking-[-0.03em] sm:text-[32px]">
                   {stat.value}
                 </span>
                 <span className="mt-0.5 block text-[12px] text-white/85 sm:text-[13px]">
                   {stat.label}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
         }
@@ -100,88 +116,94 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
       <div className="mx-auto max-w-[1200px] px-4 pt-14 sm:px-6 sm:pt-16">
         {/* 1997–2026 Factory Heritage & Official Company Credentials */}
         <section className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-[24px] border border-[#0F0F0F]/12 bg-white p-6 sm:p-8 lg:col-span-7">
-            <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
-              {isRo ? "1997 — 2026 · Aproape 30 de ani" : "1997 — 2026 · Почти 30 лет на рынке"}
-            </span>
-            <h2 className="font-display mt-2 text-[28px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[34px]">
-              {isRo
-                ? "De la atelierul din Bălți până la case din toată Moldova"
-                : "От производства в Бельцах до тысяч квартир по всей Молдове"}
-            </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F]">
-              {isRo
-                ? "Povestea Crispol a început în 1997 în Bălți. De aproape trei decenii controlăm fiecare etapă — de la uscarea și îmbinarea carcasei până la testarea mecanismelor și alegerea stofelor tactile. Astăzi livrăm gratuit comanda direct de la fabrică în Bălți și Chișinău și expediăm în orice oraș al țării."
-                : "История фабрики Crispol началась в 1997 году в Бельцах. Почти три десятилетия мы сами контролируем весь цикл: от сборки силового каркаса до подбора плотных современных тканей. Сегодня наш собственный транспорт бесплатно привозит заказы по Бельцам и в Кишинёв, а также доставляет в любой регион Молдовы."}
-            </p>
-          </div>
-
-          <div className="rounded-[24px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-6 sm:p-8 lg:col-span-5">
-            <div className="flex items-center gap-2 text-[#9A6344]">
-              <Building2 className="h-4 w-4" />
-              <span className="font-mono-tech text-[11px] font-medium tracking-[0.08em] uppercase">
-                {isRo ? "Date oficiale ale companiei" : "Официальные реквизиты"}
+          <Reveal y={22} className="lg:col-span-7">
+            <div className="h-full rounded-[24px] border border-[#0F0F0F]/12 bg-white p-6 sm:p-8">
+              <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
+                {isRo ? "1997 — 2026 · Aproape 30 de ani" : "1997 — 2026 · Почти 30 лет на рынке"}
               </span>
+              <h2 className="font-display mt-2 text-[28px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[34px]">
+                {isRo
+                  ? "De la atelierul din Bălți până la case din toată Moldova"
+                  : "От производства в Бельцах до тысяч квартир по всей Молдове"}
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F]">
+                {isRo
+                  ? "Povestea Crispol a început în 1997 în Bălți. De aproape trei decenii controlăm fiecare etapă — de la uscarea și îmbinarea carcasei până la testarea mecanismelor și alegerea stofelor tactile. Astăzi livrăm gratuit comanda direct de la fabrică în Bălți și Chișinău și expediăm în orice oraș al țării."
+                  : "История фабрики Crispol началась в 1997 году в Бельцах. Почти три десятилетия мы сами контролируем весь цикл: от сборки силового каркаса до подбора плотных современных тканей. Сегодня наш собственный транспорт бесплатно привозит заказы по Бельцам и в Кишинёв, а также доставляет в любой регион Молдовы."}
+              </p>
             </div>
+          </Reveal>
 
-            <dl className="mt-4 space-y-3 text-[14px]">
-              <div className="border-b border-[#0F0F0F]/10 pb-2.5">
-                <dt className="text-[11px] text-[#5A574F] uppercase">
-                  {isRo ? "Companie" : "Юридическое лицо"}
-                </dt>
-                <dd className="font-display mt-0.5 text-[18px] font-medium text-[#0F0F0F]">
-                  {BRAND.legalName}
-                </dd>
+          <Reveal delay={0.1} y={22} className="lg:col-span-5">
+            <div className="h-full rounded-[24px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#9A6344]">
+                <Building2 className="h-4 w-4" />
+                <span className="font-mono-tech text-[11px] font-medium tracking-[0.08em] uppercase">
+                  {isRo ? "Date oficiale ale companiei" : "Официальные реквизиты"}
+                </span>
               </div>
-              <div className="grid grid-cols-2 gap-3 border-b border-[#0F0F0F]/10 pb-2.5">
-                <div>
-                  <dt className="text-[11px] text-[#5A574F] uppercase">IDNO</dt>
-                  <dd className="font-mono-tech mt-0.5 font-medium text-[#0F0F0F]">
-                    {BRAND.idno}
+
+              <dl className="mt-4 space-y-3 text-[14px]">
+                <div className="border-b border-[#0F0F0F]/10 pb-2.5">
+                  <dt className="text-[11px] text-[#5A574F] uppercase">
+                    {isRo ? "Companie" : "Юридическое лицо"}
+                  </dt>
+                  <dd className="font-display mt-0.5 text-[18px] font-medium text-[#0F0F0F]">
+                    {BRAND.legalName}
+                  </dd>
+                </div>
+                <div className="grid grid-cols-2 gap-3 border-b border-[#0F0F0F]/10 pb-2.5">
+                  <div>
+                    <dt className="text-[11px] text-[#5A574F] uppercase">IDNO</dt>
+                    <dd className="font-mono-tech mt-0.5 font-medium text-[#0F0F0F]">
+                      {BRAND.idno}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-[#5A574F] uppercase">
+                      {isRo ? "An fondare" : "Год основания"}
+                    </dt>
+                    <dd className="font-mono-tech mt-0.5 font-medium text-[#0F0F0F]">
+                      {BRAND.foundedYear}
+                    </dd>
+                  </div>
+                </div>
+                <div className="border-b border-[#0F0F0F]/10 pb-2.5">
+                  <dt className="text-[11px] text-[#5A574F] uppercase">
+                    {isRo ? "Fabrică și showroom" : "Фабрика и салон"}
+                  </dt>
+                  <dd className="mt-0.5 flex items-center gap-1.5 font-medium text-[#0F0F0F]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
+                    <span>{BRAND.factoryAddress[locale]}</span>
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[11px] text-[#5A574F] uppercase">
-                    {isRo ? "An fondare" : "Год основания"}
+                    {isRo ? "Adresă juridică" : "Юридический адрес"}
                   </dt>
-                  <dd className="font-mono-tech mt-0.5 font-medium text-[#0F0F0F]">
-                    {BRAND.foundedYear}
-                  </dd>
+                  <dd className="mt-0.5 text-[#5A574F]">{BRAND.legalAddress[locale]}</dd>
                 </div>
-              </div>
-              <div className="border-b border-[#0F0F0F]/10 pb-2.5">
-                <dt className="text-[11px] text-[#5A574F] uppercase">
-                  {isRo ? "Fabrică și showroom" : "Фабрика и салон"}
-                </dt>
-                <dd className="mt-0.5 flex items-center gap-1.5 font-medium text-[#0F0F0F]">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
-                  <span>{BRAND.factoryAddress[locale]}</span>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] text-[#5A574F] uppercase">
-                  {isRo ? "Adresă juridică" : "Юридический адрес"}
-                </dt>
-                <dd className="mt-0.5 text-[#5A574F]">{BRAND.legalAddress[locale]}</dd>
-              </div>
-            </dl>
-          </div>
+              </dl>
+            </div>
+          </Reveal>
         </section>
 
         {/* 4 Production Stages */}
         <section className="mt-20">
-          <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
-            {copy.stagesTitle}
-          </h2>
+          <Reveal y={18}>
+            <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
+              {copy.stagesTitle}
+            </h2>
+          </Reveal>
 
           <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {copy.stages.map((stage, i) => (
               <motion.div
                 key={stage.step}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.35, delay: i * 0.05 }}
+                viewport={REVEAL_VIEWPORT}
+                transition={{ duration: 0.6, delay: i * 0.07, ease: CRISPOL_EASE }}
                 className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-6"
               >
                 <span className="font-mono-tech text-[13px] font-medium text-[#9A6344]">
@@ -204,72 +226,75 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         {/* Moldova Delivery & Warranty Banner */}
-        <section className="mt-20 rounded-[24px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-6 sm:p-10">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#9A6344]">
-                <Truck className="h-4 w-4" />
-                <span>Bălți · Chișinău · Moldova</span>
+        <Reveal y={20}>
+          <section className="mt-20 rounded-[24px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-6 sm:p-10">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#9A6344]">
+                  <Truck className="h-4 w-4" />
+                  <span>Bălți · Chișinău · Moldova</span>
+                </div>
+                <h2 className="font-display mt-4 text-[28px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[36px]">
+                  {copy.deliveryTitle}
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#0F0F0F]/85 sm:text-[16px]">
+                  {copy.deliveryBody}
+                </p>
               </div>
-              <h2 className="font-display mt-4 text-[28px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[36px]">
-                {copy.deliveryTitle}
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#0F0F0F]/85 sm:text-[16px]">
-                {copy.deliveryBody}
-              </p>
-            </div>
 
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href={catalogHref}
-                className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0F0F0F] px-6 text-[14px] font-medium text-white"
-              >
-                <span>{copy.ctaCatalog}</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href={contactsHref}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#0F0F0F] bg-white px-6 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F] hover:text-white"
-              >
-                <CheckCircle2 className="h-4 w-4 text-[#9A6344]" />
-                <span>{copy.ctaContacts}</span>
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href={catalogHref}
+                  className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0F0F0F] px-6 text-[14px] font-medium text-white"
+                >
+                  <span>{copy.ctaCatalog}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href={contactsHref}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#0F0F0F] bg-white px-6 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F] hover:text-white"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-[#9A6344]" />
+                  <span>{copy.ctaContacts}</span>
+                </Link>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
-        <div className="mt-20 mb-6 flex items-end justify-between gap-4">
+        <Reveal y={18} className="mt-20 mb-6 flex items-end justify-between gap-4">
           <h2 className="font-display text-[28px] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
             {isRo ? "Viață fericită pe mobilierul Crispol" : "Счастливые моменты на мебели Crispol"}
           </h2>
-        </div>
+        </Reveal>
       </div>
 
       {/* Edge-to-Edge Real Family Life Full-Bleed Mosaic */}
       <section className="grid w-full grid-cols-1 gap-1.5 bg-[#F7F5EE] sm:grid-cols-2 lg:grid-cols-3">
-        {LIFESTYLE_GALLERY.map((item) => (
-          <Link
-            key={item.slug}
-            href={localizePath(`/catalog/${item.slug}`, locale)}
-            className="group relative aspect-[16/10] overflow-hidden bg-[#1D1B18]"
-          >
-            <Image
-              src={item.src}
-              alt={`${item.name} — ${isRo ? item.tagRo : item.tagRu}`}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent"
-            />
-            <div className="glass-dark absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-medium text-white">
-              <span className="font-display text-[14px]">{item.name}</span>
-              <span className="text-white/50">·</span>
-              <span className="text-white/90">{isRo ? item.tagRo : item.tagRu}</span>
-            </div>
-          </Link>
+        {LIFESTYLE_GALLERY.map((item, idx) => (
+          <RevealMedia key={item.slug} delay={(idx % 3) * 0.07} y={20}>
+            <Link
+              href={localizePath(`/catalog/${item.slug}`, locale)}
+              className="group relative block aspect-[16/10] overflow-hidden bg-[#1D1B18]"
+            >
+              <Image
+                src={item.src}
+                alt={`${item.name} — ${isRo ? item.tagRo : item.tagRu}`}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent"
+              />
+              <div className="glass-dark absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-medium text-white">
+                <span className="font-display text-[14px]">{item.name}</span>
+                <span className="text-white/50">·</span>
+                <span className="text-white/90">{isRo ? item.tagRo : item.tagRu}</span>
+              </div>
+            </Link>
+          </RevealMedia>
         ))}
       </section>
     </div>

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Ruler, ShieldCheck } from "lucide-react";
 import { AmbientVideo } from "@/components/ui/AmbientVideo";
 import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
+import { CRISPOL_EASE, REVEAL_VIEWPORT, Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { FABRIC_TEXTURES } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
@@ -45,10 +46,10 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
           {TECHNOLOGIES.map((step, i) => (
             <motion.article
               key={step.index}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: i * 0.04 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={{ duration: 0.64, delay: (i % 2) * 0.07, ease: CRISPOL_EASE }}
               className={`flex flex-col rounded-[22px] border border-[#0F0F0F]/12 bg-white p-3.5 sm:p-4 ${
                 i === 4 ? "md:col-span-2 md:grid md:grid-cols-12 md:items-center md:gap-6" : ""
               }`}
@@ -99,83 +100,89 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
 
         {/* Mechanisms Breakdown */}
         <section className="mt-20">
-          <div className="max-w-2xl">
+          <Reveal y={18} className="max-w-2xl">
             <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
               {copy.mechanismsTitle}
             </h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-[#5A574F]">
               {copy.mechanismsSubtitle}
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {MECHANISMS_DETAIL.map((mech, idx) => (
-              <div
+              <Reveal
                 key={mech.id}
-                className="flex flex-col justify-between rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5"
+                delay={(idx % 3) * 0.06}
+                y={20}
+                duration={0.58}
+                className="h-full"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-tech text-[12px] font-medium text-[#9A6344]">
-                      0{idx + 1} · {mech.category[locale]}
-                    </span>
-                    <span className="font-mono-tech rounded-full bg-white px-2.5 py-0.5 text-[11px] text-[#0F0F0F]">
-                      {mech.spec}
-                    </span>
+                <div className="flex h-full flex-col justify-between rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-tech text-[12px] font-medium text-[#9A6344]">
+                        0{idx + 1} · {mech.category[locale]}
+                      </span>
+                      <span className="font-mono-tech rounded-full bg-white px-2.5 py-0.5 text-[11px] text-[#0F0F0F]">
+                        {mech.spec}
+                      </span>
+                    </div>
+                    <h3 className="font-display mt-3 text-[22px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
+                      {mech.name[locale]}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-relaxed text-[#0F0F0F]/85">
+                      {mech.summary[locale]}
+                    </p>
                   </div>
-                  <h3 className="font-display mt-3 text-[22px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
-                    {mech.name[locale]}
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#0F0F0F]/85">
-                    {mech.summary[locale]}
-                  </p>
-                </div>
 
-                <div className="mt-4 border-t border-[#0F0F0F]/10 pt-3 text-[13px] text-[#5A574F]">
-                  <ShieldCheck className="mr-1.5 inline-block h-4 w-4 text-[#9A6344]" />
-                  {mech.idealFor[locale]}
+                  <div className="mt-4 border-t border-[#0F0F0F]/10 pt-3 text-[13px] text-[#5A574F]">
+                    <ShieldCheck className="mr-1.5 inline-block h-4 w-4 text-[#9A6344]" />
+                    {mech.idealFor[locale]}
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </section>
 
         {/* 4 Fabrics Comparison */}
         <section className="mt-20">
-          <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
-            {copy.fabricsTitle}
-          </h2>
+          <Reveal y={18}>
+            <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
+              {copy.fabricsTitle}
+            </h2>
+          </Reveal>
 
           <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {FABRIC_TEXTURES.map((tex) => (
-              <div
-                key={tex.id}
-                className="flex flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-3"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]">
-                  <Image
-                    src={tex.image}
-                    alt={tex.name[locale]}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 280px"
-                    className="object-cover"
-                  />
-                  <span className="glass-pill-photo font-mono-tech absolute bottom-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[10px]">
-                    {tex.specBadge}
-                  </span>
+            {FABRIC_TEXTURES.map((tex, idx) => (
+              <Reveal key={tex.id} delay={idx * 0.07} y={20} duration={0.58} className="h-full">
+                <div className="flex h-full flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-3">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]">
+                    <Image
+                      src={tex.image}
+                      alt={tex.name[locale]}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 280px"
+                      className="object-cover"
+                    />
+                    <span className="glass-pill-photo font-mono-tech absolute bottom-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[10px]">
+                      {tex.specBadge}
+                    </span>
+                  </div>
+                  <div className="px-1.5 pt-3 pb-1.5">
+                    <h3 className="font-display text-[19px] font-medium text-[#0F0F0F]">
+                      {tex.name[locale]}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#5A574F]">
+                      {tex.description[locale]}
+                    </p>
+                    <span className="font-mono-tech mt-3 block text-[11px] text-[#9A6344]">
+                      {tex.careNote[locale]}
+                    </span>
+                  </div>
                 </div>
-                <div className="px-1.5 pt-3 pb-1.5">
-                  <h3 className="font-display text-[19px] font-medium text-[#0F0F0F]">
-                    {tex.name[locale]}
-                  </h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#5A574F]">
-                    {tex.description[locale]}
-                  </p>
-                  <span className="font-mono-tech mt-3 block text-[11px] text-[#9A6344]">
-                    {tex.careNote[locale]}
-                  </span>
-                </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </section>

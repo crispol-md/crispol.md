@@ -11,6 +11,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { AmbientVideo } from "@/components/ui/AmbientVideo";
+import { Reveal } from "@/components/ui/MotionReveal";
 import { TECHNOLOGIES } from "@/data/technologies";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
@@ -149,23 +150,25 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
           {/* Left Editorial Half: Strictly Shows ONLY ONE Active Step At a Time */}
           <div className="order-2 flex flex-col justify-between px-4 py-8 sm:px-8 sm:py-12 lg:order-1 lg:h-full lg:px-12 lg:pt-24 lg:pb-12 xl:px-16 2xl:pl-24">
             {/* Minimal Header Eyebrow + Detail Link */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F0F0F]/10 pb-4">
-              <div>
-                <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[#9A6344] uppercase sm:text-[12px]">
-                  {t.home.techEyebrow}
-                </span>
-                <h2 className="font-display mt-0.5 text-[22px] font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[26px]">
-                  {t.home.techTitle}
-                </h2>
-              </div>
+            <Reveal y={16} duration={0.6}>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F0F0F]/10 pb-4">
+                <div>
+                  <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[#9A6344] uppercase sm:text-[12px]">
+                    {t.home.techEyebrow}
+                  </span>
+                  <h2 className="font-display mt-0.5 text-[22px] font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[26px]">
+                    {t.home.techTitle}
+                  </h2>
+                </div>
 
-              <span
-                data-tech-counter
-                className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-3.5 py-1 text-[13px] font-medium tracking-wider text-[#9A6344]"
-              >
-                {activeStep.index} / 0{TECHNOLOGIES.length}
-              </span>
-            </div>
+                <span
+                  data-tech-counter
+                  className="font-mono-tech rounded-full border border-[#0F0F0F]/12 bg-[#EFECE4] px-3.5 py-1 text-[13px] font-medium tracking-wider text-[#9A6344]"
+                >
+                  {activeStep.index} / 0{TECHNOLOGIES.length}
+                </span>
+              </div>
+            </Reveal>
 
             {/* Single Focused Active Principle */}
             <div className="my-auto py-8 lg:py-0">

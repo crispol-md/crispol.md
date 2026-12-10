@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowDownUp, Search, X } from "lucide-react";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
+import { Reveal } from "@/components/ui/MotionReveal";
 import { getAllProducts } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
@@ -92,93 +93,95 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
       <section className="mx-auto max-w-[1200px] px-4 pt-8 sm:px-6 sm:pt-10">
 
       {/* Controls Bar */}
-      <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        {/* Category Tabs with sliding Framer Motion indicator */}
-        <div
-          role="tablist"
-          aria-label={t.catalog.title}
-          className="flex flex-wrap items-center gap-2"
-        >
-          {(
-            [
-              { id: "all", label: t.catalog.tabs.all, count: counts.all },
-              { id: "sofas", label: t.catalog.tabs.sofas, count: counts.sofas },
-              { id: "beds", label: t.catalog.tabs.beds, count: counts.beds },
-            ] as const
-          ).map((tab) => {
-            const active = category === tab.id;
-            return (
-              <motion.button
-                key={tab.id}
-                role="tab"
-                aria-selected={active}
-                type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={() => handleCategoryChange(tab.id)}
-                className={`relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 text-[14px] font-medium transition-colors ${
-                  active
-                    ? "border-transparent text-white"
-                    : "border-[#0F0F0F]/15 bg-white text-[#0F0F0F] hover:border-[#0F0F0F]"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="catalog-tab-pill"
-                    transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-[#0F0F0F]"
-                  />
-                )}
-                <span>{tab.label}</span>
-                <span
-                  className={`font-mono-tech text-[12px] ${
-                    active ? "text-[#EFE3DA]" : "text-[#5A574F]"
+      <Reveal mode="mount" delay={0.16} y={14} duration={0.55}>
+        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          {/* Category Tabs with sliding Framer Motion indicator */}
+          <div
+            role="tablist"
+            aria-label={t.catalog.title}
+            className="flex flex-wrap items-center gap-2"
+          >
+            {(
+              [
+                { id: "all", label: t.catalog.tabs.all, count: counts.all },
+                { id: "sofas", label: t.catalog.tabs.sofas, count: counts.sofas },
+                { id: "beds", label: t.catalog.tabs.beds, count: counts.beds },
+              ] as const
+            ).map((tab) => {
+              const active = category === tab.id;
+              return (
+                <motion.button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => handleCategoryChange(tab.id)}
+                  className={`relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 text-[14px] font-medium transition-colors ${
+                    active
+                      ? "border-transparent text-white"
+                      : "border-[#0F0F0F]/15 bg-white text-[#0F0F0F] hover:border-[#0F0F0F]"
                   }`}
                 >
-                  {tab.count}
-                </span>
-              </motion.button>
-            );
-          })}
-        </div>
+                  {active && (
+                    <motion.span
+                      layoutId="catalog-tab-pill"
+                      transition={{ type: "spring", stiffness: 350, damping: 28 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-[#0F0F0F]"
+                    />
+                  )}
+                  <span>{tab.label}</span>
+                  <span
+                    className={`font-mono-tech text-[12px] ${
+                      active ? "text-[#EFE3DA]" : "text-[#5A574F]"
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </motion.button>
+              );
+            })}
+          </div>
 
-        {/* Search + Sort */}
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <div className="relative flex-1 sm:w-64">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A574F]" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t.catalog.searchPlaceholder}
-              className="min-h-[44px] w-full rounded-full border border-[#0F0F0F]/15 bg-white pr-9 pl-10 text-[14px] text-[#0F0F0F] outline-none transition-colors placeholder:text-[#5A574F]/75 focus:border-[#0F0F0F]"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-[#5A574F] hover:text-[#0F0F0F]"
+          {/* Search + Sort */}
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="relative flex-1 sm:w-64">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A574F]" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.catalog.searchPlaceholder}
+                className="min-h-[44px] w-full rounded-full border border-[#0F0F0F]/15 bg-white pr-9 pl-10 text-[14px] text-[#0F0F0F] outline-none transition-colors placeholder:text-[#5A574F]/75 focus:border-[#0F0F0F]"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-[#5A574F] hover:text-[#0F0F0F]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+
+            <div className="relative inline-flex items-center">
+              <ArrowDownUp className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#9A6344]" />
+              <select
+                aria-label={t.catalog.sortLabel}
+                value={sort}
+                onChange={(e) => setSort(e.target.value as SortOption)}
+                className="min-h-[44px] w-full appearance-none rounded-full border border-[#0F0F0F]/15 bg-white pr-9 pl-10 text-[14px] font-medium text-[#0F0F0F] outline-none transition-colors focus:border-[#0F0F0F] sm:w-auto"
               >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-
-          <div className="relative inline-flex items-center">
-            <ArrowDownUp className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#9A6344]" />
-            <select
-              aria-label={t.catalog.sortLabel}
-              value={sort}
-              onChange={(e) => setSort(e.target.value as SortOption)}
-              className="min-h-[44px] w-full appearance-none rounded-full border border-[#0F0F0F]/15 bg-white pr-9 pl-10 text-[14px] font-medium text-[#0F0F0F] outline-none transition-colors focus:border-[#0F0F0F] sm:w-auto"
-            >
-              <option value="featured">{t.catalog.sortFeatured}</option>
-              <option value="price-asc">{t.catalog.sortPriceAsc}</option>
-              <option value="price-desc">{t.catalog.sortPriceDesc}</option>
-            </select>
+                <option value="featured">{t.catalog.sortFeatured}</option>
+                <option value="price-asc">{t.catalog.sortPriceAsc}</option>
+                <option value="price-desc">{t.catalog.sortPriceDesc}</option>
+              </select>
+            </div>
           </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
@@ -206,6 +209,7 @@ export function CatalogExplorer({ locale }: CatalogExplorerProps) {
               key={product.slug}
               product={product}
               priority={index < 3}
+              index={index}
             />
           ))}
         </div>

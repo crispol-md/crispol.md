@@ -4,7 +4,14 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, Phone, ShoppingBag, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Menu,
+  Phone,
+  ShoppingBag,
+  X,
+} from "lucide-react";
 import { CrispolLogo } from "@/components/brand/CrispolLogo";
 import { useApp } from "@/context/AppProviders";
 import { BRAND } from "@/data/brand";
@@ -104,6 +111,15 @@ export function DynamicIslandHeader() {
     };
   }, []);
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   const homeHref = localizePath("/", locale);
   const catalogHref = localizePath("/catalog", locale);
   const sofasHref = `${catalogHref}?category=sofas`;
@@ -119,13 +135,43 @@ export function DynamicIslandHeader() {
     { label: t.nav.contacts, href: contactsHref, matchPrefix: false },
   ];
 
+  const mobileNavItems = [
+    { id: "catalog", label: t.nav.catalog, href: catalogHref },
+    { id: "sofas", label: t.nav.sofas, href: sofasHref },
+    { id: "beds", label: t.nav.beds, href: bedsHref },
+    { id: "technologies", label: t.nav.technologies, href: techHref },
+    { id: "about", label: t.nav.about, href: aboutHref },
+    { id: "contacts", label: t.nav.contacts, href: contactsHref },
+  ];
+
   const glassSurfaceClass = overDarkHero ? "island-glass-dark" : "island-glass-light";
+  const mobileDarkPill = overDarkHero || mobileMenuOpen;
+  const mobileGlassSurfaceClass = mobileDarkPill
+    ? "island-glass-dark"
+    : "island-glass-light";
 
   return (
-    <header
-      ref={headerRef}
-      className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center px-3 sm:top-4 sm:px-6"
-    >
+    <>
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            key="mobile-menu-backdrop"
+            data-mobile-backdrop
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: ISLAND_EASE }}
+            onClick={() => setMobileMenuPath(null)}
+            aria-hidden="true"
+            className="fixed inset-0 z-40 bg-[#0F0F0F]/48 backdrop-blur-[8px] md:hidden"
+          />
+        )}
+      </AnimatePresence>
+
+      <header
+        ref={headerRef}
+        className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center px-3 sm:top-4 sm:px-6"
+      >
       {/* Desktop Until-Labs Dynamic Island Pill */}
       <motion.div
         layout
@@ -272,13 +318,13 @@ export function DynamicIslandHeader() {
       {/* Mobile Floating Glass Pill (375px–767px) */}
       <div className="pointer-events-auto flex w-full max-w-[460px] flex-col md:hidden">
         <div
-          className={`flex items-center justify-between gap-2 rounded-full px-3 py-1.5 ${glassSurfaceClass}`}
+          className={`flex items-center justify-between gap-2 rounded-full px-3 py-1.5 ${mobileGlassSurfaceClass}`}
         >
           <Link
             href={homeHref}
             aria-label="Crispol"
             className={`flex min-h-[40px] items-center rounded-full px-2 transition-colors duration-700 ${
-              overDarkHero ? "text-white" : "text-[#0F0F0F]"
+              mobileDarkPill ? "text-white" : "text-[#0F0F0F]"
             }`}
           >
             <CrispolLogo className="h-3.5 w-auto" />
@@ -287,10 +333,11 @@ export function DynamicIslandHeader() {
           <div className="flex items-center gap-1.5">
             <Link
               href={catalogHref}
-              className={`inline-flex min-h-[38px] items-center rounded-full border px-3 text-[13px] font-medium transition-colors duration-700 ${
-                overDarkHero
-                  ? "border-white/25 bg-white/12 text-white"
-                  : "border-[#0F0F0F]/15 bg-white/60 text-[#0F0F0F]"
+              onClick={() => setMobileMenuPath(null)}
+              className={`inline-flex min-h-[38px] items-center rounded-full border px-3 text-[13px] font-medium transition-all duration-300 active:scale-95 ${
+                mobileDarkPill
+                  ? "border-white/25 bg-white/12 text-white hover:bg-white/20"
+                  : "border-[#0F0F0F]/15 bg-white/60 text-[#0F0F0F] hover:bg-white/85"
               }`}
             >
               {t.nav.catalog}
@@ -298,12 +345,15 @@ export function DynamicIslandHeader() {
 
             <button
               type="button"
-              onClick={() => setCartOpen(true)}
+              onClick={() => {
+                setMobileMenuPath(null);
+                setCartOpen(true);
+              }}
               aria-label={t.nav.cart}
-              className={`relative inline-flex min-h-[38px] min-w-[42px] items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors duration-700 ${
-                overDarkHero
-                  ? "bg-white text-[#0F0F0F]"
-                  : "bg-[#0F0F0F] text-white"
+              className={`relative inline-flex min-h-[38px] min-w-[42px] items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-all duration-300 active:scale-95 ${
+                mobileDarkPill
+                  ? "bg-white text-[#0F0F0F] hover:bg-[#F7F5EE]"
+                  : "bg-[#0F0F0F] text-white hover:bg-[#232323]"
               }`}
             >
               <ShoppingBag className="h-4 w-4" />
@@ -315,10 +365,10 @@ export function DynamicIslandHeader() {
               onClick={() => setMobileMenuPath((v) => (v === pathname ? null : pathname))}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? t.nav.close : t.nav.menu}
-              className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full border transition-colors duration-700 ${
-                overDarkHero
-                  ? "border-white/25 bg-white/12 text-white"
-                  : "border-[#0F0F0F]/15 bg-white/60 text-[#0F0F0F]"
+              className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full border transition-all duration-300 active:scale-95 ${
+                mobileDarkPill
+                  ? "border-white/25 bg-white/12 text-white hover:bg-white/20"
+                  : "border-[#0F0F0F]/15 bg-white/60 text-[#0F0F0F] hover:bg-white/85"
               }`}
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -329,91 +379,80 @@ export function DynamicIslandHeader() {
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.97 }}
+              data-mobile-menu
+              initial={{ opacity: 0, y: -12, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.97 }}
-              transition={{ duration: 0.35, ease: ISLAND_EASE }}
-              className="glass-modal mt-2 rounded-[24px] p-4"
+              transition={{ duration: 0.34, ease: ISLAND_EASE }}
+              className="glass-menu-sheet mt-2.5 rounded-[26px] p-4"
             >
-              <nav className="grid grid-cols-2 gap-2">
-                <Link
-                  href={catalogHref}
-                  onClick={() => setMobileMenuPath(null)}
-                  className="flex min-h-[44px] items-center rounded-[14px] bg-white/75 px-3.5 text-[14px] font-medium text-[#0F0F0F]"
-                >
-                  {t.nav.catalog}
-                </Link>
-                <Link
-                  href={sofasHref}
-                  onClick={() => setMobileMenuPath(null)}
-                  className="flex min-h-[44px] items-center rounded-[14px] bg-white/55 px-3.5 text-[14px] font-medium text-[#0F0F0F]"
-                >
-                  {t.nav.sofas}
-                </Link>
-                <Link
-                  href={bedsHref}
-                  onClick={() => setMobileMenuPath(null)}
-                  className="flex min-h-[44px] items-center rounded-[14px] bg-white/55 px-3.5 text-[14px] font-medium text-[#0F0F0F]"
-                >
-                  {t.nav.beds}
-                </Link>
-                <Link
-                  href={techHref}
-                  onClick={() => setMobileMenuPath(null)}
-                  className="flex min-h-[44px] items-center rounded-[14px] bg-white/55 px-3.5 text-[14px] font-medium text-[#0F0F0F]"
-                >
-                  {t.nav.technologies}
-                </Link>
-                <Link
-                  href={aboutHref}
-                  onClick={() => setMobileMenuPath(null)}
-                  className="flex min-h-[44px] items-center rounded-[14px] bg-white/55 px-3.5 text-[14px] font-medium text-[#0F0F0F]"
-                >
-                  {t.nav.about}
-                </Link>
-                <Link
-                  href={contactsHref}
-                  onClick={() => setMobileMenuPath(null)}
-                  className="flex min-h-[44px] items-center rounded-[14px] bg-white/55 px-3.5 text-[14px] font-medium text-[#0F0F0F]"
-                >
-                  {t.nav.contacts}
-                </Link>
+              <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-2.5">
+                {mobileNavItems.map((item, idx) => {
+                  const isActive = pathname === item.href;
+                  return (
+                    <motion.div
+                      key={item.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.32,
+                        delay: 0.04 + idx * 0.035,
+                        ease: ISLAND_EASE,
+                      }}
+                      whileHover={{ scale: 1.02, y: -1 }}
+                      whileTap={{ scale: 0.96 }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileMenuPath(null)}
+                        className={`glass-menu-tile group flex min-h-[48px] items-center justify-between rounded-[16px] px-3.5 text-[14px] font-medium text-white ${
+                          isActive ? "glass-menu-tile-active" : ""
+                        }`}
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/65 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                      </Link>
+                    </motion.div>
+                  );
+                })}
               </nav>
 
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#0F0F0F]/10 pt-3">
-                <div className="flex items-center rounded-full border border-[#0F0F0F]/15 bg-white/70 p-0.5 text-[13px] font-medium">
-                  <button
-                    type="button"
-                    onClick={() => switchLocale("ru")}
-                    className={`min-h-[36px] rounded-full px-3.5 transition-colors ${
-                      locale === "ru" ? "bg-[#0F0F0F] text-white" : "text-[#5A574F]"
-                    }`}
-                  >
-                    RU
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => switchLocale("ro")}
-                    className={`min-h-[36px] rounded-full px-3.5 transition-colors ${
-                      locale === "ro" ? "bg-[#0F0F0F] text-white" : "text-[#5A574F]"
-                    }`}
-                  >
-                    RO
-                  </button>
+              <div className="mt-3.5 flex items-center justify-between gap-2.5 border-t border-white/15 pt-3.5">
+                <div className="flex items-center rounded-full border border-white/22 bg-white/10 p-0.5 text-[13px] font-medium">
+                  {(["ru", "ro"] as const).map((lang) => {
+                    const active = locale === lang;
+                    return (
+                      <button
+                        key={lang}
+                        type="button"
+                        onClick={() => switchLocale(lang)}
+                        className={`min-h-[36px] rounded-full px-3.5 transition-all duration-200 active:scale-95 ${
+                          active
+                            ? "bg-white text-[#0F0F0F] shadow-sm"
+                            : "text-white/80 hover:text-white"
+                        }`}
+                      >
+                        {lang.toUpperCase()}
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <a
+                <motion.a
                   href={BRAND.telHref}
-                  className="font-mono-tech inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#0F0F0F] px-3.5 text-[12px] font-medium text-white"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="font-mono-tech inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-4 text-[12px] font-medium text-[#0F0F0F] shadow-sm transition-colors hover:bg-[#F7F5EE]"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#EFE3DA]" />
+                  <Phone className="h-3.5 w-3.5 text-[#9A6344]" />
                   {BRAND.phoneDisplay}
-                </a>
+                </motion.a>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
     </header>
+    </>
   );
 }

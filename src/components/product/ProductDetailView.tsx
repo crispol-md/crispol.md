@@ -17,6 +17,7 @@ import {
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { LightboxModal } from "@/components/product/LightboxModal";
 import { YouTubeLazyPlayer } from "@/components/product/YouTubeLazyPlayer";
+import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { getCategoryLabel, getRelatedProducts } from "@/data/catalog";
 import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
@@ -143,33 +144,36 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
   return (
     <div className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 sm:px-6 sm:pt-32">
       {/* Breadcrumbs */}
-      <nav
-        aria-label="Breadcrumb"
-        className="mb-6 flex flex-wrap items-center gap-2 text-[13px] text-[#5A574F]"
-      >
-        <Link href={localizePath("/", locale)} className="hover:text-[#0F0F0F]">
-          {t.product.breadcrumbHome}
-        </Link>
-        <span>/</span>
-        <Link href={localizePath("/catalog", locale)} className="hover:text-[#0F0F0F]">
-          {t.product.breadcrumbCatalog}
-        </Link>
-        <span>/</span>
-        <Link
-          href={`${localizePath("/catalog", locale)}?category=${product.category}`}
-          className="hover:text-[#0F0F0F]"
+      <Reveal mode="mount" y={10} duration={0.48}>
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 flex flex-wrap items-center gap-2 text-[13px] text-[#5A574F]"
         >
-          {categoryWord}
-        </Link>
-        <span>/</span>
-        <span className="font-medium text-[#0F0F0F]">{product.name}</span>
-      </nav>
+          <Link href={localizePath("/", locale)} className="hover:text-[#0F0F0F]">
+            {t.product.breadcrumbHome}
+          </Link>
+          <span>/</span>
+          <Link href={localizePath("/catalog", locale)} className="hover:text-[#0F0F0F]">
+            {t.product.breadcrumbCatalog}
+          </Link>
+          <span>/</span>
+          <Link
+            href={`${localizePath("/catalog", locale)}?category=${product.category}`}
+            className="hover:text-[#0F0F0F]"
+          >
+            {categoryWord}
+          </Link>
+          <span>/</span>
+          <span className="font-medium text-[#0F0F0F]">{product.name}</span>
+        </nav>
+      </Reveal>
 
       {/* Main Two-Column Product Showcase */}
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
         {/* Left Column: Fluid 16:9 Media Gallery + Specs + Highlights */}
         <div className="min-w-0 space-y-6 lg:col-span-7">
-          <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-3 sm:p-4">
+          <Reveal mode="mount" delay={0.08} y={18} duration={0.62}>
+            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-3 sm:p-4">
             {/* Media Mode Toggle */}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center rounded-full border border-[#0F0F0F]/12 bg-[#F7F5EE] p-1">
@@ -365,60 +369,66 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+            </div>
+          </Reveal>
 
           {/* Engineering Specifications Card */}
-          <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5 sm:p-6">
-            <h2 className="font-display text-[21px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
-              {t.product.specsTitle}
-            </h2>
+          <Reveal y={20}>
+            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5 sm:p-6">
+              <h2 className="font-display text-[21px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
+                {t.product.specsTitle}
+              </h2>
 
-            <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {specRows.map((row) => (
-                <div
-                  key={row.label}
-                  className="rounded-[16px] border border-[#0F0F0F]/10 bg-white px-4 py-3"
-                >
-                  <dt className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
-                    {row.label}
-                  </dt>
-                  <dd className="mt-1 text-[15px] font-medium text-[#0F0F0F]">
-                    {row.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+              <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {specRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="rounded-[16px] border border-[#0F0F0F]/10 bg-white px-4 py-3"
+                  >
+                    <dt className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
+                      {row.label}
+                    </dt>
+                    <dd className="mt-1 text-[15px] font-medium text-[#0F0F0F]">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
 
-            <div className="mt-4 flex items-start gap-3 rounded-[16px] border border-[#9A6344]/30 bg-[#EFE3DA]/70 px-4 py-3.5 text-[13px] leading-relaxed text-[#0F0F0F]">
-              <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
-              <span>{t.product.customSizeBadge}</span>
+              <div className="mt-4 flex items-start gap-3 rounded-[16px] border border-[#9A6344]/30 bg-[#EFE3DA]/70 px-4 py-3.5 text-[13px] leading-relaxed text-[#0F0F0F]">
+                <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
+                <span>{t.product.customSizeBadge}</span>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Highlights */}
-          <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5 sm:p-6">
-            <h2 className="font-display text-[21px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
-              {t.product.highlightsTitle}
-            </h2>
-            <ul className="mt-4 space-y-3">
-              {product.highlights[locale].map((point, index) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3 text-[15px] leading-relaxed text-[#0F0F0F]/85"
-                >
-                  <span className="font-mono-tech mt-0.5 text-[12px] font-medium text-[#9A6344]">
-                    0{index + 1}
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Reveal y={20}>
+            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5 sm:p-6">
+              <h2 className="font-display text-[21px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
+                {t.product.highlightsTitle}
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {product.highlights[locale].map((point, index) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-3 text-[15px] leading-relaxed text-[#0F0F0F]/85"
+                  >
+                    <span className="font-mono-tech mt-0.5 text-[12px] font-medium text-[#9A6344]">
+                      0{index + 1}
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
 
         {/* Right Sticky Purchase Panel */}
         <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-5">
-          <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5 shadow-[0_6px_26px_rgba(15,15,15,0.05)] sm:p-6">
+          <Reveal mode="mount" delay={0.14} y={20} duration={0.65}>
+            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5 shadow-[0_6px_26px_rgba(15,15,15,0.05)] sm:p-6">
             <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
               Crispol · {categoryWord}
             </span>
@@ -556,19 +566,22 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 <span>{t.product.quickBook}</span>
               </motion.button>
             </div>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </div>
 
       {/* Related Models */}
       {related.length > 0 && (
         <section className="mt-16 border-t border-[#0F0F0F]/10 pt-12 sm:mt-24">
-          <h2 className="font-display text-[28px] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[34px]">
-            {t.product.relatedTitle}
-          </h2>
+          <Reveal y={18}>
+            <h2 className="font-display text-[28px] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[34px]">
+              {t.product.relatedTitle}
+            </h2>
+          </Reveal>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((item) => (
-              <ProductCard key={item.slug} product={item} />
+            {related.map((item, idx) => (
+              <ProductCard key={item.slug} product={item} index={idx} />
             ))}
           </div>
         </section>

@@ -3,7 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Check, Plus } from "lucide-react";
+import { CRISPOL_EASE, REVEAL_VIEWPORT } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { getCategoryLabel } from "@/data/catalog";
 import { FABRIC_COLORS } from "@/data/fabrics";
@@ -14,9 +16,10 @@ import type { Product } from "@/types/catalog";
 interface ProductCardProps {
   product: Product;
   priority?: boolean;
+  index?: number;
 }
 
-export function ProductCard({ product, priority = false }: ProductCardProps) {
+export function ProductCard({ product, priority = false, index = 0 }: ProductCardProps) {
   const { locale, addItem } = useApp();
   const t = UI_COPY[locale];
   const [justAdded, setJustAdded] = useState(false);
@@ -32,7 +35,18 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   };
 
   return (
-    <article className="group flex flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-2.5 shadow-[0_2px_14px_rgba(15,15,15,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F0F0F]/30 hover:shadow-[0_14px_34px_rgba(15,15,15,0.08)]">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={REVEAL_VIEWPORT}
+      transition={{
+        duration: 0.55,
+        delay: (index % 3) * 0.055,
+        ease: CRISPOL_EASE,
+      }}
+      className="h-full"
+    >
+      <article className="group flex h-full flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-2.5 shadow-[0_2px_14px_rgba(15,15,15,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F0F0F]/30 hover:shadow-[0_14px_34px_rgba(15,15,15,0.08)]">
       {/* Large 4:3 Passe-partout Photo Frame with live crossfade to 2nd render on hover */}
       <Link
         href={href}
@@ -124,6 +138,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           </button>
         </div>
       </div>
-    </article>
+      </article>
+    </motion.div>
   );
 }

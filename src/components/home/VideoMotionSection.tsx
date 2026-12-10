@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Play, X } from "lucide-react";
+import { Reveal, RevealMedia } from "@/components/ui/MotionReveal";
 import { getCategoryLabel, getProductBySlug } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
 import { formatPriceMdl, localizePath } from "@/lib/format";
@@ -38,7 +39,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
       id="video-motion"
       className="mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
     >
-      <div className="max-w-2xl">
+      <Reveal y={20} className="max-w-2xl">
         <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
           {t.home.videoMotion.eyebrow}
         </span>
@@ -48,62 +49,57 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
         <p className="mt-2.5 text-[15px] leading-relaxed text-[#5A574F]">
           {t.home.videoMotion.subtitle}
         </p>
-      </div>
+      </Reveal>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45 }}
-        className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {featuredVideos.map((product) => {
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {featuredVideos.map((product, idx) => {
           const categoryWord = getCategoryLabel(product.category, locale);
           return (
-            <button
-              key={product.slug}
-              type="button"
-              onClick={() => setActiveVideoProduct(product)}
-              className="group flex flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-2.5 text-left shadow-[0_2px_14px_rgba(15,15,15,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F0F0F]/35 hover:shadow-[0_14px_34px_rgba(15,15,15,0.08)]"
-            >
-              <div className="relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#1D1B18]">
-                <Image
-                  src={product.renders[1] || product.renders[0]}
-                  alt={`${categoryWord} ${product.name}`}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-[#0F0F0F]/28 transition-colors duration-300 group-hover:bg-[#0F0F0F]/40" />
+            <RevealMedia key={product.slug} delay={idx * 0.08} y={22}>
+              <button
+                type="button"
+                onClick={() => setActiveVideoProduct(product)}
+                className="group flex h-full w-full flex-col rounded-[20px] border border-[#0F0F0F]/12 bg-white p-2.5 text-left shadow-[0_2px_14px_rgba(15,15,15,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F0F0F]/35 hover:shadow-[0_14px_34px_rgba(15,15,15,0.08)]"
+              >
+                <div className="relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#1D1B18]">
+                  <Image
+                    src={product.renders[1] || product.renders[0]}
+                    alt={`${categoryWord} ${product.name}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="absolute inset-0 bg-[#0F0F0F]/28 transition-colors duration-300 group-hover:bg-[#0F0F0F]/40" />
 
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="glass-dark flex h-12 w-12 items-center justify-center rounded-full text-white transition-transform duration-300 group-hover:scale-110">
-                    <Play className="ml-0.5 h-4 w-4 fill-current" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="glass-dark flex h-12 w-12 items-center justify-center rounded-full text-white transition-transform duration-300 group-hover:scale-110">
+                      <Play className="ml-0.5 h-4 w-4 fill-current" />
+                    </span>
+                  </div>
+
+                  <span className="glass-pill-photo font-mono-tech absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-medium">
+                    16:9 · {t.home.videoMotion.watchLabel}
                   </span>
                 </div>
 
-                <span className="glass-pill-photo font-mono-tech absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-medium">
-                  16:9 · {t.home.videoMotion.watchLabel}
-                </span>
-              </div>
-
-              <div className="flex items-baseline justify-between gap-2 px-2 pt-3 pb-1.5">
-                <div className="min-w-0">
-                  <span className="font-mono-tech block text-[11px] text-[#9A6344] uppercase">
-                    {categoryWord}
-                  </span>
-                  <span className="font-display block truncate text-[19px] font-medium text-[#0F0F0F]">
-                    {product.name}
+                <div className="flex w-full items-baseline justify-between gap-2 px-2 pt-3 pb-1.5">
+                  <div className="min-w-0">
+                    <span className="font-mono-tech block text-[11px] text-[#9A6344] uppercase">
+                      {categoryWord}
+                    </span>
+                    <span className="font-display block truncate text-[19px] font-medium text-[#0F0F0F]">
+                      {product.name}
+                    </span>
+                  </div>
+                  <span className="font-mono-tech shrink-0 text-[14px] font-semibold text-[#0F0F0F]">
+                    {formatPriceMdl(product.priceMdl)}
                   </span>
                 </div>
-                <span className="font-mono-tech shrink-0 text-[14px] font-semibold text-[#0F0F0F]">
-                  {formatPriceMdl(product.priceMdl)}
-                </span>
-              </div>
-            </button>
+              </button>
+            </RevealMedia>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* Liquid Glass YouTube Modal */}
       <AnimatePresence>

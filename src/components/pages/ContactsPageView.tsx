@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ArrowUpRight, Check, Clock, MapPin, Phone, Send } from "lucide-react";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
+import { Reveal } from "@/components/ui/MotionReveal";
 import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
 import { buildWhatsAppOrderUrl } from "@/lib/format";
@@ -95,107 +96,116 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
       <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
         {/* Left: Direct Contacts Grid */}
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
-          <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5 sm:col-span-2">
-            <span className="font-mono-tech text-[11px] tracking-wider text-[#9A6344] uppercase">
-              {copy.phoneTitle}
-            </span>
-            <a
-              href={BRAND.telHref}
-              className="font-display mt-2 flex items-center gap-3 text-[28px] font-medium tracking-[-0.02em] text-[#0F0F0F] transition-colors hover:text-[#9A6344] sm:text-[34px]"
-            >
-              <Phone className="h-6 w-6 text-[#9A6344]" />
-              {BRAND.phoneDisplay}
-            </a>
-          </div>
-
-          <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5">
-            <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
-              {copy.messengersTitle}
-            </span>
-            <div className="mt-3 flex flex-col gap-2">
-              {[
-                { label: "WhatsApp", href: BRAND.whatsappUrl },
-                { label: "Telegram", href: BRAND.telegramUrl },
-                { label: "Viber", href: BRAND.viberUrl },
-              ].map((m) => (
-                <a
-                  key={m.label}
-                  href={m.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-between rounded-full border border-[#0F0F0F]/12 bg-white px-4 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F]"
-                >
-                  <span>{m.label}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#9A6344]" />
-                </a>
-              ))}
+          <Reveal y={18} className="sm:col-span-2">
+            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5">
+              <span className="font-mono-tech text-[11px] tracking-wider text-[#9A6344] uppercase">
+                {copy.phoneTitle}
+              </span>
+              <a
+                href={BRAND.telHref}
+                className="font-display mt-2 flex items-center gap-3 text-[28px] font-medium tracking-[-0.02em] text-[#0F0F0F] transition-colors hover:text-[#9A6344] sm:text-[34px]"
+              >
+                <Phone className="h-6 w-6 text-[#9A6344]" />
+                {BRAND.phoneDisplay}
+              </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5">
-            <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
-              {copy.socialsTitle}
-            </span>
-            <div className="mt-3 flex flex-col gap-2">
-              {[
-                { label: "999.md", href: catalog999 },
-                { label: "Instagram", href: BRAND.instagramUrl },
-                { label: "Facebook", href: BRAND.facebookUrl },
-                { label: "TikTok", href: BRAND.tiktokUrl },
-                { label: "YouTube", href: BRAND.youtubeUrl },
-                { label: "X (Twitter)", href: BRAND.xUrl },
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center justify-between rounded-full border border-[#0F0F0F]/12 bg-white px-4 text-[13px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F]"
-                >
-                  <span>{s.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#5A574F]" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5 sm:col-span-2">
-            <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
-              {copy.scheduleTitle}
-            </span>
-            <div className="mt-3 space-y-2.5 text-[15px] text-[#0F0F0F]">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
-                <div>
-                  <p className="font-medium">
-                    {isRo ? "Fabrică și showroom:" : "Фабрика и салон:"} {BRAND.factoryAddress[locale]}
-                  </p>
-                  <p className="mt-0.5 text-[13px] text-[#5A574F]">
-                    {BRAND.legalName} · IDNO {BRAND.idno} ·{" "}
-                    {isRo ? `Din ${BRAND.foundedYear}` : `С ${BRAND.foundedYear} года`}
-                  </p>
-                  <p className="mt-0.5 text-[13px] text-[#5A574F]">
-                    {isRo ? "Adresă juridică:" : "Юр. адрес:"} {BRAND.legalAddress[locale]}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5 border-t border-[#0F0F0F]/10 pt-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
-                <div>
-                  <p className="font-medium">
-                    {BRAND.workingHours[locale]}
-                  </p>
-                  <p className="mt-0.5 text-[13px] text-[#5A574F]">
-                    {BRAND.freeDeliveryNote[locale]}
-                  </p>
-                </div>
+          <Reveal delay={0.06} y={18}>
+            <div className="h-full rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5">
+              <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
+                {copy.messengersTitle}
+              </span>
+              <div className="mt-3 flex flex-col gap-2">
+                {[
+                  { label: "WhatsApp", href: BRAND.whatsappUrl },
+                  { label: "Telegram", href: BRAND.telegramUrl },
+                  { label: "Viber", href: BRAND.viberUrl },
+                ].map((m) => (
+                  <a
+                    key={m.label}
+                    href={m.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[42px] items-center justify-between rounded-full border border-[#0F0F0F]/12 bg-white px-4 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F]"
+                  >
+                    <span>{m.label}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#9A6344]" />
+                  </a>
+                ))}
               </div>
             </div>
-          </div>
+          </Reveal>
+
+          <Reveal delay={0.12} y={18}>
+            <div className="h-full rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] p-5">
+              <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
+                {copy.socialsTitle}
+              </span>
+              <div className="mt-3 flex flex-col gap-2">
+                {[
+                  { label: "999.md", href: catalog999 },
+                  { label: "Instagram", href: BRAND.instagramUrl },
+                  { label: "Facebook", href: BRAND.facebookUrl },
+                  { label: "TikTok", href: BRAND.tiktokUrl },
+                  { label: "YouTube", href: BRAND.youtubeUrl },
+                  { label: "X (Twitter)", href: BRAND.xUrl },
+                ].map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[38px] items-center justify-between rounded-full border border-[#0F0F0F]/12 bg-white px-4 text-[13px] font-medium text-[#0F0F0F] transition-colors hover:border-[#0F0F0F]"
+                  >
+                    <span>{s.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#5A574F]" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16} y={18} className="sm:col-span-2">
+            <div className="rounded-[20px] border border-[#0F0F0F]/12 bg-white p-5">
+              <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
+                {copy.scheduleTitle}
+              </span>
+              <div className="mt-3 space-y-2.5 text-[15px] text-[#0F0F0F]">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
+                  <div>
+                    <p className="font-medium">
+                      {isRo ? "Fabrică și showroom:" : "Фабрика и салон:"} {BRAND.factoryAddress[locale]}
+                    </p>
+                    <p className="mt-0.5 text-[13px] text-[#5A574F]">
+                      {BRAND.legalName} · IDNO {BRAND.idno} ·{" "}
+                      {isRo ? `Din ${BRAND.foundedYear}` : `С ${BRAND.foundedYear} года`}
+                    </p>
+                    <p className="mt-0.5 text-[13px] text-[#5A574F]">
+                      {isRo ? "Adresă juridică:" : "Юр. адрес:"} {BRAND.legalAddress[locale]}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5 border-t border-[#0F0F0F]/10 pt-2.5">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
+                  <div>
+                    <p className="font-medium">
+                      {BRAND.workingHours[locale]}
+                    </p>
+                    <p className="mt-0.5 text-[13px] text-[#5A574F]">
+                      {BRAND.freeDeliveryNote[locale]}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
 
         {/* Right: Samples & Consultation Form */}
-        <div className="rounded-[24px] border border-[#0F0F0F]/12 bg-white p-6 sm:p-8 lg:col-span-6">
+        <Reveal delay={0.1} y={22} className="lg:col-span-6">
+          <div className="rounded-[24px] border border-[#0F0F0F]/12 bg-white p-6 sm:p-8">
           <h2 className="font-display text-[26px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
             {copy.formTitle}
           </h2>
@@ -317,7 +327,8 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
               </button>
             </form>
           )}
-        </div>
+          </div>
+        </Reveal>
       </div>
       </div>
 

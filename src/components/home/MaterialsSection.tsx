@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight, Check, Droplets } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
+import { useSlidingIndicator } from "@/lib/use-sliding-indicator";
 import type { FabricColorId, FabricTextureId, Locale } from "@/types/catalog";
 
 interface MaterialsSectionProps {
@@ -48,6 +48,10 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
   const [selectedTextureId, setSelectedTextureId] = useState<FabricTextureId>("velour");
   const [selectedColorId, setSelectedColorId] = useState<FabricColorId>("sand");
 
+  const colorsContainerRef = useRef<HTMLDivElement>(null);
+  const colorRingRef = useRef<HTMLSpanElement>(null);
+  useSlidingIndicator(colorsContainerRef, colorRingRef, selectedColorId, 5);
+
   const activeTexture =
     FABRIC_TEXTURES.find((tex) => tex.id === selectedTextureId) ?? FABRIC_TEXTURES[0];
   const activeColor =
@@ -61,7 +65,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
   return (
     <section
       id="materials"
-      className="mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
+      className="cv-section mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
     >
       <Reveal y={20} className="max-w-2xl">
         <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
@@ -84,14 +88,13 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
           {FABRIC_TEXTURES.map((texture, idx) => {
             const isSelected = texture.id === selectedTextureId;
             return (
-              <motion.button
+              <button
                 key={texture.id}
                 type="button"
                 data-texture-tile={texture.id}
                 aria-pressed={isSelected}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => setSelectedTextureId(texture.id)}
-                className={`group flex flex-col rounded-[16px] p-2 text-left transition-all duration-300 sm:rounded-[18px] sm:p-2.5 ${
+                className={`group flex flex-col rounded-[16px] p-2 text-left transition-all duration-300 active:scale-[0.98] sm:rounded-[18px] sm:p-2.5 ${
                   isSelected
                     ? "glass-card-light !border-[#9A6344] bg-white/82 ring-1 ring-[#9A6344]"
                     : "border border-white/75 bg-white/46 ring-1 ring-[#0F0F0F]/8 hover:-translate-y-0.5 hover:bg-white/74"
@@ -122,7 +125,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
                     {texture.careNote[locale]}
                   </p>
                 </div>
-              </motion.button>
+              </button>
             );
           })}
         </div>
@@ -190,31 +193,31 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
               </strong>
             </span>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2.5 sm:mt-4 sm:gap-3">
+            <div
+              ref={colorsContainerRef}
+              className="relative mt-3 flex flex-wrap items-center gap-2.5 sm:mt-4 sm:gap-3"
+            >
+              <span
+                ref={colorRingRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 rounded-full border-2 border-[#9A6344] opacity-0 transition-[transform,width,height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
               {FABRIC_COLORS.map((color) => {
                 const active = color.id === selectedColorId;
                 const dotIsLight =
                   color.id === "ivory" || color.id === "sand" || color.id === "oat";
 
                 return (
-                  <motion.button
+                  <button
                     key={color.id}
                     type="button"
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.94 }}
+                    data-indicator-key={color.id}
                     onClick={() => setSelectedColorId(color.id)}
                     aria-label={color.name[locale]}
                     title={color.name[locale]}
-                    className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#0F0F0F]/20 sm:h-11 sm:w-11"
+                    className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#0F0F0F]/20 transition-transform duration-200 hover:scale-[1.08] active:scale-[0.94] sm:h-11 sm:w-11"
                     style={{ backgroundColor: color.hex }}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="materials-swatch-ring"
-                        transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                        className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[#9A6344] sm:-inset-1.5"
-                      />
-                    )}
                     {active && (
                       <Check
                         className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${
@@ -222,7 +225,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
                         }`}
                       />
                     )}
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>
@@ -233,16 +236,14 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
               {activeTexture.description[locale]}
             </p>
 
-            <motion.button
+            <button
               type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
               onClick={() => openConsultation(selectedTextureId, selectedColorId)}
-              className="glass-btn-dark group inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-medium sm:min-h-[48px] sm:w-auto"
+              className="glass-btn-dark group inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-medium transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97] sm:min-h-[48px] sm:w-auto"
             >
               <span>{t.home.requestThisSample}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </motion.button>
+            </button>
           </div>
         </div>
       </Reveal>

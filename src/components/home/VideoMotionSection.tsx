@@ -1,41 +1,29 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
-import { CRISPOL_EASE, Reveal } from "@/components/ui/MotionReveal";
-import { getCategoryLabel, getProductBySlug } from "@/data/catalog";
+import { Reveal } from "@/components/ui/MotionReveal";
 import { UI_COPY } from "@/data/i18n";
-import { formatPriceMdl, localizePath } from "@/lib/format";
-import type { Locale, Product } from "@/types/catalog";
-
-const VIDEO_FEATURE_SLUGS = ["nova", "siena", "cruz", "monza"] as const;
+import { formatPriceMdl, getCategoryLabel, localizePath } from "@/lib/format";
+import type { Locale, VideoFeaturedItem } from "@/types/catalog";
 
 interface VideoMotionSectionProps {
   locale: Locale;
+  items: VideoFeaturedItem[];
 }
 
-export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
+export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
   const t = UI_COPY[locale];
-
-  const featuredVideos = useMemo(
-    () =>
-      VIDEO_FEATURE_SLUGS.map((slug) => getProductBySlug(slug)).filter(
-        (p): p is Product => Boolean(p)
-      ),
-    []
-  );
-
-  const [activeSlug, setActiveSlug] = useState<string>(featuredVideos[0]?.slug ?? "nova");
+  const [activeSlug, setActiveSlug] = useState<string>(items[0]?.slug ?? "nova");
   const [isPlaying, setIsPlaying] = useState(false);
 
   const activeIdx = Math.max(
     0,
-    featuredVideos.findIndex((p) => p.slug === activeSlug)
+    items.findIndex((p) => p.slug === activeSlug)
   );
-  const activeProduct = featuredVideos[activeIdx] ?? featuredVideos[0];
+  const activeProduct = items[activeIdx] ?? items[0];
 
   if (!activeProduct) return null;
 
@@ -50,7 +38,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
   return (
     <section
       id="video-motion"
-      className="mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
+      className="cv-section mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
     >
       <Reveal y={20} className="max-w-2xl">
         <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
@@ -74,61 +62,51 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
           {/* Primary Lazy-Loaded 16:9 Cinema Stage */}
           <div className="flex min-w-0 flex-col justify-between lg:col-span-8">
             <div className="relative aspect-video w-full overflow-hidden rounded-[18px] bg-[#141311]">
-              <AnimatePresence initial={false} mode="sync">
-                {isPlaying ? (
-                  <motion.div
-                    key={`yt-${activeProduct.slug}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.22 }}
-                    className="absolute inset-0 h-full w-full"
-                  >
-                    <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${activeProduct.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
-                      title={`${activeCategory} ${activeProduct.name}`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      className="h-full w-full border-0"
-                    />
-                  </motion.div>
-                ) : (
-                  <motion.button
-                    key={`poster-${activeProduct.slug}`}
-                    type="button"
-                    data-video-stage-play
-                    onClick={() => setIsPlaying(true)}
-                    aria-label={`${t.home.videoMotion.watchLabel} — ${activeProduct.name}`}
-                    initial={{ opacity: 0, scale: 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.24, ease: CRISPOL_EASE }}
-                    className="group absolute inset-0 h-full w-full text-left"
-                  >
-                    <Image
-                      src={activeProduct.renders[1] || activeProduct.renders[0]}
-                      alt={`${activeCategory} ${activeProduct.name}`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 760px"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F0F]/55 via-[#0F0F0F]/20 to-[#0F0F0F]/20 transition-colors duration-300 group-hover:from-[#0F0F0F]/65" />
+              {isPlaying ? (
+                <div
+                  key={`yt-${activeProduct.slug}`}
+                  className="crispol-fade-in absolute inset-0 h-full w-full"
+                >
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${activeProduct.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
+                    title={`${activeCategory} ${activeProduct.name}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                </div>
+              ) : (
+                <button
+                  key={`poster-${activeProduct.slug}`}
+                  type="button"
+                  data-video-stage-play
+                  onClick={() => setIsPlaying(true)}
+                  aria-label={`${t.home.videoMotion.watchLabel} — ${activeProduct.name}`}
+                  className="crispol-fade-in group absolute inset-0 h-full w-full text-left"
+                >
+                  <Image
+                    src={activeProduct.posterImage}
+                    alt={`${activeCategory} ${activeProduct.name}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 760px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F0F]/55 via-[#0F0F0F]/20 to-[#0F0F0F]/20 transition-colors duration-300 group-hover:from-[#0F0F0F]/65" />
 
-                    <span className="glass-pill-photo font-mono-tech absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 text-[10px] font-medium sm:top-3.5 sm:left-3.5 sm:px-3 sm:text-[11px]">
-                      0{activeIdx + 1} / 0{featuredVideos.length} · 16:9
+                  <span className="glass-pill-photo font-mono-tech absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 text-[10px] font-medium sm:top-3.5 sm:left-3.5 sm:px-3 sm:text-[11px]">
+                    0{activeIdx + 1} / 0{items.length} · 16:9
+                  </span>
+
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
+                    <span className="glass-btn-white flex h-14 w-14 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16">
+                      <Play className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6" />
                     </span>
-
-                    <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
-                      <span className="glass-btn-white flex h-14 w-14 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16">
-                        <Play className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6" />
-                      </span>
-                      <span className="glass-dark mt-3 rounded-full px-3.5 py-1 text-[12px] font-medium text-white sm:text-[13px]">
-                        {t.home.videoMotion.watchLabel} · {activeProduct.name}
-                      </span>
-                    </div>
-                  </motion.button>
-                )}
-              </AnimatePresence>
+                    <span className="glass-dark mt-3 rounded-full px-3.5 py-1 text-[12px] font-medium text-white sm:text-[13px]">
+                      {t.home.videoMotion.watchLabel} · {activeProduct.name}
+                    </span>
+                  </div>
+                </button>
+              )}
             </div>
 
             {/* Active Model Meta & Model Link */}
@@ -163,7 +141,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
             aria-label={t.home.videoMotion.title}
             className="grid grid-cols-4 gap-2 lg:hidden"
           >
-            {featuredVideos.map((product, idx) => {
+            {items.map((product, idx) => {
               const active = product.slug === activeProduct.slug;
               return (
                 <button
@@ -179,7 +157,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[9px] bg-[#1D1B18]">
                     <Image
-                      src={product.renders[1] || product.renders[0]}
+                      src={product.posterImage}
                       alt={product.name}
                       fill
                       sizes="96px"
@@ -212,7 +190,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
             aria-label={t.home.videoMotion.title}
             className="hidden lg:col-span-4 lg:flex lg:flex-col lg:justify-between lg:gap-2.5"
           >
-            {featuredVideos.map((product, idx) => {
+            {items.map((product, idx) => {
               const active = product.slug === activeProduct.slug;
               const categoryWord = getCategoryLabel(product.category, locale);
               return (
@@ -229,7 +207,7 @@ export function VideoMotionSection({ locale }: VideoMotionSectionProps) {
                 >
                   <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-[12px] bg-[#1D1B18]">
                     <Image
-                      src={product.renders[1] || product.renders[0]}
+                      src={product.posterImage}
                       alt={`${categoryWord} ${product.name}`}
                       fill
                       sizes="112px"

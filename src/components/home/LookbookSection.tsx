@@ -1,11 +1,8 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { CRISPOL_EASE, REVEAL_VIEWPORT, Reveal } from "@/components/ui/MotionReveal";
+import { Reveal, RevealMedia } from "@/components/ui/MotionReveal";
 import { getCategoryLabel, getProductBySlug } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
 import { formatPriceMdl, localizePath } from "@/lib/format";
@@ -18,7 +15,6 @@ interface LookbookTileConfig {
   aspectClass: string;
 }
 
-// 7 living interior + authentic family lifestyle frames (without overlapping Categories covers)
 const LOOKBOOK_TILES: LookbookTileConfig[] = [
   {
     slug: "nova",
@@ -75,7 +71,7 @@ export function LookbookSection({ locale }: LookbookSectionProps) {
   return (
     <section
       id="lookbook"
-      className="mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
+      className="cv-section mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <Reveal y={20} className="max-w-2xl">
@@ -110,16 +106,11 @@ export function LookbookSection({ locale }: LookbookSectionProps) {
           const href = localizePath(`/catalog/${product.slug}`, locale);
 
           return (
-            <motion.div
+            <RevealMedia
               key={tile.slug}
-              initial={{ opacity: 0, y: 24, scale: 0.975 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={REVEAL_VIEWPORT}
-              transition={{
-                duration: 0.68,
-                delay: (idx % 3) * 0.08,
-                ease: CRISPOL_EASE,
-              }}
+              delay={(idx % 3) * 0.08}
+              y={24}
+              duration={0.68}
               className={tile.spanClass}
             >
               <Link
@@ -158,7 +149,7 @@ export function LookbookSection({ locale }: LookbookSectionProps) {
                   </span>
                 </div>
               </Link>
-            </motion.div>
+            </RevealMedia>
           );
         })}
       </div>

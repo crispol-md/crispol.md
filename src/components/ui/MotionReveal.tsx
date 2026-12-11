@@ -1,11 +1,31 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+import { MountReveal } from "@/components/ui/MountReveal";
 
 export const CRISPOL_EASE = [0.22, 1, 0.36, 1] as const;
 
-export const REVEAL_VIEWPORT = { once: true, amount: "some" } as const;
+let sharedObserver: IntersectionObserver | null = null;
+
+function getSharedRevealObserver(): IntersectionObserver | null {
+  if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
+    return null;
+  }
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.revealed = "true";
+            sharedObserver?.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.01, rootMargin: "0px 0px -16px 0px" }
+    );
+  }
+  return sharedObserver;
+}
 
 interface RevealProps {
   children: React.ReactNode;
@@ -18,51 +38,66 @@ interface RevealProps {
 }
 
 /**
- * Architectural entrance wrapper using consistent easing, viewport visibility,
- * and reduced-motion support across Crispol pages.
+ * Architectural entrance wrapper using CSS compositor transforms and a single
+ * shared IntersectionObserver (zero React state re-renders during scroll).
  */
 export function Reveal({
   children,
-  className,
+  className = "",
   mode = "inView",
   delay = 0,
   duration = 0.68,
   y = 22,
   scale = 1,
 }: RevealProps) {
-  const prefersReduced = useReducedMotion();
+  const elRef = useRef<HTMLDivElement>(null);
 
-  const initial = prefersReduced ? { opacity: 0 } : { opacity: 0, y, scale };
-  const visible = { opacity: 1, y: 0, scale: 1 };
-  const transition = {
-    duration: prefersReduced ? 0.01 : duration,
-    delay: prefersReduced ? 0 : delay,
-    ease: CRISPOL_EASE,
-  };
+  useEffect(() => {
+    if (mode === "mount") return;
+    const el = elRef.current;
+    if (!el) return;
+
+    const observer = getSharedRevealObserver();
+    if (!observer) {
+      el.dataset.revealed = "true";
+      return;
+    }
+
+    observer.observe(el);
+    return () => {
+      observer.unobserve(el);
+    };
+  }, [mode]);
 
   if (mode === "mount") {
     return (
-      <motion.div
-        initial={initial}
-        animate={visible}
-        transition={transition}
+      <MountReveal
+        delay={delay}
+        duration={duration}
+        y={y}
+        scale={scale}
         className={className}
       >
         {children}
-      </motion.div>
+      </MountReveal>
     );
   }
 
+  const style = {
+    "--reveal-y": `${y}px`,
+    "--reveal-scale": String(scale),
+    "--reveal-delay": `${Math.round(delay * 1000)}ms`,
+    "--reveal-duration": `${Math.round(duration * 1000)}ms`,
+  } as React.CSSProperties;
+
   return (
-    <motion.div
-      initial={initial}
-      whileInView={visible}
-      viewport={REVEAL_VIEWPORT}
-      transition={transition}
-      className={className}
+    <div
+      ref={elRef}
+      style={style}
+      className={`crispol-inview-reveal ${className}`.trim()}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 

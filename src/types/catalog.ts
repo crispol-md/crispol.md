@@ -108,3 +108,34 @@ export interface OrderResponse {
   receivedAt: string;
   error?: string;
 }
+
+export interface CatalogCardItem {
+  slug: string;
+  name: string;
+  category: ProductCategory;
+  priceMdl: number;
+  featured: boolean;
+  dimensions: string;
+  hasStorage: boolean;
+  defaultTextureId: FabricTextureId;
+  defaultColorId: FabricColorId;
+  primaryRender: string;
+  secondaryRender?: string;
+  searchText: string;
+}
+
+export interface VideoFeaturedItem {
+  slug: string;
+  name: string;
+  category: ProductCategory;
+  priceMdl: number;
+  youtubeId: string;
+  posterImage: string;
+}
+
+export interface TestimonialProductMeta {
+  slug: string;
+  name: string;
+  category: ProductCategory;
+  priceMdl: number;
+}

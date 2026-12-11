@@ -3,12 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { AmbientVideo } from "@/components/ui/AmbientVideo";
 import { Reveal } from "@/components/ui/MotionReveal";
@@ -16,8 +10,6 @@ import { TECHNOLOGIES } from "@/data/technologies";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
 import type { Locale } from "@/types/catalog";
-
-const TECH_EASE = [0.22, 1, 0.36, 1] as const;
 
 interface TechnologiesSectionProps {
   locale: Locale;
@@ -39,18 +31,46 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
     };
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
+  // IntersectionObserver-gated passive rAF scroll tracker (zero work when offscreen)
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (isManualLockedRef.current) return;
-    const total = TECHNOLOGIES.length;
-    const clamped = Math.min(0.9999, Math.max(0, latest));
-    const nextIdx = Math.floor(clamped * total);
-    setActiveIdx((prev) => (prev === nextIdx ? prev : nextIdx));
-  });
+    let inView = false;
+    let rafId = 0;
+
+    const evaluate = () => {
+      rafId = 0;
+      if (!inView || isManualLockedRef.current) return;
+      const rect = el.getBoundingClientRect();
+      const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+      const progress = Math.min(0.9999, Math.max(0, -rect.top / scrollable));
+      const nextIdx = Math.floor(progress * TECHNOLOGIES.length);
+      setActiveIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+    };
+
+    const onScroll = () => {
+      if (inView && !rafId) {
+        rafId = window.requestAnimationFrame(evaluate);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) evaluate();
+      },
+      { rootMargin: "100px 0px" }
+    );
+    observer.observe(el);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const handleStepClick = (idx: number) => {
     const clampedIdx = Math.min(TECHNOLOGIES.length - 1, Math.max(0, idx));
@@ -122,44 +142,48 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
           onTouchEnd={handleTouchEnd}
           className="sticky top-0 flex h-[100svh] w-full flex-col overflow-hidden border-y border-[#0F0F0F]/10 bg-[#F7F5EE] lg:grid lg:h-screen lg:grid-cols-2"
         >
-          {/* Right Visual Edge-to-Edge Half (Full Screen Bleed on Desktop, Clean Header-Safe Frame on Mobile) */}
+          {/* Right Visual Edge-to-Edge Half: Stacked Slides for Zero-Flicker Crossfade */}
           <div className="relative order-1 mt-[68px] h-[34svh] min-h-[195px] w-full shrink-0 overflow-hidden bg-[#1D1B18] lg:order-2 lg:mt-0 lg:h-full lg:min-h-screen">
-            <AnimatePresence initial={false} mode="sync">
-              <motion.div
-                key={activeStep.index}
-                initial={{ opacity: 0, scale: 1.035 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.985 }}
-                transition={{ duration: 0.55, ease: TECH_EASE }}
-                className="absolute inset-0 h-full w-full"
-              >
-                {activeStep.video && activeStep.poster ? (
-                  <AmbientVideo
-                    src={activeStep.video}
-                    poster={activeStep.poster}
-                    priority={activeStep.index === "01"}
-                    label={activeStep.alt[locale]}
-                    className="h-full w-full object-cover object-center"
-                  />
-                ) : (
-                  <Image
-                    src={activeStep.image}
-                    alt={activeStep.alt[locale]}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className={`object-cover ${activeStep.imagePosition ?? "object-center"}`}
-                  />
-                )}
-              </motion.div>
-            </AnimatePresence>
+            {TECHNOLOGIES.map((step, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <div
+                  key={step.index}
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 h-full w-full transition-[opacity,transform] duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isActive
+                      ? "z-10 scale-100 opacity-100"
+                      : "pointer-events-none z-0 scale-[1.03] opacity-0"
+                  }`}
+                >
+                  {step.video && step.poster ? (
+                    <AmbientVideo
+                      src={step.video}
+                      poster={step.poster}
+                      active={isActive}
+                      posterSizes="(max-width: 1024px) 100vw, 50vw"
+                      label={step.alt[locale]}
+                      className="h-full w-full object-cover object-center"
+                    />
+                  ) : (
+                    <Image
+                      src={step.image}
+                      alt={step.alt[locale]}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className={`object-cover ${step.imagePosition ?? "object-center"}`}
+                    />
+                  )}
+                </div>
+              );
+            })}
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent lg:h-32"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-black/45 to-transparent lg:h-32"
             />
 
-            <span className="glass-dark font-mono-tech absolute bottom-3 left-3 z-10 max-w-[calc(100%-24px)] truncate rounded-full px-3 py-1 text-[11px] font-medium text-white lg:bottom-5 lg:left-5 lg:max-w-[calc(100%-40px)] lg:px-4 lg:py-1.5 lg:text-[12px]">
+            <span className="glass-dark font-mono-tech absolute bottom-3 left-3 z-20 max-w-[calc(100%-24px)] truncate rounded-full px-3 py-1 text-[11px] font-medium text-white lg:bottom-5 lg:left-5 lg:max-w-[calc(100%-40px)] lg:px-4 lg:py-1.5 lg:text-[12px]">
               {activeStep.spec}
             </span>
           </div>
@@ -189,35 +213,26 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
 
             {/* Single Focused Active Principle */}
             <div className="my-auto py-2 sm:py-4 lg:py-0">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeStep.index}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.34, ease: TECH_EASE }}
-                  className="max-w-xl"
-                >
-                  <span className="font-mono-tech inline-flex items-center rounded-full border border-[#9A6344]/25 bg-[#9A6344]/8 px-2.5 py-0.5 text-[10px] font-medium text-[#9A6344] sm:px-3 sm:py-1 sm:text-[11px]">
-                    {activeStep.spec}
-                  </span>
+              <div key={activeStep.index} className="crispol-step-enter max-w-xl">
+                <span className="font-mono-tech inline-flex items-center rounded-full border border-[#9A6344]/25 bg-[#9A6344]/8 px-2.5 py-0.5 text-[10px] font-medium text-[#9A6344] sm:px-3 sm:py-1 sm:text-[11px]">
+                  {activeStep.spec}
+                </span>
 
-                  <h3 className="font-display mt-2.5 text-[22px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-4 sm:text-[34px] xl:text-[46px]">
-                    {activeStep.title[locale]}
-                  </h3>
+                <h3 className="font-display mt-2.5 text-[22px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-4 sm:text-[34px] xl:text-[46px]">
+                  {activeStep.title[locale]}
+                </h3>
 
-                  <p className="mt-2 text-[14px] leading-snug font-medium text-[#0F0F0F]/90 sm:mt-4 sm:text-[18px] sm:leading-relaxed">
-                    {activeStep.summary[locale]}
-                  </p>
+                <p className="mt-2 text-[14px] leading-snug font-medium text-[#0F0F0F]/90 sm:mt-4 sm:text-[18px] sm:leading-relaxed">
+                  {activeStep.summary[locale]}
+                </p>
 
-                  <p className="mt-1.5 line-clamp-3 text-[13px] leading-relaxed text-[#5A574F] sm:mt-3 sm:line-clamp-none sm:text-[16px]">
-                    {activeStep.detail[locale]}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
+                <p className="mt-1.5 line-clamp-3 text-[13px] leading-relaxed text-[#5A574F] sm:mt-3 sm:line-clamp-none sm:text-[16px]">
+                  {activeStep.detail[locale]}
+                </p>
+              </div>
             </div>
 
-            {/* Clean Bottom Controls: 5 Progress Bars (No Stacked Titles) + Prev/Next + CTA */}
+            {/* Clean Bottom Controls: 5 Progress Bars + Prev/Next + CTA */}
             <div className="space-y-3 border-t border-[#0F0F0F]/10 pt-3 lg:space-y-4 lg:pt-5">
               {/* Thin Clickable 5-Segment Progress Bar */}
               <div className="grid grid-cols-5 gap-2" role="tablist" aria-label={t.home.techTitle}>

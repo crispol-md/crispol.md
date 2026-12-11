@@ -1,18 +1,17 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Ruler, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { AmbientVideo } from "@/components/ui/AmbientVideo";
+import { ConsultActionButton } from "@/components/ui/ConsultActionButton";
 import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
-import { CRISPOL_EASE, REVEAL_VIEWPORT, Reveal } from "@/components/ui/MotionReveal";
-import { useApp } from "@/context/AppProviders";
+import { Reveal } from "@/components/ui/MotionReveal";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { FABRIC_TEXTURES } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
 import { MECHANISMS_DETAIL, TECHNOLOGIES } from "@/data/technologies";
 import { localizePath } from "@/lib/format";
+import { buildTechnologiesGraphJsonLd } from "@/lib/seo";
 import type { Locale } from "@/types/catalog";
 
 interface TechnologiesPageViewProps {
@@ -20,13 +19,15 @@ interface TechnologiesPageViewProps {
 }
 
 export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
-  const { openConsultation } = useApp();
   const t = UI_COPY[locale];
   const copy = t.pages.technologies;
   const catalogHref = localizePath("/catalog", locale);
+  const techLd = buildTechnologiesGraphJsonLd(locale);
 
   return (
-    <div className="pb-16">
+    <>
+      <JsonLd data={techLd} />
+      <div className="pb-16">
       {/* Cropped Full-Bleed Video Hero */}
       <FullBleedBanner
         id="page-hero-banner"
@@ -44,63 +45,66 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
         {/* 5 Engineering Pillars Grid (with ambient lifestyle clips where available) */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {TECHNOLOGIES.map((step, i) => (
-            <motion.article
+            <Reveal
               key={step.index}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={REVEAL_VIEWPORT}
-              transition={{ duration: 0.64, delay: (i % 2) * 0.07, ease: CRISPOL_EASE }}
-              className={`glass-card-light flex flex-col rounded-[22px] p-3.5 sm:p-4 ${
-                i === 4 ? "md:col-span-2 md:grid md:grid-cols-12 md:items-center md:gap-6" : ""
-              }`}
+              y={22}
+              delay={(i % 2) * 0.07}
+              duration={0.64}
+              className={i === 4 ? "md:col-span-2" : ""}
             >
-              <div
-                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#1D1B18] ${
-                  i === 4 ? "md:col-span-6" : ""
+              <article
+                className={`glass-card-light flex h-full flex-col rounded-[22px] p-3.5 sm:p-4 ${
+                  i === 4 ? "md:grid md:grid-cols-12 md:items-center md:gap-6" : ""
                 }`}
               >
-                {step.video && step.poster ? (
-                  <AmbientVideo
-                    src={step.video}
-                    poster={step.poster}
-                    label={step.alt[locale]}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <Image
-                    src={step.image}
-                    alt={step.alt[locale]}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 100vw, 680px"
-                    className={`object-cover ${step.imagePosition ?? "object-center"}`}
-                  />
-                )}
-                <span className="glass-pill-photo font-mono-tech absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-medium">
-                  {step.spec}
-                </span>
-              </div>
+                <div
+                  className={`relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#1D1B18] ${
+                    i === 4 ? "md:col-span-6" : ""
+                  }`}
+                >
+                  {step.video && step.poster ? (
+                    <AmbientVideo
+                      src={step.video}
+                      poster={step.poster}
+                      posterSizes="(max-width: 768px) 100vw, 680px"
+                      label={step.alt[locale]}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <Image
+                      src={step.image}
+                      alt={step.alt[locale]}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 680px"
+                      className={`object-cover ${step.imagePosition ?? "object-center"}`}
+                    />
+                  )}
+                  <span className="glass-pill-photo font-mono-tech absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-medium">
+                    {step.spec}
+                  </span>
+                </div>
 
-              <div className={`px-2 pt-4 pb-2 ${i === 4 ? "md:col-span-6 md:pt-0" : ""}`}>
-                <span className="font-mono-tech text-[12px] font-medium text-[#9A6344]">
-                  {step.index}
-                </span>
-                <h2 className="font-display mt-1.5 text-[24px] leading-tight font-medium tracking-[-0.02em] text-[#0F0F0F]">
-                  {step.title[locale]}
-                </h2>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#0F0F0F]/85">
-                  {step.summary[locale]}
-                </p>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#5A574F]">
-                  {step.detail[locale]}
-                </p>
-              </div>
-            </motion.article>
+                <div className={`px-2 pt-4 pb-2 ${i === 4 ? "md:col-span-6 md:pt-0" : ""}`}>
+                  <span className="font-mono-tech text-[12px] font-medium text-[#9A6344]">
+                    {step.index}
+                  </span>
+                  <h2 className="font-display mt-1.5 text-[24px] leading-tight font-medium tracking-[-0.02em] text-[#0F0F0F]">
+                    {step.title[locale]}
+                  </h2>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#0F0F0F]/85">
+                    {step.summary[locale]}
+                  </p>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#5A574F]">
+                    {step.detail[locale]}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 
         {/* Mechanisms Breakdown */}
-        <section className="mt-20">
+        <section className="cv-section mt-20">
           <Reveal y={18} className="max-w-2xl">
             <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
               {copy.mechanismsTitle}
@@ -148,7 +152,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
         </section>
 
         {/* 4 Fabrics Comparison */}
-        <section className="mt-20">
+        <section className="cv-section mt-20">
           <Reveal y={18}>
             <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
               {copy.fabricsTitle}
@@ -190,7 +194,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
       </div>
 
       {/* Full-Bleed Custom Geometry Banner with Calm Cat Bedroom Clip */}
-      <div className="pt-20">
+      <div className="cv-section pt-20">
         <FullBleedBanner
           videoSrc="/media/clips/cat-bedroom.mp4"
           posterSrc="/media/clips/cat-bedroom-poster.jpg"
@@ -208,18 +212,12 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
                 <span>{copy.ctaCatalog}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
-              <button
-                type="button"
-                onClick={() => openConsultation()}
-                className="glass-dark inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[14px] font-medium text-white"
-              >
-                <Ruler className="h-4 w-4 text-[#EFE3DA]" />
-                <span>{copy.ctaConsult}</span>
-              </button>
+              <ConsultActionButton label={copy.ctaConsult} />
             </div>
           }
         />
       </div>
     </div>
+    </>
   );
 }

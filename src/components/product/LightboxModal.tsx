@@ -2,28 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-
-const LIGHTBOX_EASE = [0.22, 1, 0.36, 1] as const;
-
-const lightboxSlideVariants = {
-  enter: (direction: number) => ({
-    opacity: 0,
-    x: direction >= 0 ? "4%" : "-4%",
-    scale: 1.02,
-  }),
-  center: {
-    opacity: 1,
-    x: "0%",
-    scale: 1,
-  },
-  exit: (direction: number) => ({
-    opacity: 0,
-    x: direction >= 0 ? "-4%" : "4%",
-    scale: 0.985,
-  }),
-};
+import { useAnimatedPresence } from "@/lib/use-animated-presence";
 
 interface LightboxModalProps {
   isOpen: boolean;
@@ -49,6 +29,7 @@ export function LightboxModal({
   onChangeIndex,
 }: LightboxModalProps) {
   const [direction, setDirection] = useState(1);
+  const { mounted, isClosing } = useAnimatedPresence(isOpen, 260);
 
   const stepTo = (nextIdx: number, dir: number) => {
     setDirection(dir);
@@ -72,94 +53,84 @@ export function LightboxModal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, activeIndex, images.length, onClose, onChangeIndex]);
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0F0F0F]/92 p-4 backdrop-blur-sm sm:p-8"
-          role="dialog"
-          aria-modal="true"
-          onClick={onClose}
-        >
-          {/* Top Bar */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="glass-dark mb-4 flex w-full max-w-5xl items-center justify-between rounded-full px-4 py-2 text-white"
-          >
-            <div className="flex items-center gap-3">
-              <span className="font-mono-tech text-[13px] text-[#EFE3DA]">
-                {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(images.length).padStart(2, "0")}
-              </span>
-              <span className="font-display text-[17px] font-medium">{title}</span>
-            </div>
+  if (!mounted) return null;
 
+  return (
+    <div
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0F0F0F]/92 p-4 backdrop-blur-sm transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 ${
+        isClosing ? "opacity-0" : "crispol-fade-in opacity-100"
+      }`}
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+    >
+      {/* Top Bar */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="glass-dark mb-4 flex w-full max-w-5xl items-center justify-between rounded-full px-4 py-2 text-white"
+      >
+        <div className="flex items-center gap-3">
+          <span className="font-mono-tech text-[13px] text-[#EFE3DA]">
+            {String(activeIndex + 1).padStart(2, "0")} /{" "}
+            {String(images.length).padStart(2, "0")}
+          </span>
+          <span className="font-display text-[17px] font-medium">{title}</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={closeLabel}
+          className="glass-menu-tile flex h-10 w-10 items-center justify-center rounded-full text-white active:scale-95"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+
+      {/* Main 16:9 Frame */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative aspect-video w-full max-w-5xl overflow-hidden rounded-[20px] bg-[#1A1A1A]"
+      >
+        <div
+          key={activeIndex}
+          className={`absolute inset-0 ${
+            direction >= 0 ? "crispol-slide-next" : "crispol-slide-prev"
+          }`}
+        >
+          <Image
+            src={images[activeIndex]}
+            alt={`${title} — ${activeIndex + 1}`}
+            fill
+            sizes="100vw"
+            quality={90}
+            className="object-contain"
+          />
+        </div>
+
+        {images.length > 1 && (
+          <>
             <button
               type="button"
-              onClick={onClose}
-              aria-label={closeLabel}
-              className="glass-menu-tile flex h-10 w-10 items-center justify-center rounded-full text-white active:scale-95"
+              onClick={() =>
+                stepTo((activeIndex - 1 + images.length) % images.length, -1)
+              }
+              aria-label={prevLabel}
+              className="glass-menu-tile absolute top-1/2 left-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white active:scale-95"
             >
-              <X className="h-5 w-5" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
-          </div>
-
-          {/* Main 16:9 Frame */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative aspect-video w-full max-w-5xl overflow-hidden rounded-[20px] bg-[#1A1A1A]"
-          >
-            <AnimatePresence initial={false} custom={direction} mode="sync">
-              <motion.div
-                key={activeIndex}
-                custom={direction}
-                variants={lightboxSlideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.42, ease: LIGHTBOX_EASE }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={images[activeIndex]}
-                  alt={`${title} — ${activeIndex + 1}`}
-                  fill
-                  sizes="100vw"
-                  quality={90}
-                  className="object-contain"
-                />
-              </motion.div>
-            </AnimatePresence>
-
-            {images.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() =>
-                    stepTo((activeIndex - 1 + images.length) % images.length, -1)
-                  }
-                  aria-label={prevLabel}
-                  className="glass-menu-tile absolute top-1/2 left-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white active:scale-95"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepTo((activeIndex + 1) % images.length, 1)}
-                  aria-label={nextLabel}
-                  className="glass-menu-tile absolute top-1/2 right-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white active:scale-95"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </>
-            )}
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+            <button
+              type="button"
+              onClick={() => stepTo((activeIndex + 1) % images.length, 1)}
+              aria-label={nextLabel}
+              className="glass-menu-tile absolute top-1/2 right-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white active:scale-95"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </>
+        )}
+      </div>
+    </div>
   );
 }

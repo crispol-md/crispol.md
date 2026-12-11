@@ -10,13 +10,12 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { MotionConfig } from "framer-motion";
 import type {
   CartItem,
   FabricColorId,
   FabricTextureId,
   Locale,
-  Product,
+  ProductCategory,
 } from "@/types/catalog";
 import { localizePath } from "@/lib/format";
 
@@ -83,10 +82,22 @@ function writeCartStorage(nextItems: CartItem[]) {
   notifyCartListeners();
 }
 
+export interface CartProductInput {
+  slug: string;
+  name: string;
+  priceMdl: number;
+  category: ProductCategory;
+  defaultTextureId: FabricTextureId;
+  defaultColorId: FabricColorId;
+  renders?: string[];
+  primaryRender?: string;
+  image?: string;
+}
+
 interface QuickBookState {
   isOpen: boolean;
   mode: "quick-book" | "consult";
-  product?: Product;
+  product?: CartProductInput;
   textureId?: FabricTextureId;
   colorId?: FabricColorId;
 }
@@ -98,7 +109,7 @@ interface AppContextValue {
   totalCount: number;
   totalMdl: number;
   addItem: (
-    product: Product,
+    product: CartProductInput,
     options?: {
       textureId?: FabricTextureId;
       colorId?: FabricColorId;
@@ -113,7 +124,7 @@ interface AppContextValue {
   setCartOpen: (open: boolean) => void;
   quickBook: QuickBookState;
   openQuickBook: (
-    product: Product,
+    product: CartProductInput,
     textureId?: FabricTextureId,
     colorId?: FabricColorId
   ) => void;
@@ -173,7 +184,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
   const addItem = useCallback(
     (
-      product: Product,
+      product: CartProductInput,
       options?: {
         textureId?: FabricTextureId;
         colorId?: FabricColorId;
@@ -185,6 +196,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       const colorId = options?.colorId ?? product.defaultColorId;
       const quantity = Math.max(1, options?.quantity ?? 1);
       const id = `${product.slug}__${textureId}__${colorId}`;
+      const image = product.image ?? product.renders?.[0] ?? product.primaryRender ?? "";
 
       const current = getCartSnapshot();
       const existing = current.find((item) => item.id === id);
@@ -201,7 +213,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
               slug: product.slug,
               name: product.name,
               priceMdl: product.priceMdl,
-              image: product.renders[0],
+              image,
               category: product.category,
               textureId,
               colorId,
@@ -240,7 +252,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
   const openQuickBook = useCallback(
     (
-      product: Product,
+      product: CartProductInput,
       textureId?: FabricTextureId,
       colorId?: FabricColorId
     ) => {
@@ -317,11 +329,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     ]
   );
 
-  return (
-    <MotionConfig reducedMotion="user">
-      <AppContext.Provider value={value}>{children}</AppContext.Provider>
-    </MotionConfig>
-  );
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
 export function useApp(): AppContextValue {

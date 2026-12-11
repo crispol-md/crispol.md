@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -16,7 +14,7 @@ export function HomeLifestyleBanner({ locale }: HomeLifestyleBannerProps) {
   const catalogHref = localizePath("/catalog", locale);
 
   return (
-    <div className="pt-20 sm:pt-28">
+    <div className="cv-section pt-20 sm:pt-28">
       <FullBleedBanner
         videoSrc="/media/clips/family-story.mp4"
         posterSrc="/media/clips/family-story-poster.jpg"

@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, MessageSquareText, Plus } from "lucide-react";
-import { CRISPOL_EASE, REVEAL_VIEWPORT, Reveal } from "@/components/ui/MotionReveal";
+import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { BRAND } from "@/data/brand";
 import { FAQ_ITEMS } from "@/data/faq";
@@ -26,7 +25,7 @@ export function FaqSection({ locale }: FaqSectionProps) {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
+      className="cv-section mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
         {/* Sticky Left Column */}
@@ -79,16 +78,11 @@ export function FaqSection({ locale }: FaqSectionProps) {
             const buttonId = `faq-btn-${item.id}`;
 
             return (
-              <motion.div
+              <Reveal
                 key={item.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={REVEAL_VIEWPORT}
-                transition={{
-                  duration: 0.55,
-                  delay: idx * 0.045,
-                  ease: CRISPOL_EASE,
-                }}
+                y={16}
+                delay={idx * 0.045}
+                duration={0.55}
                 className={`glass-card-light overflow-hidden rounded-[20px] ${
                   isOpen ? "!border-[#9A6344]/45" : ""
                 }`}
@@ -119,25 +113,22 @@ export function FaqSection({ locale }: FaqSectionProps) {
                   </span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="border-t border-[#0F0F0F]/8 px-5 pt-3.5 pb-5 pl-[50px] text-[14px] leading-relaxed text-[#5A574F] sm:px-6 sm:pb-6 sm:pl-[56px] sm:text-[15px]">
-                        {item.answer[locale]}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  aria-hidden={!isOpen}
+                  className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="border-t border-[#0F0F0F]/8 px-5 pt-3.5 pb-5 pl-[50px] text-[14px] leading-relaxed text-[#5A574F] sm:px-6 sm:pb-6 sm:pl-[56px] sm:text-[15px]">
+                      {item.answer[locale]}
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
             );
           })}
         </div>

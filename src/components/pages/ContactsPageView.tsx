@@ -7,7 +7,10 @@ import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
-import { buildTelegramOrderUrl, buildWhatsAppOrderUrl } from "@/lib/format";
+import {
+  buildTelegramOrderUrl,
+  buildWhatsAppOrderUrl,
+} from "@/lib/order-links";
 import type { ContactMethod, Locale, OrderPayload, OrderResponse } from "@/types/catalog";
 
 const CONTACT_METHODS: ContactMethod[] = ["telegram", "phone", "whatsapp", "viber"];

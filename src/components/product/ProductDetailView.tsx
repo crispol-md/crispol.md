@@ -1,56 +1,56 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   Check,
   ChevronLeft,
   ChevronRight,
   Expand,
+  MapPin,
   Play,
   Ruler,
   ShoppingBag,
   Sparkles,
+  Star,
 } from "lucide-react";
 import { ProductCard } from "@/components/catalog/ProductCard";
-import { LightboxModal } from "@/components/product/LightboxModal";
 import { YouTubeLazyPlayer } from "@/components/product/YouTubeLazyPlayer";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
-import { getCategoryLabel, getRelatedProducts } from "@/data/catalog";
 import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
-import { formatPriceMdl, localizePath } from "@/lib/format";
-import type { FabricColorId, FabricTextureId, Locale, Product } from "@/types/catalog";
+import type { MoldovaTestimonial } from "@/data/testimonials";
+import { formatPriceMdl, getCategoryLabel, localizePath } from "@/lib/format";
+import { useSlidingIndicator } from "@/lib/use-sliding-indicator";
+import type {
+  CatalogCardItem,
+  FabricColorId,
+  FabricTextureId,
+  Locale,
+  Product,
+} from "@/types/catalog";
 
-const GALLERY_EASE = [0.22, 1, 0.36, 1] as const;
-
-const slideVariants = {
-  enter: (direction: number) => ({
-    opacity: 0,
-    x: direction >= 0 ? "5%" : "-5%",
-    scale: 1.025,
-  }),
-  center: {
-    opacity: 1,
-    x: "0%",
-    scale: 1,
-  },
-  exit: (direction: number) => ({
-    opacity: 0,
-    x: direction >= 0 ? "-5%" : "5%",
-    scale: 0.985,
-  }),
-};
+const LightboxModal = dynamic(
+  () => import("@/components/product/LightboxModal").then((m) => m.LightboxModal),
+  { ssr: false }
+);
 
 interface ProductDetailViewProps {
   product: Product;
+  related: CatalogCardItem[];
   locale: Locale;
+  verifiedReview?: MoldovaTestimonial;
 }
 
-export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
+export function ProductDetailView({
+  product,
+  related,
+  locale,
+  verifiedReview,
+}: ProductDetailViewProps) {
   const { addItem, openQuickBook } = useApp();
   const t = UI_COPY[locale];
 
@@ -60,6 +60,11 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
     direction: 1,
   });
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxActivated, setLightboxActivated] = useState(false);
+
+  if (lightboxOpen && !lightboxActivated) {
+    setLightboxActivated(true);
+  }
 
   const [selectedTextureId, setSelectedTextureId] = useState<FabricTextureId>(
     product.defaultTextureId
@@ -69,6 +74,14 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
   );
   const [addedFeedback, setAddedFeedback] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  const mediaTabsRef = useRef<HTMLDivElement>(null);
+  const mediaPillRef = useRef<HTMLSpanElement>(null);
+  useSlidingIndicator(mediaTabsRef, mediaPillRef, mediaTab);
+
+  const colorListRef = useRef<HTMLDivElement>(null);
+  const colorRingRef = useRef<HTMLSpanElement>(null);
+  useSlidingIndicator(colorListRef, colorRingRef, selectedColorId, 4);
 
   const totalRenders = product.renders.length;
   const prevPreloadIdx = (activeIndex - 1 + totalRenders) % totalRenders;
@@ -111,8 +124,15 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
     touchStartX.current = null;
   };
 
-  const related = getRelatedProducts(product, 4);
   const categoryWord = getCategoryLabel(product.category, locale);
+  const categoryPlural =
+    product.category === "sofas"
+      ? locale === "ro"
+        ? "Canapele"
+        : "Диваны"
+      : locale === "ro"
+      ? "Paturi"
+      : "Кровати";
   const fullModelTitle = `${categoryWord} ${product.name}`;
 
   const activeTexture =
@@ -158,10 +178,10 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
           </Link>
           <span>/</span>
           <Link
-            href={`${localizePath("/catalog", locale)}?category=${product.category}`}
+            href={localizePath(`/catalog/${product.category}`, locale)}
             className="hover:text-[#0F0F0F]"
           >
-            {categoryWord}
+            {categoryPlural}
           </Link>
           <span>/</span>
           <span className="font-medium text-[#0F0F0F]">{product.name}</span>
@@ -174,100 +194,83 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
         <div className="min-w-0 space-y-6 lg:col-span-7">
           <Reveal mode="mount" delay={0.08} y={18} duration={0.62}>
             <div className="glass-card-light rounded-[20px] p-3 sm:p-4">
-            {/* Media Mode Toggle */}
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="glass-light inline-flex items-center rounded-full p-1">
-                <button
-                  type="button"
-                  onClick={() => setMediaTab("photos")}
-                  className={`relative min-h-[38px] rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
-                    mediaTab === "photos"
-                      ? "text-[#F7F5EE]"
-                      : "text-[#5A574F] hover:text-[#0F0F0F]"
-                  }`}
+              {/* Media Mode Toggle */}
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div
+                  ref={mediaTabsRef}
+                  className="glass-light relative isolate inline-flex items-center rounded-full p-1"
                 >
-                  {mediaTab === "photos" && (
-                    <motion.span
-                      layoutId="product-media-tab-pill"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="glass-btn-dark absolute inset-0 rounded-full"
-                    />
-                  )}
-                  <span className="relative z-10">
-                    {t.product.photosTab} ({totalRenders})
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMediaTab("video")}
-                  className={`relative inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
-                    mediaTab === "video"
-                      ? "text-[#F7F5EE]"
-                      : "text-[#5A574F] hover:text-[#0F0F0F]"
-                  }`}
-                >
-                  {mediaTab === "video" && (
-                    <motion.span
-                      layoutId="product-media-tab-pill"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="glass-btn-dark absolute inset-0 rounded-full"
-                    />
-                  )}
-                  <Play className="relative z-10 h-3.5 w-3.5 fill-current" />
-                  <span className="relative z-10">{t.product.videoTab}</span>
-                </button>
+                  <span
+                    ref={mediaPillRef}
+                    aria-hidden="true"
+                    className="glass-btn-dark pointer-events-none absolute top-0 left-0 -z-10 rounded-full opacity-0 transition-[transform,width,height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+                  <button
+                    type="button"
+                    data-indicator-key="photos"
+                    onClick={() => setMediaTab("photos")}
+                    className={`relative z-10 min-h-[38px] rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
+                      mediaTab === "photos"
+                        ? "text-[#F7F5EE]"
+                        : "text-[#5A574F] hover:text-[#0F0F0F]"
+                    }`}
+                  >
+                    <span>
+                      {t.product.photosTab} ({totalRenders})
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    data-indicator-key="video"
+                    onClick={() => setMediaTab("video")}
+                    className={`relative z-10 inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
+                      mediaTab === "video"
+                        ? "text-[#F7F5EE]"
+                        : "text-[#5A574F] hover:text-[#0F0F0F]"
+                    }`}
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    <span>{t.product.videoTab}</span>
+                  </button>
+                </div>
+
+                {mediaTab === "photos" && (
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    className="glass-btn-light inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium active:scale-[0.96]"
+                  >
+                    <Expand className="h-3.5 w-3.5 text-[#9A6344]" />
+                    <span>{t.product.fullscreen}</span>
+                  </button>
+                )}
               </div>
 
-              {mediaTab === "photos" && (
-                <motion.button
-                  whileTap={{ scale: 0.96 }}
-                  type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  className="glass-btn-light inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium"
-                >
-                  <Expand className="h-3.5 w-3.5 text-[#9A6344]" />
-                  <span>{t.product.fullscreen}</span>
-                </motion.button>
-              )}
-            </div>
-
-            <AnimatePresence mode="wait">
               {mediaTab === "photos" ? (
-                <motion.div
-                  key="photos-view"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                >
+                <div key="photos-view" className="crispol-fade-in">
                   <div
                     onTouchStart={handleTouchStart}
                     onTouchEnd={handleTouchEnd}
                     className="group relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#EFECE4]"
                   >
-                    <AnimatePresence initial={false} custom={direction} mode="sync">
-                      <motion.div
-                        key={activeIndex}
-                        custom={direction}
-                        variants={slideVariants}
-                        initial="enter"
-                        animate="center"
-                        exit="exit"
-                        transition={{ duration: 0.48, ease: GALLERY_EASE }}
-                        className="absolute inset-0"
-                      >
-                        <Image
-                          src={product.renders[activeIndex]}
-                          alt={`${fullModelTitle} — ${activeIndex + 1}`}
-                          fill
-                          priority
-                          quality={85}
-                          sizes="(max-width: 1024px) 100vw, 680px"
-                          onClick={() => setLightboxOpen(true)}
-                          className="cursor-zoom-in object-cover"
-                        />
-                      </motion.div>
-                    </AnimatePresence>
+                    <div
+                      key={activeIndex}
+                      className={`absolute inset-0 ${
+                        direction >= 0 ? "crispol-slide-next" : "crispol-slide-prev"
+                      }`}
+                    >
+                      <Image
+                        src={product.renders[activeIndex]}
+                        alt={`${fullModelTitle} — ${activeIndex + 1}`}
+                        fill
+                        preload
+                        fetchPriority="high"
+                        quality={85}
+                        sizes="(max-width: 1024px) 100vw, 680px"
+                        onClick={() => setLightboxOpen(true)}
+                        className="cursor-zoom-in object-cover"
+                      />
+                    </div>
 
                     {/* Invisible preloading of adjacent slides for 0ms navigation */}
                     {totalRenders > 1 && (
@@ -350,15 +353,9 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                       );
                     })}
                   </div>
-                </motion.div>
+                </div>
               ) : (
-                <motion.div
-                  key="video-view"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                >
+                <div key="video-view" className="crispol-fade-in">
                   <YouTubeLazyPlayer
                     youtubeId={product.youtubeId}
                     posterSrc={product.renders[0]}
@@ -366,9 +363,8 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                     playLabel={t.product.youtubePlayLabel}
                     hintLabel={t.product.youtubeLoadHint}
                   />
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
             </div>
           </Reveal>
 
@@ -383,7 +379,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 {specRows.map((row) => (
                   <div
                     key={row.label}
-                    className="rounded-[16px] border-[0.75px] border-[#0F0F0F]/18 bg-white/40 px-4 py-3 backdrop-blur-[32px]"
+                    className="rounded-[16px] border border-white/75 bg-white/55 px-4 py-3 ring-1 ring-[#0F0F0F]/8"
                   >
                     <dt className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
                       {row.label}
@@ -395,7 +391,7 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                 ))}
               </dl>
 
-              <div className="mt-4 flex items-start gap-3 rounded-[16px] border border-[#9A6344]/30 bg-[#EFE3DA]/70 px-4 py-3.5 text-[13px] leading-relaxed text-[#0F0F0F] backdrop-blur-md">
+              <div className="mt-4 flex items-start gap-3 rounded-[16px] border border-[#9A6344]/30 bg-[#EFE3DA]/70 px-4 py-3.5 text-[13px] leading-relaxed text-[#0F0F0F]">
                 <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
                 <span>{t.product.customSizeBadge}</span>
               </div>
@@ -429,87 +425,87 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
         <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-5">
           <Reveal mode="mount" delay={0.14} y={20} duration={0.65}>
             <div className="glass-card-light rounded-[20px] p-5 sm:p-6">
-            <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
-              Crispol · {categoryWord}
-            </span>
-
-            <h1 className="font-display mt-1.5 text-[34px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[42px]">
-              {fullModelTitle}
-            </h1>
-
-            <div className="mt-4 flex flex-col gap-1 border-b border-[#0F0F0F]/10 pb-4">
-              <span className="font-mono-tech text-[28px] font-semibold tracking-tight text-[#0F0F0F] sm:text-[32px]">
-                {formatPriceMdl(product.priceMdl)}
+              <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
+                Crispol · {categoryWord}
               </span>
-              <span className="text-[13px] text-[#5A574F]">
-                {t.product.directPriceNote}
-              </span>
-            </div>
 
-            <p className="mt-4 text-[15px] leading-relaxed text-[#0F0F0F]/85">
-              {product.description[locale]}
-            </p>
+              <h1 className="font-display mt-1.5 text-[34px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[42px]">
+                {fullModelTitle}
+              </h1>
 
-            {/* Texture Picker */}
-            <div className="mt-6">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-medium text-[#0F0F0F]">
-                  {t.product.chooseTexture}
+              <div className="mt-4 flex flex-col gap-1 border-b border-[#0F0F0F]/10 pb-4">
+                <span className="font-mono-tech text-[28px] font-semibold tracking-tight text-[#0F0F0F] sm:text-[32px]">
+                  {formatPriceMdl(product.priceMdl)}
                 </span>
-                <span className="font-mono-tech text-[11px] text-[#9A6344]">
-                  {activeTexture.specBadge}
-                </span>
-              </div>
-              <div className="mt-2.5 grid grid-cols-2 gap-2">
-                {FABRIC_TEXTURES.map((tex) => {
-                  const active = tex.id === selectedTextureId;
-                  return (
-                    <button
-                      key={tex.id}
-                      type="button"
-                      onClick={() => setSelectedTextureId(tex.id)}
-                      className={`min-h-[42px] rounded-full px-3 text-[13px] font-medium active:scale-[0.98] ${
-                        active ? "glass-btn-dark" : "glass-btn-light"
-                      }`}
-                    >
-                      {tex.shortName[locale]}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 10 Base Shades Picker */}
-            <div className="mt-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-medium text-[#0F0F0F]">
-                  {t.product.chooseColor}
-                </span>
-                <span className="text-[13px] font-medium text-[#9A6344]">
-                  {activeColor.name[locale]}
+                <span className="text-[13px] text-[#5A574F]">
+                  {t.product.directPriceNote}
                 </span>
               </div>
 
-              <div className="mt-3 flex flex-wrap gap-2.5">
-                {FABRIC_COLORS.map((col) => {
-                  const active = col.id === selectedColorId;
-                  return (
-                    <button
-                      key={col.id}
-                      type="button"
-                      onClick={() => setSelectedColorId(col.id)}
-                      aria-label={col.name[locale]}
-                      title={col.name[locale]}
-                      className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/20 transition-transform hover:scale-105"
-                      style={{ backgroundColor: col.hex }}
-                    >
-                      {active && (
-                        <>
-                          <motion.span
-                            layoutId="product-color-ring"
-                            transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                            className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[#9A6344] ring-2 ring-[#9A6344]/20"
-                          />
+              <p className="mt-4 text-[15px] leading-relaxed text-[#0F0F0F]/85">
+                {product.description[locale]}
+              </p>
+
+              {/* Texture Picker */}
+              <div className="mt-6">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13px] font-medium text-[#0F0F0F]">
+                    {t.product.chooseTexture}
+                  </span>
+                  <span className="font-mono-tech text-[11px] text-[#9A6344]">
+                    {activeTexture.specBadge}
+                  </span>
+                </div>
+                <div className="mt-2.5 grid grid-cols-2 gap-2">
+                  {FABRIC_TEXTURES.map((tex) => {
+                    const active = tex.id === selectedTextureId;
+                    return (
+                      <button
+                        key={tex.id}
+                        type="button"
+                        onClick={() => setSelectedTextureId(tex.id)}
+                        className={`min-h-[42px] rounded-full px-3 text-[13px] font-medium active:scale-[0.98] ${
+                          active ? "glass-btn-dark" : "glass-btn-light"
+                        }`}
+                      >
+                        {tex.shortName[locale]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 10 Base Shades Picker */}
+              <div className="mt-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13px] font-medium text-[#0F0F0F]">
+                    {t.product.chooseColor}
+                  </span>
+                  <span className="text-[13px] font-medium text-[#9A6344]">
+                    {activeColor.name[locale]}
+                  </span>
+                </div>
+
+                <div ref={colorListRef} className="relative mt-3 flex flex-wrap gap-2.5">
+                  <span
+                    ref={colorRingRef}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-0 rounded-full border-2 border-[#9A6344] ring-2 ring-[#9A6344]/20 opacity-0 transition-[transform,width,height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+                  {FABRIC_COLORS.map((col) => {
+                    const active = col.id === selectedColorId;
+                    return (
+                      <button
+                        key={col.id}
+                        type="button"
+                        data-indicator-key={col.id}
+                        onClick={() => setSelectedColorId(col.id)}
+                        aria-label={col.name[locale]}
+                        title={col.name[locale]}
+                        className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/20 transition-transform hover:scale-105"
+                        style={{ backgroundColor: col.hex }}
+                      >
+                        {active && (
                           <Check
                             className={`relative z-10 h-4 w-4 ${
                               col.id === "ivory" || col.id === "sand" || col.id === "oat"
@@ -517,63 +513,127 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
                                 : "text-white"
                             }`}
                           />
-                        </>
-                      )}
-                    </button>
-                  );
-                })}
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <p className="mt-3 rounded-[14px] border border-white/75 bg-white/55 px-3.5 py-2.5 text-[12px] leading-relaxed text-[#5A574F] ring-1 ring-[#0F0F0F]/8">
+                  {t.product.fabricReassurance}
+                </p>
               </div>
 
-              <p className="mt-3 rounded-[14px] border-[0.75px] border-[#0F0F0F]/18 bg-white/40 px-3.5 py-2.5 text-[12px] leading-relaxed text-[#5A574F] backdrop-blur-[32px]">
-                {t.product.fabricReassurance}
-              </p>
-            </div>
+              {/* Primary CTAs */}
+              <div className="mt-6 flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  className={`inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.985] ${
+                    addedFeedback ? "glass-btn-accent" : "glass-btn-dark"
+                  }`}
+                >
+                  {addedFeedback ? (
+                    <>
+                      <Check className="h-4 w-4" />
+                      <span>{t.catalog.addedToCart}</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag className="h-4 w-4" />
+                      <span>{t.product.addToCart}</span>
+                    </>
+                  )}
+                </button>
 
-            {/* Primary CTAs */}
-            <div className="mt-6 flex flex-col gap-2.5">
-              <motion.button
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.985 }}
-                type="button"
-                onClick={handleAddToCart}
-                className={`inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium ${
-                  addedFeedback ? "glass-btn-accent" : "glass-btn-dark"
-                }`}
-              >
-                {addedFeedback ? (
-                  <>
-                    <Check className="h-4 w-4" />
-                    <span>{t.catalog.addedToCart}</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBag className="h-4 w-4" />
-                    <span>{t.product.addToCart}</span>
-                  </>
-                )}
-              </motion.button>
-
-              <motion.button
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.985 }}
-                type="button"
-                onClick={() =>
-                  openQuickBook(product, selectedTextureId, selectedColorId)
-                }
-                className="glass-btn-light inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium"
-              >
-                <Sparkles className="h-4 w-4 text-[#9A6344]" />
-                <span>{t.product.quickBook}</span>
-              </motion.button>
-            </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openQuickBook(product, selectedTextureId, selectedColorId)
+                  }
+                  className="glass-btn-light inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.985]"
+                >
+                  <Sparkles className="h-4 w-4 text-[#9A6344]" />
+                  <span>{t.product.quickBook}</span>
+                </button>
+              </div>
             </div>
           </Reveal>
         </div>
       </div>
 
+      {/* Verified Client Review Card (aligned with Schema.org Review) */}
+      {verifiedReview && (
+        <section
+          aria-labelledby="verified-review-heading"
+          className="cv-section mt-14 border-t border-[#0F0F0F]/10 pt-10"
+        >
+          <Reveal y={16}>
+            <div className="glass-card-light grid gap-6 rounded-[24px] p-5 sm:p-7 md:grid-cols-12 md:items-center">
+              <div className="md:col-span-9">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-[#EFECE4]">
+                      <Image
+                        src={verifiedReview.avatarUrl}
+                        alt={verifiedReview.authorName}
+                        fill
+                        sizes="44px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <h2
+                        id="verified-review-heading"
+                        className="font-display text-[17px] font-medium text-[#0F0F0F]"
+                      >
+                        {verifiedReview.authorName}
+                      </h2>
+                      <p className="flex items-center gap-1 text-[12px] text-[#5A574F]">
+                        <MapPin className="h-3 w-3 text-[#9A6344]" />
+                        <span>
+                          {verifiedReview.city[locale]} ·{" "}
+                          {verifiedReview.dateLabel[locale]}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    className="flex items-center gap-1 text-[#9A6344]"
+                    aria-label={`${verifiedReview.rating} / 5`}
+                  >
+                    {Array.from({ length: verifiedReview.rating }).map((_, idx) => (
+                      <Star key={idx} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <blockquote className="mt-4 text-[15px] leading-relaxed text-[#0F0F0F]/90 sm:text-[16px]">
+                  “
+                  {verifiedReview.originalLang === locale
+                    ? verifiedReview.originalText
+                    : verifiedReview.translatedText}
+                  ”
+                </blockquote>
+              </div>
+              <div className="md:col-span-3">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]">
+                  <Image
+                    src={verifiedReview.reviewPhoto}
+                    alt={`${fullModelTitle} — ${verifiedReview.city[locale]}`}
+                    fill
+                    sizes="(max-width: 768px) 92vw, 240px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
+
       {/* Related Models */}
       {related.length > 0 && (
-        <section className="mt-16 border-t border-[#0F0F0F]/10 pt-12 sm:mt-24">
+        <section className="cv-section mt-16 border-t border-[#0F0F0F]/10 pt-12 sm:mt-24">
           <Reveal y={18}>
             <h2 className="font-display text-[28px] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[34px]">
               {t.product.relatedTitle}
@@ -587,18 +647,20 @@ export function ProductDetailView({ product, locale }: ProductDetailViewProps) {
         </section>
       )}
 
-      {/* Fullscreen Lightbox */}
-      <LightboxModal
-        isOpen={lightboxOpen}
-        images={product.renders}
-        activeIndex={activeIndex}
-        title={fullModelTitle}
-        closeLabel={t.product.closeLightbox}
-        prevLabel={t.product.prevPhoto}
-        nextLabel={t.product.nextPhoto}
-        onClose={() => setLightboxOpen(false)}
-        onChangeIndex={goToIndex}
-      />
+      {/* Deferred Fullscreen Lightbox */}
+      {lightboxActivated && (
+        <LightboxModal
+          isOpen={lightboxOpen}
+          images={product.renders}
+          activeIndex={activeIndex}
+          title={fullModelTitle}
+          closeLabel={t.product.closeLightbox}
+          prevLabel={t.product.prevPhoto}
+          nextLabel={t.product.nextPhoto}
+          onClose={() => setLightboxOpen(false)}
+          onChangeIndex={goToIndex}
+        />
+      )}
     </div>
   );
 }

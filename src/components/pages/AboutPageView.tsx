@@ -1,22 +1,19 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, Building2, CheckCircle2, MapPin, Truck } from "lucide-react";
 import { MoldovaTestimonialsMap } from "@/components/home/MoldovaTestimonialsMap";
 import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
-import {
-  CRISPOL_EASE,
-  REVEAL_VIEWPORT,
-  Reveal,
-  RevealMedia,
-} from "@/components/ui/MotionReveal";
+import { MountReveal } from "@/components/ui/MountReveal";
+import { Reveal, RevealMedia } from "@/components/ui/MotionReveal";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { BRAND } from "@/data/brand";
+import { getProductBySlug } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
+import { MOLDOVA_TESTIMONIALS } from "@/data/testimonials";
 import { localizePath } from "@/lib/format";
-import type { Locale } from "@/types/catalog";
+import { buildAboutGraphJsonLd } from "@/lib/seo";
+import type { Locale, TestimonialProductMeta } from "@/types/catalog";
 
 const LIFESTYLE_GALLERY = [
   {
@@ -74,8 +71,25 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
   const catalogHref = localizePath("/catalog", locale);
   const contactsHref = localizePath("/contacts", locale);
 
+  const productMetaBySlug: Record<string, TestimonialProductMeta> = {};
+  for (const item of MOLDOVA_TESTIMONIALS) {
+    const product = getProductBySlug(item.productSlug);
+    if (product) {
+      productMetaBySlug[product.slug] = {
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        priceMdl: product.priceMdl,
+      };
+    }
+  }
+
+  const aboutLd = buildAboutGraphJsonLd(locale);
+
   return (
-    <div>
+    <>
+      <JsonLd data={aboutLd} />
+      <div>
       {/* Full-Bleed Emotional Video Hero */}
       <FullBleedBanner
         id="page-hero-banner"
@@ -90,15 +104,11 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
         bottomSlot={
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {t.home.aboutStats.map((stat, idx) => (
-              <motion.div
+              <MountReveal
                 key={stat.label}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.52,
-                  delay: 0.34 + idx * 0.06,
-                  ease: CRISPOL_EASE,
-                }}
+                delay={0.34 + idx * 0.06}
+                y={14}
+                duration={0.52}
                 className="glass-dark rounded-[18px] px-4 py-3.5 text-white"
               >
                 <span className="font-display block text-[26px] font-medium tracking-[-0.03em] sm:text-[32px]">
@@ -107,7 +117,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
                 <span className="mt-0.5 block text-[12px] text-white/85 sm:text-[13px]">
                   {stat.label}
                 </span>
-              </motion.div>
+              </MountReveal>
             ))}
           </div>
         }
@@ -189,7 +199,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
         </section>
 
         {/* 4 Production Stages */}
-        <section className="mt-20">
+        <section className="cv-section mt-20">
           <Reveal y={18}>
             <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
               {copy.stagesTitle}
@@ -198,12 +208,11 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
 
           <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {copy.stages.map((stage, i) => (
-              <motion.div
+              <Reveal
                 key={stage.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={REVEAL_VIEWPORT}
-                transition={{ duration: 0.6, delay: i * 0.07, ease: CRISPOL_EASE }}
+                y={20}
+                delay={i * 0.07}
+                duration={0.6}
                 className="glass-card-light rounded-[20px] p-6"
               >
                 <span className="font-mono-tech text-[13px] font-medium text-[#9A6344]">
@@ -215,14 +224,14 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
                 <p className="mt-2 text-[15px] leading-relaxed text-[#5A574F]">
                   {stage.desc}
                 </p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </section>
       </div>
 
       {/* Interactive Chișinău Reviews Map */}
-      <MoldovaTestimonialsMap locale={locale} />
+      <MoldovaTestimonialsMap locale={locale} productMetaBySlug={productMetaBySlug} />
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         {/* Moldova Delivery & Warranty Banner */}
@@ -270,7 +279,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
       </div>
 
       {/* Edge-to-Edge Real Family Life Full-Bleed Mosaic */}
-      <section className="grid w-full grid-cols-1 gap-1.5 bg-[#F7F5EE] sm:grid-cols-2 lg:grid-cols-3">
+      <section className="cv-section grid w-full grid-cols-1 gap-1.5 bg-[#F7F5EE] sm:grid-cols-2 lg:grid-cols-3">
         {LIFESTYLE_GALLERY.map((item, idx) => (
           <RevealMedia key={item.slug} delay={(idx % 3) * 0.07} y={20}>
             <Link
@@ -299,5 +308,6 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
         ))}
       </section>
     </div>
+    </>
   );
 }

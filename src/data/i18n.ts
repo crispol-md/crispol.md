@@ -21,9 +21,6 @@ export const UI_COPY = {
         "Диваны и кровати Crispol. Продуманная эргономика, тактильные ткани и честная цена производства — с адаптацией под ваши размеры.",
       ctaCatalog: "Смотреть каталог",
       ctaSelect: "Подобрать модель",
-      scrollHint: "Листайте ниже",
-      sceneSiena: "Спальня · Siena",
-      sceneModerna: "Архитектура · Moderna",
     },
     home: {
       categoriesEyebrow: "Коллекции",
@@ -34,7 +31,6 @@ export const UI_COPY = {
       bedsTitle: "Кровати",
       bedsMeta: "17 моделей · от 5 500 MDL",
       bedsDesc: "Выразительные мягкие изголовья, буковые ламели и бесшумный газлифт 1200N.",
-      openSection: "Открыть раздел",
       lookbookEyebrow: "Интерьерный лукбук",
       lookbookTitle: "Эстетика, которая задаёт тон комнате",
       lookbookSubtitle:
@@ -42,8 +38,6 @@ export const UI_COPY = {
       lookbookCta: "Весь каталог",
       techEyebrow: "Инженерный подход",
       techTitle: "Продумано внутри. Спокойно снаружи.",
-      techSubtitle:
-        "Каждый узел спроектирован с запасом прочности на годы активной жизни.",
       techAllCta: "Подробнее о технологиях",
       videoMotion: {
         eyebrow: "Crispol в движении",
@@ -60,7 +54,6 @@ export const UI_COPY = {
       selectedShade: "Выбранный оттенок",
       liveSampleLabel: "Живой образец",
       requestThisSample: "Запросить этот образец",
-      requestSamples: "Запросить живые образцы",
       aboutEyebrow: "О бренде Crispol · С 1997 года",
       aboutLead: "Почти 30 лет собственного производства в Молдове",
       aboutBody:
@@ -93,10 +86,7 @@ export const UI_COPY = {
       resetFilters: "Сбросить фильтры",
       addToCart: "В корзину",
       addedToCart: "Добавлено",
-      details: "Подробнее",
       hasStorageTag: "С коробом",
-      noStorageTag: "Без короба",
-      dimensionsShort: "Габариты",
       availableShades: "Доступные оттенки",
     },
     product: {
@@ -175,7 +165,6 @@ export const UI_COPY = {
         deliveryTitle: "Бесплатная доставка в Бельцы и Кишинёв · Работаем официально",
         deliveryBody:
           "Официальный производитель F.P.C. CRISPOL S.R.L. (IDNO 1003602009025, основаны в 1997 году). Без предоплатных рисков: бесплатная доставка с фабрики в Бельцах в Кишинёв и по Бельцам, доставка по всей Молдове и гарантия.",
-        galleryTitle: "Эстетика Crispol в интерьерах",
         ctaCatalog: "Открыть каталог моделей",
         ctaContacts: "Связаться с нами",
       },
@@ -217,7 +206,6 @@ export const UI_COPY = {
       orderNumber: "Номер заявки",
       sendTelegramOrder: "Отправить заявку в Telegram",
       sendWhatsApp: "Отправить в WhatsApp",
-      sendTelegram: "Написать в Telegram",
       closeAndContinue: "Продолжить просмотр",
       validationError: "Пожалуйста, укажите имя и корректный номер телефона.",
       submitError: "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram.",
@@ -227,7 +215,6 @@ export const UI_COPY = {
       consultTitle: "Персональный подбор Crispol",
       bookSubtitle: "Оставьте телефон — зафиксируем цену в MDL и покажем живые образцы выбранной ткани.",
       consultSubtitle: "Расскажите о комнате или размерах — подберём оптимальный диван или кровать и привезём образцы.",
-      selectedModel: "Выбранная модель",
       selectedFabric: "Выбранная обивка",
       submitBook: "Забронировать модель",
       submitConsult: "Получить подборку",
@@ -238,23 +225,6 @@ export const UI_COPY = {
       whatsapp: "WhatsApp",
       viber: "Viber",
     } satisfies Record<ContactMethod, string>,
-    footer: {
-      description:
-        "Производитель мягкой мебели в Молдове. Продуманная эргономика, тактильные ткани и честная цена производства с доставкой по всей стране.",
-      catalogHeading: "Каталог",
-      allModels: "Все 31 модель",
-      sofas: "Диваны (14)",
-      beds: "Кровати (17)",
-      infoHeading: "О компании",
-      technologies: "Технологии",
-      materials: "Палитра тканей",
-      about: "О нас и производстве",
-      contactsPage: "Контакты",
-      contactsHeading: "Связь и мессенджеры",
-      deliveryNote: "Бесплатная доставка в Бельцы и Кишинёв · Доставка по всей Молдове · Оплата при получении",
-      marketplacesLabel: "Мы в соцсетях и на 999.md",
-      rights: "Crispol · Мягкая мебель, Молдова",
-    },
     notFound: {
       eyebrow: "404 · Страница не найдена",
       title: "Такой модели или страницы нет",
@@ -283,9 +253,6 @@ export const UI_COPY = {
         "Canapele și paturi Crispol. Ergonomie gândită în detaliu, țesături tactile și preț onest de producție — adaptate dimensiunilor tale.",
       ctaCatalog: "Vezi catalogul",
       ctaSelect: "Alege modelul potrivit",
-      scrollHint: "Derulează mai jos",
-      sceneSiena: "Dormitor · Siena",
-      sceneModerna: "Arhitectură · Moderna",
     },
     home: {
       categoriesEyebrow: "Colecții",
@@ -296,7 +263,6 @@ export const UI_COPY = {
       bedsTitle: "Paturi",
       bedsMeta: "17 modele · de la 5 500 MDL",
       bedsDesc: "Tăblii tapițate expresive, lamele din fag și pistoane silențioase 1200N.",
-      openSection: "Deschide categoria",
       lookbookEyebrow: "Lookbook de interior",
       lookbookTitle: "Estetica ce definește atmosfera camerei",
       lookbookSubtitle:
@@ -304,8 +270,6 @@ export const UI_COPY = {
       lookbookCta: "Tot catalogul",
       techEyebrow: "Abordare inginerească",
       techTitle: "Solid la interior. Calm la exterior.",
-      techSubtitle:
-        "Fiecare îmbinare este proiectată cu rezervă de rezistență pentru ani de utilizare zilnică.",
       techAllCta: "Mai multe despre tehnologii",
       videoMotion: {
         eyebrow: "Crispol în mișcare",
@@ -322,7 +286,6 @@ export const UI_COPY = {
       selectedShade: "Nuanța selectată",
       liveSampleLabel: "Mostră live",
       requestThisSample: "Solicită această mostră",
-      requestSamples: "Solicită mostre reale",
       aboutEyebrow: "Despre brandul Crispol · Din 1997",
       aboutLead: "Aproape 30 de ani de producție proprie în Moldova",
       aboutBody:
@@ -355,10 +318,7 @@ export const UI_COPY = {
       resetFilters: "Resetează filtrele",
       addToCart: "În coș",
       addedToCart: "Adăugat",
-      details: "Detalii",
       hasStorageTag: "Cu ladă",
-      noStorageTag: "Fără ladă",
-      dimensionsShort: "Dimensiuni",
       availableShades: "Nuanțe disponibile",
     },
     product: {
@@ -437,7 +397,6 @@ export const UI_COPY = {
         deliveryTitle: "Livrare gratuită în Bălți și Chișinău · Producător oficial",
         deliveryBody:
           "Producător oficial F.P.C. CRISPOL S.R.L. (IDNO 1003602009025, fondată în 1997). Fără riscuri de avans: livrare gratuită de la fabrica din Bălți spre Chișinău și în Bălți, livrare națională și garanție.",
-        galleryTitle: "Estetica Crispol în interioare reale",
         ctaCatalog: "Deschide catalogul",
         ctaContacts: "Contactează-ne",
       },
@@ -479,7 +438,6 @@ export const UI_COPY = {
       orderNumber: "Număr cerere",
       sendTelegramOrder: "Trimite comanda pe Telegram",
       sendWhatsApp: "Trimite pe WhatsApp",
-      sendTelegram: "Scrie pe Telegram",
       closeAndContinue: "Continuă navigarea",
       validationError: "Vă rugăm să introduceți numele și un număr de telefon valid.",
       submitError: "Nu am putut trimite cererea. Încercați din nou sau scrieți-ne pe Telegram.",
@@ -489,7 +447,6 @@ export const UI_COPY = {
       consultTitle: "Consultare personalizată Crispol",
       bookSubtitle: "Lăsați numărul — fixăm prețul în MDL și vă arătăm mostre reale ale stofei selectate.",
       consultSubtitle: "Spuneți-ne dimensiunile camerei — recomandăm modelul potrivit și vă oferim mostre de stofă.",
-      selectedModel: "Model selectat",
       selectedFabric: "Tapițerie selectată",
       submitBook: "Rezervă modelul",
       submitConsult: "Solicită recomandare",
@@ -500,23 +457,6 @@ export const UI_COPY = {
       whatsapp: "WhatsApp",
       viber: "Viber",
     } satisfies Record<ContactMethod, string>,
-    footer: {
-      description:
-        "Producător de mobilier tapițat din Moldova. Ergonomie atentă, țesături tactile și preț onest de producție cu livrare în toată țara.",
-      catalogHeading: "Catalog",
-      allModels: "Toate cele 31 de modele",
-      sofas: "Canapele (14)",
-      beds: "Paturi (17)",
-      infoHeading: "Companie",
-      technologies: "Tehnologii",
-      materials: "Paletă de stofe",
-      about: "Despre noi și producție",
-      contactsPage: "Contacte",
-      contactsHeading: "Contacte și mesageri",
-      deliveryNote: "Livrare gratuită în Bălți și Chișinău · Livrare în toată Moldova · Achitare la primire",
-      marketplacesLabel: "Rețele sociale și 999.md",
-      rights: "Crispol · Mobilier tapițat, Moldova",
-    },
     notFound: {
       eyebrow: "404 · Pagina nu a fost găsită",
       title: "Acest model sau pagină nu există",

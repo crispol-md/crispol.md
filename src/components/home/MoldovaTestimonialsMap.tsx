@@ -8,9 +8,9 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,16 +25,19 @@ import {
   Truck,
 } from "lucide-react";
 import { CrispolMark } from "@/components/brand/CrispolLogo";
-import { LightboxModal } from "@/components/product/LightboxModal";
-import { CRISPOL_EASE, REVEAL_VIEWPORT, Reveal } from "@/components/ui/MotionReveal";
-import { getCategoryLabel, getProductBySlug } from "@/data/catalog";
+import { Reveal } from "@/components/ui/MotionReveal";
 import { UI_COPY } from "@/data/i18n";
 import {
   MOLDOVA_TESTIMONIALS,
   type MoldovaTestimonial,
 } from "@/data/testimonials";
-import { formatPriceMdl, localizePath } from "@/lib/format";
-import type { Locale } from "@/types/catalog";
+import { formatPriceMdl, getCategoryLabel, localizePath } from "@/lib/format";
+import type { Locale, TestimonialProductMeta } from "@/types/catalog";
+
+const LightboxModal = dynamic(
+  () => import("@/components/product/LightboxModal").then((m) => m.LightboxModal),
+  { ssr: false }
+);
 
 const MAP_WIDTH = 768;
 const MAP_HEIGHT = 1024;
@@ -59,7 +62,6 @@ function buildFactoryTrajectory(targetXPercent: number, targetYPercent: number):
   const x1 = (targetXPercent / 100) * MAP_WIDTH;
   const y1 = (targetYPercent / 100) * MAP_HEIGHT;
 
-  // Sweep gracefully northeast-to-target so trajectory curves cleanly around Central Moldova into Chisinau sector
   const midX = (x0 + x1) / 2;
   const midY = (y0 + y1) / 2;
   const cx = midX + 54;
@@ -70,9 +72,13 @@ function buildFactoryTrajectory(targetXPercent: number, targetYPercent: number):
 
 interface MoldovaTestimonialsMapProps {
   locale: Locale;
+  productMetaBySlug: Record<string, TestimonialProductMeta>;
 }
 
-export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) {
+export function MoldovaTestimonialsMap({
+  locale,
+  productMetaBySlug,
+}: MoldovaTestimonialsMapProps) {
   const t = UI_COPY[locale];
   const isRo = locale === "ro";
   const reducedMotion = useSyncExternalStore(
@@ -91,11 +97,18 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [translatedIds, setTranslatedIds] = useState<Record<string, boolean>>({});
   const [paused, setPaused] = useState(false);
+  const [sectionInView, setSectionInView] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxActivated, setLightboxActivated] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isInteracting, setIsInteracting] = useState(false);
 
+  if (lightboxOpen && !lightboxActivated) {
+    setLightboxActivated(true);
+  }
+
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const mapViewportRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -136,7 +149,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
   }, [orderedItems, selectedId]);
 
   const activeItem = orderedItems[activeIndex] ?? orderedItems[0];
-  const activeProduct = getProductBySlug(activeItem.productSlug);
+  const activeProduct = productMetaBySlug[activeItem.productSlug];
   const isCrossLanguage = activeItem.originalLang !== locale;
   const isTranslated = Boolean(translatedIds[activeItem.id]);
   const displayedQuote =
@@ -156,8 +169,20 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     };
   }, []);
 
+  // Pause autoplay & SVG/CSS pulse loops whenever reviews section is offscreen
   useEffect(() => {
-    if (reducedMotion || paused || lightboxOpen) return;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setSectionInView(entry.isIntersecting),
+      { rootMargin: "120px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!sectionInView || reducedMotion || paused || lightboxOpen) return;
     const id = window.setInterval(() => {
       setSelectedId((prevId) => {
         const curIdx = prevId
@@ -169,7 +194,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       });
     }, 7000);
     return () => window.clearInterval(id);
-  }, [orderedItems, paused, reducedMotion, lightboxOpen]);
+  }, [sectionInView, orderedItems, paused, reducedMotion, lightboxOpen]);
 
   const goToIndex = useCallback(
     (index: number) => {
@@ -223,7 +248,6 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     let d: string;
 
     if (window.innerWidth >= 1024) {
-      // Desktop side-by-side: curve from right rim of active pin to left border of review card
       x1 = pinRect.right - stageRect.left + 3;
       y1 = pinRect.top + pinRect.height / 2 - stageRect.top;
       x2 = cardRect.left - stageRect.left;
@@ -232,7 +256,6 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       const dx = Math.max(44, (x2 - x1) * 0.48);
       d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx * 0.72).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
     } else {
-      // Mobile/Tablet stacked (Review Card ABOVE Map): smooth S-curve from top rim of pin up to bottom edge of card
       x1 = pinCenterX - stageRect.left;
       y1 = Math.max(
         vpRect ? vpRect.top - stageRect.top + 2 : -9999,
@@ -425,6 +448,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
   useEffect(() => {
     const rafId = window.requestAnimationFrame(syncLeaderLine);
     const settleTimer = window.setTimeout(syncLeaderLine, 320);
+    const revealTimer = window.setTimeout(syncLeaderLine, 760);
     const ro = new ResizeObserver(() => {
       window.requestAnimationFrame(syncLeaderLine);
     });
@@ -434,10 +458,11 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(settleTimer);
+      window.clearTimeout(revealTimer);
       window.removeEventListener("resize", syncLeaderLine);
       ro.disconnect();
     };
-  }, [syncLeaderLine, isTranslated, locale, zoom, pan]);
+  }, [syncLeaderLine, isTranslated, locale, zoom, pan, sectionInView]);
 
   const toggleTranslation = () => {
     holdAutoplay();
@@ -492,8 +517,11 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
     ? getCategoryLabel(activeProduct.category, locale)
     : "";
 
+  const animateEffects = sectionInView && !reducedMotion;
+
   return (
     <section
+      ref={sectionRef}
       id="reviews"
       aria-labelledby="moldova-reviews-heading"
       onKeyDown={handleKeyDown}
@@ -533,357 +561,358 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
       </Reveal>
 
       {/* Main 2-Column Unframed Stage */}
-      <motion.div
-        ref={stageRef}
-        data-reviews-stage
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={REVEAL_VIEWPORT}
-        transition={{ duration: 0.72, ease: CRISPOL_EASE }}
-        onAnimationComplete={syncLeaderLine}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        className="relative mt-3 grid items-center gap-4 sm:mt-6 sm:gap-5 lg:mt-8 lg:grid-cols-12 lg:gap-8"
-      >
-        {/* Dynamic SVG Leader Line Connecting Active Pin Rim to Review Card (Mobile + Desktop) */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 block h-full w-full overflow-visible"
+      <Reveal y={20} duration={0.72}>
+        <div
+          ref={stageRef}
+          data-reviews-stage
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="relative mt-3 grid items-center gap-4 sm:mt-6 sm:gap-5 lg:mt-8 lg:grid-cols-12 lg:gap-8"
         >
-          <path
-            ref={leaderGlowRef}
-            fill="none"
-            stroke="#F7F5EE"
-            strokeOpacity="0.95"
-            strokeWidth="4.5"
-            strokeLinecap="round"
-            opacity="0"
-          />
-          <path
-            ref={leaderPathRef}
-            data-leader-path
-            fill="none"
-            stroke="#9A6344"
-            strokeOpacity="0.92"
-            strokeWidth="1.75"
-            strokeDasharray="4 4"
-            strokeLinecap="round"
-            opacity="0"
-          />
-          <circle
-            ref={leaderStartDotRef}
-            r="3.5"
-            fill="#9A6344"
-            stroke="#F7F5EE"
-            strokeWidth="1.5"
-            opacity="0"
-          />
-          <circle
-            ref={leaderEndDotRef}
-            r="4"
-            fill="#0F0F0F"
-            stroke="#F7F5EE"
-            strokeWidth="1.5"
-            opacity="0"
-          />
-        </svg>
-
-        {/* Left Column on Desktop (Below Card on Mobile): Zoomable Tight-Cropped Chișinău & Bălți Map */}
-        <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
-          <div
-            ref={mapViewportRef}
-            data-map-viewport
-            onPointerDown={(e) => {
-              if (e.pointerType !== "mouse" || e.button !== 0 || zoomRef.current <= 1.02) return;
-              if (
-                e.target instanceof Element &&
-                e.target.closest("button[data-client-pin], [data-map-controls]")
-              ) {
-                return;
-              }
-              e.currentTarget.setPointerCapture(e.pointerId);
-              dragRef.current = {
-                pointerId: e.pointerId,
-                startX: e.clientX,
-                startY: e.clientY,
-                originX: panRef.current.x,
-                originY: panRef.current.y,
-                moved: false,
-              };
-            }}
-            onPointerMove={(e) => {
-              if (e.pointerType !== "mouse" || !dragRef.current) return;
-              const dx = e.clientX - dragRef.current.startX;
-              const dy = e.clientY - dragRef.current.startY;
-              if (!dragRef.current.moved && Math.hypot(dx, dy) > 4) {
-                dragRef.current.moved = true;
-                setIsInteracting(true);
-                holdAutoplay();
-              }
-              if (dragRef.current.moved) {
-                applyZoomPan(
-                  zoomRef.current,
-                  dragRef.current.originX + dx,
-                  dragRef.current.originY + dy
-                );
-              }
-            }}
-            onPointerUp={(e) => {
-              if (e.pointerType !== "mouse") return;
-              if (dragRef.current?.moved) {
-                suppressClickRef.current = true;
-                window.setTimeout(() => {
-                  suppressClickRef.current = false;
-                }, 80);
-              }
-              dragRef.current = null;
-              setIsInteracting(false);
-            }}
-            onPointerCancel={() => {
-              dragRef.current = null;
-              setIsInteracting(false);
-            }}
-            onDoubleClick={(e) => {
-              if (suppressClickRef.current) return;
-              if (
-                e.target instanceof Element &&
-                e.target.closest("button[data-client-pin], [data-map-controls]")
-              ) {
-                return;
-              }
-              holdAutoplay();
-              if (zoomRef.current > 1.15) {
-                applyZoomPan(1, 0, 0);
-              } else {
-                applyZoomPan(1.75, panRef.current.x, panRef.current.y);
-              }
-            }}
-            style={{ touchAction: zoom > 1.02 ? "none" : "pan-y" }}
-            className={`relative mx-auto w-full max-w-[440px] aspect-[343/396] overflow-hidden rounded-[24px] border border-[#0F0F0F]/10 bg-[#F4F1E8]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] select-none lg:max-w-[540px] lg:aspect-[3/4] lg:rounded-[28px] lg:border-transparent lg:bg-transparent lg:shadow-none ${
-              zoom > 1.02 ? (isInteracting ? "cursor-grabbing" : "cursor-grab") : ""
-            }`}
+          {/* Dynamic SVG Leader Line Connecting Active Pin Rim to Review Card (Mobile + Desktop) */}
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 block h-full w-full overflow-visible"
           >
-            {/* Interactive Zoom & Pan Transform Layer */}
+            <path
+              ref={leaderGlowRef}
+              fill="none"
+              stroke="#F7F5EE"
+              strokeOpacity="0.95"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              opacity="0"
+            />
+            <path
+              ref={leaderPathRef}
+              data-leader-path
+              fill="none"
+              stroke="#9A6344"
+              strokeOpacity="0.92"
+              strokeWidth="1.75"
+              strokeDasharray="4 4"
+              strokeLinecap="round"
+              opacity="0"
+            />
+            <circle
+              ref={leaderStartDotRef}
+              r="3.5"
+              fill="#9A6344"
+              stroke="#F7F5EE"
+              strokeWidth="1.5"
+              opacity="0"
+            />
+            <circle
+              ref={leaderEndDotRef}
+              r="4"
+              fill="#0F0F0F"
+              stroke="#F7F5EE"
+              strokeWidth="1.5"
+              opacity="0"
+            />
+          </svg>
+
+          {/* Left Column on Desktop (Below Card on Mobile): Zoomable Tight-Cropped Chișinău & Bălți Map */}
+          <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
             <div
-              data-map-zoom-layer
-              className="absolute inset-0 will-change-transform"
-              style={{
-                transform: `translate3d(${pan.x.toFixed(1)}px, ${pan.y.toFixed(1)}px, 0) scale(${zoom.toFixed(3)})`,
-                transformOrigin: "50% 50%",
-                transition: isInteracting
-                  ? "none"
-                  : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+              ref={mapViewportRef}
+              data-map-viewport
+              onPointerDown={(e) => {
+                if (e.pointerType !== "mouse" || e.button !== 0 || zoomRef.current <= 1.02) return;
+                if (
+                  e.target instanceof Element &&
+                  e.target.closest("button[data-client-pin], [data-map-controls]")
+                ) {
+                  return;
+                }
+                e.currentTarget.setPointerCapture(e.pointerId);
+                dragRef.current = {
+                  pointerId: e.pointerId,
+                  startX: e.clientX,
+                  startY: e.clientY,
+                  originX: panRef.current.x,
+                  originY: panRef.current.y,
+                  moved: false,
+                };
               }}
+              onPointerMove={(e) => {
+                if (e.pointerType !== "mouse" || !dragRef.current) return;
+                const dx = e.clientX - dragRef.current.startX;
+                const dy = e.clientY - dragRef.current.startY;
+                if (!dragRef.current.moved && Math.hypot(dx, dy) > 4) {
+                  dragRef.current.moved = true;
+                  setIsInteracting(true);
+                  holdAutoplay();
+                }
+                if (dragRef.current.moved) {
+                  applyZoomPan(
+                    zoomRef.current,
+                    dragRef.current.originX + dx,
+                    dragRef.current.originY + dy
+                  );
+                }
+              }}
+              onPointerUp={(e) => {
+                if (e.pointerType !== "mouse") return;
+                if (dragRef.current?.moved) {
+                  suppressClickRef.current = true;
+                  window.setTimeout(() => {
+                    suppressClickRef.current = false;
+                  }, 80);
+                }
+                dragRef.current = null;
+                setIsInteracting(false);
+              }}
+              onPointerCancel={() => {
+                dragRef.current = null;
+                setIsInteracting(false);
+              }}
+              onDoubleClick={(e) => {
+                if (suppressClickRef.current) return;
+                if (
+                  e.target instanceof Element &&
+                  e.target.closest("button[data-client-pin], [data-map-controls]")
+                ) {
+                  return;
+                }
+                holdAutoplay();
+                if (zoomRef.current > 1.15) {
+                  applyZoomPan(1, 0, 0);
+                } else {
+                  applyZoomPan(1.75, panRef.current.x, panRef.current.y);
+                }
+              }}
+              style={{ touchAction: zoom > 1.02 ? "none" : "pan-y" }}
+              className={`relative mx-auto w-full max-w-[440px] aspect-[343/396] overflow-hidden rounded-[24px] border border-[#0F0F0F]/10 bg-[#F4F1E8]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] select-none lg:max-w-[540px] lg:aspect-[3/4] lg:rounded-[28px] lg:border-transparent lg:bg-transparent lg:shadow-none ${
+                zoom > 1.02 ? (isInteracting ? "cursor-grabbing" : "cursor-grab") : ""
+              }`}
             >
-              {/* Inner 768:1024 Coordinate-Locked Map Canvas (Tightly Cropped Around Bălți + Chișinău on Mobile/Tablet) */}
+              {/* Interactive Zoom & Pan Transform Layer */}
               <div
-                className="absolute top-1/2 left-1/2 w-[180%] -translate-x-[53%] -translate-y-[43.8%] lg:static lg:top-auto lg:left-auto lg:w-full lg:translate-x-0 lg:translate-y-0"
-                style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
+                data-map-zoom-layer
+                className="absolute inset-0 will-change-transform"
+                style={{
+                  transform: `translate3d(${pan.x.toFixed(1)}px, ${pan.y.toFixed(1)}px, 0) scale(${zoom.toFixed(3)})`,
+                  transformOrigin: "50% 50%",
+                  transition: isInteracting
+                    ? "none"
+                    : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
               >
-                <Image
-                  src="/media/map/moldova-chisinau-map.png"
-                  alt={
-                    isRo
-                      ? "Harta Moldovei cu lupa asupra sectoarelor din Chișinău și fabrica Crispol din Bălți"
-                      : "Карта Молдовы с лупой районов Кишинёва и фабрикой Crispol в Бельцах"
-                  }
-                  fill
-                  unoptimized
-                  className="pointer-events-none object-contain select-none"
-                />
-
-                {/* Single Dynamic Delivery Trajectory: Bălți Factory -> Currently Hovered/Active Client */}
-                <svg
-                  viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+                {/* Inner 768:1024 Coordinate-Locked Map Canvas (Tightly Cropped Around Bălți + Chișinău on Mobile/Tablet) */}
+                <div
+                  className="absolute top-1/2 left-1/2 w-[180%] -translate-x-[53%] -translate-y-[43.8%] lg:static lg:top-auto lg:left-auto lg:w-full lg:translate-x-0 lg:translate-y-0"
+                  style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
                 >
-                  <defs>
-                    <linearGradient id="activeRouteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#0F0F0F" stopOpacity="0.92" />
-                      <stop offset="100%" stopColor="#9A6344" stopOpacity="1" />
-                    </linearGradient>
-                  </defs>
-
-                  <path
-                    data-active-trajectory={activeItem.id}
-                    d={activeTrajectoryPath}
-                    fill="none"
-                    stroke="#F7F5EE"
-                    strokeWidth="7"
-                    strokeLinecap="round"
-                    strokeOpacity="0.78"
+                  <Image
+                    src="/media/map/moldova-chisinau-map.png"
+                    alt={
+                      isRo
+                        ? "Harta Moldovei cu lupa asupra sectoarelor din Chișinău și fabrica Crispol din Bălți"
+                        : "Карта Молдовы с лупой районов Кишинёва и фабрикой Crispol в Бельцах"
+                    }
+                    fill
+                    quality={90}
+                    sizes="(max-width: 1024px) 96vw, 540px"
+                    className="pointer-events-none object-contain select-none"
                   />
-                  <motion.path
-                    key={activeItem.id}
-                    d={activeTrajectoryPath}
-                    fill="none"
-                    stroke="url(#activeRouteGrad)"
-                    strokeWidth="3.2"
-                    strokeDasharray="7 6"
-                    strokeLinecap="round"
-                    initial={reducedMotion ? false : { pathLength: 0.15, opacity: 0.35 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                  {!reducedMotion && (
-                    <circle
-                      key={`dot-${activeItem.id}`}
-                      r="5.2"
-                      fill="#9A6344"
-                      stroke="#F7F5EE"
-                      strokeWidth="1.6"
-                    >
-                      <animateMotion dur="2.6s" repeatCount="indefinite" path={activeTrajectoryPath} />
-                    </circle>
-                  )}
-                </svg>
 
-                {/* Interactive Pins Layer */}
-                <div className="absolute inset-0 z-20">
-                  {/* Factory Marker: Bălți */}
-                  <div
-                    data-factory-pin
-                    style={{
-                      left: `${FACTORY_PIN.x}%`,
-                      top: `${FACTORY_PIN.y}%`,
-                    }}
-                    className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
+                  {/* Single Dynamic Delivery Trajectory: Bălți Factory -> Currently Hovered/Active Client */}
+                  <svg
+                    viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-10 h-full w-full"
                   >
-                    <span
-                      className={`absolute -inset-1.5 rounded-full border border-[#9A6344]/65 sm:-inset-2 ${
-                        reducedMotion ? "" : "animate-ping"
-                      }`}
-                      style={{ animationDuration: "2.8s" }}
-                    />
-                    <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#F7F5EE] shadow-md sm:h-9 sm:w-9">
-                      <CrispolMark className="h-3 w-auto lg:h-3.5" />
-                    </div>
-                    <div className="glass-light absolute bottom-[calc(100%+5px)] left-1/2 -translate-x-[24%] whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:bottom-[calc(100%+7px)] sm:left-[calc(50%-6px)] sm:translate-x-0 sm:px-3 sm:py-1 sm:text-[10.5px]">
-                      <span className="sm:hidden">{factoryShortLabel}</span>
-                      <span className="hidden sm:inline">{factoryLabel}</span>
-                    </div>
-                  </div>
-
-                  {/* 8 Interactive Chișinău Client Pins with Real Human Portraits */}
-                  {orderedItems.map((item, idx) => {
-                    const isActive = item.id === activeItem.id;
-                    return (
-                      <button
-                        key={item.id}
-                        ref={(el) => {
-                          pinRefs.current[item.id] = el;
-                        }}
-                        type="button"
-                        data-client-pin={item.id}
-                        onClick={() => goToIndex(idx)}
-                        onMouseEnter={() => {
-                          setSelectedId(item.id);
-                          holdAutoplay();
-                        }}
-                        onFocus={() => {
-                          setSelectedId(item.id);
-                          holdAutoplay();
-                        }}
-                        style={{
-                          left: `${item.mapX}%`,
-                          top: `${item.mapY}%`,
-                        }}
-                        aria-pressed={isActive}
-                        aria-label={`${isRo ? "Recenzie de la" : "Отзыв от"} ${item.authorName}, ${item.city[locale]}`}
-                        className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-[#9A6344] ${
-                          isActive
-                            ? "z-30 scale-115 lg:scale-125"
-                            : "z-20 scale-100 hover:z-30 hover:scale-112"
-                        }`}
-                      >
-                        {isActive && !reducedMotion && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute -inset-1 rounded-full border-2 border-[#9A6344]/85 animate-ping sm:-inset-1.5"
-                            style={{ animationDuration: "2.1s" }}
+                    <defs>
+                      <linearGradient id="activeRouteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#0F0F0F" stopOpacity="0.92" />
+                        <stop offset="100%" stopColor="#9A6344" stopOpacity="1" />
+                      </linearGradient>
+                      {!reducedMotion && (
+                        <mask id={`routeMask-${activeItem.id}`}>
+                          <path
+                            key={`mask-${activeItem.id}`}
+                            d={activeTrajectoryPath}
+                            pathLength={1}
+                            fill="none"
+                            stroke="#FFFFFF"
+                            strokeWidth="14"
+                            strokeLinecap="round"
+                            className="map-trajectory-mask-draw"
                           />
-                        )}
-                        <span
-                          style={{ backgroundColor: item.avatarBg }}
-                          className={`relative block h-9 w-9 overflow-hidden rounded-full border-2 shadow-md transition-all sm:h-10 sm:w-10 lg:h-10 lg:w-10 ${
+                        </mask>
+                      )}
+                    </defs>
+
+                    <path
+                      data-active-trajectory={activeItem.id}
+                      d={activeTrajectoryPath}
+                      fill="none"
+                      stroke="#F7F5EE"
+                      strokeWidth="7"
+                      strokeLinecap="round"
+                      strokeOpacity="0.78"
+                    />
+                    <path
+                      key={activeItem.id}
+                      d={activeTrajectoryPath}
+                      fill="none"
+                      stroke="url(#activeRouteGrad)"
+                      strokeWidth="3.2"
+                      strokeDasharray="7 6"
+                      strokeLinecap="round"
+                      mask={!reducedMotion ? `url(#routeMask-${activeItem.id})` : undefined}
+                    />
+                    {animateEffects && (
+                      <circle
+                        key={`dot-${activeItem.id}`}
+                        r="5.2"
+                        fill="#9A6344"
+                        stroke="#F7F5EE"
+                        strokeWidth="1.6"
+                      >
+                        <animateMotion dur="2.6s" repeatCount="indefinite" path={activeTrajectoryPath} />
+                      </circle>
+                    )}
+                  </svg>
+
+                  {/* Interactive Pins Layer */}
+                  <div className="absolute inset-0 z-20">
+                    {/* Factory Marker: Bălți */}
+                    <div
+                      data-factory-pin
+                      style={{
+                        left: `${FACTORY_PIN.x}%`,
+                        top: `${FACTORY_PIN.y}%`,
+                      }}
+                      className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
+                    >
+                      <span
+                        className={`absolute -inset-1.5 rounded-full border border-[#9A6344]/65 sm:-inset-2 ${
+                          animateEffects ? "animate-ping" : ""
+                        }`}
+                        style={{ animationDuration: "2.8s" }}
+                      />
+                      <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#F7F5EE] shadow-md sm:h-9 sm:w-9">
+                        <CrispolMark className="h-3 w-auto lg:h-3.5" />
+                      </div>
+                      <div className="glass-light absolute bottom-[calc(100%+5px)] left-1/2 -translate-x-[24%] whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:bottom-[calc(100%+7px)] sm:left-[calc(50%-6px)] sm:translate-x-0 sm:px-3 sm:py-1 sm:text-[10.5px]">
+                        <span className="sm:hidden">{factoryShortLabel}</span>
+                        <span className="hidden sm:inline">{factoryLabel}</span>
+                      </div>
+                    </div>
+
+                    {/* 8 Interactive Chișinău Client Pins with Real Human Portraits */}
+                    {orderedItems.map((item, idx) => {
+                      const isActive = item.id === activeItem.id;
+                      return (
+                        <button
+                          key={item.id}
+                          ref={(el) => {
+                            pinRefs.current[item.id] = el;
+                          }}
+                          type="button"
+                          data-client-pin={item.id}
+                          onClick={() => goToIndex(idx)}
+                          onMouseEnter={() => {
+                            setSelectedId(item.id);
+                            holdAutoplay();
+                          }}
+                          onFocus={() => {
+                            setSelectedId(item.id);
+                            holdAutoplay();
+                          }}
+                          style={{
+                            left: `${item.mapX}%`,
+                            top: `${item.mapY}%`,
+                          }}
+                          aria-pressed={isActive}
+                          aria-label={`${isRo ? "Recenzie de la" : "Отзыв от"} ${item.authorName}, ${item.city[locale]}`}
+                          className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-[#9A6344] ${
                             isActive
-                              ? "border-[#F7F5EE] ring-2 ring-[#9A6344]"
-                              : "border-[#F7F5EE]/95 opacity-95 group-hover:opacity-100"
+                              ? "z-30 scale-115 lg:scale-125"
+                              : "z-20 scale-100 hover:z-30 hover:scale-112"
                           }`}
                         >
-                          <Image
-                            src={item.avatarUrl}
-                            alt={item.authorName}
-                            width={120}
-                            height={120}
-                            className="h-full w-full object-cover"
-                          />
-                        </span>
-                      </button>
-                    );
-                  })}
+                          {isActive && animateEffects && (
+                            <span
+                              aria-hidden="true"
+                              className="absolute -inset-1 rounded-full border-2 border-[#9A6344]/85 animate-ping sm:-inset-1.5"
+                              style={{ animationDuration: "2.1s" }}
+                            />
+                          )}
+                          <span
+                            style={{ backgroundColor: item.avatarBg }}
+                            className={`relative block h-9 w-9 overflow-hidden rounded-full border-2 shadow-md transition-all sm:h-10 sm:w-10 lg:h-10 lg:w-10 ${
+                              isActive
+                                ? "border-[#F7F5EE] ring-2 ring-[#9A6344]"
+                                : "border-[#F7F5EE]/95 opacity-95 group-hover:opacity-100"
+                            }`}
+                          >
+                            <Image
+                              src={item.avatarUrl}
+                              alt={item.authorName}
+                              width={120}
+                              height={120}
+                              className="h-full w-full object-cover"
+                            />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Floating Liquid Glass Zoom Controls Pill */}
-            <div
-              data-map-controls
-              className="glass-light absolute right-3 bottom-3 z-30 flex items-center gap-1 rounded-full p-1 shadow-sm"
-            >
-              <button
-                type="button"
-                data-map-zoom-out
-                onClick={zoomOut}
-                disabled={zoom <= 1.01}
-                aria-label={isRo ? "Micșorează harta" : "Уменьшить карту"}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F]/8 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+              {/* Floating Liquid Glass Zoom Controls Pill */}
+              <div
+                data-map-controls
+                className="glass-light absolute right-3 bottom-3 z-30 flex items-center gap-1 rounded-full p-1 shadow-sm"
               >
-                <Minus className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                data-map-zoom-reset
-                onClick={resetZoom}
-                disabled={zoom <= 1.01}
-                aria-label={isRo ? "Resetează scara hărții" : "Сбросить масштаб"}
-                className="font-mono-tech inline-flex h-7 items-center gap-1 rounded-full px-2 text-[11px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F]/8 disabled:cursor-default disabled:hover:bg-transparent"
-              >
-                <span>{Math.round(zoom * 100)}%</span>
-                {zoom > 1.01 && <RotateCcw className="h-3 w-3 text-[#9A6344]" />}
-              </button>
-              <button
-                type="button"
-                data-map-zoom-in
-                onClick={zoomIn}
-                disabled={zoom >= 2.39}
-                aria-label={isRo ? "Mărește harta" : "Приблизить карту"}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F]/8 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                <Plus className="h-3.5 w-3.5" />
-              </button>
+                <button
+                  type="button"
+                  data-map-zoom-out
+                  onClick={zoomOut}
+                  disabled={zoom <= 1.01}
+                  aria-label={isRo ? "Micșorează harta" : "Уменьшить карту"}
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F]/8 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  data-map-zoom-reset
+                  onClick={resetZoom}
+                  disabled={zoom <= 1.01}
+                  aria-label={isRo ? "Resetează scara hărții" : "Сбросить масштаб"}
+                  className="font-mono-tech inline-flex h-7 items-center gap-1 rounded-full px-2 text-[11px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F]/8 disabled:cursor-default disabled:hover:bg-transparent"
+                >
+                  <span>{Math.round(zoom * 100)}%</span>
+                  {zoom > 1.01 && <RotateCcw className="h-3 w-3 text-[#9A6344]" />}
+                </button>
+                <button
+                  type="button"
+                  data-map-zoom-in
+                  onClick={zoomIn}
+                  disabled={zoom >= 2.39}
+                  aria-label={isRo ? "Mărește harta" : "Приблизить карту"}
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F]/8 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Right Column on Desktop (Above Map on Mobile): Editorial Review Card Connected by Leader Line */}
-        <div className="order-1 min-w-0 lg:order-2 lg:col-span-5">
-          <div
-            ref={cardRef}
-            onTouchStart={handleCardTouchStart}
-            onTouchEnd={handleCardTouchEnd}
-            className="glass-light relative overflow-hidden rounded-[20px] p-3.5 sm:rounded-[24px] sm:p-6 lg:p-7"
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${activeItem.id}-${locale}`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22 }}
-                className="min-w-0"
-              >
+          {/* Right Column on Desktop (Above Map on Mobile): Editorial Review Card Connected by Leader Line */}
+          <div className="order-1 min-w-0 lg:order-2 lg:col-span-5">
+            <div
+              ref={cardRef}
+              onTouchStart={handleCardTouchStart}
+              onTouchEnd={handleCardTouchEnd}
+              className="glass-light relative overflow-hidden rounded-[20px] p-3.5 sm:rounded-[24px] sm:p-6 lg:p-7"
+            >
+              <div key={`${activeItem.id}-${locale}`} className="crispol-step-enter min-w-0">
                 {/* Fixed-Height Card Top Meta: Real Portrait, Author, Sector & In-Header Translate Pill */}
                 <div className="flex h-[44px] items-start justify-between gap-2 sm:h-[50px] sm:gap-3">
                   <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
@@ -912,7 +941,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                     </div>
                   </div>
 
-                  {/* Star Rating + Interactive Translate Control (Inside Fixed Header Slot so Arrows Never Shift) */}
+                  {/* Star Rating + Interactive Translate Control */}
                   <div className="flex shrink-0 flex-col items-end justify-center gap-1">
                     <div
                       className="flex items-center gap-0.5 text-[#9A6344]"
@@ -927,7 +956,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                         type="button"
                         data-review-translate
                         onClick={toggleTranslation}
-                        className="inline-flex items-center gap-1 rounded-full border-[0.75px] border-[#9A6344]/40 bg-[#9A6344]/14 px-2 py-0.5 text-[10px] font-medium text-[#7D4B30] backdrop-blur-[32px] transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/20 sm:px-2.5 sm:text-[11px]"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#9A6344]/35 bg-[#9A6344]/12 px-2 py-0.5 text-[10px] font-medium text-[#7D4B30] transition-colors hover:border-[#9A6344] hover:bg-[#9A6344]/20 sm:px-2.5 sm:text-[11px]"
                       >
                         <Languages className="h-3 w-3 shrink-0" />
                         <span>
@@ -949,9 +978,9 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                   “{displayedQuote}”
                 </blockquote>
 
-                {/* Social Proof Strip: Programmatic Lookup from catalog.ts + Real Photo */}
+                {/* Social Proof Strip */}
                 {activeProduct && (
-                  <div className="mt-3 flex h-[62px] items-center gap-2.5 rounded-[16px] border-[0.75px] border-[#0F0F0F]/18 bg-white/38 p-2 backdrop-blur-[32px] sm:mt-4 sm:h-[78px] sm:gap-3.5 sm:rounded-[18px] sm:p-3">
+                  <div className="mt-3 flex h-[62px] items-center gap-2.5 rounded-[16px] border border-white/80 bg-white/55 p-2 ring-1 ring-[#0F0F0F]/8 sm:mt-4 sm:h-[78px] sm:gap-3.5 sm:rounded-[18px] sm:p-3">
                     <button
                       type="button"
                       data-review-photo-btn
@@ -970,7 +999,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                         height={112}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
-                      <span className="absolute right-0.5 bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#0F0F0F]/75 text-white backdrop-blur-xs transition-transform group-hover:scale-110 sm:right-1 sm:bottom-1 sm:h-5 sm:w-5">
+                      <span className="absolute right-0.5 bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#0F0F0F]/75 text-white transition-transform group-hover:scale-110 sm:right-1 sm:bottom-1 sm:h-5 sm:w-5">
                         <Expand className="h-2.5 w-2.5" />
                       </span>
                     </button>
@@ -988,7 +1017,7 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                         <span className="font-display truncate text-[14px] font-medium sm:text-[16px]">
                           {activeCategoryName} {activeProduct.name}
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1 font-mono-tech text-[11.5px] font-semibold text-[#0F0F0F] group-hover/link:text-[#9A6344] sm:text-[12px]">
+                        <span className="font-mono-tech inline-flex shrink-0 items-center gap-1 text-[11.5px] font-semibold text-[#0F0F0F] group-hover/link:text-[#9A6344] sm:text-[12px]">
                           {formatPriceMdl(activeProduct.priceMdl)}
                           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                         </span>
@@ -996,75 +1025,77 @@ export function MoldovaTestimonialsMap({ locale }: MoldovaTestimonialsMapProps) 
                     </div>
                   </div>
                 )}
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Bottom Prev/Next Navigation & Pin Selector */}
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#0F0F0F]/10 pt-2.5 sm:mt-5 sm:gap-3 sm:pt-4">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  data-review-prev
-                  onClick={() => goToIndex(activeIndex - 1)}
-                  aria-label={isRo ? "Recenzia anterioară" : "Предыдущий отзыв"}
-                  className="glass-btn-light inline-flex h-8 w-8 items-center justify-center rounded-full active:scale-95 sm:h-10 sm:w-10"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </button>
-                <button
-                  type="button"
-                  data-review-next
-                  onClick={() => goToIndex(activeIndex + 1)}
-                  aria-label={isRo ? "Recenzia următoare" : "Следующий отзыв"}
-                  className="glass-btn-light inline-flex h-8 w-8 items-center justify-center rounded-full active:scale-95 sm:h-10 sm:w-10"
-                >
-                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </button>
-                <span className="font-mono-tech ml-1.5 text-[12px] font-medium text-[#0F0F0F] sm:ml-2 sm:text-[13px]">
-                  {activeIndex + 1} / {orderedItems.length}
-                </span>
               </div>
 
-              {/* Quick Progress Dots */}
-              <div className="flex items-center gap-1.5">
-                {orderedItems.map((item, idx) => {
-                  const active = idx === activeIndex;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => goToIndex(idx)}
-                      aria-label={`${idx + 1}. ${item.city[locale]}`}
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        active
-                          ? "w-6 bg-[#9A6344]"
-                          : "w-2 bg-[#0F0F0F]/20 hover:bg-[#0F0F0F]/45"
-                      }`}
-                    />
-                  );
-                })}
+              {/* Bottom Prev/Next Navigation & Pin Selector */}
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#0F0F0F]/10 pt-2.5 sm:mt-5 sm:gap-3 sm:pt-4">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-review-prev
+                    onClick={() => goToIndex(activeIndex - 1)}
+                    aria-label={isRo ? "Recenzia anterioară" : "Предыдущий отзыв"}
+                    className="glass-btn-light inline-flex h-8 w-8 items-center justify-center rounded-full active:scale-95 sm:h-10 sm:w-10"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    data-review-next
+                    onClick={() => goToIndex(activeIndex + 1)}
+                    aria-label={isRo ? "Recenzia următoare" : "Следующий отзыв"}
+                    className="glass-btn-light inline-flex h-8 w-8 items-center justify-center rounded-full active:scale-95 sm:h-10 sm:w-10"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </button>
+                  <span className="font-mono-tech ml-1.5 text-[12px] font-medium text-[#0F0F0F] sm:ml-2 sm:text-[13px]">
+                    {activeIndex + 1} / {orderedItems.length}
+                  </span>
+                </div>
+
+                {/* Quick Progress Dots */}
+                <div className="flex items-center gap-1.5">
+                  {orderedItems.map((item, idx) => {
+                    const active = idx === activeIndex;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => goToIndex(idx)}
+                        aria-label={`${idx + 1}. ${item.city[locale]}`}
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                          active
+                            ? "w-6 bg-[#9A6344]"
+                            : "w-2 bg-[#0F0F0F]/20 hover:bg-[#0F0F0F]/45"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </motion.div>
+      </Reveal>
 
-      {/* Full-Size Real Photo Lightbox */}
-      <LightboxModal
-        isOpen={lightboxOpen}
-        images={[activeItem.reviewPhoto]}
-        activeIndex={0}
-        title={
-          activeProduct
-            ? `${activeCategoryName} ${activeProduct.name} — ${activeItem.city[locale]}`
-            : activeItem.city[locale]
-        }
-        closeLabel={t.product.closeLightbox}
-        prevLabel={t.product.prevPhoto}
-        nextLabel={t.product.nextPhoto}
-        onClose={() => setLightboxOpen(false)}
-        onChangeIndex={() => {}}
-      />
+      {/* Deferred Full-Size Real Photo Lightbox */}
+      {lightboxActivated && (
+        <LightboxModal
+          isOpen={lightboxOpen}
+          images={[activeItem.reviewPhoto]}
+          activeIndex={0}
+          title={
+            activeProduct
+              ? `${activeCategoryName} ${activeProduct.name} — ${activeItem.city[locale]}`
+              : activeItem.city[locale]
+          }
+          closeLabel={t.product.closeLightbox}
+          prevLabel={t.product.prevPhoto}
+          nextLabel={t.product.nextPhoto}
+          onClose={() => setLightboxOpen(false)}
+          onChangeIndex={() => {}}
+        />
+      )}
     </section>
   );
 }

@@ -1,17 +1,9 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { AmbientVideo } from "@/components/ui/AmbientVideo";
-import {
-  CRISPOL_EASE,
-  REVEAL_VIEWPORT,
-  Reveal,
-  RevealMedia,
-} from "@/components/ui/MotionReveal";
+import { Reveal, RevealMedia } from "@/components/ui/MotionReveal";
 import { BRAND } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
@@ -52,17 +44,15 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
   const t = UI_COPY[locale];
   const isRo = locale === "ro";
   const aboutHref = localizePath("/about", locale);
-  const prefersReduced = useReducedMotion();
 
   return (
-    <section id="about" className="w-full pt-20 sm:pt-28">
+    <section id="about" className="cv-section w-full pt-20 sm:pt-28">
       {/* Full-Bleed Edge-to-Edge Video Stage */}
       <div className="relative flex min-h-[540px] w-full flex-col justify-end overflow-hidden bg-[#1A1816] sm:min-h-[600px] lg:min-h-[640px]">
-        <motion.div
-          initial={prefersReduced ? false : { scale: 1.04, opacity: 0.92 }}
-          whileInView={{ scale: 1, opacity: 1 }}
-          viewport={REVEAL_VIEWPORT}
-          transition={{ duration: prefersReduced ? 0.01 : 0.95, ease: CRISPOL_EASE }}
+        <Reveal
+          y={0}
+          scale={1.04}
+          duration={0.95}
           className="pointer-events-none absolute inset-0"
         >
           <AmbientVideo
@@ -71,7 +61,7 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
             label={t.home.aboutLead}
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
-        </motion.div>
+        </Reveal>
 
         <div
           aria-hidden="true"
@@ -122,16 +112,11 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
           {/* 4 Floating Liquid-Glass Stats */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {t.home.aboutStats.map((stat, idx) => (
-              <motion.div
+              <Reveal
                 key={stat.label}
-                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={REVEAL_VIEWPORT}
-                transition={{
-                  duration: prefersReduced ? 0.01 : 0.58,
-                  delay: prefersReduced ? 0 : 0.12 + idx * 0.06,
-                  ease: CRISPOL_EASE,
-                }}
+                delay={0.12 + idx * 0.06}
+                y={18}
+                duration={0.58}
                 className="glass-dark rounded-[18px] px-4 py-3.5 text-white sm:px-5 sm:py-4"
               >
                 <span className="font-display block text-[26px] font-medium tracking-[-0.03em] text-white sm:text-[32px]">
@@ -140,7 +125,7 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
                 <span className="mt-0.5 block text-[12px] leading-snug text-white/85 sm:text-[13px]">
                   {stat.label}
                 </span>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>

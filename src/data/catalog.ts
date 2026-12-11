@@ -1,4 +1,7 @@
-import type { Locale, Product } from "@/types/catalog";
+import type { CatalogCardItem, Locale, Product } from "@/types/catalog";
+import { getCategoryLabel } from "@/lib/format";
+
+export { getCategoryLabel };
 
 function buildRenders(slug: string, count: number): string[] {
   return Array.from({ length: count }, (_, idx) => {
@@ -1398,10 +1401,6 @@ export function getAllProducts(): Product[] {
   return CATALOG;
 }
 
-export function getFeaturedProducts(): Product[] {
-  return CATALOG.filter((item) => item.featured);
-}
-
 export function getProductBySlug(slug: string): Product | undefined {
   return CATALOG.find((item) => item.slug === slug);
 }
@@ -1416,9 +1415,19 @@ export function getRelatedProducts(product: Product, limit = 4): Product[] {
     .slice(0, limit);
 }
 
-export function getCategoryLabel(category: Product["category"], locale: Locale): string {
-  if (category === "sofas") {
-    return locale === "ro" ? "Canapea" : "Диван";
-  }
-  return locale === "ro" ? "Pat" : "Кровать";
+export function toCatalogCardItem(product: Product, locale: Locale): CatalogCardItem {
+  return {
+    slug: product.slug,
+    name: product.name,
+    category: product.category,
+    priceMdl: product.priceMdl,
+    featured: product.featured,
+    dimensions: product.dimensions,
+    hasStorage: product.hasStorage,
+    defaultTextureId: product.defaultTextureId,
+    defaultColorId: product.defaultColorId,
+    primaryRender: product.renders[0],
+    secondaryRender: product.renders[1],
+    searchText: `${product.name} ${product.summary[locale]} ${product.mechanism[locale]}`.toLowerCase(),
+  };
 }

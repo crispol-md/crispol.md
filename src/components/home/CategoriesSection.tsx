@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,7 +23,7 @@ export function CategoriesSection({ locale }: CategoriesSectionProps) {
       meta: t.home.sofasMeta,
       desc: t.home.sofasDesc,
       image: "/media/renders/giga/01.jpg",
-      href: `${catalogHref}?category=sofas`,
+      href: `${catalogHref}/sofas`,
     },
     {
       id: "beds",
@@ -34,7 +32,7 @@ export function CategoriesSection({ locale }: CategoriesSectionProps) {
       meta: t.home.bedsMeta,
       desc: t.home.bedsDesc,
       image: "/media/renders/siena/01.jpg",
-      href: `${catalogHref}?category=beds`,
+      href: `${catalogHref}/beds`,
     },
   ];
 

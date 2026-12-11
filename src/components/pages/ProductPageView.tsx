@@ -1,6 +1,9 @@
 import React from "react";
 import { ProductDetailView } from "@/components/product/ProductDetailView";
-import { buildProductJsonLd, buildVideoObjectJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { getRelatedProducts, toCatalogCardItem } from "@/data/catalog";
+import { MOLDOVA_TESTIMONIALS } from "@/data/testimonials";
+import { buildProductGraphJsonLd } from "@/lib/seo";
 import type { Locale, Product } from "@/types/catalog";
 
 interface ProductPageViewProps {
@@ -9,24 +12,23 @@ interface ProductPageViewProps {
 }
 
 export function ProductPageView({ product, locale }: ProductPageViewProps) {
-  const productLd = buildProductJsonLd(product, locale);
-  const videoLd = buildVideoObjectJsonLd(product, locale);
+  const verifiedReview = MOLDOVA_TESTIMONIALS.find(
+    (item) => item.productSlug === product.slug
+  );
+  const productGraphLd = buildProductGraphJsonLd(product, locale, verifiedReview);
+  const related = getRelatedProducts(product, 4).map((item) =>
+    toCatalogCardItem(item, locale)
+  );
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productLd).replace(/</g, "\\u003c"),
-        }}
+      <JsonLd data={productGraphLd} />
+      <ProductDetailView
+        product={product}
+        related={related}
+        locale={locale}
+        verifiedReview={verifiedReview}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(videoLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <ProductDetailView product={product} locale={locale} />
     </>
   );
 }

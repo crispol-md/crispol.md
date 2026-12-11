@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import { CrispolMark } from "@/components/brand/CrispolLogo";
 import {
   LiquidGlassWordmarkFooter,
@@ -32,11 +33,11 @@ export function Footer() {
         { label: isRo ? "Toate 31 modele" : "Все 31 модель", href: catalogHref },
         {
           label: isRo ? "Canapele (14)" : "Диваны (14)",
-          href: `${catalogHref}?category=sofas`,
+          href: `${catalogHref}/sofas`,
         },
         {
           label: isRo ? "Paturi (17)" : "Кровати (17)",
-          href: `${catalogHref}?category=beds`,
+          href: `${catalogHref}/beds`,
         },
       ],
     },
@@ -44,6 +45,10 @@ export function Footer() {
       title: "Crispol",
       links: [
         { label: isRo ? "Tehnologii" : "Технологии", href: techHref },
+        {
+          label: isRo ? "Livrare în Moldova" : "Доставка по Молдове",
+          href: localizePath("/delivery", locale),
+        },
         { label: isRo ? "Despre noi" : "О нас", href: aboutHref },
         { label: isRo ? "Contacte" : "Контакты", href: contactsHref },
       ],
@@ -104,12 +109,19 @@ export function Footer() {
       <div
         ref={sceneRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-cover bg-no-repeat"
-        style={{
-          backgroundImage: `url("${FOOTER_SCENE_IMAGE}")`,
-          backgroundPosition: "50% 48%",
-        }}
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <Image
+          src={FOOTER_SCENE_IMAGE}
+          alt=""
+          aria-hidden="true"
+          fill
+          loading="lazy"
+          quality={80}
+          sizes="100vw"
+          className="object-cover object-[50%_48%]"
+        />
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -129,10 +141,10 @@ export function Footer() {
           theme="dark"
           accent="#9A6344"
           glass={{
-            blur: 34,
+            blur: 14,
             opacity: 0.22,
-            saturation: 1.45,
-            edge: 0.72,
+            saturation: 1.35,
+            edge: 0.85,
             distortion: 36,
             tint: "#eee9df",
           }}

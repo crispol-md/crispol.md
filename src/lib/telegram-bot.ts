@@ -539,8 +539,8 @@ async function showFabricsOverview(
     ),
     "",
     isRo
-      ? "Mostre reale în Bălți și Chișinău · 10 nuanțe de bază și peste 50 de opțiuni."
-      : "Живые образцы привезём или покажем на фото при дневном свете · 50+ оттенков.",
+      ? "Mostre reale în Bălți și Chișinău · 16 nuanțe de bază și peste 50 de opțiuni."
+      : "Живые образцы привезём или покажем на фото при дневном свете · 16 оттенков и 50+ вариантов.",
   ];
 
   const reply_markup = {

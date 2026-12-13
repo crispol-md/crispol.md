@@ -288,8 +288,8 @@ export const DELIVERY_PAGE_CONTENT = {
         ro: "Bălți (producție și salon)",
       },
       areas: {
-        ru: "Бесплатная доставка по всем районам г. Бельцы до подъезда. Можно также приехать лично на производство и в салон по адресу: г. Бельцы, ул. Пушкина 98 (Пн-Сб 09:00-19:00).",
-        ro: "Livrare gratuită în toate sectoarele mun. Bălți până la scară. Puteți vizita producția și salonul pe adresa: Bălți, str. Pușkin 98 (Lun-Sâm 09:00-19:00).",
+        ru: "Бесплатная доставка по всем районам г. Бельцы до подъезда. Можно также приехать лично на производство и в салон по адресу: г. Бельцы, ул. Пушкина 98 (Пн-Вс 09:00-20:00).",
+        ro: "Livrare gratuită în toate sectoarele mun. Bălți până la scară. Puteți vizita producția și salonul pe adresa: Bălți, str. Pușkin 98 (Lun-Dum 09:00-20:00).",
       },
       note: {
         ru: "Подъём на этаж: 50 MDL/этаж. Возможен самовывоз с производства по договорённости.",

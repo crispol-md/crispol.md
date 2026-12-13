@@ -349,8 +349,8 @@ export function buildAboutMetadata(locale: Locale): Metadata {
     ? "Producție de mobilă din 1990 în Moldova | Crispol"
     : "Производство мебели в Молдове с 1990 | Crispol";
   const description = isRo
-    ? "CRISPOL SRL (IDNO 1003602009025, Bălți, str. Pușkin 98): producem canapele și paturi din 1990. Peste 15 000 piese realizate, garanție 1,5 ani."
-    : "CRISPOL SRL (IDNO 1003602009025, Бельцы, ул. Пушкина 98): делаем диваны и кровати с 1990 года. Свыше 15 000 изделий, гарантия 1,5 года.";
+    ? "CRISPOL SRL (IDNO 1003602009025, Bălți, str. Pușkin 98): producem canapele și paturi din 1990. Peste 42 000 piese realizate, garanție 1,5 ani."
+    : "CRISPOL SRL (IDNO 1003602009025, Бельцы, ул. Пушкина 98): делаем диваны и кровати с 1990 года. Свыше 42 000 изделий, гарантия 1,5 года.";
 
   return {
     title,
@@ -542,9 +542,10 @@ export function buildGlobalEntityGraphJsonLd(locale: Locale): Record<string, unk
               "Thursday",
               "Friday",
               "Saturday",
+              "Sunday",
             ],
             opens: "09:00",
-            closes: "19:00",
+            closes: "20:00",
           },
         ],
         areaServed: [
@@ -833,8 +834,8 @@ export function buildProductGraphJsonLd(
     ? "PAL, lamele din placaj stratificat, velur / bucle"
     : "ДСП, фанерные ламели, мебельный велюр / букле";
   const colorLabel = isRo
-    ? "La alegere (10+ nuanțe)"
-    : "На выбор (10+ оттенков)";
+    ? "La alegere (16+ nuanțe)"
+    : "На выбор (16+ оттенков)";
 
   const productNode: Record<string, unknown> = {
     "@type": "Product",

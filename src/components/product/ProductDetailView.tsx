@@ -14,10 +14,13 @@ import {
   Expand,
   Languages,
   MapPin,
+  MessageCircle,
   Minus,
+  Phone,
   Play,
   Plus,
   Ruler,
+  Send,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
@@ -43,7 +46,12 @@ import {
   formatFabricSummary,
   getMattressById,
 } from "@/data/configurator";
-import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
+import { BRAND } from "@/data/brand";
+import {
+  FABRIC_COLORS,
+  FABRIC_TEXTURES,
+  isLightFabricColor,
+} from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
 import type { ClientReview } from "@/data/reviews";
 import {
@@ -52,6 +60,11 @@ import {
   getCategoryLabel,
   localizePath,
 } from "@/lib/format";
+import {
+  buildProductTelegramUrl,
+  buildProductWhatsAppUrl,
+  type ProductInquiryInput,
+} from "@/lib/order-links";
 import { useSlidingIndicator } from "@/lib/use-sliding-indicator";
 import type {
   BedSizeOptionId,
@@ -289,6 +302,19 @@ export function ProductDetailView({
   );
 
   const selectedCitySummary = formatDeliveryCityLabel(config, locale);
+
+  const inquiryInput: ProductInquiryInput = {
+    locale,
+    modelTitle: fullModelTitle,
+    sizeSummary: selectedSizeSummary,
+    fabricSummary: selectedFabricSummary,
+    ...(isBed ? { mattressSummary: activeMattress.name[locale] } : {}),
+    deliverySummary: selectedCitySummary,
+    totalMdl: pricing.unitTotalMdl,
+    hasDistanceDelivery: pricing.hasDistanceDelivery,
+  };
+  const directWhatsAppHref = buildProductWhatsAppUrl(inquiryInput);
+  const directTelegramHref = buildProductTelegramUrl(inquiryInput);
 
   const assemblyTypeNote =
     product.category === "sofas"
@@ -1031,15 +1057,18 @@ export function ProductDetailView({
               </button>
             </div>
 
-            {/* 10 Base Shades + Selected Color Name */}
+            {/* 16 Base Shades + Selected Color Name */}
             <div className="border-t border-[#0F0F0F]/10 pt-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[13px] font-medium text-[#5A574F]">
                   {cfg.shadeSelectLabel}
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#0F0F0F]/12 bg-white/80 px-3 py-1 text-[14px] font-semibold text-[#0F0F0F]">
+                <span
+                  data-selected-color={selectedColorId}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#0F0F0F]/12 bg-white/80 px-3 py-1 text-[14px] font-semibold text-[#0F0F0F]"
+                >
                   <span
-                    className="h-3.5 w-3.5 rounded-full border border-[#0F0F0F]/20"
+                    className="h-3.5 w-3.5 rounded-full border border-[#0F0F0F]/25"
                     style={{ backgroundColor: activeColor.hex }}
                   />
                   <span>{activeColor.name[locale]}</span>
@@ -1054,6 +1083,7 @@ export function ProductDetailView({
                 />
                 {FABRIC_COLORS.map((col) => {
                   const active = col.id === selectedColorId;
+                  const lightDot = isLightFabricColor(col.id);
                   return (
                     <button
                       key={col.id}
@@ -1062,15 +1092,13 @@ export function ProductDetailView({
                       onClick={() => setSelectedColorId(col.id)}
                       aria-label={col.name[locale]}
                       title={col.name[locale]}
-                      className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/20 transition-transform hover:scale-105"
+                      className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/25 transition-transform hover:scale-105"
                       style={{ backgroundColor: col.hex }}
                     >
                       {active && (
                         <Check
                           className={`relative z-10 h-4 w-4 ${
-                            col.id === "ivory" || col.id === "sand" || col.id === "oat"
-                              ? "text-[#0F0F0F]"
-                              : "text-white"
+                            lightDot ? "text-[#0F0F0F]" : "text-white"
                           }`}
                         />
                       )}
@@ -1572,6 +1600,54 @@ export function ProductDetailView({
                 <Sparkles className="h-4 w-4 text-[#9A6344]" />
                 <span>{cfg.quickBookConfig}</span>
               </button>
+            </div>
+
+            {/* Direct Channel Strip (WhatsApp #1 Priority) */}
+            <div className="mt-4 border-t border-[#0F0F0F]/10 pt-3.5">
+              <span className="font-mono-tech block text-[11px] tracking-wider text-[#5A574F] uppercase">
+                {isRo
+                  ? "Scrie direct pentru această configurație"
+                  : "Написать напрямую по этой сборке"}
+              </span>
+              <div
+                data-direct-messengers
+                className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4"
+              >
+                <a
+                  href={directWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full bg-[#0F0F0F] px-3 text-[12.5px] font-medium text-[#F7F5EE] transition-colors hover:bg-[#9A6344]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href={directTelegramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-btn-light inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium"
+                >
+                  <Send className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
+                  <span>Telegram</span>
+                </a>
+                <a
+                  href={BRAND.viberUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-btn-light inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
+                  <span>Viber</span>
+                </a>
+                <a
+                  href={BRAND.telHref}
+                  className="glass-btn-light inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
+                  <span>{t.contactMethods.phone}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

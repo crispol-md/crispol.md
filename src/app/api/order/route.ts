@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     const locale = body.locale === "ro" ? "ro" : "ru";
     const rawName = body.customer?.name?.trim() ?? "";
     const phone = body.customer?.phone?.trim() ?? "";
-    const contactMethod = body.customer?.contactMethod ?? "telegram";
+    const contactMethod = body.customer?.contactMethod ?? "whatsapp";
 
     const name =
       type === "callback" && rawName.length < 2

@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { AmbientVideo } from "@/components/ui/AmbientVideo";
 import { ConsultActionButton } from "@/components/ui/ConsultActionButton";
 import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
@@ -19,6 +19,7 @@ interface TechnologiesPageViewProps {
 }
 
 export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
+  const isRo = locale === "ro";
   const t = UI_COPY[locale];
   const copy = t.pages.technologies;
   const catalogHref = localizePath("/catalog", locale);
@@ -103,7 +104,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
           ))}
         </div>
 
-        {/* Mechanisms Breakdown */}
+        {/* Mechanisms Breakdown: Clean 2 + 2 + 1 Bento Grid */}
         <section className="cv-section mt-20">
           <Reveal y={18} className="max-w-2xl">
             <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
@@ -114,40 +115,122 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
             </p>
           </Reveal>
 
-          <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {MECHANISMS_DETAIL.map((mech, idx) => (
-              <Reveal
-                key={mech.id}
-                delay={(idx % 3) * 0.06}
-                y={20}
-                duration={0.58}
-                className="h-full"
-              >
-                <div className="glass-card-light flex h-full flex-col justify-between rounded-[20px] p-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-tech text-[12px] font-medium text-[#9A6344]">
-                        0{idx + 1} · {mech.category[locale]}
-                      </span>
-                      <span className="glass-btn-light font-mono-tech rounded-full px-2.5 py-0.5 text-[11px]">
-                        {mech.spec[locale]}
-                      </span>
-                    </div>
-                    <h3 className="font-display mt-3 text-[22px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
-                      {mech.name[locale]}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-relaxed text-[#0F0F0F]/85">
-                      {mech.summary[locale]}
-                    </p>
-                  </div>
+          <div
+            data-mechanisms-bento
+            className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2"
+          >
+            {MECHANISMS_DETAIL.map((mech, idx) => {
+              const isFeaturedFull = idx === MECHANISMS_DETAIL.length - 1;
+              const labelFor = isRo ? "Potrivit pentru" : "Для чего подходит";
+              const labelDur = isRo ? "Durabilitate" : "Ресурс";
+              const labelComfort = isRo ? "Comoditate" : "Удобство";
 
-                  <div className="mt-4 border-t border-[#0F0F0F]/10 pt-3 text-[13px] text-[#5A574F]">
-                    <ShieldCheck className="mr-1.5 inline-block h-4 w-4 text-[#9A6344]" />
-                    {mech.idealFor[locale]}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+              if (isFeaturedFull) {
+                return (
+                  <Reveal
+                    key={mech.id}
+                    delay={0.14}
+                    y={20}
+                    duration={0.58}
+                    className="md:col-span-2"
+                  >
+                    <article className="grid gap-6 rounded-[24px] border border-[#0F0F0F]/12 bg-[#EFECE4]/90 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] sm:p-7 md:grid-cols-12 md:items-center">
+                      <div className="md:col-span-5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono-tech text-[12px] font-medium text-[#9A6344]">
+                            0{idx + 1} · {mech.category[locale]}
+                          </span>
+                          <span className="font-mono-tech rounded-full bg-[#9A6344] px-3 py-1 text-[11px] font-medium text-white">
+                            {mech.spec[locale]}
+                          </span>
+                        </div>
+                        <h3 className="font-display mt-3 text-[24px] leading-tight font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[28px]">
+                          {mech.name[locale]}
+                        </h3>
+                        <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#5A574F]">
+                          {mech.summary[locale]}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:col-span-7">
+                        {[
+                          { label: labelFor, value: mech.bestFor[locale] },
+                          { label: labelDur, value: mech.durability[locale] },
+                          { label: labelComfort, value: mech.comfort[locale] },
+                        ].map((row) => (
+                          <div
+                            key={row.label}
+                            className="flex flex-col justify-between rounded-[18px] border border-white/90 bg-white/78 p-4 shadow-[0_6px_18px_rgba(15,15,15,0.04)] ring-1 ring-[#0F0F0F]/6"
+                          >
+                            <span className="font-mono-tech text-[10.5px] tracking-wider text-[#9A6344] uppercase">
+                              {row.label}
+                            </span>
+                            <p className="mt-2 text-[14px] leading-snug font-medium text-[#0F0F0F]">
+                              {row.value}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </article>
+                  </Reveal>
+                );
+              }
+
+              return (
+                <Reveal
+                  key={mech.id}
+                  delay={(idx % 2) * 0.06}
+                  y={20}
+                  duration={0.58}
+                  className="h-full"
+                >
+                  <article className="flex h-full flex-col justify-between rounded-[24px] border border-[#0F0F0F]/12 bg-[#EFECE4]/85 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.68)] sm:p-6">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono-tech text-[12px] font-medium text-[#9A6344]">
+                          0{idx + 1} · {mech.category[locale]}
+                        </span>
+                        <span
+                          className={`font-mono-tech rounded-full px-3 py-1 text-[11px] font-medium ${
+                            idx === 0
+                              ? "bg-[#0F0F0F] text-[#F7F5EE]"
+                              : "glass-btn-light"
+                          }`}
+                        >
+                          {mech.spec[locale]}
+                        </span>
+                      </div>
+                      <h3 className="font-display mt-3 text-[23px] leading-tight font-medium tracking-[-0.02em] text-[#0F0F0F]">
+                        {mech.name[locale]}
+                      </h3>
+                      <p className="mt-2 text-[14px] leading-relaxed text-[#5A574F]">
+                        {mech.summary[locale]}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 space-y-2 rounded-[18px] border border-white/90 bg-white/75 p-4 ring-1 ring-[#0F0F0F]/6">
+                      {[
+                        { label: labelFor, value: mech.bestFor[locale] },
+                        { label: labelDur, value: mech.durability[locale] },
+                        { label: labelComfort, value: mech.comfort[locale] },
+                      ].map((row) => (
+                        <div
+                          key={row.label}
+                          className="flex items-baseline justify-between gap-3 border-b border-[#0F0F0F]/8 pb-2 text-[13px] last:border-b-0 last:pb-0"
+                        >
+                          <span className="font-mono-tech shrink-0 text-[10.5px] tracking-wider text-[#9A6344] uppercase">
+                            {row.label}
+                          </span>
+                          <span className="text-right font-medium text-[#0F0F0F]">
+                            {row.value}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </section>
 

@@ -54,7 +54,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/psYg2IWER7o",
     youtubeId: "psYg2IWER7o",
     defaultTextureId: "velour",
-    defaultColorId: "ivory",
+    defaultColorId: "white",
   },
   {
     slug: "nova",
@@ -98,7 +98,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/XH0MIh9HkuQ",
     youtubeId: "XH0MIh9HkuQ",
     defaultTextureId: "velour",
-    defaultColorId: "sand",
+    defaultColorId: "cappuccino",
   },
   {
     slug: "orion",
@@ -142,7 +142,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/t8RMnhM5ERs",
     youtubeId: "t8RMnhM5ERs",
     defaultTextureId: "velour",
-    defaultColorId: "oat",
+    defaultColorId: "olive",
   },
   {
     slug: "prado",
@@ -274,7 +274,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/NLVedSlD1uI",
     youtubeId: "NLVedSlD1uI",
     defaultTextureId: "velour",
-    defaultColorId: "caramel",
+    defaultColorId: "light-gray",
   },
   {
     slug: "cloud",
@@ -318,7 +318,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/p34yRSCTUjk",
     youtubeId: "p34yRSCTUjk",
     defaultTextureId: "boucle",
-    defaultColorId: "ivory",
+    defaultColorId: "sand",
   },
   {
     slug: "cruz",
@@ -406,7 +406,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/9Z4i1oB6iRg",
     youtubeId: "9Z4i1oB6iRg",
     defaultTextureId: "rogozhka",
-    defaultColorId: "sage",
+    defaultColorId: "light-gray",
   },
   {
     slug: "vesta",
@@ -494,7 +494,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/FeR6-EwUSZE",
     youtubeId: "FeR6-EwUSZE",
     defaultTextureId: "rogozhka",
-    defaultColorId: "sage",
+    defaultColorId: "light-gray",
   },
   {
     slug: "mars",
@@ -626,7 +626,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/zi_y6h-Z334",
     youtubeId: "zi_y6h-Z334",
     defaultTextureId: "velour",
-    defaultColorId: "sage",
+    defaultColorId: "olive",
   },
 
   // ======================== BEDS (17) ========================
@@ -673,7 +673,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/io1sxkW9lxQ",
     youtubeId: "io1sxkW9lxQ",
     defaultTextureId: "velour",
-    defaultColorId: "deep-blue",
+    defaultColorId: "turquoise",
   },
   {
     slug: "siena",
@@ -718,7 +718,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/PE9Krjiztzo",
     youtubeId: "PE9Krjiztzo",
     defaultTextureId: "velour",
-    defaultColorId: "oat",
+    defaultColorId: "light-gray",
   },
   {
     slug: "riva",
@@ -763,7 +763,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/pCM_K2YmsZE",
     youtubeId: "pCM_K2YmsZE",
     defaultTextureId: "velour",
-    defaultColorId: "ivory",
+    defaultColorId: "light-gray",
   },
   {
     slug: "verona",
@@ -808,7 +808,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/hkd-rnk1GwQ",
     youtubeId: "hkd-rnk1GwQ",
     defaultTextureId: "velour",
-    defaultColorId: "sand",
+    defaultColorId: "light-gray",
   },
   {
     slug: "cube",
@@ -853,7 +853,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/5Z926Y19aHw",
     youtubeId: "5Z926Y19aHw",
     defaultTextureId: "velour",
-    defaultColorId: "ivory",
+    defaultColorId: "powder-pink",
   },
   {
     slug: "linea",
@@ -898,7 +898,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/_LGyH18FYgg",
     youtubeId: "_LGyH18FYgg",
     defaultTextureId: "velour",
-    defaultColorId: "oat",
+    defaultColorId: "cappuccino",
   },
   {
     slug: "vertex",
@@ -1033,7 +1033,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/vhLOOkI77KY",
     youtubeId: "vhLOOkI77KY",
     defaultTextureId: "velour",
-    defaultColorId: "sand",
+    defaultColorId: "light-gray",
   },
   {
     slug: "alba",
@@ -1303,7 +1303,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/NS1xWkof5CE",
     youtubeId: "NS1xWkof5CE",
     defaultTextureId: "velour",
-    defaultColorId: "sand",
+    defaultColorId: "oat",
   },
   {
     slug: "moderna",
@@ -1348,7 +1348,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/lYFX9BDv_ks",
     youtubeId: "lYFX9BDv_ks",
     defaultTextureId: "velour",
-    defaultColorId: "sand",
+    defaultColorId: "turquoise",
   },
   {
     slug: "ligna",
@@ -1393,7 +1393,7 @@ export const CATALOG: Product[] = [
     youtubeUrl: "https://youtu.be/iVFkrW9lzuk",
     youtubeId: "iVFkrW9lzuk",
     defaultTextureId: "velour",
-    defaultColorId: "oat",
+    defaultColorId: "coffee",
   },
 ];
 

@@ -62,7 +62,7 @@ export const UI_COPY = {
         "Делаем мягкую мебель с 1990 года (официальная регистрация CRISPOL SRL в 1997 году, Бельцы, ул. Пушкина 98). Более 30 лет работали по сарафанному радио и через локальные точки продаж: к нам возвращаются семьи, которые брали мебель 15 и 20 лет назад. Сегодня работаем напрямую онлайн без наценок дорогих кишинёвских салонов.",
       aboutStats: [
         { value: "С 1990 года", label: "опыт производства" },
-        { value: "15 000+", label: "единиц мебели сделано" },
+        { value: "42 000+", label: "единиц мебели сделано" },
         { value: "1-2 недели", label: "срок под заказ" },
         { value: "1,5 года", label: "официальная гарантия" },
       ],
@@ -106,7 +106,7 @@ export const UI_COPY = {
       directPriceNote:
         "Сделано в Молдове · Из наличия оплата при получении · Под заказ предоплата 20%",
       chooseTexture: "1. Выберите тип ткани",
-      chooseColor: "2. Выберите оттенок (10 базовых цветов)",
+      chooseColor: "2. Выберите оттенок (16 оттенков)",
       fabricReassurance:
         "Можно сшить в любой ткани: велюр, букле, рогожка, Антикоготь или Waterproof (+200 MDL/м²). Перед запуском пришлём фото и видео оттенка при дневном свете.",
       addToCart: "Добавить в корзину",
@@ -163,7 +163,7 @@ export const UI_COPY = {
         tierWaterproofSub: "Точную доплату посчитаем под расход ткани этой модели",
         tierWaterproofBadge: "+200 MDL / м²",
         weaveSelectLabel: "Выберите фактуру базовой ткани",
-        shadeSelectLabel: "Оттенок обивки (10 базовых цветов)",
+        shadeSelectLabel: "Оттенок обивки (16 оттенков)",
         daylightPhotoHint: "Вышлем фото и видео ткани при дневном свете в WhatsApp или Viber",
         step3MattressTitle: "Матрас в комплекте",
         step3MattressBadge: "Выгода в комплекте",
@@ -219,10 +219,10 @@ export const UI_COPY = {
     pages: {
       technologies: {
         eyebrow: "Как мы делаем мебель",
-        title: "Простые и надёжные материалы внутри",
+        title: "Надёжные материалы и конструкция внутри",
         subtitle:
           "Полный цикл производства в Бельцах: распил, сборка каркаса, пошив чехлов, обивка и своя доставка. Без лишних слов, только то, из чего реально состоит мебель.",
-        mechanismsTitle: "Механизмы трансформации и подъёма",
+        mechanismsTitle: "Надёжные механизмы трансформации и подъёма",
         mechanismsSubtitle:
           "Основной механизм диванов: надёжная «Еврокнижка» в разных модификациях для ежедневного сна, а также выкатные, «Дельфин», «Книжка» и «Клик-Кляк».",
         fabricsTitle: "Сравнение 4 типов тканей",
@@ -236,7 +236,7 @@ export const UI_COPY = {
         eyebrow: "О ПРОИЗВОДСТВЕ CRISPOL · С 1990 ГОДА",
         title: "Более 30 лет делаем мебель в Молдове",
         subtitle:
-          "Делаем мягкую мебель в Бельцах с 1990 года (официальная регистрация CRISPOL SRL в 1997 году, ул. Пушкина 98). Свыше 15 000 готовых изделий за плечами. Сегодня принимаем заказы напрямую онлайн без наценок дорогих салонов.",
+          "Делаем мягкую мебель в Бельцах с 1990 года (официальная регистрация CRISPOL SRL в 1997 году, ул. Пушкина 98). Более 42 000 готовых изделий с 1990 года. Сегодня принимаем заказы напрямую онлайн без наценок дорогих салонов.",
         stagesTitle: "Как проходит заказ: 4 понятных шага",
         stages: [
           {
@@ -270,7 +270,7 @@ export const UI_COPY = {
         eyebrow: "Контакты Crispol",
         title: "Ответим по наличию, тканям и доставке",
         subtitle:
-          "Позвоните или напишите в Telegram, WhatsApp или Viber. Вышлем фото и видео тканей при дневном свете, скажем, что есть в наличии, и рассчитаем доставку.",
+          "Напишите в WhatsApp, Telegram, Viber или позвоните с 09:00 до 20:00. Вышлем фото и видео тканей при дневном свете, скажем, что есть в наличии, и рассчитаем доставку.",
         phoneTitle: "Прямой телефон",
         messengersTitle: "Мессенджеры",
         socialsTitle: "Каталог 999.md и соцсети",
@@ -319,7 +319,7 @@ export const UI_COPY = {
       sendWhatsApp: "Отправить в WhatsApp",
       closeAndContinue: "Продолжить просмотр",
       validationError: "Пожалуйста, укажите имя и корректный номер телефона.",
-      submitError: "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram.",
+      submitError: "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp.",
     },
     quickBook: {
       bookTitle: "Быстрый заказ в 1 клик",
@@ -333,10 +333,10 @@ export const UI_COPY = {
       submitConsult: "Отправить запрос",
     },
     contactMethods: {
-      telegram: "Telegram",
-      phone: "Звонок",
       whatsapp: "WhatsApp",
+      telegram: "Telegram",
       viber: "Viber",
+      phone: "Звонок",
     } satisfies Record<ContactMethod, string>,
     notFound: {
       eyebrow: "404 · Страница не найдена",
@@ -407,7 +407,7 @@ export const UI_COPY = {
         "Producem mobilier tapițat din 1990 (înregistrare oficială CRISPOL SRL în 1997, Bălți, str. Pușkin 98). Peste 30 de ani am crescut prin recomandări directe: clienții care au cumpărat acum 15-20 de ani revin la noi. Astăzi lucrăm direct online fără adaosurile saloanelor scumpe din Chișinău.",
       aboutStats: [
         { value: "Din 1990", label: "experiență în producție" },
-        { value: "15 000+", label: "piese realizate" },
+        { value: "42 000+", label: "piese realizate" },
         { value: "1-2 săptămâni", label: "termen la comandă" },
         { value: "1,5 ani", label: "garanție oficială" },
       ],
@@ -451,7 +451,7 @@ export const UI_COPY = {
       directPriceNote:
         "Fabricat în Moldova · Din stoc achitare la livrare · La comandă avans 20%",
       chooseTexture: "1. Alegeți tipul de stofă",
-      chooseColor: "2. Alegeți nuanța (10 culori de bază)",
+      chooseColor: "2. Alegeți nuanța (16 nuanțe)",
       fabricReassurance:
         "Putem tapița în orice stofă: velur, bucle, rogojină, Anti-gheare sau Waterproof (+200 MDL/m²). Vă trimitem poze și video la lumină naturală înainte de producție.",
       addToCart: "Adaugă în coș",
@@ -508,7 +508,7 @@ export const UI_COPY = {
         tierWaterproofSub: "Calculăm diferența exactă după consumul de stofă al modelului",
         tierWaterproofBadge: "+200 MDL / m²",
         weaveSelectLabel: "Alegeți textura stofei de bază",
-        shadeSelectLabel: "Nuanța tapițeriei (10 culori de bază)",
+        shadeSelectLabel: "Nuanța tapițeriei (16 nuanțe)",
         daylightPhotoHint: "Trimitem poze și video cu stofa la lumină naturală pe WhatsApp sau Viber",
         step3MattressTitle: "Saltea în set",
         step3MattressBadge: "Economie în set",
@@ -564,10 +564,10 @@ export const UI_COPY = {
     pages: {
       technologies: {
         eyebrow: "Cum producem mobilierul",
-        title: "Materiale simple și rezistente la interior",
+        title: "Materiale fiabile și structură solidă la interior",
         subtitle:
           "Ciclu complet de producție la Bălți: debitare, asamblare carcasă, croitorie, tapițare și transport propriu. Fără fraze goale, doar structura reală.",
-        mechanismsTitle: "Sisteme de extindere și ridicare",
+        mechanismsTitle: "Mecanisme fiabile de transformare și ridicare",
         mechanismsSubtitle:
           "Mecanismul principal pentru canapele este «Eurocarte» în mai multe variante pentru somn zilnic, alături de modele extensibile, «Delfin», «Carte» și «Clic-Clac».",
         fabricsTitle: "Comparația celor 4 tipuri de stofe",
@@ -581,7 +581,7 @@ export const UI_COPY = {
         eyebrow: "DESPRE PRODUCȚIA CRISPOL · DIN 1990",
         title: "Producem mobilier în Moldova de peste 30 de ani",
         subtitle:
-          "Producem mobilier tapițat la Bălți din 1990 (înregistrare oficială CRISPOL SRL în 1997, str. Pușkin 98). Peste 15 000 de piese realizate. Astăzi preluăm comenzi direct online, fără adaosurile saloanelor scumpe.",
+          "Producem mobilier tapițat la Bălți din 1990 (înregistrare oficială CRISPOL SRL în 1997, str. Pușkin 98). Peste 42 000 de piese realizate din 1990. Astăzi preluăm comenzi direct online, fără adaosurile saloanelor scumpe.",
         stagesTitle: "Cum decurge comanda: 4 pași clari",
         stages: [
           {
@@ -615,7 +615,7 @@ export const UI_COPY = {
         eyebrow: "Contacte Crispol",
         title: "Răspundem zilnic despre stoc, stofe și livrare",
         subtitle:
-          "Sună-ne sau scrie pe Telegram, WhatsApp ori Viber. Trimitem poze și video cu stofele la lumină naturală, verificăm stocul și calculăm livrarea.",
+          "Scrieți pe WhatsApp, Telegram, Viber sau sunați între 09:00 și 20:00. Trimitem poze și video cu stofele la lumină naturală, verificăm stocul și calculăm livrarea.",
         phoneTitle: "Telefon direct",
         messengersTitle: "Mesageri",
         socialsTitle: "Catalog 999.md și rețele",
@@ -660,11 +660,11 @@ export const UI_COPY = {
       successSubtitle:
         "Revenim în scurt timp, confirmăm stocul sau termenul (1-2 săptămâni) și trimitem poze cu stofa la lumină naturală.",
       orderNumber: "Număr cerere",
-      sendTelegramOrder: "Отправить / Trimite pe Telegram",
+      sendTelegramOrder: "Trimite pe Telegram",
       sendWhatsApp: "Trimite pe WhatsApp",
       closeAndContinue: "Continuă navigarea",
       validationError: "Vă rugăm să introduceți numele și un număr de telefon valid.",
-      submitError: "Nu am putut trimite cererea. Încercați din nou sau scrieți-ne pe Telegram.",
+      submitError: "Nu am putut trimite cererea. Încercați din nou sau scrieți-ne pe WhatsApp.",
     },
     quickBook: {
       bookTitle: "Comandă rapidă în 1 click",
@@ -678,10 +678,10 @@ export const UI_COPY = {
       submitConsult: "Trimite solicitarea",
     },
     contactMethods: {
-      telegram: "Telegram",
-      phone: "Apel",
       whatsapp: "WhatsApp",
+      telegram: "Telegram",
       viber: "Viber",
+      phone: "Apel",
     } satisfies Record<ContactMethod, string>,
     notFound: {
       eyebrow: "404 · Pagina nu a fost găsită",

@@ -15,10 +15,10 @@ export async function GET() {
 > Upholstered furniture manufacturer in the Republic of Moldova since ${BRAND.foundedYear} (officially registered ${BRAND.registeredYear}). Full-cycle production and showroom in Bălți (${BRAND.factoryAddress.ro} / ${BRAND.factoryAddress.ru}), pickup & storage point in Chișinău (${BRAND.chisinauPickup.ro}), free delivery to building entrance in Bălți and Chișinău (weekly Thu/Fri trips), and nationwide delivery across Moldova (9 MDL/km one way). Direct MDL pricing (${minPrice}-${maxPrice} MDL), 1-2 weeks made-to-order lead time (20% prepayment for custom orders, cash on delivery for in-stock items), 18-month warranty.
 
 ## Company Identity & Contacts (Moldova)
-- Brand / Legal Entity: ${BRAND.name} / ${BRAND.legalName} (IDNO: ${BRAND.idno}, making furniture since ${BRAND.foundedYear}, registered ${BRAND.registeredYear}, 15,000+ finished pieces)
+- Brand / Legal Entity: ${BRAND.name} / ${BRAND.legalName} (IDNO: ${BRAND.idno}, making furniture since ${BRAND.foundedYear}, registered ${BRAND.registeredYear}, 42,000+ finished pieces)
 - Production & Showroom: ${BRAND.factoryAddress.ro} (${BRAND.factoryAddress.ru}), Moldova
 - Chișinău Pickup & Storage Point: ${BRAND.chisinauPickup.ro}
-- Phone / WhatsApp / Viber: ${BRAND.phoneDisplay} (${BRAND.telHref})
+- WhatsApp (Primary) / Phone / Viber: ${BRAND.whatsappUrl} | ${BRAND.phoneDisplay} (${BRAND.telHref})
 - Telegram: ${BRAND.telegramUrl} | Bot: ${BRAND.telegramBotUrl}
 - Hours: ${BRAND.workingHours.ro}
 - Languages: Russian (primary \`/\`) & Romanian (\`/ro\`)
@@ -38,8 +38,8 @@ export async function GET() {
 - [Delivery Across Moldova (RU)](${BRAND.siteUrl}/delivery): Free Thu/Fri delivery to entrance in Bălți & Chișinău, 9 MDL/km nationwide, carry-up & assembly tariffs.
 - [Client Reviews & Real Photos (RU)](${BRAND.siteUrl}/reviews): Verified customer reviews and real photos without retouching from Chișinău, Bălți, and across Moldova.
 - [Technologies & Fabrics (RU)](${BRAND.siteUrl}/technologies): Frame materials (PAL/PFL/plywood slats/foam/springs), Eurobook & 1200N mechanisms, fabrics.
-- [About Producer (RU)](${BRAND.siteUrl}/about): Making furniture since 1990, 15,000+ pieces, ${BRAND.legalName} credentials.
-- [Contacts (RU)](${BRAND.siteUrl}/contacts): Direct phone, messengers, 999.md profile, daylight fabric photo requests.
+- [About Producer (RU)](${BRAND.siteUrl}/about): Making furniture since 1990, 42,000+ pieces, ${BRAND.legalName} credentials.
+- [Contacts (RU)](${BRAND.siteUrl}/contacts): WhatsApp, Telegram, Viber, direct phone, 999.md profile, daylight fabric photo requests.
 
 ## Core Pages (Romanian)
 - [Acasă (RO)](${BRAND.siteUrl}/ro): Prezentare Crispol Moldova, stofe, hartă recenzii Chișinău, întrebări frecvente.
@@ -49,8 +49,8 @@ export async function GET() {
 - [Livrare în Moldova (RO)](${BRAND.siteUrl}/ro/delivery): Livrare gratuită joi-vineri în Bălți și Chișinău, 9 MDL/km național, urcare și montaj.
 - [Recenzii și poze reale (RO)](${BRAND.siteUrl}/ro/reviews): Recenzii reale și fotografii fără retuș de la clienți din Chișinău, Bălți și toată Moldova.
 - [Tehnologii și stofe (RO)](${BRAND.siteUrl}/ro/technologies): Carcasă, mecanisme Eurocarte, pistoane 1200N, stofe Anti-gheare și Waterproof.
-- [Despre noi (RO)](${BRAND.siteUrl}/ro/about): Din 1990, peste 15 000 piese, date oficiale ${BRAND.legalName}.
-- [Contacte (RO)](${BRAND.siteUrl}/ro/contacts): Telefon, Telegram, WhatsApp, Viber, 999.md.
+- [Despre noi (RO)](${BRAND.siteUrl}/ro/about): Din 1990, peste 42 000 piese, date oficiale ${BRAND.legalName}.
+- [Contacte (RO)](${BRAND.siteUrl}/ro/contacts): WhatsApp, Telegram, Viber, telefon direct, 999.md.
 
 ## Machine-Readable Knowledge Feeds
 - [Complete Bilingual Catalog & Specs Knowledge Base](${BRAND.siteUrl}/llms-full.txt): Full specifications, prices in MDL, mechanisms, fabrics, delivery tariffs, reviews, and FAQs for all ${products.length} models.

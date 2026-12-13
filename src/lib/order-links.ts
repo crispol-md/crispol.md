@@ -205,3 +205,41 @@ export function buildWhatsAppOrderUrl(
   const text = buildOrderSummaryText(orderId, payload, totalMdl);
   return `${BRAND.whatsappUrl}?text=${encodeURIComponent(text)}`;
 }
+
+export interface ProductInquiryInput {
+  locale: Locale;
+  modelTitle: string;
+  sizeSummary: string;
+  fabricSummary: string;
+  mattressSummary?: string;
+  deliverySummary: string;
+  totalMdl: number;
+  hasDistanceDelivery?: boolean;
+}
+
+export function buildProductInquiryText(input: ProductInquiryInput): string {
+  const isRo = input.locale === "ro";
+  const parts = [
+    `${input.modelTitle}`,
+    input.sizeSummary,
+    input.fabricSummary,
+    ...(input.mattressSummary ? [input.mattressSummary] : []),
+    input.deliverySummary,
+  ];
+  const distanceNote = input.hasDistanceDelivery
+    ? isRo
+      ? " (+ livrare pe km)"
+      : " (+ доставка по км)"
+    : "";
+  return isRo
+    ? `Bună ziua! Mă interesează ${parts.join(" · ")}. Total estimat: ${formatPriceMdl(input.totalMdl)}${distanceNote}.`
+    : `Здравствуйте! Интересует ${parts.join(" · ")}. Итого: ${formatPriceMdl(input.totalMdl)}${distanceNote}.`;
+}
+
+export function buildProductWhatsAppUrl(input: ProductInquiryInput): string {
+  return `${BRAND.whatsappUrl}?text=${encodeURIComponent(buildProductInquiryText(input))}`;
+}
+
+export function buildProductTelegramUrl(input: ProductInquiryInput): string {
+  return `${BRAND.telegramUrl}?text=${encodeURIComponent(buildProductInquiryText(input))}`;
+}

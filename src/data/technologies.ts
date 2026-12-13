@@ -127,8 +127,8 @@ export const TECHNOLOGIES: TechnologyStep[] = [
       ro: "Ciclu complet în atelierul nostru și livrare săptămânală proprie în toată Moldova.",
     },
     detail: {
-      ru: "Делаем мебель с 1990 года (официальная регистрация CRISPOL SRL в 1997 году, более 15 000 изделий). Распил, сборка каркаса, пошив чехлов, обивка и доставка в одном месте. Официальная гарантия 1,5 года (18 месяцев).",
-      ro: "Producem mobilier din 1990 (înregistrare oficială CRISPOL SRL în 1997, peste 15 000 de piese realizate). Debitare, asamblare, croitorie, tapițare și transport propriu. Garanție oficială 1,5 ani (18 luni).",
+      ru: "Делаем мебель с 1990 года (официальная регистрация CRISPOL SRL в 1997 году, более 42 000 изделий). Распил, сборка каркаса, пошив чехлов, обивка и доставка в одном месте. Официальная гарантия 1,5 года (18 месяцев).",
+      ro: "Producem mobilier din 1990 (înregistrare oficială CRISPOL SRL în 1997, peste 42 000 de piese realizate). Debitare, asamblare, croitorie, tapițare și transport propriu. Garanție oficială 1,5 ani (18 luni).",
     },
     image: "/media/renders/trio/01.jpg",
     alt: {
@@ -144,6 +144,9 @@ export interface MechanismDetail {
   category: LocalizedText;
   spec: LocalizedText;
   summary: LocalizedText;
+  bestFor: LocalizedText;
+  durability: LocalizedText;
+  comfort: LocalizedText;
   idealFor: LocalizedText;
 }
 
@@ -156,6 +159,18 @@ export const MECHANISMS_DETAIL: MechanismDetail[] = [
     summary: {
       ru: "Сиденье выдвигается вперёд, а спинка опускается на его место, образуя ровную поверхность без стыков и перепадов.",
       ro: "Șezutul glisează înainte, iar spătarul coboară în locul lui, formând o suprafață dreaptă fără denivelări.",
+    },
+    bestFor: {
+      ru: "Ежедневный сон в гостиной",
+      ro: "Somn zilnic în living",
+    },
+    durability: {
+      ru: "Без сложных узлов, годы работы",
+      ro: "Fără piese fragile, ani de uz",
+    },
+    comfort: {
+      ru: "Ровный стык + вместительный короб",
+      ro: "Suprafață dreaptă + ladă mare",
     },
     idealFor: {
       ru: "Ежедневный сон, простая конструкция и большой короб для белья",
@@ -171,6 +186,18 @@ export const MECHANISMS_DETAIL: MechanismDetail[] = [
       ru: "Механизм мягко приподнимает сиденье по дуге и ставит вперёд, не касаясь паркета или высокого ворса ковра.",
       ro: "Mecanismul ridică ușor șezutul în aer și îl așază înainte fără să atingă parchetul sau covorul.",
     },
+    bestFor: {
+      ru: "Комнаты с паркетом и коврами",
+      ro: "Camere cu parchet și covoare",
+    },
+    durability: {
+      ru: "Усиленный шаговый ход",
+      ro: "Mecanism pas cu pas întărit",
+    },
+    comfort: {
+      ru: "Не царапает пол при раскладке",
+      ro: "Nu zgârie podeaua la extindere",
+    },
     idealFor: {
       ru: "Паркет, ламинат, ковры и ежедневное раскладывание",
       ro: "Parchet, laminat, covoare și utilizare zilnică",
@@ -185,6 +212,18 @@ export const MECHANISMS_DETAIL: MechanismDetail[] = [
       ru: "Скрытая секция выкатывается из-под сиденья и поднимается в один уровень с основным местом за тканевую петлю.",
       ro: "Secțiunea ascunsă rulează de sub șezut și se ridică la același nivel dintr-o singură mișcare.",
     },
+    bestFor: {
+      ru: "Угловые диваны для семьи",
+      ro: "Colțare pentru toată familia",
+    },
+    durability: {
+      ru: "Выкатной блок на направляющих",
+      ro: "Modul extensibil pe ghidaje",
+    },
+    comfort: {
+      ru: "Раскладка за одну петлю",
+      ro: "Extindere dintr-o mișcare",
+    },
     idealFor: {
       ru: "Угловые диваны с оттоманкой и дополнительным ящиком",
       ro: "Colțare cu otomană și ladă separată de depozitare",
@@ -196,8 +235,20 @@ export const MECHANISMS_DETAIL: MechanismDetail[] = [
     category: { ru: "Компактные диваны", ro: "Canapele compacte" },
     spec: { ru: "Стальной каркас", ro: "Cadru metalic" },
     summary: {
-      ru: "Простые механизмы на прочной металлической раме с пружиной-змейкой: быстро раскладываются и экономят место в небольшой комнате.",
-      ro: "Mecanisme simple pe cadru metalic rezistent cu arc sinusoidal: se extind rapid și economisesc spațiu.",
+      ru: "Надёжные механизмы на прочной металлической раме с пружиной-змейкой: быстро раскладываются и экономят место в небольшой комнате.",
+      ro: "Mecanisme compacte pe cadru metalic rezistent cu arc sinusoidal: se extind rapid și economisesc spațiu.",
+    },
+    bestFor: {
+      ru: "Студии, детские, небольшие комнаты",
+      ro: "Garsoniere, camere mici, birouri",
+    },
+    durability: {
+      ru: "Стальная рама + пружина-змейка",
+      ro: "Cadru din oțel + arc sinusoidal",
+    },
+    comfort: {
+      ru: "Минимум места, быстрый режим сна",
+      ro: "Economie de spațiu, pliere rapidă",
     },
     idealFor: {
       ru: "Небольшие комнаты, студии, кухни, детские и гостевые",
@@ -212,6 +263,18 @@ export const MECHANISMS_DETAIL: MechanismDetail[] = [
     summary: {
       ru: "Два газовых амортизатора легко поднимают металлическую раму с упругими фанерными ламелями и матрасом, открывая короб под всей кроватью.",
       ro: "Două amortizoare pneumatice ridică ușor rama metalică cu lamele elastice din placaj stratificat și salteaua, oferind acces complet la ladă.",
+    },
+    bestFor: {
+      ru: "Кровати 140×200 - 200×200 см",
+      ro: "Paturi 140×200 - 200×200 cm",
+    },
+    durability: {
+      ru: "2 газлифта 1200N + металл-рама",
+      ro: "2 pistoane 1200N + cadru metalic",
+    },
+    comfort: {
+      ru: "Лёгкий подъём, короб под всей кроватью",
+      ro: "Ridicare ușoară, ladă sub tot patul",
     },
     idealFor: {
       ru: "Удобное хранение сезонных вещей, одеял и подушек в спальне",

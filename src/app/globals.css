@@ -660,6 +660,32 @@ button.glass-dark:hover {
   }
 }
 
+@keyframes crispol-lifestyle-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes crispol-lifestyle-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.crispol-lifestyle-fade-in {
+  animation: crispol-lifestyle-fade-in 1.2s ease-in-out forwards;
+}
+
+.crispol-lifestyle-kenburns {
+  animation: crispol-lifestyle-kenburns 6s ease-out forwards;
+}
+
 .crispol-mount-reveal {
   animation: crispol-reveal-in var(--reveal-duration, 640ms) cubic-bezier(0.22, 1, 0.36, 1)
     var(--reveal-delay, 0ms) both;
@@ -722,7 +748,9 @@ button.glass-dark:hover {
   .crispol-step-enter,
   .crispol-slide-next,
   .crispol-slide-prev,
-  .map-trajectory-mask-draw {
+  .map-trajectory-mask-draw,
+  .crispol-lifestyle-fade-in,
+  .crispol-lifestyle-kenburns {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

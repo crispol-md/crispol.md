@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Check, Droplets } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
-import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
+import { FABRIC_COLORS, FABRIC_TEXTURES, isLightFabricColor } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
 import { useSlidingIndicator } from "@/lib/use-sliding-indicator";
 import type { FabricColorId, FabricTextureId, Locale } from "@/types/catalog";
@@ -57,10 +57,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
   const activeColor =
     FABRIC_COLORS.find((col) => col.id === selectedColorId) ?? FABRIC_COLORS[1];
 
-  const isLightColor =
-    activeColor.id === "ivory" ||
-    activeColor.id === "sand" ||
-    activeColor.id === "oat";
+  const isLightColor = isLightFabricColor(activeColor.id);
 
   return (
     <section
@@ -204,8 +201,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
               />
               {FABRIC_COLORS.map((color) => {
                 const active = color.id === selectedColorId;
-                const dotIsLight =
-                  color.id === "ivory" || color.id === "sand" || color.id === "oat";
+                const dotIsLight = isLightFabricColor(color.id);
 
                 return (
                   <button

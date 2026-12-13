@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Clock, MapPin, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Check, Clock, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
 import { Reveal } from "@/components/ui/MotionReveal";
@@ -13,7 +13,7 @@ import {
 } from "@/lib/order-links";
 import type { ContactMethod, Locale, OrderPayload, OrderResponse } from "@/types/catalog";
 
-const CONTACT_METHODS: ContactMethod[] = ["telegram", "phone", "whatsapp", "viber"];
+const CONTACT_METHODS: ContactMethod[] = ["whatsapp", "telegram", "viber", "phone"];
 
 interface ContactsPageViewProps {
   locale: Locale;
@@ -26,7 +26,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [contactMethod, setContactMethod] = useState<ContactMethod>("telegram");
+  const [contactMethod, setContactMethod] = useState<ContactMethod>("whatsapp");
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -97,19 +97,32 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
       <div className="mx-auto max-w-[1200px] px-4 pt-10 sm:px-6 sm:pt-12">
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left: Direct Contacts Grid */}
+        {/* Left: Direct Contacts Grid (WhatsApp #1 Priority) */}
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
           <Reveal y={18} className="sm:col-span-2">
-            <div className="glass-card-light rounded-[20px] p-5">
-              <span className="font-mono-tech text-[11px] tracking-wider text-[#9A6344] uppercase">
-                {copy.phoneTitle}
-              </span>
+            <div className="glass-card-light flex flex-col justify-between gap-4 rounded-[20px] p-5 sm:flex-row sm:items-center">
+              <div className="min-w-0">
+                <span className="font-mono-tech block text-[11px] tracking-wider text-[#9A6344] uppercase">
+                  {copy.phoneTitle} · {BRAND.workingHours[locale]}
+                </span>
+                <a
+                  href={BRAND.telHref}
+                  className="font-display mt-1.5 inline-flex items-center gap-2.5 whitespace-nowrap text-[24px] font-medium tracking-[-0.02em] text-[#0F0F0F] transition-colors hover:text-[#9A6344] sm:text-[27px]"
+                >
+                  <Phone className="h-5 w-5 shrink-0 text-[#9A6344]" />
+                  <span>{BRAND.phoneDisplay}</span>
+                </a>
+              </div>
+
               <a
-                href={BRAND.telHref}
-                className="font-display mt-2 flex items-center gap-3 text-[28px] font-medium tracking-[-0.02em] text-[#0F0F0F] transition-colors hover:text-[#9A6344] sm:text-[34px]"
+                href={BRAND.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-btn-dark inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full px-4 text-[13.5px] font-medium whitespace-nowrap"
               >
-                <Phone className="h-6 w-6 text-[#9A6344]" />
-                {BRAND.phoneDisplay}
+                <MessageCircle className="h-4 w-4 text-[#EFE3DA]" />
+                <span>{isRo ? "Scrie pe WhatsApp" : "Написать в WhatsApp"}</span>
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </Reveal>
@@ -119,22 +132,32 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
               <span className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
                 {copy.messengersTitle}
               </span>
-              <div className="mt-3 flex flex-col gap-2">
+              <div className="mt-3 flex flex-col gap-2" data-contacts-messengers>
                 {[
-                  { label: "Telegram", href: BRAND.telegramUrl },
-                  { label: isRo ? "Bot Telegram (catalog)" : "Telegram-бот", href: BRAND.telegramBotUrl },
-                  { label: "WhatsApp", href: BRAND.whatsappUrl },
-                  { label: "Viber", href: BRAND.viberUrl },
+                  { label: "WhatsApp", href: BRAND.whatsappUrl, primary: true, external: true },
+                  { label: "Telegram", href: BRAND.telegramUrl, primary: false, external: true },
+                  { label: isRo ? "Bot Telegram (catalog)" : "Telegram-бот", href: BRAND.telegramBotUrl, primary: false, external: true },
+                  { label: "Viber", href: BRAND.viberUrl, primary: false, external: true },
+                  { label: `${t.contactMethods.phone} (${BRAND.phoneDisplay})`, href: BRAND.telHref, primary: false, external: false },
                 ].map((m) => (
                   <a
                     key={m.label}
                     href={m.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-btn-light inline-flex min-h-[42px] items-center justify-between rounded-full px-4 text-[14px] font-medium"
+                    target={m.external ? "_blank" : undefined}
+                    rel={m.external ? "noopener noreferrer" : undefined}
+                    className={`inline-flex min-h-[42px] items-center justify-between rounded-full px-4 text-[14px] font-medium ${
+                      m.primary ? "glass-btn-dark" : "glass-btn-light"
+                    }`}
                   >
-                    <span>{m.label}</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#9A6344]" />
+                    <span className="flex items-center gap-2">
+                      <span>{m.label}</span>
+                      {m.primary && (
+                        <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-normal text-[#EFE3DA]">
+                          {isRo ? "Principal" : "Основной"}
+                        </span>
+                      )}
+                    </span>
+                    <ArrowUpRight className={`h-4 w-4 ${m.primary ? "text-[#EFE3DA]" : "text-[#9A6344]"}`} />
                   </a>
                 ))}
               </div>
@@ -235,7 +258,7 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
 
               <div className="mt-5 flex flex-col gap-2.5">
                 <a
-                  href={buildTelegramOrderUrl(
+                  href={buildWhatsAppOrderUrl(
                     confirmed.response.orderId,
                     confirmed.payload,
                     confirmed.response.totalMdl
@@ -244,20 +267,21 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                   rel="noopener noreferrer"
                   className="glass-btn-dark inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium"
                 >
-                  <Send className="h-4 w-4" />
-                  {t.cart.sendTelegramOrder}
+                  <MessageCircle className="h-4 w-4" />
+                  {t.cart.sendWhatsApp}
                 </a>
                 <a
-                  href={buildWhatsAppOrderUrl(
+                  href={buildTelegramOrderUrl(
                     confirmed.response.orderId,
                     confirmed.payload,
                     confirmed.response.totalMdl
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-btn-light inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-[14px] font-medium"
+                  className="glass-btn-light inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium"
                 >
-                  {t.cart.sendWhatsApp}
+                  <Send className="h-4 w-4 text-[#9A6344]" />
+                  {t.cart.sendTelegramOrder}
                 </a>
                 <button
                   type="button"

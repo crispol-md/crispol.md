@@ -14,6 +14,7 @@ import {
   MapPin,
   MessageCircle,
   Search,
+  Send,
   Star,
 } from "lucide-react";
 import { BRAND } from "@/data/brand";
@@ -476,8 +477,8 @@ export function ReviewsExplorer({
             </h2>
             <p className="mt-1.5 text-[15px] leading-relaxed text-[#5A574F]">
               {isRo
-                ? "Trimiteți poze pe WhatsApp sau Viber și vom adăuga recenzia dvs. pe site."
-                : "Пришлите фото в WhatsApp или Viber, и мы добавим ваш отзыв на сайт."}
+                ? "Trimiteți poze pe WhatsApp, Telegram sau Viber și vom adăuga recenzia dvs. pe site."
+                : "Пришлите фото в WhatsApp, Telegram или Viber, и мы добавим ваш отзыв на сайт."}
             </p>
           </div>
 
@@ -490,6 +491,15 @@ export function ReviewsExplorer({
             >
               <MessageCircle className="h-4 w-4" />
               <span>WhatsApp</span>
+            </a>
+            <a
+              href={BRAND.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-btn-light inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 text-[14px] font-medium"
+            >
+              <Send className="h-4 w-4 text-[#9A6344]" />
+              <span>Telegram</span>
             </a>
             <a
               href={BRAND.viberUrl}

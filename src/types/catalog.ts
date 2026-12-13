@@ -51,16 +51,22 @@ export interface FabricTexture {
 }
 
 export type FabricColorId =
+  | "white"
   | "ivory"
   | "sand"
   | "oat"
-  | "terracotta"
+  | "cappuccino"
   | "caramel"
+  | "terracotta"
+  | "coffee"
   | "chocolate"
-  | "olive"
+  | "powder-pink"
+  | "turquoise"
+  | "deep-blue"
   | "sage"
-  | "graphite"
-  | "deep-blue";
+  | "olive"
+  | "light-gray"
+  | "graphite";
 
 export interface FabricColor {
   id: FabricColorId;

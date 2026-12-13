@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Minus, Plus, Send, ShoppingBag, Trash2, X } from "lucide-react";
+import { Check, MessageCircle, Minus, Plus, Send, ShoppingBag, Trash2, X } from "lucide-react";
 import { useApp } from "@/context/AppProviders";
 import {
   calculateConfigurationPricing,
@@ -24,7 +24,7 @@ import {
 import { useAnimatedPresence } from "@/lib/use-animated-presence";
 import type { ContactMethod, OrderPayload, OrderResponse } from "@/types/catalog";
 
-const CONTACT_METHODS: ContactMethod[] = ["phone", "whatsapp", "telegram", "viber"];
+const CONTACT_METHODS: ContactMethod[] = ["whatsapp", "telegram", "viber", "phone"];
 
 export function CartDrawer() {
   const {
@@ -45,7 +45,7 @@ export function CartDrawer() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
-  const [contactMethod, setContactMethod] = useState<ContactMethod>("phone");
+  const [contactMethod, setContactMethod] = useState<ContactMethod>("whatsapp");
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -229,7 +229,7 @@ export function CartDrawer() {
 
               <div className="mt-5 flex flex-col gap-2.5">
                 <a
-                  href={buildTelegramOrderUrl(
+                  href={buildWhatsAppOrderUrl(
                     confirmed.response.orderId,
                     confirmed.summaryPayload,
                     confirmed.response.totalMdl
@@ -238,20 +238,21 @@ export function CartDrawer() {
                   rel="noopener noreferrer"
                   className="glass-btn-white inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium active:scale-[0.98]"
                 >
-                  <Send className="h-4 w-4" />
-                  {t.cart.sendTelegramOrder}
+                  <MessageCircle className="h-4 w-4" />
+                  {t.cart.sendWhatsApp}
                 </a>
                 <a
-                  href={buildWhatsAppOrderUrl(
+                  href={buildTelegramOrderUrl(
                     confirmed.response.orderId,
                     confirmed.summaryPayload,
                     confirmed.response.totalMdl
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-menu-tile inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-[14px] font-medium text-white active:scale-[0.98]"
+                  className="glass-menu-tile inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium text-white active:scale-[0.98]"
                 >
-                  {t.cart.sendWhatsApp}
+                  <Send className="h-4 w-4" />
+                  {t.cart.sendTelegramOrder}
                 </a>
                 <button
                   type="button"

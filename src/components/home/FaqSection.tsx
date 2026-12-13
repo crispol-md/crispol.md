@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, MessageSquareText, Plus } from "lucide-react";
+import { ArrowUpRight, MessageCircle, MessageSquareText, Plus } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { BRAND } from "@/data/brand";
@@ -58,12 +58,13 @@ export function FaqSection({ locale }: FaqSectionProps) {
                 <span>{isRo ? "Adresează o întrebare" : "Задать свой вопрос"}</span>
               </button>
               <a
-                href={BRAND.telegramUrl}
+                href={BRAND.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glass-btn-light inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 text-[14px] font-medium"
               >
-                <span>Telegram</span>
+                <MessageCircle className="h-4 w-4 text-[#9A6344]" />
+                <span>WhatsApp</span>
                 <ArrowUpRight className="h-4 w-4 text-[#9A6344]" />
               </a>
             </div>

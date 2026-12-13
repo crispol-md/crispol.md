@@ -89,6 +89,12 @@ export const FABRIC_TEXTURES: FabricTexture[] = [
 
 export const FABRIC_COLORS: FabricColor[] = [
   {
+    id: "white",
+    hex: "#FFFFFF",
+    name: { ru: "Чистый белый", ro: "Alb pur" },
+    family: { ru: "Светлый базовый", ro: "Alb pur" },
+  },
+  {
     id: "ivory",
     hex: "#EDE7DB",
     name: { ru: "Молочный айвори", ro: "Ivory lăptos" },
@@ -103,57 +109,100 @@ export const FABRIC_COLORS: FabricColor[] = [
   {
     id: "oat",
     hex: "#BFA98E",
-    name: { ru: "Светлый лен", ro: "In deschis" },
+    name: { ru: "Светлый лён", ro: "In deschis" },
     family: { ru: "Натуральный беж", ro: "Bej natural" },
+  },
+  {
+    id: "cappuccino",
+    hex: "#B49B86",
+    name: { ru: "Капучино", ro: "Cappuccino" },
+    family: { ru: "Тёплый беж", ro: "Bej cald" },
+  },
+  {
+    id: "caramel",
+    hex: "#B28258",
+    name: { ru: "Карамельный орех", ro: "Nucă caramel" },
+    family: { ru: "Тёплый коричневый", ro: "Maro cald" },
   },
   {
     id: "terracotta",
     hex: "#9A6344",
-    name: { ru: "Терракотовая бронза", ro: "Bronz teracotă" },
+    name: { ru: "Терракота", ro: "Teracotă" },
     family: { ru: "Тёплый терракот", ro: "Teracotă caldă" },
   },
   {
-    id: "caramel",
-    hex: "#A67856",
-    name: { ru: "Карамельный орех", ro: "Nucă caramel" },
-    family: { ru: "Тёплый коричневый", ro: "Maro cald" },
+    id: "coffee",
+    hex: "#735C4C",
+    name: { ru: "Кофе / Тауп", ro: "Cafea / Taupe" },
+    family: { ru: "Глубокий коричневый", ro: "Maro intens" },
   },
   {
     id: "chocolate",
     hex: "#4A372D",
     name: { ru: "Горький шоколад", ro: "Ciocolată neagră" },
-    family: { ru: "Глубокий тёмный", ro: "Închis profund" },
+    family: { ru: "Тёмный шоколад", ro: "Ciocolată închisă" },
   },
   {
-    id: "olive",
-    hex: "#6C7654",
-    name: { ru: "Оливковый мох", ro: "Măsliniu" },
-    family: { ru: "Природный зелёный", ro: "Verde natural" },
+    id: "powder-pink",
+    hex: "#D9A7AE",
+    name: { ru: "Пудровый розовый", ro: "Roz pudrat" },
+    family: { ru: "Нежный пастельный", ro: "Pastel delicat" },
   },
   {
-    id: "sage",
-    hex: "#8E9B87",
-    name: { ru: "Шалфейный серый", ro: "Salvie gri" },
-    family: { ru: "Спокойный серый", ro: "Gri calm" },
-  },
-  {
-    id: "graphite",
-    hex: "#47494D",
-    name: { ru: "Графитовый камень", ro: "Piatră grafit" },
-    family: { ru: "Тёмно-серый", ro: "Gri închis" },
+    id: "turquoise",
+    hex: "#2E9B99",
+    name: { ru: "Бирюзовый", ro: "Turcoaz" },
+    family: { ru: "Аквамарин", ro: "Acvamarin" },
   },
   {
     id: "deep-blue",
     hex: "#2F4759",
-    name: { ru: "Глубокий петроль", ro: "Petrol profund" },
-    family: { ru: "Насыщенный синий", ro: "Albastru intens" },
+    name: { ru: "Тёмно-синий петроль", ro: "Albastru petrol" },
+    family: { ru: "Глубокий синий", ro: "Albastru intens" },
+  },
+  {
+    id: "sage",
+    hex: "#93A189",
+    name: { ru: "Шалфейный зелёный", ro: "Verde salvie" },
+    family: { ru: "Природный зелёный", ro: "Verde natural" },
+  },
+  {
+    id: "olive",
+    hex: "#6C7654",
+    name: { ru: "Оливковый мох", ro: "Verde măsliniu" },
+    family: { ru: "Природный зелёный", ro: "Verde natural" },
+  },
+  {
+    id: "light-gray",
+    hex: "#C7C9CC",
+    name: { ru: "Светло-серый", ro: "Gri deschis" },
+    family: { ru: "Светлый серый", ro: "Gri deschis" },
+  },
+  {
+    id: "graphite",
+    hex: "#3D3F43",
+    name: { ru: "Графит / Чёрный", ro: "Grafit / Negru" },
+    family: { ru: "Тёмно-серый", ro: "Gri închis" },
   },
 ];
+
+const LIGHT_COLOR_IDS = new Set<FabricColorId>([
+  "white",
+  "ivory",
+  "sand",
+  "oat",
+  "powder-pink",
+  "light-gray",
+]);
+
+export function isLightFabricColor(id: FabricColorId): boolean {
+  return LIGHT_COLOR_IDS.has(id);
+}
 
 export function getTextureById(id: FabricTextureId): FabricTexture {
   return FABRIC_TEXTURES.find((t) => t.id === id) ?? FABRIC_TEXTURES[0];
 }
 
 export function getColorById(id: FabricColorId): FabricColor {
-  return FABRIC_COLORS.find((c) => c.id === id) ?? FABRIC_COLORS[1];
+  return FABRIC_COLORS.find((c) => c.id === id) ?? FABRIC_COLORS[2];
 }

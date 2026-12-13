@@ -39,7 +39,7 @@ const LightboxModal = dynamic(
 const MAP_WIDTH = 768;
 const MAP_HEIGHT = 1024;
 const FACTORY_PIN = { x: 37.5, y: 28.5 } as const;
-const CHISINAU_HUB_PIN = { x: 57.2, y: 35.2 } as const;
+const CHISINAU_HUB_PIN = { x: 57.5, y: 34.6 } as const;
 
 const subscribeReducedMotion = (cb: () => void) => {
   if (typeof window === "undefined") return () => {};
@@ -543,7 +543,7 @@ export function MoldovaTestimonialsMap({
   const factoryLabel = isRo
     ? "Crispol • Bălți, str. Pușkin 98"
     : "Crispol • Бельцы, ул. Пушкина 98";
-  const chisinauHubLabel = isRo ? "Calea Orheiului (punct)" : "Calea Orheiului";
+  const chisinauHubLabel = "Calea Orheiului";
 
   const activeTrajectoryPath = useMemo(
     () => buildActiveDeliveryPath(activeItem),
@@ -594,8 +594,8 @@ export function MoldovaTestimonialsMap({
               className="font-display mt-1.5 text-[28px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-2 sm:text-[40px] lg:text-[44px]"
             >
               {isRo
-                ? "Recenzii din Chișinău și Bălți"
-                : "Отзывы клиентов из Кишинёва и Бельц"}
+                ? "Recenzii din sectoarele Chișinăului"
+                : "Отзывы клиентов из Кишинёва"}
             </h2>
             <p className="mt-1.5 text-[13px] leading-snug text-[#5A574F] sm:mt-2.5 sm:text-[15px] sm:leading-relaxed lg:text-[16px]">
               {isRo
@@ -878,13 +878,16 @@ export function MoldovaTestimonialsMap({
                       <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#F7F5EE] shadow-md sm:h-9 sm:w-9">
                         <CrispolMark className="h-3 w-auto lg:h-3.5" />
                       </div>
-                      <div className="glass-light absolute bottom-[calc(100%+5px)] left-1/2 -translate-x-[24%] whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:bottom-[calc(100%+7px)] sm:left-[calc(50%-6px)] sm:translate-x-0 sm:px-3 sm:py-1 sm:text-[10.5px]">
+                      <div
+                        data-factory-pin-label
+                        className="glass-light absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-[52%] whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-[-0.01em] text-[#0F0F0F] shadow-sm sm:bottom-[calc(100%+7px)] sm:-translate-x-[86%] sm:px-3 sm:py-1 sm:text-[10.5px]"
+                      >
                         <span className="sm:hidden">{factoryShortLabel}</span>
                         <span className="hidden sm:inline">{factoryLabel}</span>
                       </div>
                     </div>
 
-                    {/* Chișinău Logistics Hub: Calea Orheiului */}
+                    {/* Chișinău Logistics Hub: High-Contrast Black Capsule Calea Orheiului */}
                     <div
                       data-chisinau-hub-pin
                       style={{
@@ -893,15 +896,19 @@ export function MoldovaTestimonialsMap({
                       }}
                       className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
                     >
-                      <div className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#9A6344] text-white shadow-md sm:h-7 sm:w-7">
-                        <Truck className="h-3 w-3" />
+                      <div className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#0F0F0F] text-[#EFE3DA] shadow-md sm:h-8 sm:w-8">
+                        <Truck className="h-3.5 w-3.5" />
                       </div>
-                      <div className="glass-light absolute top-1/2 left-[calc(100%+5px)] -translate-y-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[9.5px] font-semibold text-[#9A6344] shadow-sm sm:text-[10.5px]">
-                        {chisinauHubLabel}
+                      <div
+                        data-chisinau-hub-label
+                        className="absolute bottom-[calc(100%+5px)] left-1/2 inline-flex -translate-x-[28%] items-center gap-1.5 whitespace-nowrap rounded-full border border-white/18 bg-[#0F0F0F] px-2.5 py-1 text-[10px] font-medium tracking-[-0.01em] text-[#F7F5EE] shadow-[0_6px_18px_rgba(15,15,15,0.28)] sm:px-3 sm:text-[11px]"
+                      >
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6344]" />
+                        <span>{chisinauHubLabel}</span>
                       </div>
                     </div>
 
-                    {/* 10 Interactive Client Pins (8 Chișinău sectors + 2 Bălți) */}
+                    {/* 8 Interactive Chișinău Sector Client Pins */}
                     {orderedItems.map((item, idx) => {
                       const isActive = item.id === activeItem.id;
                       const pinX = item.mapX ?? FACTORY_PIN.x;

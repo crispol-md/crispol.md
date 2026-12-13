@@ -62,8 +62,8 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     },
     datePublished: "2026-10-18",
     featuredOnMap: true,
-    mapX: 62.6,
-    mapY: 57.6,
+    mapX: 64.2,
+    mapY: 59.8,
     tone: 1,
   },
   {
@@ -96,8 +96,8 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     },
     datePublished: "2026-09-22",
     featuredOnMap: true,
-    mapX: 63.0,
-    mapY: 39.2,
+    mapX: 67.4,
+    mapY: 42.4,
     tone: 2,
   },
   {
@@ -130,8 +130,8 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     },
     datePublished: "2026-10-09",
     featuredOnMap: true,
-    mapX: 51.0,
-    mapY: 44.0,
+    mapX: 52.2,
+    mapY: 48.2,
     tone: 3,
   },
   {
@@ -164,8 +164,8 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     },
     datePublished: "2026-08-26",
     featuredOnMap: true,
-    mapX: 68.4,
-    mapY: 46.2,
+    mapX: 70.4,
+    mapY: 49.8,
     tone: 4,
   },
   {
@@ -198,8 +198,8 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     },
     datePublished: "2026-11-12",
     featuredOnMap: true,
-    mapX: 44.6,
-    mapY: 58.6,
+    mapX: 46.8,
+    mapY: 61.2,
     tone: 5,
   },
   {
@@ -232,8 +232,8 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     },
     datePublished: "2026-10-25",
     featuredOnMap: true,
-    mapX: 37.2,
-    mapY: 50.8,
+    mapX: 37.8,
+    mapY: 54.6,
     tone: 1,
   },
   {
@@ -266,8 +266,8 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     },
     datePublished: "2026-09-14",
     featuredOnMap: true,
-    mapX: 47.0,
-    mapY: 37.0,
+    mapX: 43.2,
+    mapY: 41.2,
     tone: 2,
   },
   {
@@ -300,8 +300,8 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     },
     datePublished: "2026-08-19",
     featuredOnMap: true,
-    mapX: 39.4,
-    mapY: 42.4,
+    mapX: 37.8,
+    mapY: 45.2,
     tone: 3,
   },
   {
@@ -332,15 +332,12 @@ export const CLIENT_REVIEWS: ClientReview[] = [
       ro: "Noiembrie 2026",
     },
     datePublished: "2026-11-05",
-    featuredOnMap: true,
-    mapX: 28.0,
-    mapY: 31.2,
     tone: 4,
   },
   {
     id: "rev-balti-plana",
-    authorName: "Tatiana Cojocaru",
-    initials: "TC",
+    authorName: "Tatiana M.",
+    initials: "TM",
     avatarBg: "#7D563C",
     city: {
       ru: "Бельцы, БАМ",
@@ -365,9 +362,6 @@ export const CLIENT_REVIEWS: ClientReview[] = [
       ro: "Octombrie 2026",
     },
     datePublished: "2026-10-11",
-    featuredOnMap: true,
-    mapX: 35.6,
-    mapY: 36.6,
     tone: 5,
   },
   {
@@ -703,7 +697,11 @@ export const CLIENT_REVIEWS: ClientReview[] = [
 ];
 
 export const MAP_REVIEWS: ClientReview[] = CLIENT_REVIEWS.filter(
-  (item) => item.featuredOnMap && typeof item.mapX === "number" && typeof item.mapY === "number"
+  (item) =>
+    item.regionGroup === "chisinau" &&
+    item.featuredOnMap &&
+    typeof item.mapX === "number" &&
+    typeof item.mapY === "number"
 );
 
 export function getReviewByProductSlug(slug: string): ClientReview | undefined {

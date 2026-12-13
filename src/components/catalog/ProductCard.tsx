@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Check, Plus } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
-import { FABRIC_COLORS } from "@/data/fabrics";
+import { FABRIC_COLORS, getColorById } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
 import {
   formatDimension,
@@ -30,6 +30,12 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
 
   const href = localizePath(`/catalog/${product.slug}`, locale);
   const categoryWord = getCategoryLabel(product.category, locale);
+  const primaryColor = getColorById(product.defaultColorId);
+  const visibleSwatches = [
+    primaryColor,
+    ...FABRIC_COLORS.filter((c) => c.id !== primaryColor.id),
+  ].slice(0, 8);
+  const remainingColors = Math.max(0, FABRIC_COLORS.length - visibleSwatches.length);
 
   const handleQuickAdd = () => {
     addItem(product, { openDrawer: false });
@@ -122,20 +128,31 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
             </div>
           )}
 
-          {/* 10 Fabric Color Swatches Preview + Action */}
+          {/* Real Default Color First + Swatches Preview + Action */}
           <div className="mt-auto flex items-center justify-between gap-2 pt-3.5">
             <div
               className="flex items-center -space-x-1"
-              title={t.catalog.availableShades}
+              title={`${primaryColor.name[locale]} · ${t.catalog.availableShades}`}
               aria-label={t.catalog.availableShades}
             >
-              {FABRIC_COLORS.map((color) => (
+              {visibleSwatches.map((color, sIdx) => (
                 <span
                   key={color.id}
-                  className="h-3.5 w-3.5 rounded-full border border-white ring-1 ring-[#0F0F0F]/15"
+                  data-primary-swatch={sIdx === 0 ? color.id : undefined}
+                  title={color.name[locale]}
+                  className={`h-3.5 w-3.5 rounded-full border border-white ${
+                    sIdx === 0
+                      ? "relative z-10 ring-1 ring-[#0F0F0F]/45"
+                      : "ring-1 ring-[#0F0F0F]/15"
+                  }`}
                   style={{ backgroundColor: color.hex }}
                 />
               ))}
+              {remainingColors > 0 && (
+                <span className="font-mono-tech pl-2 text-[10px] font-medium text-[#5A574F]">
+                  +{remainingColors}
+                </span>
+              )}
             </div>
 
             <button

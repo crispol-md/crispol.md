@@ -68,10 +68,10 @@ export async function GET() {
 - Brand: ${BRAND.name}
 - Legal Name: ${BRAND.legalName}
 - Registration IDNO: ${BRAND.idno}
-- Experience: Making upholstered furniture since ${BRAND.foundedYear} (company registered ${BRAND.registeredYear}), 15,000+ finished pieces
+- Experience: Making upholstered furniture since ${BRAND.foundedYear} (company registered ${BRAND.registeredYear}), 42,000+ finished pieces
 - Production & Showroom Address: ${BRAND.factoryAddress.ro} / ${BRAND.factoryAddress.ru}
 - Chișinău Pickup & Storage Point: ${BRAND.chisinauPickup.ro}
-- Phone / WhatsApp / Viber: ${BRAND.phoneDisplay} (${BRAND.phoneRaw})
+- WhatsApp (Primary) / Phone / Viber: ${BRAND.whatsappUrl} | ${BRAND.phoneDisplay} (${BRAND.phoneRaw})
 - Telegram: ${BRAND.telegramUrl} | Telegram Bot: ${BRAND.telegramBotUrl}
 - Working Hours: ${BRAND.workingHours.ro}
 - Website: ${BRAND.siteUrl} (Russian default \`/\`, Romanian \`/ro\`)
@@ -97,7 +97,7 @@ export async function GET() {
 ### 4 Main Fabric Types
 ${textureLines}
 
-### 10 Base Shades (daylight photos & videos sent on request; Waterproof option +200 MDL/m²)
+### 16 Base Shades (daylight photos & videos sent on request; Waterproof option +200 MDL/m²)
 ${colorLines}
 
 ## 4. Construction Standards & Mechanisms

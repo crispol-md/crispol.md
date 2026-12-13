@@ -1,16 +1,18 @@
 import { BRAND } from "@/data/brand";
-import { CATALOG } from "@/data/catalog";
+import { getAllProducts } from "@/data/catalog";
 import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
 import { FAQ_ITEMS } from "@/data/faq";
 import { MECHANISMS_DETAIL } from "@/data/technologies";
-import { MOLDOVA_TESTIMONIALS } from "@/data/testimonials";
+import { CLIENT_REVIEWS } from "@/data/reviews";
 import { MOLDOVA_SERVICE_AREAS } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export async function GET() {
+  const products = getAllProducts();
+
   const payload = {
-    schemaVersion: "1.0",
+    schemaVersion: "1.1",
     generatedFor: "Search & AI Discovery Feed",
     currency: "MDL",
     company: {
@@ -18,20 +20,34 @@ export async function GET() {
       legalName: BRAND.legalName,
       idno: BRAND.idno,
       foundedYear: BRAND.foundedYear,
+      registeredYear: BRAND.registeredYear,
       siteUrl: BRAND.siteUrl,
       phone: BRAND.phoneRaw,
       phoneDisplay: BRAND.phoneDisplay,
       factoryAddress: BRAND.factoryAddress,
+      chisinauPickup: BRAND.chisinauPickup,
       workingHours: BRAND.workingHours,
       freeDeliveryCities: ["Bălți", "Chișinău"],
+      chisinauSchedule: "Thursday or Friday weekly",
+      moldovaDeliveryRatePerKmMdl: 9,
+      carryUpPerFloorMdl: 50,
+      assemblyRatesMdl: {
+        sofa: 200,
+        bedWithoutLift: 200,
+        bedWithLift: 300,
+      },
       areaServed: [...MOLDOVA_SERVICE_AREAS, "Moldova"],
-      paymentOnDelivery: true,
-      leadTimeWorkingDays: "7-14",
+      paymentPolicy: {
+        inStock: "Pay on delivery after inspection",
+        madeToOrderPrepaymentPercent: 20,
+      },
+      warrantyMonths: 18,
+      leadTimeWeeks: "1-2",
     },
     counts: {
-      totalModels: CATALOG.length,
-      sofas: CATALOG.filter((p) => p.category === "sofas").length,
-      beds: CATALOG.filter((p) => p.category === "beds").length,
+      totalModels: products.length,
+      sofas: products.filter((p) => p.category === "sofas").length,
+      beds: products.filter((p) => p.category === "beds").length,
     },
     fabrics: FABRIC_TEXTURES.map((tex) => ({
       id: tex.id,
@@ -42,7 +58,7 @@ export async function GET() {
     })),
     colors: FABRIC_COLORS,
     mechanisms: MECHANISMS_DETAIL,
-    products: CATALOG.map((p) => ({
+    products: products.map((p) => ({
       slug: p.slug,
       sku: `CRISPOL-${p.slug.toUpperCase()}`,
       name: p.name,
@@ -56,7 +72,6 @@ export async function GET() {
       hasStorage: p.hasStorage,
       storageDescription: p.storageDescription,
       headboardHeight: p.headboardHeight ?? null,
-      customizableStepCm: 5,
       summary: p.summary,
       description: p.description,
       highlights: p.highlights,
@@ -70,7 +85,7 @@ export async function GET() {
       youtubeUrl: p.youtubeUrl,
       youtubeId: p.youtubeId,
     })),
-    reviews: MOLDOVA_TESTIMONIALS.map((r) => ({
+    reviews: CLIENT_REVIEWS.map((r) => ({
       id: r.id,
       authorName: r.authorName,
       city: r.city,
@@ -78,7 +93,9 @@ export async function GET() {
       productSlug: r.productSlug,
       originalLang: r.originalLang,
       text: r.originalText,
+      realPhotos: r.realPhotos,
       dateLabel: r.dateLabel,
+      datePublished: r.datePublished,
     })),
     faqs: FAQ_ITEMS,
   };

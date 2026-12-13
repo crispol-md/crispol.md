@@ -11,7 +11,7 @@
   --color-terracotta: #9A6344;
   --color-terracotta-soft: #EFE3DA;
 
-  /* Typography — Full Cyrillic + Romanian (ă, â, î, ș, ț) */
+  /* Typography: Full Cyrillic + Romanian (ă, â, î, ș, ț) */
   --font-display: var(--font-onest), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;

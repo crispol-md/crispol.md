@@ -3,10 +3,10 @@ import { BRAND } from "@/data/brand";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${BRAND.name} — Мягкая мебель в Молдове`,
+    name: `${BRAND.name} | Мебель с производства в Молдове`,
     short_name: BRAND.name,
     description:
-      "Диваны и кровати Crispol напрямую с фабрики в Бельцах. Бесплатная доставка в Кишинёв и Бельцы, доставка по всей Молдове.",
+      "Диваны и кровати Crispol напрямую с производства в Бельцах. Сроки 1-2 недели, бесплатная доставка до подъезда в Кишинёв и Бельцы.",
     start_url: "/",
     display: "standalone",
     background_color: "#F7F5EE",

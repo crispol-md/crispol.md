@@ -24,8 +24,8 @@ interface HeroSectionProps {
 
 export function HeroSection({ locale, copy }: HeroSectionProps) {
   const { openConsultation } = useApp();
-  const [eyebrowBrand, ...eyebrowRest] = copy.eyebrow.split(" · ");
-  const eyebrowDetail = eyebrowRest.join(" · ");
+  const [eyebrowBrand, ...eyebrowRest] = copy.eyebrow.split(" • ");
+  const eyebrowDetail = eyebrowRest.join(" • ");
   const catalogHref = localizePath("/catalog", locale);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -209,7 +209,7 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
                 <span className="text-[#E6AF8C]">{eyebrowBrand}</span>
                 {eyebrowDetail && (
                   <>
-                    <span className="mx-1.5 text-white/50 sm:mx-2">·</span>
+                    <span className="mx-1.5 text-white/50 sm:mx-2">•</span>
                     <span>{eyebrowDetail}</span>
                   </>
                 )}

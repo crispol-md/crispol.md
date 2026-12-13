@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { BRAND } from "@/data/brand";
 import { getProductBySlug } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
-import { MOLDOVA_TESTIMONIALS } from "@/data/testimonials";
+import { MAP_REVIEWS } from "@/data/reviews";
 import { localizePath } from "@/lib/format";
 import { buildAboutGraphJsonLd } from "@/lib/seo";
 import type { Locale, TestimonialProductMeta } from "@/types/catalog";
@@ -72,7 +72,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
   const contactsHref = localizePath("/contacts", locale);
 
   const productMetaBySlug: Record<string, TestimonialProductMeta> = {};
-  for (const item of MOLDOVA_TESTIMONIALS) {
+  for (const item of MAP_REVIEWS) {
     const product = getProductBySlug(item.productSlug);
     if (product) {
       productMetaBySlug[product.slug] = {
@@ -129,17 +129,17 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
           <Reveal y={22} className="lg:col-span-7">
             <div className="glass-card-light h-full rounded-[24px] p-6 sm:p-8">
               <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
-                {isRo ? "1997 — 2026 · Aproape 30 de ani" : "1997 — 2026 · Почти 30 лет на рынке"}
+                {isRo ? "1990 - 2026 · Peste 30 de ani de experiență" : "1990 - 2026 · Более 30 лет опыта"}
               </span>
               <h2 className="font-display mt-2 text-[28px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[34px]">
                 {isRo
                   ? "De la atelierul din Bălți până la case din toată Moldova"
-                  : "От производства в Бельцах до тысяч квартир по всей Молдове"}
+                  : "От цеха в Бельцах до тысяч квартир по всей Молдове"}
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F]">
                 {isRo
-                  ? "Povestea Crispol a început în 1997 în Bălți. De aproape trei decenii controlăm fiecare etapă — de la uscarea și îmbinarea carcasei până la testarea mecanismelor și alegerea stofelor tactile. Astăzi livrăm gratuit comanda direct de la fabrică în Bălți și Chișinău și expediăm în orice oraș al țării."
-                  : "История фабрики Crispol началась в 1997 году в Бельцах. Почти три десятилетия мы сами контролируем весь цикл: от сборки силового каркаса до подбора плотных современных тканей. Сегодня наш собственный транспорт бесплатно привозит заказы по Бельцам и в Кишинёв, а также доставляет в любой регион Молдовы."}
+                  ? "Facem mobilier tapițat din 1990 (înregistrare oficială CRISPOL SRL în 1997). Peste 30 de ani am crescut prin recomandări directe și puncte locale de vânzare: clienții care au luat mobilier acum 15-20 de ani revin la noi. Controlăm întregul ciclu la Bălți: debitare PAL/PFL, asamblare carcasă, croitorie, tapițare și transport propriu, fără adaosul saloanelor scumpe din Chișinău."
+                  : "Мы делаем мягкую мебель с 1990 года (официальная регистрация CRISPOL SRL в 1997 году). Более 30 лет работали по сарафанному радио и через локальные точки продаж: к нам возвращаются клиенты, которые брали мебель 15 и 20 лет назад. Полный цикл держим в Бельцах: распил, сборка каркаса, пошив чехлов, обивка и своя доставка без наценок дорогих кишинёвских салонов."}
               </p>
             </div>
           </Reveal>
@@ -171,16 +171,18 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
                   </div>
                   <div>
                     <dt className="text-[11px] text-[#5A574F] uppercase">
-                      {isRo ? "An fondare" : "Год основания"}
+                      {isRo ? "Experiență" : "Опыт и регистрация"}
                     </dt>
                     <dd className="font-mono-tech mt-0.5 font-medium text-[#0F0F0F]">
-                      {BRAND.foundedYear}
+                      {isRo
+                        ? `Din ${BRAND.foundedYear} (reg. ${BRAND.registeredYear})`
+                        : `С ${BRAND.foundedYear} (рег. ${BRAND.registeredYear})`}
                     </dd>
                   </div>
                 </div>
                 <div className="border-b border-[#0F0F0F]/10 pb-2.5">
                   <dt className="text-[11px] text-[#5A574F] uppercase">
-                    {isRo ? "Fabrică și showroom" : "Фабрика и салон"}
+                    {isRo ? "Producție și salon" : "Производство и салон"}
                   </dt>
                   <dd className="mt-0.5 flex items-center gap-1.5 font-medium text-[#0F0F0F]">
                     <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
@@ -189,9 +191,9 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
                 </div>
                 <div>
                   <dt className="text-[11px] text-[#5A574F] uppercase">
-                    {isRo ? "Adresă juridică" : "Юридический адрес"}
+                    {isRo ? "Punct ridicare și depozitare Chișinău" : "Точка выдачи и хранения в Кишинёве"}
                   </dt>
-                  <dd className="mt-0.5 text-[#5A574F]">{BRAND.legalAddress[locale]}</dd>
+                  <dd className="mt-0.5 text-[#5A574F]">{BRAND.chisinauPickup[locale]}</dd>
                 </div>
               </dl>
             </div>
@@ -288,7 +290,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
             >
               <Image
                 src={item.src}
-                alt={`${item.name} — ${isRo ? item.tagRo : item.tagRu}`}
+                alt={`${item.name} · ${isRo ? item.tagRo : item.tagRu}`}
                 fill
                 quality={90}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

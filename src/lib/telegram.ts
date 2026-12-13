@@ -3,7 +3,14 @@ import path from "node:path";
 import type { ContactMethod, OrderPayload } from "@/types/catalog";
 import { BRAND } from "@/data/brand";
 import { getProductBySlug } from "@/data/catalog";
-import { getColorById, getTextureById } from "@/data/fabrics";
+import {
+  calculateConfigurationPricing,
+  formatBedSizeLabel,
+  formatDeliveryCityLabel,
+  formatFabricSummary,
+  getMattressById,
+  sanitizeProductConfiguration,
+} from "@/data/configurator";
 import { formatPriceMdl, localizePath } from "@/lib/format";
 
 const TELEGRAM_API_BASE = "https://api.telegram.org";
@@ -211,6 +218,12 @@ export async function sendStructuredAdminLead(
     `📨 <b>Способ связи:</b> ${methodLabels[payload.customer.contactMethod] ?? "Telegram"}`
   );
 
+  if (payload.customer.address?.trim()) {
+    lines.push(
+      `📍 <b>Район / Адрес:</b> ${escapeHtml(payload.customer.address.trim())}`
+    );
+  }
+
   if (payload.customer.telegramUsername) {
     lines.push(
       `✈️ <b>Telegram:</b> @${escapeHtml(payload.customer.telegramUsername.replace(/^@/, ""))}`
@@ -221,29 +234,91 @@ export async function sendStructuredAdminLead(
   }
 
   let firstProductUrl = "";
+  let hasDistanceDelivery = false;
 
   if (payload.items.length > 0) {
     lines.push("");
-    lines.push("🛋 <b>Выбранные модели:</b>");
+    lines.push("🛋 <b>Выбранные модели и комплектация:</b>");
     for (const item of payload.items) {
       const product = getProductBySlug(item.slug);
       if (!product) continue;
       if (!firstProductUrl) {
         firstProductUrl = `${BRAND.siteUrl}${localizePath(`/catalog/${product.slug}`, payload.locale)}`;
       }
-      const texture = getTextureById(item.textureId);
-      const color = getColorById(item.colorId);
-      const lineTotal = product.priceMdl * item.quantity;
-      lines.push(
-        `• <b>${escapeHtml(product.name)}</b> × ${item.quantity} — <code>${escapeHtml(
-          formatPriceMdl(lineTotal)
-        )}</code>\n  <i>Ткань:</i> ${escapeHtml(texture.shortName.ru)} · ${escapeHtml(
-          color.name.ru
-        )}`
+      const normalizedConfig = sanitizeProductConfiguration(
+        product,
+        item.config,
+        item.textureId
       );
+      const pricing = calculateConfigurationPricing(product, normalizedConfig);
+      if (pricing.hasDistanceDelivery) hasDistanceDelivery = true;
+
+      const fabricLabel = formatFabricSummary(
+        item.textureId,
+        item.colorId,
+        normalizedConfig.fabricTierId,
+        "ru"
+      );
+      const cityLabel = formatDeliveryCityLabel(normalizedConfig, "ru");
+      const mattress = getMattressById(normalizedConfig.mattressId);
+      const lineTotal = pricing.unitTotalMdl * item.quantity;
+
+      const detailLines = [
+        `• <b>${escapeHtml(product.name)}</b> × ${item.quantity}: <code>${escapeHtml(
+          formatPriceMdl(lineTotal)
+        )}</code> (база ${escapeHtml(formatPriceMdl(pricing.basePriceMdl))})`,
+      ];
+
+      if (product.category === "beds") {
+        detailLines.push(
+          `  <i>Размер:</i> ${escapeHtml(
+            formatBedSizeLabel(product, normalizedConfig, "ru")
+          )}`
+        );
+      }
+
+      detailLines.push(`  <i>Ткань и цвет:</i> ${escapeHtml(fabricLabel)}`);
+
+      if (product.category === "beds") {
+        detailLines.push(
+          `  <i>Матрас:</i> ${escapeHtml(mattress.name.ru)}${
+            pricing.mattressPriceMdl > 0
+              ? ` (+${escapeHtml(formatPriceMdl(pricing.mattressPriceMdl))})`
+              : ""
+          }`
+        );
+      }
+
+      detailLines.push(
+        `  <i>Доставка:</i> ${escapeHtml(cityLabel)} (${
+          pricing.hasDistanceDelivery ? "9 MDL/км от Бельц" : "Бесплатно до подъезда"
+        })`
+      );
+      detailLines.push(
+        `  <i>Подъём:</i> ${
+          normalizedConfig.carryUpEnabled
+            ? `${normalizedConfig.carryUpFloor} этаж (+${escapeHtml(
+                formatPriceMdl(pricing.carryUpPriceMdl)
+              )})`
+            : "до подъезда (0 MDL)"
+        }`
+      );
+      detailLines.push(
+        `  <i>Сборка:</i> ${
+          normalizedConfig.assemblyEnabled
+            ? `мастером (+${escapeHtml(formatPriceMdl(pricing.assemblyPriceMdl))})`
+            : "соберу сам (0 MDL)"
+        }`
+      );
+
+      lines.push(detailLines.join("\n"));
     }
     lines.push("");
-    lines.push(`💰 <b>Итого по заявке:</b> <code>${escapeHtml(formatPriceMdl(totalMdl))}</code>`);
+    lines.push(
+      `💰 <b>Итого по заявке:</b> <code>${escapeHtml(formatPriceMdl(totalMdl))}</code>${
+        hasDistanceDelivery ? " (+ доставка по км от Бельц)" : ""
+      }`
+    );
   }
 
   if (payload.customer.comment?.trim()) {

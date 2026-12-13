@@ -2,7 +2,7 @@ import type { LocalizedText } from "@/types/catalog";
 
 export interface TechnologyStep {
   index: string;
-  spec: string;
+  spec: LocalizedText;
   title: LocalizedText;
   summary: LocalizedText;
   detail: LocalizedText;
@@ -16,114 +16,124 @@ export interface TechnologyStep {
 export const TECHNOLOGIES: TechnologyStep[] = [
   {
     index: "01",
-    spec: "100 000+ Martindale · Easy Clean",
+    spec: {
+      ru: "ДСП / ЛДСП / ДВП · Фанерные ламели",
+      ro: "PAL / PFL · Lamele stratificate",
+    },
     title: {
-      ru: "Защита Антикоготь и гидрофобный барьер",
-      ro: "Protecție Anti-gheare și barieră hidrofobă",
+      ru: "Прочный каркас и начинка для сна каждый день",
+      ro: "Carcasă solidă și umplutură pentru somn zilnic",
     },
     summary: {
-      ru: "Обивка, которая спокойно выдерживает активную жизнь с детьми и питомцами.",
-      ro: "Tapițerie gândită pentru viața reală alături de copii și animale de companie.",
+      ru: "Собираем жёсткую основу из ДСП, ЛДСП и ДВП без скрипа и проседания.",
+      ro: "Asamblăm o bază rigidă din PAL, PAL melaminat și PFL fără scârțâit sau lăsare.",
     },
     detail: {
-      ru: "Микроволокно без свободных петель не боится когтей и не образует затяжек, а водоотталкивающая пропитка удерживает кофе или сок на поверхности — достаточно промокнуть салфеткой.",
-      ro: "Microfibra fără bucle libere împiedică agățarea ghearelor, iar tratamentul hidrofob menține lichidele la suprafață astfel încât să poată fi șterse imediat cu un șervețel.",
+      ru: "Внутри диванов и кроватей работают упругие фанерные ламели, мебельный поролон высокой плотности и пружинный блок (в ряде моделей используется пружина-змейка). Такая основа держит форму годами и подходит для ежедневного сна.",
+      ro: "La interior folosim lamele elastice din placaj stratificat, burete de mobilier de densitate înaltă și bloc de arcuri (în anumite modele arc sinusoidal). Structura își păstrează fermitatea ani la rând.",
+    },
+    image: "/media/renders/riva/04.jpg",
+    alt: {
+      ru: "Основание кровати Crispol с фанерными ламелями и металлическим каркасом",
+      ro: "Somiera patului Crispol cu lamele din placaj stratificat și cadru metalic",
+    },
+  },
+  {
+    index: "02",
+    spec: {
+      ru: "Еврокнижка · Подъёмник 1200N",
+      ro: "Eurocarte · Pistoane 1200N",
+    },
+    title: {
+      ru: "Надёжные механизмы: «Еврокнижка» и подъёмник кроватей",
+      ro: "Mecanisme fiabile: «Eurocarte» și ridicare paturi",
+    },
+    summary: {
+      ru: "Простая ежедневная раскладка диванов и лёгкий подъём матраса с доступом к коробу.",
+      ro: "Extindere simplă zilnică pentru canapele și ridicare ușoară a saltelei spre ladă.",
+    },
+    detail: {
+      ru: "Основной механизм наших диванов: проверенная «Еврокнижка» в разных модификациях (выкатная и шаговый пантограф), а также «Дельфин», «Книжка» и «Клик-Кляк». На кровати с коробом ставим усиленный газлифт 1200N.",
+      ro: "Mecanismul de bază al canapelelor noastre este «Eurocarte» în mai multe variante (extensibil și pantograf pas cu pas), alături de «Delfin», «Carte» și «Clic-Clac». Paturile cu ladă sunt echipate cu pistoane pe gaz 1200N.",
+    },
+    image: "/media/renders/alba/04.jpg",
+    alt: {
+      ru: "Подъёмный механизм кровати Alba с газлифтом 1200N и бельевым коробом",
+      ro: "Mecanism de ridicare pe gaz 1200N și ladă de depozitare la patul Alba",
+    },
+  },
+  {
+    index: "03",
+    spec: {
+      ru: "Велюр · Букле · Рогожка · Waterproof +200 MDL/м²",
+      ro: "Velur · Bucle · Rogojină · Waterproof +200 MDL/m²",
+    },
+    title: {
+      ru: "Ткани под любые задачи: от велюра до Waterproof",
+      ro: "Stofe pentru orice necesitate: de la velur la Waterproof",
+    },
+    summary: {
+      ru: "Шьём в велюре, букле, рогожке, плотном Антикогте и водоотталкивающих тканях.",
+      ro: "Tapițăm în velur, bucle, rogojină, Anti-gheare și stofe impermeabile.",
+    },
+    detail: {
+      ru: "Для домов с детьми и животными есть плотный Антикоготь без свободных петель и усиленные водоотталкивающие ткани Waterproof (+200 MDL/м²). Перед заказом отправляем фото и видео выбранного оттенка при дневном свете.",
+      ro: "Pentru case cu copii și animale oferim stofă densă Anti-gheare fără bucle libere și stofe impermeabile întărite Waterproof (+200 MDL/m²). Înainte de producție trimitem poze și video la lumină naturală.",
     },
     image: "/media/renders/vesta/04.jpg",
     video: "/media/clips/kitten-anticlaw.mp4",
     poster: "/media/clips/kitten-anticlaw-poster.jpg",
     alt: {
-      ru: "Ткань Антикоготь на диване Vesta в гостиной",
-      ro: "Stofă Anti-gheare pe canapeaua Vesta în living",
-    },
-  },
-  {
-    index: "02",
-    spec: "Газлифт 1200N · Пантограф",
-    title: {
-      ru: "Бесшумные механизмы трансформации",
-      ro: "Mecanisme silențioase de transformare",
-    },
-    summary: {
-      ru: "Плавное раскладывание дивана и лёгкий подъём ортопедической рамы одной рукой.",
-      ro: "Extindere lină a canapelei și ridicare ușoară a somierei cu o singură mână.",
-    },
-    detail: {
-      ru: "На диванах используются надёжные системы Еврокнижка, шаговый Пантограф и Дельфин с прорезиненными роликами для защиты пола, а кровати комплектуются пневматикой 1200N.",
-      ro: "Canapelele folosesc sisteme testate Eurocarte, Pantograf pas cu pas și Delfin cu role cauciucate ce protejează podeaua, iar paturile sunt dotate cu pistoane pneumatice 1200N.",
-    },
-    image: "/media/renders/alba/04.jpg",
-    alt: {
-      ru: "Подъёмный механизм с газлифтом в кровати Alba",
-      ro: "Mecanism de ridicare pe gaz la patul Alba",
-    },
-  },
-  {
-    index: "03",
-    spec: "ЛДСП высокой плотности · Металл",
-    title: {
-      ru: "Усиленный каркас и скрытое хранение",
-      ro: "Carcasă întărită și depozitare inteligentă",
-    },
-    summary: {
-      ru: "Полноценная система хранения внутри мебели без скрипа и деформаций годами.",
-      ro: "Spațiu amplu de depozitare integrat discret, fără scârțâit sau deformări în timp.",
-    },
-    detail: {
-      ru: "Ламинированные короба выдерживают вес сезонных вещей, одеял и подушек, а жёсткий силовой каркас из плотного мебельного ЛДСП и стали держит геометрию при ежедневной нагрузке.",
-      ro: "Lăzile laminate susțin cu ușurință pilotele și lucrurile de sezon, iar structura de rezistență din PAL de densitate înaltă și oțel păstrează geometria perfect stabilă.",
-    },
-    image: "/media/renders/riva/06.jpg",
-    video: "/media/clips/kids-jumping.mp4",
-    poster: "/media/clips/kids-jumping-poster.jpg",
-    alt: {
-      ru: "Прочный каркас кровати Riva выдерживает активные игры детей",
-      ro: "Structura solidă a patului Riva rezistă jocului activ al copiilor",
+      ru: "Котёнок на диване Vesta в плотной ткани Антикоготь",
+      ro: "Pisoi pe canapeaua Vesta cu stofă densă Anti-gheare",
     },
   },
   {
     index: "04",
-    spec: "Шаг ±5 см · 50+ оттенков",
+    spec: {
+      ru: "Любой размер кровати · Срок 1-2 недели",
+      ro: "Orice dimensiune pat · Termen 1-2 săptămâni",
+    },
     title: {
-      ru: "Адаптация пропорций под вашу комнату",
-      ro: "Proporții adaptate exact camerei tale",
+      ru: "Любой размер кровати и честные сроки 1-2 недели",
+      ro: "Orice dimensiune de pat și termen corect 1-2 săptămâni",
     },
     summary: {
-      ru: "Подстраиваем длину, глубину, спальное место и высоту изголовья под планировку дома.",
-      ro: "Ajustăm lungimea, adâncimea, suprafața de dormit și înălțimea tăbliei după planul casei.",
+      ru: "Сделаем кровать под ваш матрас с любой спинкой из каталога без долгого ожидания.",
+      ro: "Executăm patul după salteaua dvs. cu orice tăblie din catalog, fără așteptare lungă.",
     },
     detail: {
-      ru: "Не нужно подгонять интерьер под типовые рамки: собираем кровати под матрасы 140×200, 160×200, 180×200, 200×200 см и корректируем габариты диванов с точностью до нескольких сантиметров.",
-      ro: "Nu trebuie să înghesui camera în formate standard: producem paturi pentru saltele 140×200, 160×200, 180×200, 200×200 cm și adaptăm gabaritul canapelelor la centimetru.",
+      ru: "Изготавливаем односпальные кровати, 140×200, 160×200, 180×200 и 200×200 см. Часть моделей держим готовыми в наличии, а под заказ шьём за 1-2 недели (редкие сложные заказы до 3 недель, предупреждаем сразу).",
+      ro: "Producem paturi single, 140×200, 160×200, 180×200 și 200×200 cm. O parte din modele sunt pe stoc, iar la comandă le realizăm în 1-2 săptămâni (comenzile complexe rare până la 3 săptămâni, anunțăm din timp).",
     },
-    image: "/media/renders/plana/05.jpg",
-    imagePosition: "object-[58%_center]",
+    image: "/media/renders/siena/01.jpg",
     alt: {
-      ru: "Семья в солнечной спальне с кроватью Plana по индивидуальным размерам",
-      ro: "Familie într-un dormitor luminos cu patul Plana adaptat camerei",
+      ru: "Кровать Siena с мягким изголовьем под нужный размер матраса",
+      ro: "Patul Siena cu tăblie moale executat pentru dimensiunea dorită a saltelei",
     },
   },
   {
     index: "05",
-    spec: "С 1997 года · Made in Moldova",
+    spec: {
+      ru: "Бельцы, ул. Пушкина 98 · С 1990 года",
+      ro: "Bălți, str. Pușkin 98 · Din 1990",
+    },
     title: {
-      ru: "Собрано в Молдове — контроль каждой строчки",
-      ro: "Asamblat în Moldova — control al fiecărei cusături",
+      ru: "Производство в Бельцах без аренды дорогих салонов",
+      ro: "Producție la Bălți fără chirii de saloane scumpe",
     },
     summary: {
-      ru: "Локальная сборка, быстрая доставка и оплата только после осмотра у вас дома.",
-      ro: "Producție locală atentă, livrare rapidă și achitare doar după verificare acasă.",
+      ru: "Полный цикл у нас в цеху и своя доставка каждую неделю по всей Молдове.",
+      ro: "Ciclu complet în atelierul nostru și livrare săptămânală proprie în toată Moldova.",
     },
     detail: {
-      ru: "Каждая модель собирается мастерами Crispol в Бельцах с 1997 года, проходит проверку швов, механизмов и плотности наполнителя, а оплачивается при получении в Кишинёве и любом районе страны.",
-      ro: "Fiecare model este asamblat de echipa Crispol la Bălți din 1997, verificat la cusături și mecanisme și achitat la primire în Chișinău și în orice localitate din țară.",
+      ru: "Делаем мебель с 1990 года (официальная регистрация CRISPOL SRL в 1997 году, более 15 000 изделий). Распил, сборка каркаса, пошив чехлов, обивка и доставка в одном месте. Официальная гарантия 1,5 года (18 месяцев).",
+      ro: "Producem mobilier din 1990 (înregistrare oficială CRISPOL SRL în 1997, peste 15 000 de piese realizate). Debitare, asamblare, croitorie, tapițare și transport propriu. Garanție oficială 1,5 ani (18 luni).",
     },
-    image: "/media/renders/nova/04.jpg",
-    video: "/media/clips/dad-son-lego.mp4",
-    poster: "/media/clips/dad-son-lego-poster.jpg",
+    image: "/media/renders/trio/01.jpg",
     alt: {
-      ru: "Семейный вечер на диване Nova, созданном в Молдове",
-      ro: "Seară în familie pe canapeaua Nova produsă în Moldova",
+      ru: "Диван Trio производства Crispol в Бельцах",
+      ro: "Canapeaua Trio produsă de Crispol la Bălți",
     },
   },
 ];
@@ -132,7 +142,7 @@ export interface MechanismDetail {
   id: string;
   name: LocalizedText;
   category: LocalizedText;
-  spec: string;
+  spec: LocalizedText;
   summary: LocalizedText;
   idealFor: LocalizedText;
 }
@@ -142,70 +152,70 @@ export const MECHANISMS_DETAIL: MechanismDetail[] = [
     id: "eurobook",
     name: { ru: "Еврокнижка", ro: "Eurocarte" },
     category: { ru: "Диваны для ежедневного сна", ro: "Canapele pentru somn zilnic" },
-    spec: "Выкатной / Шаговый ход",
+    spec: { ru: "Основной механизм", ro: "Mecanism principal" },
     summary: {
-      ru: "Сиденье выдвигается вперёд на прорезиненных роликах, а спинка плавно опускается в освободившуюся нишу, образуя ровную поверхность без перепадов.",
-      ro: "Șezutul glisează înainte pe role cauciucate, iar spătarul coboară lin, formând o suprafață dreaptă fără denivelări.",
+      ru: "Сиденье выдвигается вперёд, а спинка опускается на его место, образуя ровную поверхность без стыков и перепадов.",
+      ro: "Șezutul glisează înainte, iar spătarul coboară în locul lui, formând o suprafață dreaptă fără denivelări.",
     },
     idealFor: {
-      ru: "Ежедневный сон, компактные гостиные и наличие короба",
-      ro: "Somn zilnic, livinguri compacte și ladă spațioasă",
+      ru: "Ежедневный сон, простая конструкция и большой короб для белья",
+      ro: "Somn zilnic, construcție simplă și ladă mare pentru lenjerie",
     },
   },
   {
     id: "pantograph",
-    name: { ru: "Шаговый Пантограф («Тик-Так»)", ro: "Pantograf pas cu pas («Tic-Tac»)" },
-    category: { ru: "Премиальные прямые диваны", ro: "Canapele drepte premium" },
-    spec: "0% трения о пол",
+    name: { ru: "Шаговая Еврокнижка (Пантограф)", ro: "Eurocarte pas cu pas (Pantograf)" },
+    category: { ru: "Прямые диваны", ro: "Canapele drepte" },
+    spec: { ru: "Не трёт пол", ro: "Protejează podeaua" },
     summary: {
-      ru: "Механизм мягко приподнимает сиденье по дуге и «шагает» вперёд, не касаясь паркета или высокого ворса ковра.",
+      ru: "Механизм мягко приподнимает сиденье по дуге и ставит вперёд, не касаясь паркета или высокого ворса ковра.",
       ro: "Mecanismul ridică ușor șezutul în aer și îl așază înainte fără să atingă parchetul sau covorul.",
     },
     idealFor: {
-      ru: "Натуральный паркет, ковры и частая трансформация",
-      ro: "Parchet natural, covoare și utilizare frecventă",
+      ru: "Паркет, ламинат, ковры и ежедневное раскладывание",
+      ro: "Parchet, laminat, covoare și utilizare zilnică",
     },
   },
   {
     id: "dolphin",
     name: { ru: "Дельфин", ro: "Delfin" },
     category: { ru: "Угловые диваны", ro: "Colțare" },
-    spec: "Скрытый выкатной блок",
+    spec: { ru: "Выкатной блок", ro: "Modul extensibil" },
     summary: {
-      ru: "Дополнительная секция выкатывается из-под сиденья и поднимается на уровень основного матраса одним плавным движением за петлю.",
+      ru: "Скрытая секция выкатывается из-под сиденья и поднимается в один уровень с основным местом за тканевую петлю.",
       ro: "Secțiunea ascunsă rulează de sub șezut și se ridică la același nivel dintr-o singură mișcare.",
     },
     idealFor: {
-      ru: "Просторные угловые решения с глубокой оттоманкой",
-      ro: "Colțare generoase cu otomană și ladă pe gaz",
+      ru: "Угловые диваны с оттоманкой и дополнительным ящиком",
+      ro: "Colțare cu otomană și ladă separată de depozitare",
     },
   },
   {
-    id: "click-clack",
-    name: { ru: "Клик-Кляк", ro: "Clic-Clac" },
-    category: { ru: "Компактные диваны-кровати", ro: "Canapele compacte" },
-    spec: "3 положения фиксации",
+    id: "book-click-clack",
+    name: { ru: "Книжка и Клик-Кляк", ro: "Carte și Clic-Clac" },
+    category: { ru: "Компактные диваны", ro: "Canapele compacte" },
+    spec: { ru: "Стальной каркас", ro: "Cadru metalic" },
     summary: {
-      ru: "Лёгкий стальной механизм с фиксацией спинки под тремя углами: для работы и общения, расслабленного отдыха «релакс» и полноценного сна.",
-      ro: "Mecanism ușor din oțel cu blocare în 3 poziții: șezut clasic, relaxare semi-înclinată și poziție de dormit.",
+      ru: "Простые механизмы на прочной металлической раме с пружиной-змейкой: быстро раскладываются и экономят место в небольшой комнате.",
+      ro: "Mecanisme simple pe cadru metalic rezistent cu arc sinusoidal: se extind rapid și economisesc spațiu.",
     },
     idealFor: {
-      ru: "Студии, молодёжные комнаты, кабинеты",
-      ro: "Garsoniere, camere de tineret, birouri",
+      ru: "Небольшие комнаты, студии, кухни, детские и гостевые",
+      ro: "Camere mici, garsoniere, bucătării, camere de tineret",
     },
   },
   {
     id: "gaslift",
-    name: { ru: "Газлифт 1200N + ортопедическая рама", ro: "Pistoane pe gaz 1200N + somieră" },
+    name: { ru: "Газлифт 1200N + фанерные ламели", ro: "Pistoane pe gaz 1200N + lamele stratificate" },
     category: { ru: "Кровати с подъёмным механизмом", ro: "Paturi cu sistem de ridicare" },
-    spec: "Усилие 1200 Ньютон",
+    spec: { ru: "Усилие 1200 Ньютон", ro: "Forță 1200 Newton" },
     summary: {
-      ru: "Два пневматических амортизатора компенсируют вес цельнометаллической рамы с буковыми ламелями и матрасом, открывая короб под всей площадью кровати.",
-      ro: "Două amortizoare pneumatice preiau greutatea ramei metalice cu lamele din fag și a saltelei, oferind acces complet la lada de sub pat.",
+      ru: "Два газовых амортизатора легко поднимают металлическую раму с упругими фанерными ламелями и матрасом, открывая короб под всей кроватью.",
+      ro: "Două amortizoare pneumatice ridică ușor rama metalică cu lamele elastice din placaj stratificat și salteaua, oferind acces complet la ladă.",
     },
     idealFor: {
-      ru: "Максимум порядка и хранения в спальне",
-      ro: "Organizare completă și spațiu generos în dormitor",
+      ru: "Удобное хранение сезонных вещей, одеял и подушек в спальне",
+      ro: "Depozitare practică a pilotelor și lucrurilor de sezon în dormitor",
     },
   },
 ];

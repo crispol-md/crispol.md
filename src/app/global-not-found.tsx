@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.siteUrl),
-  title: "404 — Страница не найдена | Crispol Moldova",
+  title: "404 · Страница не найдена | Crispol Moldova",
   description:
     "Запрашиваемая страница не найдена. Перейдите в каталог диванов и кроватей Crispol в Молдове.",
   robots: {
@@ -38,8 +38,8 @@ export default function GlobalNotFound() {
               Такой модели или страницы нет
             </h1>
             <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F]">
-              Откройте каталог Crispol — там собрана 31 модель диванов и кроватей с
-              доставкой по всей Молдове.
+              Откройте каталог Crispol: диваны и кровати с производства в Бельцах
+              с доставкой по всей Молдове.
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
               <Link

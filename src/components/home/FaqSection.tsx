@@ -39,13 +39,13 @@ export function FaqSection({ locale }: FaqSectionProps) {
               className="font-display mt-2 text-[32px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[42px]"
             >
               {isRo
-                ? "Tot ce merită să știi înainte de comandă"
-                : "Ответы на главные вопросы перед заказом"}
+                ? "Întrebări pe care le primim cel mai des"
+                : "Частые вопросы перед заказом"}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F] sm:text-[16px]">
               {isRo
-                ? "Livrare gratuită din Bălți spre Chișinău, achitare la primire după verificare, garanție oficială F.P.C. CRISPOL S.R.L. și adaptarea dimensiunilor."
-                : "Бесплатная доставка из Бельц в Кишинёв, оплата после осмотра мебели, официальная гарантия F.P.C. CRISPOL S.R.L. и точный подбор размеров."}
+                ? "Stoc și termen de 1-2 săptămâni, fotografii cu stofa la lumină naturală, tarife exacte pentru livrare, urcare și montaj, garanție oficială 1,5 ani CRISPOL SRL."
+                : "Наличие и сроки 1-2 недели, фото тканей при дневном свете, честные тарифы на доставку, подъём и сборку, гарантия 1,5 года от CRISPOL SRL."}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">

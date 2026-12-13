@@ -10,6 +10,8 @@ interface YouTubeLazyPlayerProps {
   title: string;
   playLabel: string;
   hintLabel: string;
+  activated?: boolean;
+  onActivate?: () => void;
 }
 
 export function YouTubeLazyPlayer({
@@ -18,16 +20,26 @@ export function YouTubeLazyPlayer({
   title,
   playLabel,
   hintLabel,
+  activated: controlledActivated,
+  onActivate,
 }: YouTubeLazyPlayerProps) {
-  const [activated, setActivated] = useState(false);
+  const [internalActivated, setInternalActivated] = useState(false);
+  const isActivated =
+    typeof controlledActivated === "boolean" ? controlledActivated : internalActivated;
+
+  const handleActivate = () => {
+    setInternalActivated(true);
+    onActivate?.();
+  };
 
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#141311]">
-      {activated ? (
-        <div className="crispol-fade-in h-full w-full">
+      {isActivated ? (
+        <div className="crispol-fade-in absolute inset-0 h-full w-full">
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1&iv_load_policy=3`}
             title={title}
+            referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
             className="h-full w-full border-0"
@@ -36,9 +48,10 @@ export function YouTubeLazyPlayer({
       ) : (
         <button
           type="button"
-          onClick={() => setActivated(true)}
+          data-youtube-play-btn
+          onClick={handleActivate}
           aria-label={playLabel}
-          className="crispol-fade-in group relative h-full w-full text-left"
+          className="crispol-fade-in group absolute inset-0 h-full w-full text-left"
         >
           <Image
             src={posterSrc}
@@ -48,7 +61,7 @@ export function YouTubeLazyPlayer({
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
 
-          <div className="absolute inset-0 bg-[#0F0F0F]/32 transition-colors duration-300 group-hover:bg-[#0F0F0F]/42" />
+          <div className="absolute inset-0 bg-[#0F0F0F]/35 transition-colors duration-300 group-hover:bg-[#0F0F0F]/45" />
 
           <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
             <span className="glass-btn-white flex h-16 w-16 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110">

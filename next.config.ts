@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://crispol.md";
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://crispol.md")
+  .trim()
+  .replace(/^http:\/\//i, "https://")
+  .replace(/^https:\/\/www\./i, "https://")
+  .replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   compress: true,

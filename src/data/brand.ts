@@ -1,9 +1,16 @@
+const NORMALIZED_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://crispol.md")
+  .trim()
+  .replace(/^http:\/\//i, "https://")
+  .replace(/^https:\/\/www\./i, "https://")
+  .replace(/\/+$/, "");
+
 export const BRAND = {
   name: "Crispol",
-  legalName: "F.P.C. CRISPOL S.R.L.",
+  legalName: "CRISPOL SRL",
   idno: "1003602009025",
-  foundedYear: 1997,
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://crispol.md",
+  foundedYear: 1990,
+  registeredYear: 1997,
+  siteUrl: NORMALIZED_SITE_URL,
   domain: "crispol.md",
   phoneDisplay: "+373 78 128 316",
   phoneRaw: "+37378128316",
@@ -25,19 +32,19 @@ export const BRAND = {
     ro: "Bălți · Chișinău, Moldova",
   },
   factoryAddress: {
-    ru: "г. Бельцы, ул. Пушкина 98А",
-    ro: "mun. Bălți, str. Pușkin 98A",
+    ru: "г. Бельцы, ул. Пушкина 98",
+    ro: "Bălți, str. Pușkin 98",
   },
-  legalAddress: {
-    ru: "ул. Смольная 74 / ул. Пушкина 98А, мун. Бельцы",
-    ro: "str. Smolnaia 74 / str. Pușkin 98A, mun. Bălți",
+  chisinauPickup: {
+    ru: "Кишинёв, Calea Orheiului",
+    ro: "Chișinău, Calea Orheiului",
   },
   freeDeliveryNote: {
-    ru: "Бесплатная доставка в Бельцы и Кишинёв · Доставка по всей Молдове",
-    ro: "Livrare gratuită în Bălți și Chișinău · Livrare în toată Moldova",
+    ru: "Бесплатная доставка до подъезда в Бельцы и Кишинёв · По Молдове 9 MDL/км в одну сторону",
+    ro: "Livrare gratuită până la scară în Bălți și Chișinău · În restul Moldovei 9 MDL/km într-un sens",
   },
   workingHours: {
-    ru: "Пн–Сб: 09:00 – 19:00",
-    ro: "Lun–Sâm: 09:00 – 19:00",
+    ru: "Пн-Сб: 09:00 - 19:00",
+    ro: "Lun-Sâm: 09:00 - 19:00",
   },
 } as const;

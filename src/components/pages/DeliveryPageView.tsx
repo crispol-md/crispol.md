@@ -6,6 +6,7 @@ import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BRAND } from "@/data/brand";
+import { getAllProducts } from "@/data/catalog";
 import { DELIVERY_PAGE_CONTENT } from "@/data/seo-content";
 import { localizePath } from "@/lib/format";
 import { buildDeliveryGraphJsonLd } from "@/lib/seo";
@@ -19,6 +20,9 @@ export function DeliveryPageView({ locale }: DeliveryPageViewProps) {
   const isRo = locale === "ro";
   const content = DELIVERY_PAGE_CONTENT;
   const deliveryLd = buildDeliveryGraphJsonLd(locale);
+  const allProducts = getAllProducts();
+  const sofaCount = allProducts.filter((p) => p.category === "sofas").length;
+  const bedCount = allProducts.filter((p) => p.category === "beds").length;
 
   return (
     <>
@@ -75,8 +79,8 @@ export function DeliveryPageView({ locale }: DeliveryPageViewProps) {
                 className="font-display mt-2 text-[28px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]"
               >
                 {isRo
-                  ? "De la fabrica din Bălți în toată Republica Moldova"
-                  : "С фабрики в Бельцах — в Кишинёв и любой город Молдовы"}
+                  ? "De la atelierul din Bălți în Chișinău și toată Moldova"
+                  : "С производства в Бельцах в Кишинёв и любой город Молдовы"}
               </h2>
             </Reveal>
 
@@ -151,14 +155,14 @@ export function DeliveryPageView({ locale }: DeliveryPageViewProps) {
                 </div>
                 <h2 className="font-display text-[24px] font-medium text-[#0F0F0F] sm:text-[30px]">
                   {isRo
-                    ? "Garanție oficială și showroom la fabrică în Bălți"
-                    : "Официальная гарантия и шоурум на фабрике в Бельцах"}
+                    ? "Garanție 1,5 ani, urcare 50 MDL/etaj și montaj 200-300 MDL"
+                    : "Гарантия 1,5 года, подъём 50 MDL/этаж и сборка 200-300 MDL"}
                 </h2>
                 <p className="flex items-start gap-2 text-[14.5px] text-[#5A574F]">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
                   <span>
-                    {BRAND.factoryAddress[locale]} · {BRAND.workingHours[locale]} ·{" "}
-                    {BRAND.phoneDisplay}
+                    {BRAND.factoryAddress[locale]} · {BRAND.chisinauPickup[locale]} ·{" "}
+                    {BRAND.workingHours[locale]} · {BRAND.phoneDisplay}
                   </span>
                 </p>
               </div>
@@ -168,13 +172,13 @@ export function DeliveryPageView({ locale }: DeliveryPageViewProps) {
                   className="glass-btn-dark inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-[13.5px] font-medium"
                 >
                   <CheckCircle2 className="h-4 w-4" />
-                  <span>{isRo ? "Canapele (14)" : "Диваны (14)"}</span>
+                  <span>{isRo ? `Canapele (${sofaCount})` : `Диваны (${sofaCount})`}</span>
                 </Link>
                 <Link
                   href={localizePath("/catalog/beds", locale)}
                   className="glass-btn-light inline-flex min-h-[44px] items-center rounded-full px-5 text-[13.5px] font-medium"
                 >
-                  {isRo ? "Paturi (17)" : "Кровати (17)"}
+                  {isRo ? `Paturi (${bedCount})` : `Кровати (${bedCount})`}
                 </Link>
               </div>
             </div>

@@ -43,6 +43,7 @@ yarn-error.log*
 next-env.d.ts
 
 # local raw source media (processed assets live in public/media/)
+import-real-photos/
 Рендеры мебели/
 video/
 gemini_generated_video_*.mp4

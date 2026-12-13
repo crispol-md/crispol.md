@@ -12,7 +12,7 @@ import { ProductionAbout } from "@/components/home/ProductionAbout";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getProductBySlug } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
-import { MOLDOVA_TESTIMONIALS } from "@/data/testimonials";
+import { MAP_REVIEWS } from "@/data/reviews";
 import { buildHomeGraphJsonLd } from "@/lib/seo";
 import type {
   Locale,
@@ -20,7 +20,7 @@ import type {
   VideoFeaturedItem,
 } from "@/types/catalog";
 
-const VIDEO_FEATURE_SLUGS = ["nova", "siena", "cruz", "monza"] as const;
+const VIDEO_FEATURE_SLUGS = ["siena", "cloud", "trio", "riva"] as const;
 
 interface HomePageViewProps {
   locale: Locale;
@@ -39,11 +39,11 @@ export function HomePageView({ locale }: HomePageViewProps) {
       category: p.category,
       priceMdl: p.priceMdl,
       youtubeId: p.youtubeId,
-      posterImage: p.renders[1] || p.renders[0],
+      posterImage: p.renders[0],
     }));
 
   const productMetaBySlug: Record<string, TestimonialProductMeta> = {};
-  for (const item of MOLDOVA_TESTIMONIALS) {
+  for (const item of MAP_REVIEWS) {
     const product = getProductBySlug(item.productSlug);
     if (product) {
       productMetaBySlug[product.slug] = {

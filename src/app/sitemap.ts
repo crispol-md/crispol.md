@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { BRAND } from "@/data/brand";
 import { getAllProducts } from "@/data/catalog";
+import { buildCanonicalUrl } from "@/lib/seo";
 
-const LAST_MODIFIED = "2026-12-10T00:00:00.000Z";
+const LAST_MODIFIED = "2026-12-13T00:00:00.000Z";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const products = getAllProducts();
@@ -49,6 +50,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${BRAND.siteUrl}/media/renders/alba/04.jpg`],
     },
     {
+      path: "/reviews",
+      priority: 0.9,
+      freq: "weekly" as const,
+      images: [
+        `${BRAND.siteUrl}/media/reviews/siena/01.jpg`,
+        `${BRAND.siteUrl}/media/reviews/mars/01.jpg`,
+        `${BRAND.siteUrl}/media/reviews/cloud/01.jpg`,
+      ],
+    },
+    {
       path: "/about",
       priority: 0.84,
       freq: "monthly" as const,
@@ -63,8 +74,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticPaths.flatMap((item) => {
-    const ruUrl = `${BRAND.siteUrl}${item.path}`;
-    const roUrl = `${BRAND.siteUrl}/ro${item.path}`;
+    const ruPath = item.path || "/";
+    const ruUrl = buildCanonicalUrl(ruPath, "ru");
+    const roUrl = buildCanonicalUrl(ruPath, "ro");
     const alternates = {
       languages: {
         "ru-MD": ruUrl,
@@ -95,8 +107,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   const productEntries: MetadataRoute.Sitemap = products.flatMap((product) => {
-    const ruUrl = `${BRAND.siteUrl}/catalog/${product.slug}`;
-    const roUrl = `${BRAND.siteUrl}/ro/catalog/${product.slug}`;
+    const ruPath = `/catalog/${product.slug}`;
+    const ruUrl = buildCanonicalUrl(ruPath, "ru");
+    const roUrl = buildCanonicalUrl(ruPath, "ro");
     const images = product.renders.map((r) => `${BRAND.siteUrl}${r}`);
     const alternates = {
       languages: {
@@ -107,8 +120,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "x-default": ruUrl,
       },
     };
-    const ruTitle = `${product.category === "sofas" ? "Диван" : "Кровать"} ${product.name} — Crispol`;
-    const roTitle = `${product.category === "sofas" ? "Canapea" : "Pat"} ${product.name} — Crispol`;
+    const ruTitle = `${product.category === "sofas" ? "Диван" : "Кровать"} ${product.name} · Crispol`;
+    const roTitle = `${product.category === "sofas" ? "Canapea" : "Pat"} ${product.name} · Crispol`;
 
     return [
       {

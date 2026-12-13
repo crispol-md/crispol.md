@@ -5,7 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, Minus, Plus, Send, ShoppingBag, Trash2, X } from "lucide-react";
 import { useApp } from "@/context/AppProviders";
-import { getColorById, getTextureById } from "@/data/fabrics";
+import {
+  calculateConfigurationPricing,
+  formatBedSizeLabel,
+  formatDeliveryCityLabel,
+  formatFabricSummary,
+  getMattressById,
+  sanitizeProductConfiguration,
+} from "@/data/configurator";
+import { getColorById } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
 import { formatPriceMdl, localizePath } from "@/lib/format";
 import {
@@ -16,7 +24,7 @@ import {
 import { useAnimatedPresence } from "@/lib/use-animated-presence";
 import type { ContactMethod, OrderPayload, OrderResponse } from "@/types/catalog";
 
-const CONTACT_METHODS: ContactMethod[] = ["telegram", "phone", "whatsapp", "viber"];
+const CONTACT_METHODS: ContactMethod[] = ["phone", "whatsapp", "telegram", "viber"];
 
 export function CartDrawer() {
   const {
@@ -31,11 +39,13 @@ export function CartDrawer() {
     setCartOpen,
   } = useApp();
   const t = UI_COPY[locale];
+  const cfg = t.product.configurator;
   const { mounted, isClosing } = useAnimatedPresence(isCartOpen, 320);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [contactMethod, setContactMethod] = useState<ContactMethod>("telegram");
+  const [address, setAddress] = useState("");
+  const [contactMethod, setContactMethod] = useState<ContactMethod>("phone");
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -70,6 +80,10 @@ export function CartDrawer() {
     }
   };
 
+  const hasAnyDistanceDelivery = items.some(
+    (item) => item.config?.deliveryCity === "other"
+  );
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
@@ -86,6 +100,7 @@ export function CartDrawer() {
         name: name.trim(),
         phone: phone.trim(),
         contactMethod,
+        address: address.trim() || undefined,
         comment: comment.trim() || undefined,
       },
       items: items.map((item) => ({
@@ -93,6 +108,7 @@ export function CartDrawer() {
         textureId: item.textureId,
         colorId: item.colorId,
         quantity: item.quantity,
+        ...(item.config ? { config: item.config } : {}),
       })),
     };
 
@@ -102,10 +118,16 @@ export function CartDrawer() {
       items: items.map((item) => ({
         slug: item.slug,
         name: item.name,
+        category: item.category,
+        subCategory: item.subCategory,
+        hasStorage: item.hasStorage,
+        sleepingArea: item.sleepingArea,
+        basePriceMdl: item.basePriceMdl ?? item.priceMdl,
         priceMdl: item.priceMdl,
         textureId: item.textureId,
         colorId: item.colorId,
         quantity: item.quantity,
+        config: item.config,
       })),
     };
 
@@ -153,7 +175,7 @@ export function CartDrawer() {
       {/* Smoked Translucent Liquid Glass Drawer Sheet */}
       <aside
         data-cart-drawer
-        className={`glass-menu-sheet relative z-10 m-2 flex h-[calc(100%-16px)] w-[calc(100%-16px)] max-w-[460px] flex-col overflow-hidden rounded-[26px] transition-[transform,opacity] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:m-0 sm:h-full sm:w-full sm:rounded-[28px] ${
+        className={`glass-menu-sheet relative z-10 m-2 flex h-[calc(100%-16px)] w-[calc(100%-16px)] max-w-[480px] flex-col overflow-hidden rounded-[26px] transition-[transform,opacity] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:m-0 sm:h-full sm:w-full sm:rounded-[28px] ${
           isClosing
             ? "translate-x-10 scale-[0.98] opacity-0"
             : "crispol-slide-next translate-x-0 scale-100 opacity-100"
@@ -261,27 +283,67 @@ export function CartDrawer() {
             </div>
           ) : (
             <div className="space-y-4">
-              {/* Frosted Glass Items List */}
+              {/* Frosted Glass Items List with Full Configuration Breakdown */}
               <ul className="space-y-3">
                 {items.map((item) => {
-                  const texture = getTextureById(item.textureId);
                   const color = getColorById(item.colorId);
+                  const normalizedConfig = sanitizeProductConfiguration(
+                    {
+                      category: item.category,
+                      defaultTextureId: item.textureId,
+                    },
+                    item.config,
+                    item.textureId
+                  );
+                  const basePrice = item.basePriceMdl ?? item.priceMdl;
+                  const pricing = calculateConfigurationPricing(
+                    {
+                      priceMdl: basePrice,
+                      category: item.category,
+                      hasStorage: item.hasStorage,
+                    },
+                    normalizedConfig
+                  );
+                  const mattress = getMattressById(normalizedConfig.mattressId);
+                  const isBed = item.category === "beds";
+                  const bedSizeLabel = isBed
+                    ? formatBedSizeLabel(
+                        {
+                          sleepingArea: item.sleepingArea,
+                          subCategory: item.subCategory,
+                        },
+                        normalizedConfig,
+                        locale
+                      )
+                    : undefined;
+                  const fabricLabel = formatFabricSummary(
+                    item.textureId,
+                    item.colorId,
+                    normalizedConfig.fabricTierId,
+                    locale
+                  );
+                  const cityLabel = formatDeliveryCityLabel(
+                    normalizedConfig,
+                    locale
+                  );
+
                   return (
                     <li
                       key={item.id}
-                      className="glass-menu-tile rounded-[20px] p-3 text-white"
+                      data-cart-item={item.slug}
+                      className="glass-menu-tile rounded-[20px] p-3.5 text-white"
                     >
                       <div className="flex gap-3.5">
                         <Link
                           href={localizePath(`/catalog/${item.slug}`, locale)}
                           onClick={handleClose}
-                          className="relative h-20 w-28 shrink-0 overflow-hidden rounded-[14px] bg-white/10 ring-1 ring-white/25"
+                          className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[14px] bg-white/10 ring-1 ring-white/25"
                         >
                           <Image
                             src={item.image}
                             alt={item.name}
                             fill
-                            sizes="112px"
+                            sizes="96px"
                             className="object-cover"
                           />
                         </Link>
@@ -305,14 +367,53 @@ export function CartDrawer() {
                             </button>
                           </div>
 
-                          <div className="mt-1 flex items-center gap-1.5 text-[12px] text-white/80">
+                          <div className="mt-1 flex items-center gap-1.5 text-[12px] text-white/85">
                             <span
                               className="h-3 w-3 shrink-0 rounded-full border border-white/45"
                               style={{ backgroundColor: color.hex }}
                             />
-                            <span className="truncate">
-                              {texture.shortName[locale]} · {color.name[locale]}
-                            </span>
+                            <span className="truncate">{fabricLabel}</span>
+                          </div>
+
+                          <div className="mt-2 space-y-0.5 text-[11.5px] leading-snug text-white/75">
+                            <p>
+                              {t.cart.detailBase}: {formatPriceMdl(basePrice)}
+                            </p>
+                            {bedSizeLabel && (
+                              <p>
+                                {t.cart.detailSize}: {bedSizeLabel}
+                              </p>
+                            )}
+                            {isBed && (
+                              <p>
+                                {t.cart.detailMattress}: {mattress.name[locale]}
+                                {pricing.mattressPriceMdl > 0
+                                  ? ` (+${formatPriceMdl(pricing.mattressPriceMdl)})`
+                                  : ""}
+                              </p>
+                            )}
+                            <p>
+                              {t.cart.detailDelivery}: {cityLabel}{" "}
+                              {pricing.hasDistanceDelivery
+                                ? `(${cfg.cityOtherBadge})`
+                                : `(${cfg.cityChisinauBadge})`}
+                            </p>
+                            <p>
+                              {t.cart.detailCarryUp}:{" "}
+                              {normalizedConfig.carryUpEnabled
+                                ? `${normalizedConfig.carryUpFloor} ${t.cart.floorShort} (+${formatPriceMdl(
+                                    pricing.carryUpPriceMdl
+                                  )})`
+                                : `${cfg.carryUpOffTitle} (0 MDL)`}
+                            </p>
+                            <p>
+                              {t.cart.detailAssembly}:{" "}
+                              {normalizedConfig.assemblyEnabled
+                                ? `${cfg.assemblyOnTitle} (+${formatPriceMdl(
+                                    pricing.assemblyPriceMdl
+                                  )})`
+                                : `${cfg.assemblyOffTitle} (0 MDL)`}
+                            </p>
                           </div>
 
                           <div className="mt-3 flex items-center justify-between gap-2">
@@ -338,7 +439,7 @@ export function CartDrawer() {
                               </button>
                             </div>
 
-                            <span className="font-mono-tech text-[14px] font-semibold text-[#EFE3DA]">
+                            <span className="font-mono-tech text-[14.5px] font-semibold text-[#EFE3DA]">
                               {formatPriceMdl(item.priceMdl * item.quantity)}
                             </span>
                           </div>
@@ -349,7 +450,7 @@ export function CartDrawer() {
                 })}
               </ul>
 
-              {/* Frosted Glass Checkout Form */}
+              {/* Frosted Glass Checkout Form (No Online Card Payment) */}
               <form
                 onSubmit={handleSubmit}
                 className="rounded-[22px] border border-white/24 bg-white/10 p-4 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.34)] sm:p-5"
@@ -384,6 +485,20 @@ export function CartDrawer() {
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={t.cart.phonePlaceholder}
                       className="font-mono-tech min-h-[44px] w-full rounded-[14px] border border-white/22 bg-white/12 px-3.5 text-[14px] text-white caret-[#EFE3DA] outline-none transition-colors placeholder:text-white/45 focus:border-white/65 focus:bg-white/18"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-[12px] font-medium text-white/80">
+                      {t.cart.addressLabel}
+                    </label>
+                    <input
+                      type="text"
+                      data-cart-address-input
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      placeholder={t.cart.addressPlaceholder}
+                      className="min-h-[44px] w-full rounded-[14px] border border-white/22 bg-white/12 px-3.5 text-[14px] text-white caret-[#EFE3DA] outline-none transition-colors placeholder:text-white/45 focus:border-white/65 focus:bg-white/18"
                     />
                   </div>
 
@@ -430,13 +545,25 @@ export function CartDrawer() {
                 )}
 
                 <div className="mt-4 border-t border-white/15 pt-4">
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[14px] text-white/80">{t.cart.totalLabel}</span>
-                    <span className="font-mono-tech text-[22px] font-semibold text-white">
-                      {formatPriceMdl(totalMdl)}
-                    </span>
+                    <div className="text-right">
+                      <span
+                        data-cart-total
+                        className="font-mono-tech text-[22px] font-semibold text-white"
+                      >
+                        {formatPriceMdl(totalMdl)}
+                      </span>
+                      {hasAnyDistanceDelivery && (
+                        <span className="block text-[11.5px] text-[#EFE3DA]">
+                          {t.cart.distanceNote}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <p className="mt-1 text-[12px] text-white/70">{t.cart.paymentNote}</p>
+                  <p className="mt-1.5 text-[12px] leading-snug text-white/75">
+                    {t.cart.paymentNote}
+                  </p>
 
                   <button
                     type="submit"

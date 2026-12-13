@@ -80,7 +80,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
                     />
                   )}
                   <span className="glass-pill-photo font-mono-tech absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-medium">
-                    {step.spec}
+                    {step.spec[locale]}
                   </span>
                 </div>
 
@@ -130,7 +130,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
                         0{idx + 1} · {mech.category[locale]}
                       </span>
                       <span className="glass-btn-light font-mono-tech rounded-full px-2.5 py-0.5 text-[11px]">
-                        {mech.spec}
+                        {mech.spec[locale]}
                       </span>
                     </div>
                     <h3 className="font-display mt-3 text-[22px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
@@ -193,13 +193,17 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
         </section>
       </div>
 
-      {/* Full-Bleed Custom Geometry Banner with Calm Cat Bedroom Clip */}
+      {/* Full-Bleed Bed Sizing & Lead Time Banner */}
       <div className="cv-section pt-20">
         <FullBleedBanner
           videoSrc="/media/clips/cat-bedroom.mp4"
           posterSrc="/media/clips/cat-bedroom-poster.jpg"
           imageAlt={copy.customTitle}
-          eyebrow="±5 см · 140×200 — 200×200"
+          eyebrow={
+            locale === "ro"
+              ? "90×200 - 200×200 cm · Termen 1-2 săptămâni"
+              : "90×200 - 200×200 см · Срок 1-2 недели"
+          }
           title={copy.customTitle}
           subtitle={copy.customBody}
           heightClassName="min-h-[420px] sm:min-h-[480px]"

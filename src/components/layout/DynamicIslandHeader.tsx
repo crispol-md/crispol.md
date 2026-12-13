@@ -175,12 +175,14 @@ export function DynamicIslandHeader() {
   const sofasHref = localizePath("/catalog/sofas", locale);
   const bedsHref = localizePath("/catalog/beds", locale);
   const techHref = localizePath("/technologies", locale);
+  const reviewsHref = localizePath("/reviews", locale);
   const aboutHref = localizePath("/about", locale);
   const contactsHref = localizePath("/contacts", locale);
 
   const navItems = [
     { label: nav.catalog, href: catalogHref, matchPrefix: true },
     { label: nav.technologies, href: techHref, matchPrefix: false },
+    { label: nav.reviews, href: reviewsHref, matchPrefix: false },
     { label: nav.about, href: aboutHref, matchPrefix: false },
     { label: nav.contacts, href: contactsHref, matchPrefix: false },
   ];
@@ -189,6 +191,7 @@ export function DynamicIslandHeader() {
     { id: "catalog", label: nav.catalog, href: catalogHref },
     { id: "sofas", label: nav.sofas, href: sofasHref },
     { id: "beds", label: nav.beds, href: bedsHref },
+    { id: "reviews", label: nav.reviews, href: reviewsHref },
     { id: "technologies", label: nav.technologies, href: techHref },
     { id: "about", label: nav.about, href: aboutHref },
     { id: "contacts", label: nav.contacts, href: contactsHref },
@@ -254,7 +257,7 @@ export function DynamicIslandHeader() {
                       key={item.href}
                       href={item.href}
                       tabIndex={isExpanded ? 0 : -1}
-                      className={`rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`rounded-full px-2.5 py-2 text-[13.5px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:px-3.5 lg:text-[14px] ${
                         isActive
                           ? overDarkHero
                             ? "bg-white/20 text-white"

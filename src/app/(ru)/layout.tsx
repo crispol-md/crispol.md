@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(BRAND.siteUrl),
   applicationName: BRAND.name,
   title: {
-    default: "Crispol — Диваны и кровати от производителя в Молдове",
+    default: "Crispol | Диваны и кровати от производителя в Молдове",
     template: "%s",
   },
   description:
-    "Мебельная фабрика Crispol в Бельцах с 1997 года: 31 модель диванов и кроватей по прямой цене в MDL, ткани Антикоготь, бесплатная доставка в Кишинёв и Бельцы.",
+    "Диваны и кровати Crispol напрямую с фабрики в Бельцах. Более 30 лет опыта, 31 модель, бесплатная доставка в Кишинёв и Бельцы, гарантия 1,5 года.",
   alternates: {
     types: {
       "text/plain": `${BRAND.siteUrl}/llms.txt`,

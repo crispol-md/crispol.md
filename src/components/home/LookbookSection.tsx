@@ -17,34 +17,22 @@ interface LookbookTileConfig {
 
 const LOOKBOOK_TILES: LookbookTileConfig[] = [
   {
-    slug: "nova",
-    image: "/media/renders/nova/04.jpg",
+    slug: "siena",
+    image: "/media/renders/siena/01.jpg",
     spanClass: "md:col-span-7 md:row-span-2",
     aspectClass: "min-h-[280px] sm:min-h-[340px] md:h-full md:min-h-[520px]",
   },
   {
-    slug: "alba",
-    image: "/media/renders/alba/05.jpg",
-    spanClass: "md:col-span-5",
-    aspectClass: "min-h-[240px] md:min-h-[250px]",
-  },
-  {
-    slug: "cruz",
-    image: "/media/renders/cruz/01.jpg",
-    spanClass: "md:col-span-5",
-    aspectClass: "min-h-[240px] md:min-h-[250px]",
-  },
-  {
     slug: "cloud",
-    image: "/media/renders/cloud/04.jpg",
-    spanClass: "md:col-span-4",
-    aspectClass: "min-h-[240px] sm:min-h-[280px]",
+    image: "/media/renders/cloud/01.jpg",
+    spanClass: "md:col-span-5",
+    aspectClass: "min-h-[240px] md:min-h-[250px]",
   },
   {
-    slug: "luna",
-    image: "/media/renders/luna/04.jpg",
-    spanClass: "md:col-span-4",
-    aspectClass: "min-h-[240px] sm:min-h-[280px]",
+    slug: "trio",
+    image: "/media/renders/trio/01.jpg",
+    spanClass: "md:col-span-5",
+    aspectClass: "min-h-[240px] md:min-h-[250px]",
   },
   {
     slug: "mars",
@@ -53,8 +41,20 @@ const LOOKBOOK_TILES: LookbookTileConfig[] = [
     aspectClass: "min-h-[240px] sm:min-h-[280px]",
   },
   {
+    slug: "alba",
+    image: "/media/renders/alba/01.jpg",
+    spanClass: "md:col-span-4",
+    aspectClass: "min-h-[240px] sm:min-h-[280px]",
+  },
+  {
+    slug: "luna",
+    image: "/media/renders/luna/01.jpg",
+    spanClass: "md:col-span-4",
+    aspectClass: "min-h-[240px] sm:min-h-[280px]",
+  },
+  {
     slug: "linea",
-    image: "/media/renders/linea/04.jpg",
+    image: "/media/renders/linea/01.jpg",
     spanClass: "md:col-span-12",
     aspectClass: "min-h-[260px] sm:min-h-[340px] lg:min-h-[420px]",
   },

@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(BRAND.siteUrl),
   applicationName: BRAND.name,
   title: {
-    default: "Crispol — Canapele și paturi de la producător în Moldova",
+    default: "Crispol | Canapele și paturi de la producător în Moldova",
     template: "%s",
   },
   description:
-    "Fabrica de mobilă moale Crispol din Bălți din 1997: 31 de modele de canapele și paturi la preț direct în MDL, stofe Anti-gheare, livrare gratuită în Chișinău și Bălți.",
+    "Canapele și paturi Crispol direct de la fabrica din Bălți. Peste 30 de ani de experiență, 31 de modele, livrare gratuită în Chișinău și Bălți.",
   alternates: {
     types: {
       "text/plain": `${BRAND.siteUrl}/llms.txt`,

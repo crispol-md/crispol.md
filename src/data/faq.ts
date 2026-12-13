@@ -12,91 +12,80 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: "delivery",
+    id: "availability-lead-time",
     question: {
-      ru: "Сколько стоит доставка в Кишинёв и Бельцы?",
-      ro: "Cât costă livrarea în Chișinău și Bălți?",
+      ru: "Есть ли модель в наличии прямо сейчас, и сколько ждать под заказ?",
+      ro: "Este modelul în stoc acum și cât durează executarea la comandă?",
     },
     answer: {
-      ru: "Доставка с нашей фабрики в Бельцах в Кишинёв и по Бельцам — бесплатная. Также доставляем мебель собственным транспортом по всей территории Молдовы (стоимость доставки в другие районы заранее уточняет менеджер при оформлении заказа).",
-      ro: "Livrarea de la fabrica noastră din Bălți către Chișinău și în municipiul Bălți este gratuită. De asemenea, livrăm cu transport propriu în toată Moldova (pentru alte raioane, costul exact este comunicat transparent de manager la confirmarea comenzii).",
+      ru: "Часть моделей и ходовых цветов есть готовыми на складе: привезём в ближайший рейс. Если нужной модели или оттенка нет в наличии, изготовим под заказ за 1-2 недели на нашем производстве в Бельцах. Редкие сложные заказы занимают до 3 недель, о чём всегда предупреждаем заранее до оформления.",
+      ro: "O parte din modele și culorile populare sunt gata pe stoc și le livrăm cu următoarea cursă. Dacă modelul sau nuanța dorită nu este în stoc, o producem la comandă în 1-2 săptămâni la atelierul nostru din Bălți. Comenzile rare și complexe durează până la 3 săptămâni, despre care anunțăm întotdeauna din timp.",
     },
   },
   {
-    id: "payment",
+    id: "fabrics-daylight",
     question: {
-      ru: "Как происходит оплата? Нужна ли предоплата?",
-      ro: "Cum se face achitarea? Este necesar avans?",
+      ru: "Какие цвета и ткани доступны, как выбрать оттенок из Кишинёва?",
+      ro: "Ce culori și stofe sunt disponibile și cum aleg nuanța din Chișinău?",
     },
     answer: {
-      ru: "На стандартные модели оплата производится наличными при получении — уже после того, как мебель привезли и вы лично осмотрели качество обивки, швов и работу механизма. Для нестандартных индивидуальных размеров детали оплаты согласовываются индивидуально.",
-      ro: "Pentru modelele standard, achitarea se face numerar la livrare — doar după ce mobilierul ajunge la tine și verifici personal cusăturile, stofa și mecanismul. Pentru dimensiuni atipice la comandă, condițiile se stabilesc individual.",
+      ru: "Работаем с любыми мебельными тканями: велюр, букле, рогожка, Антикоготь и усиленные водоотталкивающие ткани (Waterproof, +200 MDL/м²). Если вы находитесь в Кишинёве или другом городе, отправляем живые фото и видео нужных образцов при дневном свете в Telegram, WhatsApp или Viber, чтобы цвет не отличался на экране.",
+      ro: "Lucrăm cu orice tip de stofă de mobilier: velur, bucle, rogojină, Anti-gheare și stofe impermeabile întărite (Waterproof, +200 MDL/m²). Dacă sunteți în Chișinău sau în alt oraș, vă trimitem poze și video reale ale mostrelor la lumină naturală pe Telegram, WhatsApp sau Viber.",
     },
   },
   {
-    id: "custom-size",
+    id: "bed-sizes",
     question: {
-      ru: "Можно ли изменить размеры дивана или кровати под мою комнату?",
-      ro: "Se pot adapta dimensiunile canapelei sau patului pentru camera mea?",
+      ru: "Какие есть размеры кроватей?",
+      ro: "Ce dimensiuni de paturi sunt disponibile?",
     },
     answer: {
-      ru: "Да, благодаря собственному производству мы адаптируем длину, глубину, ширину спального места, угол оттоманки или высоту изголовья с шагом от 5 см. Просто укажите нужные габариты при бронировании или напишите в Telegram / WhatsApp.",
-      ro: "Da, datorită producției proprii putem adapta lungimea, adâncimea, suprafața de dormit, partea colțarului sau înălțimea tăbliei cu pas de la 5 cm. Menționați dimensiunile dorite la rezervare sau pe Telegram / WhatsApp.",
+      ru: "Сделаем любой размер под ваш матрас: односпальную (90×200, 105×200 см), 140×200, 160×200, 180×200 или 200×200 см с любой понравившейся спинкой из нашего каталога. В карточке каждой кровати отдельно указаны размер спального места (под матрас) и внешние габариты каркаса, чтобы кровать точно встала в спальню.",
+      ro: "Executăm orice dimensiune pentru salteaua dvs.: single (90×200, 105×200 cm), 140×200, 160×200, 180×200 sau 200×200 cm cu orice tăblie din catalogul nostru. În fișa fiecărui pat sunt indicate separat dimensiunea spațiului de dormit și dimensiunile exterioare ale cadrului.",
     },
   },
   {
-    id: "fabrics",
+    id: "delivery-services",
     question: {
-      ru: "Как выбрать ткань и оттенок вживую?",
-      ro: "Cum pot alege stofa și nuanța pe viu?",
+      ru: "Сколько стоит доставка, подъём на этаж и сборка?",
+      ro: "Cât costă livrarea, urcarea la etaj și montajul?",
     },
     answer: {
-      ru: "В базе Crispol 10 базовых оттенков и более 50 вариантов тканей: велюр, букле, рогожка, Антикоготь и ткани с пропиткой Waterproof. Мы отправляем подробные фото и видео образцов при дневном свете или помогаем с подбором живых отрезов в Бельцах и Кишинёве.",
-      ro: "În colecția Crispol ai 10 nuanțe de bază și peste 50 de opțiuni de stofe: velur, bucle, rogojină, Anti-gheare și țesături Waterproof. Trimitem fotografii și video la lumină naturală sau oferim asistență pentru mostre reale în Bălți și Chișinău.",
+      ru: "В Кишинёв машина едет каждую неделю (в четверг или пятницу), заранее даём прямой контакт водителя; также есть точка выдачи и хранения в Кишинёве на Calea Orheiului. Доставка по Бельцам и Кишинёву бесплатная до подъезда. В другие города Молдовы доставка стоит 9 MDL/км в одну сторону (18 MDL/км туда и обратно от Бельц). Подъём в квартиру: 50 MDL за этаж (с лифтом или без). Сборка на месте: диван 200 MDL, кровать без механизма 200 MDL, кровать с подъёмным механизмом 300 MDL.",
+      ro: "Spre Chișinău mașina pleacă săptămânal (joi sau vineri), oferim din timp contactul șoferului; există și punct de ridicare și depozitare în Chișinău pe Calea Orheiului. Livrarea în Bălți și Chișinău este gratuită până la scară. În alte orașe din Moldova costă 9 MDL/km într-un sens (18 MDL/km tur-retur din Bălți). Urcarea în apartament: 50 MDL pe etaj (cu sau fără lift). Montajul la domiciliu: canapea 200 MDL, pat fără mecanism 200 MDL, pat cu mecanism de ridicare 300 MDL.",
     },
   },
   {
-    id: "lead-time",
+    id: "prepayment",
     question: {
-      ru: "Какие сроки изготовления?",
-      ro: "Care este termenul de producție?",
+      ru: "Нужна ли предоплата?",
+      ro: "Este necesar avans?",
     },
     answer: {
-      ru: "Средний срок изготовления на фабрике составляет от 7 до 14 рабочих дней в зависимости от выбранной модели и наличия ткани на складе. Многие популярные позиции доступны быстрее — точный срок фиксируем при подтверждении заявки.",
-      ro: "Termenul mediu de execuție la fabrică este de 7 până la 14 zile lucrătoare, în funcție de model și disponibilitatea stofei. Multe modele populare pot fi gata mai rapid — confirmăm data exactă la preluarea comenzii.",
+      ru: "Модели, которые есть готовыми в наличии, оплачиваются полностью при получении после осмотра. Изготовление под заказ (в выбранном цвете, ткани или размере) оформляется с предоплатой 20%, а оставшиеся 80% вы оплачиваете при получении после осмотра мебели.",
+      ro: "Modelele aflate gata în stoc se achită integral la livrare, după verificare. Executarea la comandă (în culoarea, stofa sau dimensiunea aleasă) se face cu un avans de 20%, iar restul de 80% se achită la livrare după verificarea mobilierului.",
     },
   },
   {
-    id: "warranty",
+    id: "direct-pricing",
     question: {
-      ru: "Есть ли гарантия и официальные документы?",
-      ro: "Oferiți garanție și acte oficiale?",
+      ru: "Почему цены ниже, чем в мебельных салонах Кишинёва?",
+      ro: "De ce prețurile sunt mai mici decât în saloanele din Chișinău?",
     },
     answer: {
-      ru: "Да. Мы работаем официально как F.P.C. CRISPOL S.R.L. (IDNO 1003602009025) с 1997 года — почти 30 лет на рынке мебели Молдовы. Предоставляем официальный гарантийный талон и поддержку по любым вопросам после доставки.",
-      ro: "Da. Activăm oficial ca F.P.C. CRISPOL S.R.L. (IDNO 1003602009025) din 1997 — aproape 30 de ani pe piața de mobilă din Moldova. Oferim certificat de garanție oficial și suport post-livrare.",
+      ru: "У нас полный цикл производства в Бельцах: распил, сборка каркаса, пошив чехлов, обивка и своя доставка. Мы не платим за аренду дорогих выставочных залов в торговых центрах Кишинёва и работаем напрямую без посредников, поэтому вы платите честную цену производителя.",
+      ro: "Avem ciclu complet de producție la Bălți: debitare, asamblare carcasă, croitorie, tapițare și transport propriu. Nu plătim chirii mari pentru showroomuri în centrele comerciale din Chișinău și vindem direct fără intermediari.",
     },
   },
   {
-    id: "showroom",
+    id: "warranty-company",
     question: {
-      ru: "Можно ли приехать и посмотреть производство и модели вживую?",
-      ro: "Pot vizita fabrica sau showroomul să văd modelele pe viu?",
+      ru: "Какая гарантия и кто производитель?",
+      ro: "Ce garanție oferiți și cine este producătorul?",
     },
     answer: {
-      ru: "Конечно. Наша фабрика и выставочный зал находятся по адресу: г. Бельцы, ул. Пушкина 98А (Пн–Сб, 09:00 – 19:00). Перед визитом позвоните на +373 78 128 316, чтобы мастер подготовил интересующие модели и каталоги тканей.",
-      ro: "Desigur. Fabrica și showroomul nostru se află pe adresa: mun. Bălți, str. Pușkin 98A (Lun–Sâm, 09:00 – 19:00). Sunați înainte la +373 78 128 316 pentru a pregăti modelele și mostrele care vă interesează.",
-    },
-  },
-  {
-    id: "pets",
-    question: {
-      ru: "Какие ткани лучше всего подходят, если дома дети или животные?",
-      ro: "Ce stofe sunt recomandate dacă avem copii sau animale de companie?",
-    },
-    answer: {
-      ru: "Рекомендуем плотный микровелюр категории Антикоготь (100 000+ циклов по тесту Мартиндейла — без рыхлых петель, когти не цепляются) или ткани с защитой Waterproof: пролитые напитки не впитываются сразу и легко убираются сухой салфеткой.",
-      ro: "Recomandăm micro-velurul dens Anti-gheare (peste 100 000 cicluri Martindale — fără bucle în care să se agațe ghearele) sau țesăturile cu tratament Waterproof, unde lichidele rămân la suprafață și se șterg ușor.",
+      ru: "Официальная гарантия 1,5 года (18 месяцев) на конструкцию и механизмы при бережной эксплуатации. Производитель: CRISPOL SRL, IDNO 1003602009025. Делаем мебель с 1990 года (официальная регистрация компании в 1997 году). Адрес производства и салона: г. Бельцы, ул. Пушкина 98 (телефон +373 78 128 316).",
+      ro: "Oferim garanție oficială de 1,5 ani (18 luni) pentru structură și mecanisme la exploatare atentă. Producător: CRISPOL SRL, IDNO 1003602009025. Producem mobilier din 1990 (înregistrare oficială în 1997). Adresa atelierului și salonului: Bălți, str. Pușkin 98 (telefon +373 78 128 316).",
     },
   },
 ];

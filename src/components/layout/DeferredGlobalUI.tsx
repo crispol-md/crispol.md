@@ -45,7 +45,7 @@ function getServerPointerCapableSnapshot() {
 
 /**
  * Loads CartDrawer, QuickBookModal, and Desktop Glass Cursor lazily only when
- * opened or on fine-pointer desktop devices — zero initial JS cost on mobile.
+ * opened or on fine-pointer desktop devices, with zero initial JS cost on mobile.
  */
 export function DeferredGlobalUI() {
   const { isCartOpen, quickBook } = useApp();

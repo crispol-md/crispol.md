@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, RevealMedia } from "@/components/ui/MotionReveal";
+import { getAllProducts } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
-import { localizePath } from "@/lib/format";
+import { formatPriceMdl, localizePath } from "@/lib/format";
 import type { Locale } from "@/types/catalog";
 
 interface CategoriesSectionProps {
@@ -14,22 +15,33 @@ interface CategoriesSectionProps {
 export function CategoriesSection({ locale }: CategoriesSectionProps) {
   const t = UI_COPY[locale];
   const catalogHref = localizePath("/catalog", locale);
+  const allProducts = getAllProducts();
+  const sofas = allProducts.filter((p) => p.category === "sofas");
+  const beds = allProducts.filter((p) => p.category === "beds");
+  const minSofaPrice = sofas.length ? Math.min(...sofas.map((p) => p.priceMdl)) : 5500;
+  const minBedPrice = beds.length ? Math.min(...beds.map((p) => p.priceMdl)) : 5500;
 
   const categories = [
     {
       id: "sofas",
       index: "01",
       title: t.home.sofasTitle,
-      meta: t.home.sofasMeta,
+      meta:
+        locale === "ro"
+          ? `${sofas.length} modele · de la ${formatPriceMdl(minSofaPrice)}`
+          : `${sofas.length} моделей · от ${formatPriceMdl(minSofaPrice)}`,
       desc: t.home.sofasDesc,
-      image: "/media/renders/giga/01.jpg",
+      image: "/media/renders/mars/01.jpg",
       href: `${catalogHref}/sofas`,
     },
     {
       id: "beds",
       index: "02",
       title: t.home.bedsTitle,
-      meta: t.home.bedsMeta,
+      meta:
+        locale === "ro"
+          ? `${beds.length} modele · de la ${formatPriceMdl(minBedPrice)}`
+          : `${beds.length} моделей · от ${formatPriceMdl(minBedPrice)}`,
       desc: t.home.bedsDesc,
       image: "/media/renders/siena/01.jpg",
       href: `${catalogHref}/beds`,

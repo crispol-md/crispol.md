@@ -1,34 +1,40 @@
 import { BRAND } from "@/data/brand";
-import { CATALOG } from "@/data/catalog";
+import { getAllProducts } from "@/data/catalog";
 import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
 import { FAQ_ITEMS } from "@/data/faq";
 import { DELIVERY_PAGE_CONTENT } from "@/data/seo-content";
 import { MECHANISMS_DETAIL, TECHNOLOGIES } from "@/data/technologies";
-import { MOLDOVA_TESTIMONIALS } from "@/data/testimonials";
+import { CLIENT_REVIEWS } from "@/data/reviews";
 import { MOLDOVA_SERVICE_AREAS } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export async function GET() {
-  const sofas = CATALOG.filter((p) => p.category === "sofas");
-  const beds = CATALOG.filter((p) => p.category === "beds");
+  const products = getAllProducts();
+  const sofas = products.filter((p) => p.category === "sofas");
+  const beds = products.filter((p) => p.category === "beds");
 
-  const productLines = CATALOG.map((p) => {
-    const ruUrl = `${BRAND.siteUrl}/catalog/${p.slug}`;
-    const roUrl = `${BRAND.siteUrl}/ro/catalog/${p.slug}`;
-    return `### ${p.name} (${p.category === "sofas" ? "Диван / Canapea" : "Кровать / Pat"})
+  const productLines = products
+    .map((p) => {
+      const ruUrl = `${BRAND.siteUrl}/catalog/${p.slug}`;
+      const roUrl = `${BRAND.siteUrl}/ro/catalog/${p.slug}`;
+      const dimLabel = p.category === "beds" ? "Outer Frame Dimensions" : "Dimensions";
+      return `### ${p.name} (${p.category === "sofas" ? "Диван / Canapea" : "Кровать / Pat"})
 - Price: ${p.priceMdl} MDL
 - Category: ${p.category} (${p.subCategory})
-- Dimensions: ${p.dimensions}
+- ${dimLabel}: ${p.dimensions}
 - Sleeping Area: ${p.sleepingArea}
 - Mechanism: RU "${p.mechanism.ru}" | RO "${p.mechanism.ro}"
-- Storage Box: ${p.hasStorage ? "Yes" : "No"} — RU "${p.storageDescription.ru}" | RO "${p.storageDescription.ro}"${p.headboardHeight ? `\n- Headboard Height: ${p.headboardHeight}` : ""}
-- Custom Sizing: Adjustable with ±5 cm step on order
+- Storage Box: ${p.hasStorage ? "Yes" : "No"} · RU "${p.storageDescription.ru}" | RO "${p.storageDescription.ro}"${
+        p.headboardHeight ? `\n- Headboard Height: ${p.headboardHeight}` : ""
+      }
+- Lead Time: In-stock on nearest trip, or 1-2 weeks made to order
 - URLs: RU ${ruUrl} | RO ${roUrl}
 - Video Overview: ${p.youtubeUrl}
 - RU Summary: ${p.summary.ru}
 - RO Summary: ${p.summary.ro}`;
-  }).join("\n\n");
+    })
+    .join("\n\n");
 
   const textureLines = FABRIC_TEXTURES.map(
     (tex) =>
@@ -40,31 +46,31 @@ export async function GET() {
   ).join("\n");
 
   const mechanismLines = MECHANISMS_DETAIL.map(
-    (m) => `- **${m.name.ru} / ${m.name.ro}** (${m.spec}): ${m.summary.ru}`
+    (m) => `- **${m.name.ru} / ${m.name.ro}** (${m.spec.ru}): ${m.summary.ru}`
   ).join("\n");
 
   const techLines = TECHNOLOGIES.map(
-    (t) => `- **${t.index}. ${t.title.ru} / ${t.title.ro}** (${t.spec}): ${t.detail.ru}`
+    (t) => `- **${t.index}. ${t.title.ru} / ${t.title.ro}** (${t.spec.ru}): ${t.detail.ru}`
   ).join("\n");
 
   const faqLines = FAQ_ITEMS.map(
     (f) => `#### ${f.question.ru} / ${f.question.ro}\n- RU: ${f.answer.ru}\n- RO: ${f.answer.ro}`
   ).join("\n\n");
 
-  const reviewLines = MOLDOVA_TESTIMONIALS.map(
+  const reviewLines = CLIENT_REVIEWS.map(
     (r) =>
       `- **${r.authorName}** (${r.city.ru} / ${r.city.ro}, ${r.dateLabel.ro}, model \`${r.productSlug}\`, 5/5): ${r.originalText}`
   ).join("\n");
 
-  const markdown = `# Crispol Moldova — Full Catalog, Engineering & Service Knowledge Base
+  const markdown = `# Crispol Moldova: Full Catalog, Materials & Service Knowledge Base
 
 ## 1. Company & Official Registry Data
 - Brand: ${BRAND.name}
 - Legal Name: ${BRAND.legalName}
 - Registration IDNO: ${BRAND.idno}
-- Founded: ${BRAND.foundedYear} (Bălți, Republic of Moldova)
-- Factory & Showroom Address: ${BRAND.factoryAddress.ro} / ${BRAND.factoryAddress.ru} (MD-3100, Moldova)
-- Legal Address: ${BRAND.legalAddress.ro} / ${BRAND.legalAddress.ru}
+- Experience: Making upholstered furniture since ${BRAND.foundedYear} (company registered ${BRAND.registeredYear}), 15,000+ finished pieces
+- Production & Showroom Address: ${BRAND.factoryAddress.ro} / ${BRAND.factoryAddress.ru}
+- Chișinău Pickup & Storage Point: ${BRAND.chisinauPickup.ro}
 - Phone / WhatsApp / Viber: ${BRAND.phoneDisplay} (${BRAND.phoneRaw})
 - Telegram: ${BRAND.telegramUrl} | Telegram Bot: ${BRAND.telegramBotUrl}
 - Working Hours: ${BRAND.workingHours.ro}
@@ -78,32 +84,34 @@ export async function GET() {
   - YouTube: ${BRAND.youtubeUrl}
   - X: ${BRAND.xUrl}
 
-## 2. Delivery, Payment & Guarantee in Moldova
-- Free Delivery Zones (0 MDL): Bălți (all districts) and Chișinău (${DELIVERY_PAGE_CONTENT.zones[0].areas.ro}).
-- Nationwide Delivery Across Moldova: ${MOLDOVA_SERVICE_AREAS.join(", ")}.
-- Manufacturing Lead Time: 7 to 14 working days depending on model and selected fabric.
-- Payment Policy: Standard models require no advance prepayment — cash payment in MDL upon delivery after customer inspection at home.
-- Warranty: Official manufacturer warranty provided by ${BRAND.legalName}.
+## 2. Delivery, Assembly, Payment & Warranty in Moldova
+- Free Delivery Zones (0 MDL to building entrance): Bălți and Chișinău (${DELIVERY_PAGE_CONTENT.zones[0].areas.ro}). Weekly Chișinău trip every Thursday or Friday with driver contact provided in advance.
+- Nationwide Delivery Across Moldova (${MOLDOVA_SERVICE_AREAS.join(", ")}): 9 MDL/km one way (18 MDL/km round trip from Bălți).
+- Carry-up Service: 50 MDL per floor (with or without elevator).
+- On-site Assembly: Sofa 200 MDL, Bed without lift mechanism 200 MDL, Bed with lift mechanism 300 MDL.
+- Manufacturing Lead Time: In-stock models ship on the nearest trip; made-to-order takes 1-2 weeks (rare complex orders up to 3 weeks, always communicated upfront).
+- Payment Policy: In-stock models paid in MDL upon delivery after inspection. Made-to-order requires 20% prepayment, balance on delivery after inspection.
+- Warranty: 1.5 years (18 months) on frame construction and mechanisms under careful use, provided by ${BRAND.legalName}.
 
 ## 3. Upholstery Fabrics & Palette
-### 4 Signature Textures
+### 4 Main Fabric Types
 ${textureLines}
 
-### 10 Base Shades (50+ total options available via samples)
+### 10 Base Shades (daylight photos & videos sent on request; Waterproof option +200 MDL/m²)
 ${colorLines}
 
-## 4. Engineering Pillars & Transformation Mechanisms
-### 5 Engineering Standards
+## 4. Construction Standards & Mechanisms
+### 5 Production Pillars
 ${techLines}
 
 ### 5 Transformation & Lift Systems
 ${mechanismLines}
 
-## 5. Complete Catalog (${CATALOG.length} Models: ${sofas.length} Sofas, ${beds.length} Beds)
+## 5. Complete Catalog (${products.length} Models: ${sofas.length} Sofas, ${beds.length} Beds)
 
 ${productLines}
 
-## 6. Verified Customer Reviews in Chișinău
+## 6. Customer Reviews in Chișinău
 ${reviewLines}
 
 ## 7. Frequently Asked Questions (RU & RO)

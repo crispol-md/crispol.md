@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/liquid-glass-wordmark-footer";
 import { useApp } from "@/context/AppProviders";
 import { BRAND } from "@/data/brand";
+import { getAllProducts } from "@/data/catalog";
 import { localizePath } from "@/lib/format";
 
 const FOOTER_SCENE_IMAGE = "/media/renders/nova/01.jpg";
@@ -19,6 +20,9 @@ export function Footer() {
   const sceneRef = useRef<HTMLDivElement>(null);
 
   const isRo = locale === "ro";
+  const allProducts = getAllProducts();
+  const sofaCount = allProducts.filter((p) => p.category === "sofas").length;
+  const bedCount = allProducts.filter((p) => p.category === "beds").length;
   const homeHref = localizePath("/", locale);
   const catalogHref = localizePath("/catalog", locale);
   const techHref = localizePath("/technologies", locale);
@@ -30,13 +34,13 @@ export function Footer() {
     {
       title: isRo ? "Catalog" : "Каталог",
       links: [
-        { label: isRo ? "Toate 31 modele" : "Все 31 модель", href: catalogHref },
+        { label: isRo ? `Toate ${allProducts.length} modele` : `Все ${allProducts.length} моделей`, href: catalogHref },
         {
-          label: isRo ? "Canapele (14)" : "Диваны (14)",
+          label: isRo ? `Canapele (${sofaCount})` : `Диваны (${sofaCount})`,
           href: `${catalogHref}/sofas`,
         },
         {
-          label: isRo ? "Paturi (17)" : "Кровати (17)",
+          label: isRo ? `Paturi (${bedCount})` : `Кровати (${bedCount})`,
           href: `${catalogHref}/beds`,
         },
       ],
@@ -45,6 +49,10 @@ export function Footer() {
       title: "Crispol",
       links: [
         { label: isRo ? "Tehnologii" : "Технологии", href: techHref },
+        {
+          label: isRo ? "Recenzii și poze" : "Отзывы и фото",
+          href: localizePath("/reviews", locale),
+        },
         {
           label: isRo ? "Livrare în Moldova" : "Доставка по Молдове",
           href: localizePath("/delivery", locale),
@@ -158,13 +166,13 @@ export function Footer() {
           refractionOverlay={FOOTER_SCENE_OVERLAY}
           title={
             isRo
-              ? "Creăm confortul potrivit casei tale."
-              : "Создадим уют под ваш интерьер."
+              ? "Mobilier direct de la atelierul din Bălți."
+              : "Мебель напрямую с производства в Бельцах."
           }
           description={
             isRo
-              ? "Din 1997 în Moldova · Bălți, str. Pușkin 98A • +373 78 128 316 • Lasă numărul și alegem stofa și dimensiunile."
-              : "В Молдове с 1997 года · Бельцы, ул. Пушкина 98А • +373 78 128 316 • Оставьте номер и подберём ткань и размеры."
+              ? `Din ${BRAND.foundedYear} în Moldova · ${BRAND.factoryAddress.ro} · Ridicare: ${BRAND.chisinauPickup.ro} · ${BRAND.phoneDisplay}`
+              : `В Молдове с ${BRAND.foundedYear} года · ${BRAND.factoryAddress.ru} · Точка выдачи: ${BRAND.chisinauPickup.ru} · ${BRAND.phoneDisplay}`
           }
           groups={groups}
           inputType="tel"
@@ -175,8 +183,8 @@ export function Footer() {
           submitAriaLabel={isRo ? "Solicită apel" : "Заказать звонок"}
           subscriptionNote={
             isRo
-              ? "Livrare gratuită în Bălți și Chișinău • Achitare la primire"
-              : "Бесплатная доставка в Бельцы и Кишинёв • Оплата при получении"
+              ? "Livrare gratuită până la scară în Bălți și Chișinău · Garanție 1,5 ani"
+              : "Бесплатная доставка до подъезда в Бельцы и Кишинёв · Гарантия 1,5 года"
           }
           statusMessages={
             isRo
@@ -187,7 +195,7 @@ export function Footer() {
                 }
               : {
                   pending: "Отправляем заявку...",
-                  success: "Спасибо! Скоро перезвоним и подберём ткань.",
+                  success: "Спасибо! Скоро перезвоним и уточним детали.",
                   error: "Проверьте номер телефона и повторите попытку.",
                 }
           }

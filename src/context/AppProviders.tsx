@@ -16,7 +16,14 @@ import type {
   FabricTextureId,
   Locale,
   ProductCategory,
+  ProductConfiguration,
+  ProductSubCategory,
 } from "@/types/catalog";
+import {
+  buildCartItemId,
+  calculateConfigurationPricing,
+  sanitizeProductConfiguration,
+} from "@/data/configurator";
 import { localizePath } from "@/lib/format";
 
 const CART_STORAGE_KEY = "crispol_cart_v1";
@@ -87,6 +94,10 @@ export interface CartProductInput {
   name: string;
   priceMdl: number;
   category: ProductCategory;
+  subCategory?: ProductSubCategory;
+  hasStorage?: boolean;
+  dimensions?: string;
+  sleepingArea?: string;
   defaultTextureId: FabricTextureId;
   defaultColorId: FabricColorId;
   renders?: string[];
@@ -100,6 +111,7 @@ interface QuickBookState {
   product?: CartProductInput;
   textureId?: FabricTextureId;
   colorId?: FabricColorId;
+  config?: ProductConfiguration;
 }
 
 interface AppContextValue {
@@ -113,6 +125,7 @@ interface AppContextValue {
     options?: {
       textureId?: FabricTextureId;
       colorId?: FabricColorId;
+      config?: Partial<ProductConfiguration>;
       quantity?: number;
       openDrawer?: boolean;
     }
@@ -126,7 +139,8 @@ interface AppContextValue {
   openQuickBook: (
     product: CartProductInput,
     textureId?: FabricTextureId,
-    colorId?: FabricColorId
+    colorId?: FabricColorId,
+    config?: Partial<ProductConfiguration>
   ) => void;
   openConsultation: (
     textureId?: FabricTextureId,
@@ -188,14 +202,26 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       options?: {
         textureId?: FabricTextureId;
         colorId?: FabricColorId;
+        config?: Partial<ProductConfiguration>;
         quantity?: number;
         openDrawer?: boolean;
       }
     ) => {
       const textureId = options?.textureId ?? product.defaultTextureId;
       const colorId = options?.colorId ?? product.defaultColorId;
+      const normalizedConfig = sanitizeProductConfiguration(
+        product,
+        options?.config,
+        textureId
+      );
+      const pricing = calculateConfigurationPricing(product, normalizedConfig);
       const quantity = Math.max(1, options?.quantity ?? 1);
-      const id = `${product.slug}__${textureId}__${colorId}`;
+      const id = buildCartItemId(
+        product.slug,
+        textureId,
+        colorId,
+        normalizedConfig
+      );
       const image = product.image ?? product.renders?.[0] ?? product.primaryRender ?? "";
 
       const current = getCartSnapshot();
@@ -203,7 +229,13 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       const next = existing
         ? current.map((item) =>
             item.id === id
-              ? { ...item, quantity: item.quantity + quantity }
+              ? {
+                  ...item,
+                  priceMdl: pricing.unitTotalMdl,
+                  basePriceMdl: pricing.basePriceMdl,
+                  config: normalizedConfig,
+                  quantity: item.quantity + quantity,
+                }
               : item
           )
         : [
@@ -212,12 +244,18 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
               id,
               slug: product.slug,
               name: product.name,
-              priceMdl: product.priceMdl,
+              priceMdl: pricing.unitTotalMdl,
+              basePriceMdl: pricing.basePriceMdl,
               image,
               category: product.category,
+              subCategory: product.subCategory,
+              hasStorage: product.hasStorage,
+              dimensions: product.dimensions,
+              sleepingArea: product.sleepingArea,
               textureId,
               colorId,
               quantity,
+              config: normalizedConfig,
             },
           ];
 
@@ -254,14 +292,23 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     (
       product: CartProductInput,
       textureId?: FabricTextureId,
-      colorId?: FabricColorId
+      colorId?: FabricColorId,
+      config?: Partial<ProductConfiguration>
     ) => {
+      const resolvedTexture = textureId ?? product.defaultTextureId;
+      const resolvedColor = colorId ?? product.defaultColorId;
+      const normalizedConfig = sanitizeProductConfiguration(
+        product,
+        config,
+        resolvedTexture
+      );
       setQuickBook({
         isOpen: true,
         mode: "quick-book",
         product,
-        textureId: textureId ?? product.defaultTextureId,
-        colorId: colorId ?? product.defaultColorId,
+        textureId: resolvedTexture,
+        colorId: resolvedColor,
+        config: normalizedConfig,
       });
     },
     []

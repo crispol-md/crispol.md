@@ -100,7 +100,7 @@ export function LightboxModal({
         >
           <Image
             src={images[activeIndex]}
-            alt={`${title} — ${activeIndex + 1}`}
+            alt={`${title} · ${activeIndex + 1}`}
             fill
             sizes="100vw"
             quality={90}

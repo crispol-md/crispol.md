@@ -820,7 +820,7 @@ export function LiquidGlassWordmarkFooter({
   subscriptionNote,
   statusMessages = {
     pending: "Отправляем...",
-    success: "Заявка принята — скоро перезвоним.",
+    success: "Заявка принята, скоро перезвоним.",
     error: "Проверьте номер и попробуйте снова.",
   },
   depth = 0.3,

@@ -184,7 +184,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
             />
 
             <span className="glass-dark font-mono-tech absolute bottom-3 left-3 z-20 max-w-[calc(100%-24px)] truncate rounded-full px-3 py-1 text-[11px] font-medium text-white lg:bottom-5 lg:left-5 lg:max-w-[calc(100%-40px)] lg:px-4 lg:py-1.5 lg:text-[12px]">
-              {activeStep.spec}
+              {activeStep.spec[locale]}
             </span>
           </div>
 
@@ -215,7 +215,7 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
             <div className="my-auto py-2 sm:py-4 lg:py-0">
               <div key={activeStep.index} className="crispol-step-enter max-w-xl">
                 <span className="font-mono-tech inline-flex items-center rounded-full border border-[#9A6344]/25 bg-[#9A6344]/8 px-2.5 py-0.5 text-[10px] font-medium text-[#9A6344] sm:px-3 sm:py-1 sm:text-[11px]">
-                  {activeStep.spec}
+                  {activeStep.spec[locale]}
                 </span>
 
                 <h3 className="font-display mt-2.5 text-[22px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-4 sm:text-[34px] xl:text-[46px]">

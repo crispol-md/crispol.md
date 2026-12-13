@@ -27,10 +27,7 @@ import {
 import { CrispolMark } from "@/components/brand/CrispolLogo";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { UI_COPY } from "@/data/i18n";
-import {
-  MOLDOVA_TESTIMONIALS,
-  type MoldovaTestimonial,
-} from "@/data/testimonials";
+import { MAP_REVIEWS, type ClientReview } from "@/data/reviews";
 import { formatPriceMdl, getCategoryLabel, localizePath } from "@/lib/format";
 import type { Locale, TestimonialProductMeta } from "@/types/catalog";
 
@@ -42,6 +39,7 @@ const LightboxModal = dynamic(
 const MAP_WIDTH = 768;
 const MAP_HEIGHT = 1024;
 const FACTORY_PIN = { x: 37.5, y: 28.5 } as const;
+const CHISINAU_HUB_PIN = { x: 57.2, y: 35.2 } as const;
 
 const subscribeReducedMotion = (cb: () => void) => {
   if (typeof window === "undefined") return () => {};
@@ -56,18 +54,55 @@ const getReducedMotionSnapshot = () =>
 
 const getServerReducedMotion = () => false;
 
-function buildFactoryTrajectory(targetXPercent: number, targetYPercent: number): string {
-  const x0 = (FACTORY_PIN.x / 100) * MAP_WIDTH;
-  const y0 = (FACTORY_PIN.y / 100) * MAP_HEIGHT;
-  const x1 = (targetXPercent / 100) * MAP_WIDTH;
-  const y1 = (targetYPercent / 100) * MAP_HEIGHT;
+function toMapCoords(xPercent: number, yPercent: number) {
+  return {
+    x: (xPercent / 100) * MAP_WIDTH,
+    y: (yPercent / 100) * MAP_HEIGHT,
+  };
+}
 
-  const midX = (x0 + x1) / 2;
-  const midY = (y0 + y1) / 2;
-  const cx = midX + 54;
-  const cy = midY - 46;
+function buildCurve(
+  fromXPercent: number,
+  fromYPercent: number,
+  toXPercent: number,
+  toYPercent: number,
+  curveX = 18,
+  curveY = -16,
+  includeMove = true
+): string {
+  const p0 = toMapCoords(fromXPercent, fromYPercent);
+  const p1 = toMapCoords(toXPercent, toYPercent);
+  const cx = (p0.x + p1.x) / 2 + curveX;
+  const cy = (p0.y + p1.y) / 2 + curveY;
+  const cmd = includeMove ? `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} ` : "";
+  return `${cmd}Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+}
 
-  return `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+const TRUNK_ROUTE_PATH = buildCurve(
+  FACTORY_PIN.x,
+  FACTORY_PIN.y,
+  CHISINAU_HUB_PIN.x,
+  CHISINAU_HUB_PIN.y,
+  26,
+  -22
+);
+
+function buildActiveDeliveryPath(item: ClientReview): string {
+  const targetX = item.mapX ?? CHISINAU_HUB_PIN.x;
+  const targetY = item.mapY ?? CHISINAU_HUB_PIN.y;
+  if (item.regionGroup === "balti") {
+    return buildCurve(FACTORY_PIN.x, FACTORY_PIN.y, targetX, targetY, -6, -18);
+  }
+  const spokeSegment = buildCurve(
+    CHISINAU_HUB_PIN.x,
+    CHISINAU_HUB_PIN.y,
+    targetX,
+    targetY,
+    14,
+    -10,
+    false
+  );
+  return `${TRUNK_ROUTE_PATH} ${spokeSegment}`;
 }
 
 interface MoldovaTestimonialsMapProps {
@@ -88,9 +123,9 @@ export function MoldovaTestimonialsMap({
   );
 
   // Bilingual ordering: native language originals first, second language after with translate toggle
-  const orderedItems = useMemo<MoldovaTestimonial[]>(() => {
-    const primary = MOLDOVA_TESTIMONIALS.filter((item) => item.originalLang === locale);
-    const secondary = MOLDOVA_TESTIMONIALS.filter((item) => item.originalLang !== locale);
+  const orderedItems = useMemo<ClientReview[]>(() => {
+    const primary = MAP_REVIEWS.filter((item) => item.originalLang === locale);
+    const secondary = MAP_REVIEWS.filter((item) => item.originalLang !== locale);
     return [...primary, ...secondary];
   }, [locale]);
 
@@ -100,6 +135,7 @@ export function MoldovaTestimonialsMap({
   const [sectionInView, setSectionInView] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxActivated, setLightboxActivated] = useState(false);
+  const [lightboxPhotoIdx, setLightboxPhotoIdx] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isInteracting, setIsInteracting] = useState(false);
@@ -503,14 +539,33 @@ export function MoldovaTestimonialsMap({
     }
   };
 
-  const factoryShortLabel = isRo ? "Fabrica Crispol · Bălți" : "Фабрика Crispol · Бельцы";
+  const factoryShortLabel = isRo ? "Bălți · Pușkin 98" : "Бельцы · Пушкина 98";
   const factoryLabel = isRo
-    ? "Fabrica Crispol • Bălți, Pușkin 98A"
-    : "Фабрика Crispol • Бельцы, Пушкина 98А";
+    ? "Crispol • Bălți, str. Pușkin 98"
+    : "Crispol • Бельцы, ул. Пушкина 98";
+  const chisinauHubLabel = isRo ? "Calea Orheiului (punct)" : "Calea Orheiului";
 
   const activeTrajectoryPath = useMemo(
-    () => buildFactoryTrajectory(activeItem.mapX, activeItem.mapY),
-    [activeItem.mapX, activeItem.mapY]
+    () => buildActiveDeliveryPath(activeItem),
+    [activeItem]
+  );
+
+  const chisinauSpokes = useMemo(
+    () =>
+      orderedItems
+        .filter((item) => item.regionGroup === "chisinau")
+        .map((item) => ({
+          id: item.id,
+          d: buildCurve(
+            CHISINAU_HUB_PIN.x,
+            CHISINAU_HUB_PIN.y,
+            item.mapX ?? CHISINAU_HUB_PIN.x,
+            item.mapY ?? CHISINAU_HUB_PIN.y,
+            14,
+            -10
+          ),
+        })),
+    [orderedItems]
   );
 
   const activeCategoryName = activeProduct
@@ -539,13 +594,13 @@ export function MoldovaTestimonialsMap({
               className="font-display mt-1.5 text-[28px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:mt-2 sm:text-[40px] lg:text-[44px]"
             >
               {isRo
-                ? "Recenzii reale din Chișinău"
-                : "Живые отзывы из Кишинёва"}
+                ? "Recenzii din Chișinău și Bălți"
+                : "Отзывы клиентов из Кишинёва и Бельц"}
             </h2>
             <p className="mt-1.5 text-[13px] leading-snug text-[#5A574F] sm:mt-2.5 sm:text-[15px] sm:leading-relaxed lg:text-[16px]">
               {isRo
-                ? "Producem la Bălți din 1997 și livrăm gratuit spre Chișinău. Atinge un client de pe hartă pentru traseu și recenzie."
-                : "Производим мебель в Бельцах с 1997 года и бесплатно доставляем в Кишинёв. Нажмите на клиента на карте, чтобы увидеть маршрут и отзыв."}
+                ? "Producem la Bălți (str. Pușkin 98), livrăm săptămânal prin punctul Calea Orheiului în toate sectoarele din Chișinău. Alegeți un punct de pe hartă."
+                : "Производим мебель в Бельцах (ул. Пушкина 98), привозим в Кишинёв через точку на Calea Orheiului и доставляем по районам города. Нажмите на точку, чтобы прочитать отзыв."}
             </p>
           </div>
 
@@ -553,8 +608,8 @@ export function MoldovaTestimonialsMap({
             <Truck className="h-3.5 w-3.5 text-[#9A6344] sm:h-4 sm:w-4" />
             <span>
               {isRo
-                ? "Chișinău · 8 sectoare · Livrare gratuită din Bălți"
-                : "Кишинёв · 8 районов · Бесплатная доставка из Бельц"}
+                ? "Bălți → Calea Orheiului → Chișinău"
+                : "Бельцы → Calea Orheiului → районы"}
             </span>
           </div>
         </div>
@@ -717,7 +772,7 @@ export function MoldovaTestimonialsMap({
                     className="pointer-events-none object-contain select-none"
                   />
 
-                  {/* Single Dynamic Delivery Trajectory: Bălți Factory -> Currently Hovered/Active Client */}
+                  {/* Dynamic Delivery Routes: Trunk (Bălți -> Calea Orheiului), Spokes (Calea Orheiului -> Sectors), Active Route */}
                   <svg
                     viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
                     aria-hidden="true"
@@ -743,6 +798,33 @@ export function MoldovaTestimonialsMap({
                         </mask>
                       )}
                     </defs>
+
+                    {/* Permanent Baseline Trunk Line: Bălți -> Calea Orheiului */}
+                    <path
+                      data-trunk-route
+                      d={TRUNK_ROUTE_PATH}
+                      fill="none"
+                      stroke="#0F0F0F"
+                      strokeOpacity="0.22"
+                      strokeWidth="2.2"
+                      strokeDasharray="4 4"
+                      strokeLinecap="round"
+                    />
+
+                    {/* Thin Last-Mile Spokes from Calea Orheiului to Chișinău Sectors */}
+                    {chisinauSpokes.map((spoke) => (
+                      <path
+                        key={spoke.id}
+                        data-hub-spoke={spoke.id}
+                        d={spoke.d}
+                        fill="none"
+                        stroke="#9A6344"
+                        strokeOpacity="0.3"
+                        strokeWidth="1.35"
+                        strokeDasharray="3 4"
+                        strokeLinecap="round"
+                      />
+                    ))}
 
                     <path
                       data-active-trajectory={activeItem.id}
@@ -802,9 +884,28 @@ export function MoldovaTestimonialsMap({
                       </div>
                     </div>
 
-                    {/* 8 Interactive Chișinău Client Pins with Real Human Portraits */}
+                    {/* Chișinău Logistics Hub: Calea Orheiului */}
+                    <div
+                      data-chisinau-hub-pin
+                      style={{
+                        left: `${CHISINAU_HUB_PIN.x}%`,
+                        top: `${CHISINAU_HUB_PIN.y}%`,
+                      }}
+                      className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
+                    >
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#F7F5EE] bg-[#9A6344] text-white shadow-md sm:h-7 sm:w-7">
+                        <Truck className="h-3 w-3" />
+                      </div>
+                      <div className="glass-light absolute top-1/2 left-[calc(100%+5px)] -translate-y-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[9.5px] font-semibold text-[#9A6344] shadow-sm sm:text-[10.5px]">
+                        {chisinauHubLabel}
+                      </div>
+                    </div>
+
+                    {/* 10 Interactive Client Pins (8 Chișinău sectors + 2 Bălți) */}
                     {orderedItems.map((item, idx) => {
                       const isActive = item.id === activeItem.id;
+                      const pinX = item.mapX ?? FACTORY_PIN.x;
+                      const pinY = item.mapY ?? FACTORY_PIN.y;
                       return (
                         <button
                           key={item.id}
@@ -823,8 +924,8 @@ export function MoldovaTestimonialsMap({
                             holdAutoplay();
                           }}
                           style={{
-                            left: `${item.mapX}%`,
-                            top: `${item.mapY}%`,
+                            left: `${pinX}%`,
+                            top: `${pinY}%`,
                           }}
                           aria-pressed={isActive}
                           aria-label={`${isRo ? "Recenzie de la" : "Отзыв от"} ${item.authorName}, ${item.city[locale]}`}
@@ -843,19 +944,25 @@ export function MoldovaTestimonialsMap({
                           )}
                           <span
                             style={{ backgroundColor: item.avatarBg }}
-                            className={`relative block h-9 w-9 overflow-hidden rounded-full border-2 shadow-md transition-all sm:h-10 sm:w-10 lg:h-10 lg:w-10 ${
+                            className={`relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 shadow-md transition-all sm:h-10 sm:w-10 ${
                               isActive
                                 ? "border-[#F7F5EE] ring-2 ring-[#9A6344]"
                                 : "border-[#F7F5EE]/95 opacity-95 group-hover:opacity-100"
                             }`}
                           >
-                            <Image
-                              src={item.avatarUrl}
-                              alt={item.authorName}
-                              width={120}
-                              height={120}
-                              className="h-full w-full object-cover"
-                            />
+                            {item.avatarUrl ? (
+                              <Image
+                                src={item.avatarUrl}
+                                alt={item.authorName}
+                                width={120}
+                                height={120}
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <span className="font-display text-[11px] font-medium text-white sm:text-[12px]">
+                                {item.initials}
+                              </span>
+                            )}
                           </span>
                         </button>
                       );
@@ -918,15 +1025,21 @@ export function MoldovaTestimonialsMap({
                   <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                     <div
                       style={{ backgroundColor: activeItem.avatarBg }}
-                      className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#0F0F0F]/15 sm:h-12 sm:w-12"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#0F0F0F]/15 sm:h-12 sm:w-12"
                     >
-                      <Image
-                        src={activeItem.avatarUrl}
-                        alt={activeItem.authorName}
-                        width={96}
-                        height={96}
-                        className="h-full w-full object-cover"
-                      />
+                      {activeItem.avatarUrl ? (
+                        <Image
+                          src={activeItem.avatarUrl}
+                          alt={activeItem.authorName}
+                          width={96}
+                          height={96}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <span className="font-display text-[13px] font-medium text-white sm:text-[15px]">
+                          {activeItem.initials}
+                        </span>
+                      )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="font-display truncate text-[14.5px] leading-tight font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[18px]">
@@ -973,8 +1086,8 @@ export function MoldovaTestimonialsMap({
                   </div>
                 </div>
 
-                {/* Uniform Fixed-Height Review Quote */}
-                <blockquote className="mt-3 h-[106px] overflow-hidden text-[13.5px] leading-[1.42] text-[#0F0F0F] sm:mt-4 sm:h-[124px] sm:text-[15.5px] sm:leading-[1.52] lg:h-[138px] lg:text-[16px] lg:leading-[1.55]">
+                {/* Complete Unclipped Review Quote */}
+                <blockquote className="mt-3 min-h-[118px] text-[13.5px] leading-[1.48] text-[#0F0F0F] sm:mt-4 sm:min-h-[136px] sm:text-[15.5px] sm:leading-[1.54] lg:min-h-[148px] lg:text-[16px] lg:leading-[1.56]">
                   “{displayedQuote}”
                 </blockquote>
 
@@ -984,7 +1097,10 @@ export function MoldovaTestimonialsMap({
                     <button
                       type="button"
                       data-review-photo-btn
-                      onClick={() => setLightboxOpen(true)}
+                      onClick={() => {
+                        setLightboxPhotoIdx(0);
+                        setLightboxOpen(true);
+                      }}
                       aria-label={
                         isRo
                           ? `Mărește fotografia reală ${activeProduct.name}`
@@ -1078,22 +1194,38 @@ export function MoldovaTestimonialsMap({
         </div>
       </Reveal>
 
-      {/* Deferred Full-Size Real Photo Lightbox */}
+      {/* Bottom CTA to Full /reviews Archive */}
+      <div className="mt-7 flex justify-center sm:mt-10">
+        <Link
+          href={localizePath("/reviews", locale)}
+          data-map-all-reviews-cta
+          className="glass-btn-dark group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[14px] font-medium transition-transform hover:-translate-y-px active:scale-[0.98]"
+        >
+          <span>
+            {isRo
+              ? "Vezi toate fotografiile reale și recenziile"
+              : "Смотреть все реальные фото и отзывы"}
+          </span>
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+
+      {/* Deferred Full-Size Real Photo Lightbox (supports all realPhotos of active item) */}
       {lightboxActivated && (
         <LightboxModal
           isOpen={lightboxOpen}
-          images={[activeItem.reviewPhoto]}
-          activeIndex={0}
+          images={activeItem.realPhotos}
+          activeIndex={Math.min(lightboxPhotoIdx, activeItem.realPhotos.length - 1)}
           title={
             activeProduct
-              ? `${activeCategoryName} ${activeProduct.name} — ${activeItem.city[locale]}`
+              ? `${activeCategoryName} ${activeProduct.name} · ${activeItem.city[locale]}`
               : activeItem.city[locale]
           }
           closeLabel={t.product.closeLightbox}
           prevLabel={t.product.prevPhoto}
           nextLabel={t.product.nextPhoto}
           onClose={() => setLightboxOpen(false)}
-          onChangeIndex={() => {}}
+          onChangeIndex={(nextIdx) => setLightboxPhotoIdx(nextIdx)}
         />
       )}
     </section>

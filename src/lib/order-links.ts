@@ -3,18 +3,34 @@ import type {
   FabricColorId,
   FabricTextureId,
   Locale,
+  ProductCategory,
+  ProductConfiguration,
+  ProductSubCategory,
 } from "@/types/catalog";
 import { BRAND } from "@/data/brand";
-import { getColorById, getTextureById } from "@/data/fabrics";
+import {
+  calculateConfigurationPricing,
+  formatBedSizeLabel,
+  formatDeliveryCityLabel,
+  formatFabricSummary,
+  getMattressById,
+  sanitizeProductConfiguration,
+} from "@/data/configurator";
 import { formatPriceMdl } from "@/lib/format";
 
 export interface OrderSummaryItem {
   slug: string;
   name?: string;
+  category?: ProductCategory;
+  subCategory?: ProductSubCategory;
+  hasStorage?: boolean;
+  sleepingArea?: string;
+  basePriceMdl?: number;
   priceMdl?: number;
   textureId: FabricTextureId;
   colorId: FabricColorId;
   quantity: number;
+  config?: Partial<ProductConfiguration>;
 }
 
 export interface OrderLinkSummaryInput {
@@ -23,6 +39,7 @@ export interface OrderLinkSummaryInput {
     name: string;
     phone: string;
     contactMethod: ContactMethod;
+    address?: string;
     comment?: string;
   };
   items: OrderSummaryItem[];
@@ -46,6 +63,12 @@ export function buildOrderSummaryText(
     `${isRo ? "Client" : "Имя"}: ${payload.customer.name} (${payload.customer.phone})`
   );
 
+  if (payload.customer.address?.trim()) {
+    lines.push(
+      `${isRo ? "Sector / Adresă" : "Район / Адрес"}: ${payload.customer.address.trim()}`
+    );
+  }
+
   const methodMap: Record<ContactMethod, string> = {
     telegram: "Telegram",
     phone: isRo ? "Apel" : "Звонок",
@@ -56,21 +79,102 @@ export function buildOrderSummaryText(
     `${isRo ? "Contact preferat" : "Способ связи"}: ${methodMap[payload.customer.contactMethod]}`
   );
 
+  let hasDistanceDelivery = false;
+
   if (payload.items.length > 0) {
     lines.push("");
     for (const item of payload.items) {
-      const texture = getTextureById(item.textureId);
-      const color = getColorById(item.colorId);
+      const category = item.category ?? "sofas";
       const modelLabel = item.name || item.slug;
-      const fabricLabel = `${texture.shortName[payload.locale]}, ${color.name[payload.locale]}`;
+      const basePrice = item.basePriceMdl ?? item.priceMdl ?? 0;
+      const normalizedConfig = sanitizeProductConfiguration(
+        { category, defaultTextureId: item.textureId },
+        item.config,
+        item.textureId
+      );
+      const pricing = calculateConfigurationPricing(
+        { priceMdl: basePrice, category, hasStorage: item.hasStorage },
+        normalizedConfig
+      );
+      if (pricing.hasDistanceDelivery) hasDistanceDelivery = true;
+
+      const unitPrice = item.priceMdl ?? pricing.unitTotalMdl;
       const priceSuffix =
-        typeof item.priceMdl === "number"
-          ? ` — ${formatPriceMdl(item.priceMdl * item.quantity)}`
-          : "";
-      lines.push(`• ${modelLabel} × ${item.quantity} (${fabricLabel})${priceSuffix}`);
+        unitPrice > 0 ? ` (${formatPriceMdl(unitPrice * item.quantity)})` : "";
+      lines.push(`• ${modelLabel} × ${item.quantity}${priceSuffix}`);
+
+      const fabricLabel = formatFabricSummary(
+        item.textureId,
+        item.colorId,
+        normalizedConfig.fabricTierId,
+        payload.locale
+      );
+
+      if (category === "beds") {
+        const sizeLabel = formatBedSizeLabel(
+          {
+            sleepingArea: item.sleepingArea,
+            subCategory: item.subCategory,
+          },
+          normalizedConfig,
+          payload.locale
+        );
+        lines.push(`  ${isRo ? "Dimensiune" : "Размер"}: ${sizeLabel}`);
+      }
+
+      lines.push(`  ${isRo ? "Stofă" : "Ткань"}: ${fabricLabel}`);
+
+      if (category === "beds") {
+        const mattress = getMattressById(normalizedConfig.mattressId);
+        const mattressPrice =
+          pricing.mattressPriceMdl > 0
+            ? ` (+${formatPriceMdl(pricing.mattressPriceMdl)})`
+            : "";
+        lines.push(
+          `  ${isRo ? "Saltea" : "Матрас"}: ${mattress.name[payload.locale]}${mattressPrice}`
+        );
+      }
+
+      const cityLabel = formatDeliveryCityLabel(normalizedConfig, payload.locale);
+      const deliveryNote = pricing.hasDistanceDelivery
+        ? isRo
+          ? "9 MDL/km din Bălți"
+          : "9 MDL/км от Бельц"
+        : isRo
+        ? "Gratuit"
+        : "Бесплатно";
+      lines.push(
+        `  ${isRo ? "Livrare" : "Доставка"}: ${cityLabel} (${deliveryNote})`
+      );
+
+      const carryText = normalizedConfig.carryUpEnabled
+        ? isRo
+          ? `etaj ${normalizedConfig.carryUpFloor} (+${formatPriceMdl(
+              pricing.carryUpPriceMdl
+            )})`
+          : `${normalizedConfig.carryUpFloor} эт. (+${formatPriceMdl(
+              pricing.carryUpPriceMdl
+            )})`
+        : isRo
+        ? "până la scară (0 MDL)"
+        : "до подъезда (0 MDL)";
+      lines.push(`  ${isRo ? "Urcare" : "Подъём"}: ${carryText}`);
+
+      const assemblyText = normalizedConfig.assemblyEnabled
+        ? `+${formatPriceMdl(pricing.assemblyPriceMdl)}`
+        : isRo
+        ? "asamblare proprie (0 MDL)"
+        : "соберу сам (0 MDL)";
+      lines.push(`  ${isRo ? "Montaj" : "Сборка"}: ${assemblyText}`);
     }
+
     if (totalMdl > 0) {
-      lines.push(`${isRo ? "Total" : "Итого"}: ${formatPriceMdl(totalMdl)}`);
+      const distanceNote = hasDistanceDelivery
+        ? isRo
+          ? " + livrare pe km"
+          : " + доставка по км"
+        : "";
+      lines.push(`${isRo ? "Total" : "Итого"}: ${formatPriceMdl(totalMdl)}${distanceNote}`);
     }
   }
 

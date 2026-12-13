@@ -180,14 +180,17 @@ export function ContactsPageView({ locale }: ContactsPageViewProps) {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
                   <div>
                     <p className="font-medium">
-                      {isRo ? "Fabrică și showroom:" : "Фабрика и салон:"} {BRAND.factoryAddress[locale]}
+                      {isRo ? "Producție și salon:" : "Производство и салон:"} {BRAND.factoryAddress[locale]}
                     </p>
                     <p className="mt-0.5 text-[13px] text-[#5A574F]">
                       {BRAND.legalName} · IDNO {BRAND.idno} ·{" "}
-                      {isRo ? `Din ${BRAND.foundedYear}` : `С ${BRAND.foundedYear} года`}
+                      {isRo
+                        ? `Din ${BRAND.foundedYear} (reg. ${BRAND.registeredYear})`
+                        : `С ${BRAND.foundedYear} года (рег. ${BRAND.registeredYear})`}
                     </p>
                     <p className="mt-0.5 text-[13px] text-[#5A574F]">
-                      {isRo ? "Adresă juridică:" : "Юр. адрес:"} {BRAND.legalAddress[locale]}
+                      {isRo ? "Punct ridicare și depozitare Chișinău:" : "Точка выдачи и хранения в Кишинёве:"}{" "}
+                      {BRAND.chisinauPickup[locale]}
                     </p>
                   </div>
                 </div>

@@ -12,6 +12,7 @@ export type LocalizedText = {
 export interface Product {
   slug: string;
   name: string;
+  hidden?: boolean;
   category: ProductCategory;
   subCategory: ProductSubCategory;
   priceMdl: number;
@@ -34,6 +35,8 @@ export interface Product {
   defaultTextureId: FabricTextureId;
   defaultColorId: FabricColorId;
 }
+
+export type CatalogProduct = Product;
 
 export type FabricTextureId = "velour" | "boucle" | "rogozhka" | "anticlaw";
 
@@ -66,16 +69,42 @@ export interface FabricColor {
   family: LocalizedText;
 }
 
+export type BedSizeOptionId = "base" | "180x200" | "custom";
+
+export type FabricTierId = "base" | "anticlaw" | "waterproof";
+
+export type MattressId = "none" | "classic" | "comfort" | "prime";
+
+export type DeliveryCityId = "chisinau" | "balti" | "other";
+
+export interface ProductConfiguration {
+  bedSizeId?: BedSizeOptionId;
+  customSizeNote?: string;
+  fabricTierId: FabricTierId;
+  mattressId: MattressId;
+  deliveryCity: DeliveryCityId;
+  deliveryCityName?: string;
+  carryUpEnabled: boolean;
+  carryUpFloor: number;
+  assemblyEnabled: boolean;
+}
+
 export interface CartItem {
-  id: string; // slug + textureId + colorId
+  id: string;
   slug: string;
   name: string;
   priceMdl: number;
+  basePriceMdl?: number;
   image: string;
   category: ProductCategory;
+  subCategory?: ProductSubCategory;
+  hasStorage?: boolean;
+  dimensions?: string;
+  sleepingArea?: string;
   textureId: FabricTextureId;
   colorId: FabricColorId;
   quantity: number;
+  config?: ProductConfiguration;
 }
 
 export type ContactMethod = "telegram" | "phone" | "whatsapp" | "viber";
@@ -85,6 +114,7 @@ export interface OrderItemInput {
   textureId: FabricTextureId;
   colorId: FabricColorId;
   quantity: number;
+  config?: Partial<ProductConfiguration>;
 }
 
 export interface OrderPayload {
@@ -94,6 +124,7 @@ export interface OrderPayload {
     name: string;
     phone: string;
     contactMethod: ContactMethod;
+    address?: string;
     comment?: string;
     telegramUsername?: string;
     telegramChatId?: number;
@@ -116,6 +147,7 @@ export interface CatalogCardItem {
   priceMdl: number;
   featured: boolean;
   dimensions: string;
+  sleepingArea: string;
   hasStorage: boolean;
   defaultTextureId: FabricTextureId;
   defaultColorId: FabricColorId;

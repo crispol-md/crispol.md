@@ -68,8 +68,9 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
                   className="crispol-fade-in absolute inset-0 h-full w-full"
                 >
                   <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${activeProduct.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
+                    src={`https://www.youtube-nocookie.com/embed/${activeProduct.youtubeId}?autoplay=1&rel=0&playsinline=1&iv_load_policy=3`}
                     title={`${activeCategory} ${activeProduct.name}`}
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                     className="h-full w-full border-0"
@@ -81,7 +82,7 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
                   type="button"
                   data-video-stage-play
                   onClick={() => setIsPlaying(true)}
-                  aria-label={`${t.home.videoMotion.watchLabel} — ${activeProduct.name}`}
+                  aria-label={`${t.home.videoMotion.watchLabel}: ${activeProduct.name}`}
                   className="crispol-fade-in group absolute inset-0 h-full w-full text-left"
                 >
                   <Image

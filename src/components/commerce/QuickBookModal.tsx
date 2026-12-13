@@ -4,6 +4,14 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Check, Send, X } from "lucide-react";
 import { useApp } from "@/context/AppProviders";
+import {
+  calculateConfigurationPricing,
+  formatBedSizeLabel,
+  formatDeliveryCityLabel,
+  formatFabricSummary,
+  getMattressById,
+  sanitizeProductConfiguration,
+} from "@/data/configurator";
 import { getColorById, getTextureById } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
 import { formatPriceMdl, getCategoryLabel } from "@/lib/format";
@@ -15,16 +23,18 @@ import {
 import { useAnimatedPresence } from "@/lib/use-animated-presence";
 import type { ContactMethod, OrderPayload, OrderResponse } from "@/types/catalog";
 
-const CONTACT_METHODS: ContactMethod[] = ["telegram", "phone", "whatsapp", "viber"];
+const CONTACT_METHODS: ContactMethod[] = ["phone", "whatsapp", "telegram", "viber"];
 
 export function QuickBookModal() {
   const { locale, quickBook, closeQuickBook } = useApp();
   const t = UI_COPY[locale];
+  const cfg = t.product.configurator;
   const { mounted, isClosing } = useAnimatedPresence(quickBook.isOpen, 320);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [contactMethod, setContactMethod] = useState<ContactMethod>("telegram");
+  const [address, setAddress] = useState("");
+  const [contactMethod, setContactMethod] = useState<ContactMethod>("phone");
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -62,8 +72,19 @@ export function QuickBookModal() {
 
   const product = quickBook.product;
   const productImage = product?.image ?? product?.renders?.[0] ?? product?.primaryRender ?? "";
+  const chosenTexture = quickBook.textureId ?? product?.defaultTextureId ?? "velour";
+  const chosenColor = quickBook.colorId ?? product?.defaultColorId ?? "sand";
   const texture = quickBook.textureId ? getTextureById(quickBook.textureId) : null;
   const color = quickBook.colorId ? getColorById(quickBook.colorId) : null;
+
+  const normalizedConfig = product
+    ? sanitizeProductConfiguration(product, quickBook.config, chosenTexture)
+    : null;
+  const pricing =
+    product && normalizedConfig
+      ? calculateConfigurationPricing(product, normalizedConfig)
+      : null;
+  const mattress = normalizedConfig ? getMattressById(normalizedConfig.mattressId) : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,9 +95,6 @@ export function QuickBookModal() {
       return;
     }
 
-    const chosenTexture = quickBook.textureId ?? product?.defaultTextureId ?? "velour";
-    const chosenColor = quickBook.colorId ?? product?.defaultColorId ?? "sand";
-
     const payload: OrderPayload = {
       type: quickBook.mode === "quick-book" ? "quick-book" : "consultation",
       locale,
@@ -84,6 +102,7 @@ export function QuickBookModal() {
         name: name.trim(),
         phone: phone.trim(),
         contactMethod,
+        address: address.trim() || undefined,
         comment: comment.trim() || undefined,
       },
       items: product
@@ -93,6 +112,7 @@ export function QuickBookModal() {
               textureId: chosenTexture,
               colorId: chosenColor,
               quantity: 1,
+              ...(normalizedConfig ? { config: normalizedConfig } : {}),
             },
           ]
         : [],
@@ -106,10 +126,16 @@ export function QuickBookModal() {
             {
               slug: product.slug,
               name: product.name,
-              priceMdl: product.priceMdl,
+              category: product.category,
+              subCategory: product.subCategory,
+              hasStorage: product.hasStorage,
+              sleepingArea: product.sleepingArea,
+              basePriceMdl: product.priceMdl,
+              priceMdl: pricing?.unitTotalMdl ?? product.priceMdl,
               textureId: chosenTexture,
               colorId: chosenColor,
               quantity: 1,
+              config: normalizedConfig ?? undefined,
             },
           ]
         : [],
@@ -156,7 +182,7 @@ export function QuickBookModal() {
       {/* Smoked Liquid Glass Modal Sheet */}
       <div
         data-quickbook-modal
-        className={`glass-menu-sheet no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[460px] overflow-y-auto rounded-[28px] p-5 transition-[transform,opacity] duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-6 ${
+        className={`glass-menu-sheet no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[470px] overflow-y-auto rounded-[28px] p-5 transition-[transform,opacity] duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-6 ${
           isClosing
             ? "translate-y-3 scale-[0.96] opacity-0"
             : "crispol-step-enter translate-y-0 scale-100 opacity-100"
@@ -231,35 +257,74 @@ export function QuickBookModal() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-3.5 text-white">
-            {product && (
-              <div className="glass-menu-tile flex items-center gap-3 rounded-[18px] p-2.5">
-                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-[12px] bg-white/10 ring-1 ring-white/25">
-                  <Image
-                    src={productImage}
-                    alt={product.name}
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                  />
+            {product && normalizedConfig && pricing && (
+              <div className="glass-menu-tile rounded-[18px] p-3">
+                <div className="flex items-center gap-3">
+                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-[12px] bg-white/10 ring-1 ring-white/25">
+                    <Image
+                      src={productImage}
+                      alt={product.name}
+                      fill
+                      sizes="96px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="font-mono-tech text-[11px] text-[#EFE3DA] uppercase">
+                      {getCategoryLabel(product.category, locale)}
+                    </span>
+                    <p className="font-display truncate text-[16px] font-medium text-white">
+                      {product.name} · {formatPriceMdl(pricing.unitTotalMdl)}
+                    </p>
+                    {color && (
+                      <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-white/80">
+                        <span
+                          className="h-2.5 w-2.5 shrink-0 rounded-full border border-white/45"
+                          style={{ backgroundColor: color.hex }}
+                        />
+                        <span className="truncate">
+                          {formatFabricSummary(
+                            chosenTexture,
+                            chosenColor,
+                            normalizedConfig.fabricTierId,
+                            locale
+                          )}
+                        </span>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <div className="min-w-0 flex-1">
-                  <span className="font-mono-tech text-[11px] text-[#EFE3DA] uppercase">
-                    {getCategoryLabel(product.category, locale)}
-                  </span>
-                  <p className="font-display truncate text-[16px] font-medium text-white">
-                    {product.name} · {formatPriceMdl(product.priceMdl)}
-                  </p>
-                  {texture && color && (
-                    <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-white/80">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full border border-white/45"
-                        style={{ backgroundColor: color.hex }}
-                      />
-                      <span>
-                        {texture.shortName[locale]} · {color.name[locale]}
-                      </span>
-                    </div>
+
+                {/* Compact Selected Build Summary */}
+                <div className="mt-2.5 space-y-0.5 border-t border-white/12 pt-2 text-[11.5px] text-white/75">
+                  {product.category === "beds" && (
+                    <p>
+                      {t.cart.detailSize}:{" "}
+                      {formatBedSizeLabel(product, normalizedConfig, locale)}
+                    </p>
                   )}
+                  {product.category === "beds" && mattress && (
+                    <p>
+                      {t.cart.detailMattress}: {mattress.name[locale]}
+                      {pricing.mattressPriceMdl > 0
+                        ? ` (+${formatPriceMdl(pricing.mattressPriceMdl)})`
+                        : ""}
+                    </p>
+                  )}
+                  <p>
+                    {t.cart.detailDelivery}:{" "}
+                    {formatDeliveryCityLabel(normalizedConfig, locale)}
+                    {normalizedConfig.carryUpEnabled
+                      ? ` · ${t.cart.detailCarryUp}: ${normalizedConfig.carryUpFloor} ${t.cart.floorShort} (+${formatPriceMdl(
+                          pricing.carryUpPriceMdl
+                        )})`
+                      : ""}
+                    {normalizedConfig.assemblyEnabled
+                      ? ` · ${t.cart.detailAssembly} (+${formatPriceMdl(
+                          pricing.assemblyPriceMdl
+                        )})`
+                      : ""}
+                  </p>
                 </div>
               </div>
             )}
@@ -308,6 +373,21 @@ export function QuickBookModal() {
               />
             </div>
 
+            {quickBook.mode === "quick-book" && (
+              <div>
+                <label className="mb-1 block text-[12px] font-medium text-white/80">
+                  {t.cart.addressLabel}
+                </label>
+                <input
+                  type="text"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder={t.cart.addressPlaceholder}
+                  className="min-h-[44px] w-full rounded-[14px] border border-white/22 bg-white/12 px-3.5 text-[14px] text-white caret-[#EFE3DA] outline-none transition-colors placeholder:text-white/45 focus:border-white/65 focus:bg-white/18"
+                />
+              </div>
+            )}
+
             <div>
               <span className="mb-1.5 block text-[12px] font-medium text-white/80">
                 {t.cart.contactLabel}
@@ -355,7 +435,7 @@ export function QuickBookModal() {
               {submitting
                 ? t.cart.submitting
                 : quickBook.mode === "quick-book"
-                ? t.quickBook.submitBook
+                ? cfg.quickBookConfig
                 : t.quickBook.submitConsult}
             </button>
           </form>

@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import type { OrderPayload } from "@/types/catalog";
 import { getProductBySlug } from "@/data/catalog";
+import {
+  calculateConfigurationPricing,
+  sanitizeProductConfiguration,
+} from "@/data/configurator";
 import { generateOrderId } from "@/lib/format";
 import { submitOrderToNotion } from "@/lib/notion";
 import { sendStructuredAdminLead } from "@/lib/telegram";
@@ -41,12 +45,21 @@ export async function POST(request: Request) {
       .map((item) => {
         const product = getProductBySlug(item.slug);
         if (!product) return null;
+        const textureId = item.textureId || product.defaultTextureId;
+        const colorId = item.colorId || product.defaultColorId;
+        const config = sanitizeProductConfiguration(
+          product,
+          item.config,
+          textureId
+        );
+        const pricing = calculateConfigurationPricing(product, config);
         return {
           slug: product.slug,
-          textureId: item.textureId || product.defaultTextureId,
-          colorId: item.colorId || product.defaultColorId,
+          textureId,
+          colorId,
           quantity: Math.min(20, Math.max(1, Number(item.quantity) || 1)),
-          unitPriceMdl: product.priceMdl,
+          unitPriceMdl: pricing.unitTotalMdl,
+          config,
         };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
@@ -57,6 +70,7 @@ export async function POST(request: Request) {
     );
 
     const orderId = generateOrderId();
+    const cleanAddress = body.customer?.address?.trim().slice(0, 180) || undefined;
     const sanitizedPayload: OrderPayload = {
       type,
       locale,
@@ -64,15 +78,17 @@ export async function POST(request: Request) {
         name,
         phone,
         contactMethod,
+        ...(cleanAddress ? { address: cleanAddress } : {}),
         comment: body.customer?.comment?.trim() ?? "",
         telegramUsername: body.customer?.telegramUsername?.trim() || undefined,
         telegramChatId: body.customer?.telegramChatId,
       },
-      items: verifiedItems.map(({ slug, textureId, colorId, quantity }) => ({
+      items: verifiedItems.map(({ slug, textureId, colorId, quantity, config }) => ({
         slug,
         textureId,
         colorId,
         quantity,
+        config,
       })),
     };
 

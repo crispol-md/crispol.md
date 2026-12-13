@@ -26,13 +26,13 @@ export function HomeLifestyleBanner({ locale }: HomeLifestyleBannerProps) {
         eyebrow={isRo ? "Viață reală acasă · Anti-gheare" : "Для реальной жизни · Антикоготь"}
         title={
           isRo
-            ? "Mobilă pe care trăiește întreaga familie."
-            : "Мебель, на которой живёт вся семья."
+            ? "Mobilă gândită pentru viața de zi cu zi."
+            : "Мебель, рассчитанная на реальную жизнь."
         }
         subtitle={
           isRo
-            ? "De la dimineți liniștite alături de câine până la serile cu copiii — țesăturile noastre dense rezistă la joacă, gheare și cafea."
-            : "От спокойного утра с питомцем до шумных игр с детьми — плотные ткани Антикоготь и прочный каркас созданы для реальной домашней жизни."
+            ? "De la dimineți liniștite alături de câine până la serile cu copiii: țesăturile Anti-gheare și Waterproof (+200 MDL/m²) rezistă la joacă, gheare și cafea."
+            : "Питомцы, дети и ежедневный отдых: плотные ткани Антикоготь и усиленные водоотталкивающие Waterproof (+200 MDL/м²) выдерживают когти и пролитый кофе."
         }
         heightClassName="min-h-[460px] sm:min-h-[540px] lg:min-h-[600px]"
         bottomSlot={

@@ -8,7 +8,12 @@ import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import { FABRIC_COLORS } from "@/data/fabrics";
 import { UI_COPY } from "@/data/i18n";
-import { formatPriceMdl, getCategoryLabel, localizePath } from "@/lib/format";
+import {
+  formatDimension,
+  formatPriceMdl,
+  getCategoryLabel,
+  localizePath,
+} from "@/lib/format";
 import type { CatalogCardItem } from "@/types/catalog";
 
 interface ProductCardProps {
@@ -61,7 +66,7 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
           {product.secondaryRender && hoverReady && (
             <Image
               src={product.secondaryRender}
-              alt={`${categoryWord} ${product.name} — 2`}
+              alt={`${categoryWord} ${product.name} · 2`}
               fill
               sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
               className="object-cover opacity-0 transition-all duration-400 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
@@ -80,7 +85,7 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
           </div>
         </Link>
 
-        {/* Clean De-cluttered Card Body */}
+        {/* Clean Card Body with Explicit Sleeping Area vs Frame Dimensions */}
         <div className="flex flex-1 flex-col px-2 pt-3.5 pb-2">
           <div className="flex items-baseline justify-between gap-2">
             <Link href={href} className="min-w-0">
@@ -93,9 +98,29 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
             </span>
           </div>
 
-          <p className="font-mono-tech mt-1.5 text-[12px] text-[#5A574F]">
-            {product.dimensions}
-          </p>
+          {product.category === "beds" ? (
+            <div className="font-mono-tech mt-1.5 space-y-0.5 text-[11.5px] leading-snug text-[#5A574F]">
+              <p className="truncate">
+                <span className="text-[#0F0F0F]/80">{t.catalog.bedSleepingLabel}:</span>{" "}
+                {formatDimension(product.sleepingArea, locale)}
+              </p>
+              <p className="truncate">
+                <span className="text-[#0F0F0F]/80">{t.catalog.bedFrameLabel}:</span>{" "}
+                {formatDimension(product.dimensions, locale)}
+              </p>
+            </div>
+          ) : (
+            <div className="font-mono-tech mt-1.5 space-y-0.5 text-[11.5px] leading-snug text-[#5A574F]">
+              <p className="truncate">
+                <span className="text-[#0F0F0F]/80">{t.catalog.sofaDimensionsLabel}:</span>{" "}
+                {formatDimension(product.dimensions, locale)}
+              </p>
+              <p className="truncate">
+                <span className="text-[#0F0F0F]/80">{t.catalog.bedSleepingLabel}:</span>{" "}
+                {formatDimension(product.sleepingArea, locale)}
+              </p>
+            </div>
+          )}
 
           {/* 10 Fabric Color Swatches Preview + Action */}
           <div className="mt-auto flex items-center justify-between gap-2 pt-3.5">

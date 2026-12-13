@@ -33,3 +33,8 @@ export function getCategoryLabel(category: ProductCategory, locale: Locale): str
   }
   return locale === "ro" ? "Pat" : "Кровать";
 }
+
+export function formatDimension(value: string, locale: Locale): string {
+  if (locale !== "ro") return value;
+  return value.replace(/см/g, "cm").replace(/м/g, "m");
+}

@@ -1,6 +1,12 @@
 import type { ContactMethod, OrderPayload, Product } from "@/types/catalog";
 import { getAllProducts, getProductBySlug } from "@/data/catalog";
-import { getColorById, getTextureById } from "@/data/fabrics";
+import {
+  formatBedSizeLabel,
+  formatDeliveryCityLabel,
+  formatFabricSummary,
+  getMattressById,
+  sanitizeProductConfiguration,
+} from "@/data/configurator";
 
 /**
  * Notion CRM Adapter (Server-Only).
@@ -67,8 +73,16 @@ function readPlainText(prop: Record<string, unknown> | undefined): string {
   return "";
 }
 
-function inferMoldovaRegion(comment: string | undefined): "Кишинёв" | "Бельцы" | "Другое" {
-  const text = (comment ?? "").toLowerCase();
+function inferMoldovaRegion(
+  comment: string | undefined,
+  address: string | undefined,
+  deliveryCity: string | undefined
+): "Кишинёв" | "Бельцы" | "Другое" {
+  if (deliveryCity === "balti") return "Бельцы";
+  if (deliveryCity === "chisinau") return "Кишинёв";
+  if (deliveryCity === "other") return "Другое";
+
+  const text = `${address ?? ""} ${comment ?? ""}`.toLowerCase();
   if (
     text.includes("бельц") ||
     text.includes("bălți") ||
@@ -217,9 +231,36 @@ export async function submitOrderToNotion(
   const itemsText = payload.items
     .map((item) => {
       const product = getProductBySlug(item.slug);
-      const texture = getTextureById(item.textureId);
-      const color = getColorById(item.colorId);
-      return `${product?.name ?? item.slug} × ${item.quantity} (${texture.shortName.ru}, ${color.name.ru})`;
+      const category = product?.category ?? "sofas";
+      const cfg = sanitizeProductConfiguration(
+        {
+          category,
+          defaultTextureId: product?.defaultTextureId ?? item.textureId,
+        },
+        item.config,
+        item.textureId
+      );
+      const fabric = formatFabricSummary(
+        item.textureId,
+        item.colorId,
+        cfg.fabricTierId,
+        "ru"
+      );
+      const parts = [fabric];
+      if (category === "beds") {
+        parts.push(
+          `размер: ${formatBedSizeLabel(
+            { sleepingArea: product?.sleepingArea, subCategory: product?.subCategory },
+            cfg,
+            "ru"
+          )}`
+        );
+        parts.push(`матрас: ${getMattressById(cfg.mattressId).name.ru}`);
+      }
+      parts.push(`доставка: ${formatDeliveryCityLabel(cfg, "ru")}`);
+      if (cfg.carryUpEnabled) parts.push(`подъём: ${cfg.carryUpFloor} эт.`);
+      if (cfg.assemblyEnabled) parts.push("сборка");
+      return `${product?.name ?? item.slug} × ${item.quantity} (${parts.join(", ")})`;
     })
     .join("; ");
 
@@ -231,7 +272,11 @@ export async function submitOrderToNotion(
   };
 
   const todayIso = new Date().toISOString().slice(0, 10);
-  const region = inferMoldovaRegion(payload.customer.comment);
+  const region = inferMoldovaRegion(
+    payload.customer.comment,
+    payload.customer.address,
+    payload.items[0]?.config?.deliveryCity
+  );
   const probability =
     payload.type === "cart" || payload.type === "quick-book" || payload.type === "bot"
       ? 75
@@ -241,6 +286,7 @@ export async function submitOrderToNotion(
     `Заявка: ${orderId}`,
     `Источник: ${options.sourceLabel ?? payload.type}`,
     `Связь: ${contactLabelMap[payload.customer.contactMethod] ?? payload.customer.contactMethod}`,
+    payload.customer.address?.trim() ? `Адрес: ${payload.customer.address.trim()}` : "",
     payload.customer.telegramUsername
       ? `Telegram: @${payload.customer.telegramUsername.replace(/^@/, "")}`
       : "",

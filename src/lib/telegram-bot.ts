@@ -138,7 +138,7 @@ function buildMainMenuMarkup(locale: Locale) {
       ],
       [
         {
-          text: isRo ? "📏 Dimensiuni proprii" : "📏 Под ваши размеры",
+          text: isRo ? "📏 Dimensiune pat" : "📏 Размер под матрас",
           callback_data: "m:custom",
         },
         {
@@ -170,18 +170,18 @@ function buildMainMenuText(locale: Locale, isAdmin = false): string {
   const isRo = locale === "ro";
   const base = isRo
     ? [
-        "<b>Crispol · Fabrică de mobilă tapițată din 1997</b>",
+        "<b>Crispol · Producție de mobilier în Moldova din 1990</b>",
         "",
-        "Canapele și paturi la preț direct de producție în MDL, livrare gratuită în Bălți și Chișinău și achitare la primire.",
+        "Canapele și paturi la preț direct de la atelierul din Bălți în MDL. Livrare gratuită în Bălți și Chișinău.",
         "",
-        "Alegeți o categorie mai jos sau scrieți direct orice întrebare — managerul vă răspunde aici.",
+        "Alegeți o categorie mai jos sau scrieți direct orice întrebare. Managerul vă răspunde aici.",
       ]
     : [
-        "<b>Crispol · Мебельная фабрика с 1997 года</b>",
+        "<b>Crispol · Мебельное производство в Молдове с 1990 года</b>",
         "",
-        "Диваны и кровати по честной фабричной цене в MDL, бесплатная доставка в Бельцы и Кишинёв и оплата при получении.",
+        "Диваны и кровати напрямую с производства в Бельцах по честной цене в MDL. Бесплатная доставка в Бельцы и Кишинёв.",
         "",
-        "Выберите раздел ниже или просто напишите любой вопрос в чат — менеджер ответит прямо здесь.",
+        "Выберите раздел ниже или напишите любой вопрос в чат. Менеджер ответит прямо здесь.",
       ];
 
   if (isAdmin) {
@@ -254,7 +254,7 @@ async function showCatalogPage(
   for (const item of slice) {
     const typeEmoji = item.category === "sofas" ? "🛋" : "🛏";
     lines.push(
-      `${typeEmoji} <b>${escapeHtml(item.name)}</b> — <code>${escapeHtml(
+      `${typeEmoji} <b>${escapeHtml(item.name)}</b>: <code>${escapeHtml(
         formatPriceMdl(item.priceMdl)
       )}</code>\n<i>${escapeHtml(item.dimensions)} · ${escapeHtml(item.mechanism[locale])}</i>`
     );
@@ -331,12 +331,21 @@ async function showProductCard(
   const photoPath = product.renders[safePhotoIdx] ?? "/media/renders/siena/01.jpg";
   const categoryLabel = getCategoryLabel(product.category, locale);
 
+  const dimsLabel =
+    product.category === "beds"
+      ? isRo
+        ? "Dimensiuni exterioare cadru"
+        : "Внешние габариты каркаса"
+      : isRo
+        ? "Dimensiuni generale"
+        : "Общие габариты";
+
   const caption = [
     `<b>${escapeHtml(categoryLabel)} ${escapeHtml(product.name)}</b>`,
     `💰 <code>${escapeHtml(formatPriceMdl(product.priceMdl))}</code>`,
     "",
-    `📐 <b>${isRo ? "Dimensiuni" : "Габариты"}:</b> ${escapeHtml(product.dimensions)}`,
     `🛏 <b>${isRo ? "Spațiu de dormit" : "Спальное место"}:</b> ${escapeHtml(product.sleepingArea)}`,
+    `📐 <b>${dimsLabel}:</b> ${escapeHtml(product.dimensions)}`,
     `⚙️ <b>${isRo ? "Mecanism" : "Механизм"}:</b> ${escapeHtml(product.mechanism[locale])}`,
     `📦 <b>${isRo ? "Ladă de depozitare" : "Бельевой короб"}:</b> ${escapeHtml(product.storageDescription[locale])}`,
     "",
@@ -407,7 +416,7 @@ async function showBookingTextureStep(
     `<b>${isRo ? "Pasul 1/3 · Alege textura stofei" : "Шаг 1/3 · Выберите фактуру ткани"}</b>`,
     `${escapeHtml(getCategoryLabel(product.category, locale))} <b>${escapeHtml(
       product.name
-    )}</b> — <code>${escapeHtml(formatPriceMdl(product.priceMdl))}</code>`,
+    )}</b> · <code>${escapeHtml(formatPriceMdl(product.priceMdl))}</code>`,
   ].join("\n");
 
   const rows: Array<Array<{ text: string; callback_data: string }>> = [];
@@ -742,7 +751,7 @@ async function handleAdminMessage(msg: TelegramMessage, session: BotSession): Pr
       chatId,
       syncedFromNotion
         ? `🔄 Каталог успешно обновлён из Notion CRM (${notionRowsCount} моделей).`
-        : "⚠️ Не удалось обновить из Notion — используется локальный каталог."
+        : "⚠️ Не удалось обновить из Notion, используется локальный каталог."
     );
     return;
   }
@@ -905,7 +914,7 @@ async function handleClientMessage(msg: TelegramMessage, session: BotSession): P
       chatId,
       isRo
         ? "Mulțumim! Acum trimiteți numărul de telefon pentru a reveni cu calculul exact:"
-        : "Отлично! Теперь укажите ваш номер телефона или нажмите кнопку ниже — мастер сделает точный расчёт:",
+        : "Отлично! Теперь укажите ваш номер телефона или нажмите кнопку ниже, и мастер сделает точный расчёт:",
       {
         reply_markup: {
           keyboard: [
@@ -1036,8 +1045,8 @@ async function handleCallbackQuery(query: TelegramCallbackQuery): Promise<void> 
     await sendTelegramMessage(
       chatId,
       isRo
-        ? "📏 <b>Comandă la dimensiuni individuale (±5 cm)</b>\n\nScrieți într-un mesaj ce model doriți, dimensiunile camerei sau colțarului și managerul vă pregătește calculul exact:"
-        : "📏 <b>Изготовление под ваши размеры (шаг ±5 см)</b>\n\nНапишите в чат нужную ширину, длину или модель, которая понравилась — менеджер рассчитает стоимость:"
+        ? "📏 <b>Pat la dimensiunea saltelei dvs.</b>\n\nScrieți într-un mesaj ce model v-a plăcut și dimensiunea necesară (de o persoană, 160x200, 180x200). Calculăm costul exact și termenul (de regulă 1-2 săptămâni):"
+        : "📏 <b>Изготовление кровати под ваш матрас</b>\n\nНапишите в чат понравившуюся модель и нужный размер спального места (односпальный, 160x200, 180x200 и т.д.). Менеджер назовёт точную цену и срок (обычно 1-2 недели):"
     );
     return;
   }
@@ -1048,8 +1057,8 @@ async function handleCallbackQuery(query: TelegramCallbackQuery): Promise<void> 
     await sendTelegramMessage(
       chatId,
       isRo
-        ? "💬 Scrieți întrebarea dvs. aici în chat (sau atașați o poză cu camera/interiorul) — o trimitem imediat managerului Crispol."
-        : "💬 Напишите ваш вопрос прямо сюда в чат (можно прикрепить фото комнаты или понравившегося дивана) — мы сразу передадим его менеджеру Crispol."
+        ? "💬 Scrieți întrebarea dvs. aici în chat (sau atașați o poză cu camera/interiorul). O trimitem imediat managerului Crispol."
+        : "💬 Напишите ваш вопрос прямо сюда в чат (можно прикрепить фото комнаты или понравившегося дивана). Мы сразу передадим его менеджеру Crispol."
     );
     return;
   }

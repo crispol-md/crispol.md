@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/data/brand";
-import { CATALOG } from "@/data/catalog";
-import { FABRIC_COLORS, FABRIC_TEXTURES } from "@/data/fabrics";
+import { getAllProducts } from "@/data/catalog";
 import { FAQ_ITEMS } from "@/data/faq";
+import { CLIENT_REVIEWS, type ClientReview } from "@/data/reviews";
 import { CATEGORY_SEO_CONTENT, DELIVERY_PAGE_CONTENT } from "@/data/seo-content";
 import { MECHANISMS_DETAIL, TECHNOLOGIES } from "@/data/technologies";
-import type { MoldovaTestimonial } from "@/data/testimonials";
-import { localizePath } from "@/lib/format";
+import { formatDimension, localizePath } from "@/lib/format";
 import type {
   Locale,
   Product,
@@ -74,10 +73,45 @@ function getCategoryPlural(category: ProductCategory, locale: Locale): string {
   return locale === "ro" ? "Paturi" : "Кровати";
 }
 
+function formatAsciiPrice(price: number): string {
+  return Math.round(price)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+function pluralRu(n: number, one: string, few: string, many: string): string {
+  const mod100 = n % 100;
+  const mod10 = n % 10;
+  if (mod100 >= 11 && mod100 <= 19) return many;
+  if (mod10 === 1) return one;
+  if (mod10 >= 2 && mod10 <= 4) return few;
+  return many;
+}
+
+function clampMetaDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (
+    (lastSpace > 90 ? sliced.slice(0, lastSpace) : sliced).replace(
+      /[.,;:\s]+$/,
+      ""
+    ) + "."
+  );
+}
+
+export function buildCanonicalUrl(ruPath: string, locale: Locale): string {
+  const localized = localizePath(ruPath, locale);
+  if (localized === "/") {
+    return BRAND.siteUrl;
+  }
+  return `${BRAND.siteUrl}${localized.replace(/\/+$/, "")}`;
+}
+
 export function buildAlternates(ruPath: string, locale: Locale): Metadata["alternates"] {
-  const normalizedRu = ruPath === "/" ? "" : ruPath;
-  const ruUrl = `${BRAND.siteUrl}${normalizedRu}`;
-  const roUrl = `${BRAND.siteUrl}/ro${normalizedRu}`;
+  const ruUrl = buildCanonicalUrl(ruPath, "ru");
+  const roUrl = buildCanonicalUrl(ruPath, "ro");
   const canonical = locale === "ro" ? roUrl : ruUrl;
 
   return {
@@ -135,13 +169,13 @@ function buildSocialMetadata(
 
 export function buildHomeMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
-  const canonical = isRo ? `${BRAND.siteUrl}/ro` : BRAND.siteUrl;
+  const canonical = buildCanonicalUrl("/", locale);
   const title = isRo
-    ? "Crispol Moldova — Canapele și paturi de la producător în Chișinău și Bălți"
-    : "Crispol Молдова — Диваны и кровати от производителя в Кишинёве и Бельцах";
+    ? "Crispol | Canapele și paturi de la producător în Moldova"
+    : "Crispol | Диваны и кровати от производителя в Молдове";
   const description = isRo
-    ? "Fabrica de mobilă moale Crispol (din 1997, Bălți): 31 de modele de canapele extensibile și paturi tapițate la preț direct în MDL. Stofe Anti-gheare, dimensiuni ±5 cm, livrare gratuită în Bălți și Chișinău."
-    : "Мебельная фабрика Crispol (с 1997 года, Бельцы): 31 модель диванов и кроватей по прямой цене в MDL. Ткани Антикоготь, адаптация размеров ±5 см, бесплатная доставка в Кишинёв и Бельцы, оплата при получении.";
+    ? "Canapele și paturi Crispol direct de la fabrica din Bălți. Peste 30 de ani de experiență, 31 de modele, livrare gratuită în Chișinău și Bălți."
+    : "Диваны и кровати Crispol напрямую с фабрики в Бельцах. Более 30 лет опыта, 31 модель, бесплатная доставка в Кишинёв и Бельцы, гарантия 1,5 года.";
 
   return {
     title,
@@ -153,7 +187,7 @@ export function buildHomeMetadata(locale: Locale): Metadata {
           "canapele Chișinău",
           "paturi tapițate Moldova",
           "mobilă moale Bălți",
-          "canapele extensibile la comandă",
+          "canapele la comandă",
           "stofă anti-gheare",
         ]
       : [
@@ -161,7 +195,7 @@ export function buildHomeMetadata(locale: Locale): Metadata {
           "мягкая мебель Молдова",
           "диваны Кишинёв",
           "кровати с подъёмным механизмом Молдова",
-          "мебельная фабрика Бельцы",
+          "мебельное производство Бельцы",
           "диваны от производителя MDL",
           "ткань антикоготь",
         ],
@@ -174,13 +208,14 @@ export function buildHomeMetadata(locale: Locale): Metadata {
 
 export function buildCatalogMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
-  const canonical = `${BRAND.siteUrl}${localizePath("/catalog", locale)}`;
+  const count = getAllProducts().length;
+  const canonical = buildCanonicalUrl("/catalog", locale);
   const title = isRo
-    ? "Catalog mobilă moale Crispol Moldova — 14 canapele și 17 paturi (MDL)"
-    : "Каталог мебели Crispol Молдова — 14 диванов и 17 кроватей в MDL";
+    ? "Catalog canapele și paturi în Moldova | Crispol"
+    : "Каталог диванов и кроватей в Молдове | Crispol";
   const description = isRo
-    ? "Catalog complet Crispol: 31 de modele de canapele și paturi la preț direct de fabrică de la 5 500 MDL. Stofe Anti-gheare, pistoane 1200N, livrare în Chișinău și toată Moldova."
-    : "Полный каталог фабрики Crispol: 31 модель диванов и кроватей по прямой цене от 5 500 MDL. Ткани Антикоготь, газлифт 1200N, доставка по Кишинёву и всей Молдове.";
+    ? `Catalog complet Crispol: ${count} modele de canapele și paturi de la 5 500 MDL. Termen 1-2 săptămâni, livrare gratuită în Chișinău și Bălți.`
+    : `Полный каталог Crispol: ${count} ${pluralRu(count, "модель", "модели", "моделей")} диванов и кроватей от 5 500 MDL. Срок 1-2 недели, бесплатная доставка до подъезда в Кишинёв и Бельцы.`;
 
   return {
     title,
@@ -201,7 +236,7 @@ export function buildCatalogMetadata(locale: Locale): Metadata {
     alternates: buildAlternates("/catalog", locale),
     robots: DEFAULT_ROBOTS,
     other: GEO_OTHER,
-    ...buildSocialMetadata(title, description, canonical, locale, "/media/renders/giga/01.jpg"),
+    ...buildSocialMetadata(title, description, canonical, locale, "/media/renders/mars/01.jpg"),
   };
 }
 
@@ -211,29 +246,30 @@ export function buildCategoryMetadata(
 ): Metadata {
   const isRo = locale === "ro";
   const content = CATEGORY_SEO_CONTENT[category];
-  const canonical = `${BRAND.siteUrl}${localizePath(content.ruPath, locale)}`;
+  const canonical = buildCanonicalUrl(content.ruPath, locale);
+  const count = getAllProducts().filter((p) => p.category === category).length;
 
   const title =
     category === "sofas"
       ? isRo
-        ? "Canapele în Moldova de la producător — 14 modele extensibile | Crispol"
-        : "Диваны в Молдове от производителя — 14 моделей с доставкой в Кишинёв | Crispol"
+        ? "Canapele de la producător în Moldova | Crispol"
+        : "Диваны от производителя в Молдове | Crispol"
       : isRo
-      ? "Paturi tapițate cu ladă în Moldova — 17 modele 1200N | Crispol"
-      : "Кровати с подъёмным механизмом в Молдове — 17 моделей | Crispol";
+      ? "Paturi tapițate de la producător | Crispol"
+      : "Кровати от производителя в Молдове | Crispol";
 
   const description =
     category === "sofas"
       ? isRo
-        ? "Cumpără canapele extensibile Crispol în Chișinău și Moldova de la 5 500 la 14 500 MDL: Eurocarte, Pantograf, Delfin, stofe Anti-gheare, livrare gratuită în Bălți și Chișinău."
-        : "Купить диваны в Молдове напрямую с фабрики Crispol от 5 500 до 14 500 MDL: Еврокнижка, Пантограф, Дельфин, ткань Антикоготь, бесплатная доставка в Кишинёв и Бельцы."
+        ? `Canapele Crispol de la fabrica din Bălți: ${count} modele de la 5 500 MDL. Eurocarte, stofe Anti-gheare și Waterproof, livrare gratuită în Chișinău.`
+        : `Диваны Crispol с фабрики в Бельцах: ${count} ${pluralRu(count, "модель", "модели", "моделей")} от 5 500 MDL. Еврокнижка, ткани Антикоготь и Waterproof, бесплатная доставка в Кишинёв и Бельцы.`
       : isRo
-      ? "Paturi duble și single Crispol cu pistoane pe gaz 1200N și somieră ortopedică în Moldova de la 5 500 MDL. Dimensiuni 90×200 — 200×200 cm, livrare în Chișinău și toată țara."
-      : "Двуспальные и односпальные мягкие кровати Crispol с газлифтом 1200N и бельевым коробом в Молдове от 5 500 MDL. Размеры 90×200 — 200×200 см, бесплатная доставка в Кишинёв и Бельцы.";
+      ? `Paturi tapițate Crispol: ${count} modele de la 5 500 MDL cu lamele stratificate și pistoane 1200N. Orice dimensiune, livrare gratuită în Chișinău.`
+      : `Мягкие кровати Crispol: ${count} ${pluralRu(count, "модель", "модели", "моделей")} от 5 500 MDL с фанерными ламелями и газлифтом 1200N. Любой размер матраса, доставка в Кишинёв и Бельцы.`;
 
   const imagePath =
     category === "sofas"
-      ? "/media/renders/giga/01.jpg"
+      ? "/media/renders/mars/01.jpg"
       : "/media/renders/siena/01.jpg";
 
   return {
@@ -256,13 +292,13 @@ export function buildCategoryMetadata(
 
 export function buildDeliveryMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
-  const canonical = `${BRAND.siteUrl}${localizePath("/delivery", locale)}`;
+  const canonical = buildCanonicalUrl("/delivery", locale);
   const title = isRo
-    ? "Livrare mobilă în Chișinău, Bălți și toată Moldova — Gratuit | Crispol"
-    : "Доставка мебели в Кишинёв, Бельцы и по всей Молдове | Crispol";
+    ? "Livrare, urcare și montaj în Moldova | Crispol"
+    : "Доставка, подъём и сборка по Молдове | Crispol";
   const description = isRo
-    ? "Livrare gratuită a canapelelor și paturilor Crispol din Bălți în Chișinău și Bălți, transport în toate raioanele Moldovei, achitare la primire după verificare și garanție oficială."
-    : "Бесплатная доставка диванов и кроватей с фабрики Crispol в Бельцах по Бельцам и в Кишинёв. Отправка по всей Молдове, оплата при получении после осмотра и гарантия.";
+    ? "Livrare gratuită la scară în Chișinău și Bălți (joi-vineri), în Moldova 9 MDL/km, urcare 50 MDL/etaj, montaj 200-300 MDL, garanție 1,5 ani."
+    : "Бесплатная доставка до подъезда в Кишинёв и Бельцы (чт-пт), по Молдове 9 MDL/км, подъём 50 MDL/этаж, сборка 200-300 MDL, гарантия 1,5 года.";
 
   return {
     title,
@@ -285,20 +321,20 @@ export function buildDeliveryMetadata(locale: Locale): Metadata {
 
 export function buildTechnologiesMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
-  const canonical = `${BRAND.siteUrl}${localizePath("/technologies", locale)}`;
+  const canonical = buildCanonicalUrl("/technologies", locale);
   const title = isRo
-    ? "Tehnologii Crispol — Stofe Anti-gheare 100 000+, pistoane 1200N, dimensiuni ±5 cm"
-    : "Технологии Crispol — Ткани Антикоготь 100 000+, газлифт 1200N, размеры ±5 см";
+    ? "Cum construim mobilierul | Materiale | Crispol"
+    : "Как устроена мебель Crispol | Материалы и ткани";
   const description = isRo
-    ? "Descoperă mecanismele Eurocarte, Pantograf, Delfin, pistoanele pe gaz 1200N și țesăturile Anti-gheare și Waterproof fabricate de Crispol în Moldova."
-    : "Инженерный разбор мебели Crispol: механизмы трансформации Еврокнижка, Пантограф и Дельфин, газлифт 1200N, сравнение 4 тканей и изготовление с шагом ±5 см.";
+    ? "Carcasă din PAL și PFL, lamele stratificate, burete dens și arcuri, Eurocarte, pistoane 1200N, stofe Anti-gheare și Waterproof (+200 MDL/m²)."
+    : "Каркас из ДСП и ДВП, фанерные ламели, плотный поролон и пружинный блок, Еврокнижка, газлифт 1200N, ткани Антикоготь и Waterproof (+200 MDL/м²).";
 
   return {
     title,
     description,
     keywords: isRo
-      ? ["stofe anti-gheare", "mecanism pantograf", "pistoane 1200N pat", "mobilă la comandă Moldova"]
-      : ["ткань антикоготь Молдова", "механизм пантограф", "газлифт 1200N", "мебель по индивидуальным размерам"],
+      ? ["stofe anti-gheare", "mecanism eurocarte", "pistoane 1200N pat", "pat la comandă Moldova"]
+      : ["ткань антикоготь Молдова", "механизм еврокнижка", "газлифт 1200N", "кровать на заказ Молдова"],
     alternates: buildAlternates("/technologies", locale),
     robots: DEFAULT_ROBOTS,
     other: GEO_OTHER,
@@ -308,13 +344,13 @@ export function buildTechnologiesMetadata(locale: Locale): Metadata {
 
 export function buildAboutMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
-  const canonical = `${BRAND.siteUrl}${localizePath("/about", locale)}`;
+  const canonical = buildCanonicalUrl("/about", locale);
   const title = isRo
-    ? "Despre fabrica Crispol — Producător de mobilier tapițat în Moldova din 1997"
-    : "О фабрике Crispol — Производство мягкой мебели в Молдове с 1997 года";
+    ? "Producție de mobilă din 1990 în Moldova | Crispol"
+    : "Производство мебели в Молдове с 1990 | Crispol";
   const description = isRo
-    ? "F.P.C. CRISPOL S.R.L. (IDNO 1003602009025, Bălți): aproape 30 de ani de experiență în producția de canapele și paturi în Moldova, control al calității și livrare națională."
-    : "F.P.C. CRISPOL S.R.L. (IDNO 1003602009025, Бельцы, ул. Пушкина 98А): с 1997 года производим мягкую мебель в Молдове с контролем качества и бесплатной доставкой в Кишинёв и Бельцы.";
+    ? "CRISPOL SRL (IDNO 1003602009025, Bălți, str. Pușkin 98): producem canapele și paturi din 1990. Peste 15 000 piese realizate, garanție 1,5 ani."
+    : "CRISPOL SRL (IDNO 1003602009025, Бельцы, ул. Пушкина 98): делаем диваны и кровати с 1990 года. Свыше 15 000 изделий, гарантия 1,5 года.";
 
   return {
     title,
@@ -326,15 +362,44 @@ export function buildAboutMetadata(locale: Locale): Metadata {
   };
 }
 
+export function buildReviewsMetadata(locale: Locale): Metadata {
+  const isRo = locale === "ro";
+  const canonical = buildCanonicalUrl("/reviews", locale);
+  const title = isRo
+    ? "Fotografii reale și recenzii clienți | Crispol"
+    : "Реальные фото и отзывы клиентов | Crispol";
+  const description = isRo
+    ? `${CLIENT_REVIEWS.length} recenzii și fotografii reale fără retuș cu canapele și paturi Crispol din Chișinău, Bălți și Moldova. Vedeți modelele pe viu acasă.`
+    : `${CLIENT_REVIEWS.length} ${pluralRu(CLIENT_REVIEWS.length, "реальный отзыв", "реальных отзыва", "реальных отзывов")} и фото диванов и кроватей Crispol без ретуши из Кишинёва, Бельц и других городов Молдовы. Смотрите мебель вживую.`;
+
+  return {
+    title,
+    description,
+    keywords: isRo
+      ? ["recenzii Crispol", "poze reale canapele", "paturi Crispol recenzii"]
+      : ["отзывы Crispol", "реальные фото диванов", "кровати Crispol отзывы"],
+    alternates: buildAlternates("/reviews", locale),
+    robots: DEFAULT_ROBOTS,
+    other: GEO_OTHER,
+    ...buildSocialMetadata(
+      title,
+      description,
+      canonical,
+      locale,
+      "/media/reviews/siena/01.jpg"
+    ),
+  };
+}
+
 export function buildContactsMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
-  const canonical = `${BRAND.siteUrl}${localizePath("/contacts", locale)}`;
+  const canonical = buildCanonicalUrl("/contacts", locale);
   const title = isRo
-    ? "Contacte Crispol Moldova — Bălți, str. Pușkin 98A · +373 78 128 316"
-    : "Контакты Crispol Молдова — Бельцы, ул. Пушкина 98А · +373 78 128 316";
+    ? "Contacte fabrică Bălți și Chișinău | Crispol"
+    : "Контакты фабрики в Бельцах и Кишинёве | Crispol";
   const description = isRo
-    ? "Contactează fabrica Crispol în Bălți și Chișinău: +373 78 128 316, Telegram, WhatsApp, Viber, 999.md. Consultare dimensiuni și mostre de stofe."
-    : "Свяжитесь с фабрикой Crispol (Бельцы и доставка по всей Молдове): +373 78 128 316, Telegram, WhatsApp, Viber, 999.md. Консультация по размерам и образцы тканей.";
+    ? "Fabrica Crispol în Bălți (str. Pușkin 98) și punctul din Chișinău (Calea Orheiului): +373 78 128 316, WhatsApp, Telegram, Viber, 999.md."
+    : "Фабрика Crispol в Бельцах (ул. Пушкина 98) и точка выдачи в Кишинёве (Calea Orheiului): +373 78 128 316, WhatsApp, Telegram, Viber, 999.md.";
 
   return {
     title,
@@ -349,16 +414,17 @@ export function buildContactsMetadata(locale: Locale): Metadata {
 export function buildProductMetadata(product: Product, locale: Locale): Metadata {
   const isRo = locale === "ro";
   const ruPath = `/catalog/${product.slug}`;
-  const canonical = `${BRAND.siteUrl}${localizePath(ruPath, locale)}`;
+  const canonical = buildCanonicalUrl(ruPath, locale);
   const categoryWord = getCategorySingular(product.category, locale);
+  const formattedPrice = formatAsciiPrice(product.priceMdl);
 
-  const title = isRo
-    ? `${categoryWord} ${product.name} — ${product.priceMdl} MDL | Crispol Moldova`
-    : `${categoryWord} ${product.name} — ${product.priceMdl} MDL | Crispol Молдова`;
+  const title = `${categoryWord} ${product.name} (${formattedPrice} MDL) | Crispol`;
 
-  const description = isRo
-    ? `${categoryWord} ${product.name} de la fabrica Crispol Moldova. ${product.summary.ro} Dimensiuni: ${product.dimensions}, mecanism: ${product.mechanism.ro}. Preț: ${product.priceMdl} MDL, livrare gratuită în Bălți și Chișinău.`
-    : `${categoryWord} ${product.name} от фабрики Crispol Молдова. ${product.summary.ru} Габариты: ${product.dimensions}, механизм: ${product.mechanism.ru}. Цена: ${product.priceMdl} MDL, бесплатная доставка в Кишинёв и Бельцы.`;
+  const description = clampMetaDescription(
+    isRo
+      ? `${categoryWord} ${product.name} de la Crispol (${formattedPrice} MDL). Spațiu de dormit ${formatDimension(product.sleepingArea, "ro")}, dimensiuni ${formatDimension(product.dimensions, "ro")}. Termen 1-2 săptămâni, livrare în Chișinău.`
+      : `${categoryWord} ${product.name} от Crispol (${formattedPrice} MDL). Спальное место ${product.sleepingArea}, габариты ${product.dimensions}. Срок 1-2 недели, доставка в Кишинёв и Бельцы.`
+  );
 
   return {
     title,
@@ -378,7 +444,11 @@ export function buildProductMetadata(product: Product, locale: Locale): Metadata
 
 export function buildGlobalEntityGraphJsonLd(locale: Locale): Record<string, unknown> {
   const isRo = locale === "ro";
-  const catalogSearchTarget = `${BRAND.siteUrl}${localizePath("/catalog", locale)}?q={search_term_string}`;
+  const catalogSearchTarget = `${buildCanonicalUrl("/catalog", locale)}?q={search_term_string}`;
+
+  const products = getAllProducts();
+  const sofaCount = products.filter((p) => p.category === "sofas").length;
+  const bedCount = products.filter((p) => p.category === "beds").length;
 
   return {
     "@context": "https://schema.org",
@@ -389,10 +459,9 @@ export function buildGlobalEntityGraphJsonLd(locale: Locale): Record<string, unk
         name: BRAND.name,
         legalName: BRAND.legalName,
         alternateName: [
+          "Криспол",
           "Crispol Moldova",
-          "F.P.C. CRISPOL S.R.L.",
-          "Мебельная фабрика Crispol",
-          "Fabrica de mobilă Crispol",
+          "CRISPOL SRL",
         ],
         taxID: BRAND.idno,
         foundingDate: String(BRAND.foundedYear),
@@ -403,18 +472,18 @@ export function buildGlobalEntityGraphJsonLd(locale: Locale): Record<string, unk
         },
         image: [
           `${BRAND.siteUrl}/media/renders/siena/01.jpg`,
-          `${BRAND.siteUrl}/media/renders/giga/01.jpg`,
-          `${BRAND.siteUrl}/media/renders/nova/01.jpg`,
+          `${BRAND.siteUrl}/media/renders/mars/01.jpg`,
+          `${BRAND.siteUrl}/media/renders/cloud/01.jpg`,
         ],
         description: isRo
-          ? "Producător oficial de mobilier tapițat în Republica Moldova din 1997 (Bălți, str. Pușkin 98A): 14 canapele și 17 paturi tapițate la preț direct în MDL."
-          : "Официальный производитель мягкой мебели в Республике Молдова с 1997 года (Бельцы, ул. Пушкина 98А): 14 диванов и 17 мягких кроватей по прямой цене в MDL.",
+          ? `Producător oficial de mobilier tapițat în Republica Moldova din ${BRAND.foundedYear} (${BRAND.factoryAddress.ro}): ${sofaCount} canapele și ${bedCount} paturi tapițate la preț direct în MDL.`
+          : `Официальный производитель мягкой мебели в Республике Молдова с ${BRAND.foundedYear} года (${BRAND.factoryAddress.ru}): ${sofaCount} диванов и ${bedCount} кроватей по прямой цене в MDL.`,
         knowsAbout: [
           "Upholstered sofas and corner sofas",
-          "Orthopedic upholstered beds with 1200N gas lift",
-          "Anti-claw 100 000+ Martindale waterproof furniture fabrics",
-          "Custom dimensions furniture manufacturing in Moldova",
-          "Мебельная фабрика в Молдове",
+          "Upholstered beds with plywood slats and 1200N gas lift",
+          "Anti-claw and waterproof furniture fabrics",
+          "Custom mattress bed sizing in Moldova",
+          "Производство мягкой мебели в Молдове",
           "Диваны и кровати в Кишинёве и Бельцах",
         ],
         contactPoint: [
@@ -447,7 +516,8 @@ export function buildGlobalEntityGraphJsonLd(locale: Locale): Record<string, unk
       {
         "@type": "FurnitureStore",
         "@id": ENTITY_IDS.store,
-        name: `${BRAND.name} Moldova`,
+        name: BRAND.name,
+        alternateName: "Crispol Moldova",
         url: BRAND.siteUrl,
         image: `${BRAND.siteUrl}/media/renders/siena/01.jpg`,
         telephone: BRAND.phoneRaw,
@@ -457,7 +527,7 @@ export function buildGlobalEntityGraphJsonLd(locale: Locale): Record<string, unk
         paymentAccepted: "Cash, Bank Transfer",
         address: {
           "@type": "PostalAddress",
-          streetAddress: isRo ? "str. Pușkin 98A" : "ул. Пушкина 98А",
+          streetAddress: isRo ? "str. Pușkin 98" : "ул. Пушкина 98",
           addressLocality: isRo ? "Bălți" : "Бельцы",
           postalCode: "MD-3100",
           addressCountry: "MD",
@@ -490,18 +560,18 @@ export function buildGlobalEntityGraphJsonLd(locale: Locale): Record<string, unk
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: isRo
-            ? "Catalog mobilier tapițat Crispol (31 modele)"
-            : "Каталог мягкой мебели Crispol (31 модель)",
+            ? `Catalog mobilier tapițat Crispol (${products.length} modele)`
+            : `Каталог мягкой мебели Crispol (${products.length} моделей)`,
           itemListElement: [
             {
               "@type": "OfferCatalog",
-              name: isRo ? "Canapele Crispol (14 modele)" : "Диваны Crispol (14 моделей)",
-              url: `${BRAND.siteUrl}${localizePath("/catalog/sofas", locale)}`,
+              name: isRo ? `Canapele Crispol (${sofaCount} modele)` : `Диваны Crispol (${sofaCount} моделей)`,
+              url: buildCanonicalUrl("/catalog/sofas", locale),
             },
             {
               "@type": "OfferCatalog",
-              name: isRo ? "Paturi Crispol (17 modele)" : "Кровати Crispol (17 моделей)",
-              url: `${BRAND.siteUrl}${localizePath("/catalog/beds", locale)}`,
+              name: isRo ? `Paturi Crispol (${bedCount} modele)` : `Кровати Crispol (${bedCount} моделей)`,
+              url: buildCanonicalUrl("/catalog/beds", locale),
             },
           ],
         },
@@ -511,7 +581,7 @@ export function buildGlobalEntityGraphJsonLd(locale: Locale): Record<string, unk
         "@id": ENTITY_IDS.website,
         url: BRAND.siteUrl,
         name: BRAND.name,
-        alternateName: "Crispol Moldova",
+        alternateName: ["Криспол", "Crispol Moldova"],
         inLanguage: ["ru-MD", "ro-MD"],
         publisher: { "@id": ENTITY_IDS.organization },
         potentialAction: {
@@ -534,12 +604,12 @@ export function buildBreadcrumbNode(
 ): Record<string, unknown> {
   return {
     "@type": "BreadcrumbList",
-    "@id": `${BRAND.siteUrl}${localizePath(items[items.length - 1]?.path || "/", locale)}#${idSuffix}`,
+    "@id": `${buildCanonicalUrl(items[items.length - 1]?.path || "/", locale)}#${idSuffix}`,
     itemListElement: items.map((item, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${BRAND.siteUrl}${localizePath(item.path, locale)}`,
+      item: buildCanonicalUrl(item.path, locale),
     })),
   };
 }
@@ -566,9 +636,10 @@ export function buildFaqNode(
 
 export function buildHomeGraphJsonLd(locale: Locale): Record<string, unknown> {
   const isRo = locale === "ro";
-  const pageUrl = `${BRAND.siteUrl}${localizePath("/", locale)}`;
-  const featured = CATALOG.filter((p) => p.featured).slice(0, 8);
-  const videoSlugs = ["nova", "siena", "cruz", "monza"];
+  const pageUrl = buildCanonicalUrl("/", locale);
+  const products = getAllProducts();
+  const featured = products.filter((p) => p.featured).slice(0, 8);
+  const videoSlugs = ["siena", "cloud", "trio", "riva"];
 
   return {
     "@context": "https://schema.org",
@@ -578,8 +649,8 @@ export function buildHomeGraphJsonLd(locale: Locale): Record<string, unknown> {
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: isRo
-          ? "Crispol Moldova — Canapele și paturi de la producător"
-          : "Crispol Молдова — Диваны и кровати от производителя",
+          ? "Crispol | Canapele și paturi de la producător în Moldova"
+          : "Crispol | Диваны и кровати от производителя в Молдове",
         inLanguage: getLangCode(locale),
         isPartOf: { "@id": ENTITY_IDS.website },
         about: { "@id": ENTITY_IDS.store },
@@ -592,26 +663,26 @@ export function buildHomeGraphJsonLd(locale: Locale): Record<string, unknown> {
         "@type": "ItemList",
         "@id": `${pageUrl}#featured-models`,
         name: isRo
-          ? "Modele reprezentative Crispol Moldova"
+          ? "Modele populare Crispol Moldova"
           : "Популярные модели Crispol Молдова",
         numberOfItems: featured.length,
         itemListElement: featured.map((product, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          url: `${BRAND.siteUrl}${localizePath(`/catalog/${product.slug}`, locale)}`,
+          url: buildCanonicalUrl(`/catalog/${product.slug}`, locale),
           name: `${getCategorySingular(product.category, locale)} ${product.name}`,
           image: `${BRAND.siteUrl}${product.renders[0]}`,
         })),
       },
       ...videoSlugs
-        .map((slug) => CATALOG.find((p) => p.slug === slug))
+        .map((slug) => products.find((p) => p.slug === slug))
         .filter((p): p is Product => Boolean(p))
         .map((product) => ({
           "@type": "VideoObject",
           "@id": `${pageUrl}#video-${product.slug}`,
-          name: `${getCategorySingular(product.category, locale)} ${product.name} — Crispol`,
+          name: `${getCategorySingular(product.category, locale)} ${product.name} · Crispol`,
           description: product.summary[locale],
-          thumbnailUrl: [`${BRAND.siteUrl}${product.renders[1] || product.renders[0]}`],
+          thumbnailUrl: [`${BRAND.siteUrl}${product.renders[0]}`],
           uploadDate: "2026-10-15T10:00:00+02:00",
           contentUrl: product.youtubeUrl,
           embedUrl: `https://www.youtube-nocookie.com/embed/${product.youtubeId}`,
@@ -638,7 +709,7 @@ export function buildCatalogGraphJsonLd(
 ): Record<string, unknown> {
   const isRo = locale === "ro";
   const ruPath = category ? `/catalog/${category}` : "/catalog";
-  const pageUrl = `${BRAND.siteUrl}${localizePath(ruPath, locale)}`;
+  const pageUrl = buildCanonicalUrl(ruPath, locale);
 
   const breadcrumbs = [
     { name: isRo ? "Acasă" : "Главная", path: "/" },
@@ -656,8 +727,8 @@ export function buildCatalogGraphJsonLd(
   const pageName = category
     ? CATEGORY_SEO_CONTENT[category].title[locale]
     : isRo
-    ? "Catalog complet Crispol — 31 de modele"
-    : "Полный каталог Crispol — 31 модель";
+    ? `Catalog complet Crispol (${products.length} modele)`
+    : `Полный каталог Crispol (${products.length} моделей)`;
 
   const graph: Array<Record<string, unknown>> = [
     {
@@ -677,27 +748,14 @@ export function buildCatalogGraphJsonLd(
       numberOfItems: products.length,
       itemListOrder: "https://schema.org/ItemListUnordered",
       itemListElement: products.map((product, index) => {
-        const productUrl = `${BRAND.siteUrl}${localizePath(`/catalog/${product.slug}`, locale)}`;
+        const productUrl = buildCanonicalUrl(`/catalog/${product.slug}`, locale);
         const categoryWord = getCategorySingular(product.category, locale);
         return {
           "@type": "ListItem",
           position: index + 1,
           url: productUrl,
           name: `${categoryWord} ${product.name}`,
-          item: {
-            "@type": "Product",
-            name: `${categoryWord} ${product.name}`,
-            url: productUrl,
-            image: `${BRAND.siteUrl}${product.renders[0]}`,
-            brand: { "@type": "Brand", name: BRAND.name },
-            offers: {
-              "@type": "Offer",
-              url: productUrl,
-              priceCurrency: "MDL",
-              price: product.priceMdl,
-              availability: "https://schema.org/InStock",
-            },
-          },
+          image: `${BRAND.siteUrl}${product.renders[0]}`,
         };
       }),
     },
@@ -716,25 +774,32 @@ export function buildCatalogGraphJsonLd(
 export function buildProductGraphJsonLd(
   product: Product,
   locale: Locale,
-  verifiedReview?: MoldovaTestimonial
+  verifiedReviews?: ClientReview | ClientReview[]
 ): Record<string, unknown> {
   const isRo = locale === "ro";
   const categoryWord = getCategorySingular(product.category, locale);
   const categoryPlural = getCategoryPlural(product.category, locale);
   const productPath = `/catalog/${product.slug}`;
-  const productUrl = `${BRAND.siteUrl}${localizePath(productPath, locale)}`;
+  const productUrl = buildCanonicalUrl(productPath, locale);
   const productId = `${productUrl}#product`;
 
   const additionalProperty = [
     {
       "@type": "PropertyValue",
-      name: isRo ? "Dimensiuni totale" : "Общие габариты",
-      value: product.dimensions,
+      name: isRo ? "Spațiu de dormit" : "Спальное место",
+      value: formatDimension(product.sleepingArea, locale),
     },
     {
       "@type": "PropertyValue",
-      name: isRo ? "Suprafață de dormit" : "Спальное место",
-      value: product.sleepingArea,
+      name:
+        product.category === "beds"
+          ? isRo
+            ? "Dimensiuni exterioare cadru"
+            : "Внешние габариты каркаса"
+          : isRo
+          ? "Dimensiuni totale"
+          : "Общие габариты",
+      value: formatDimension(product.dimensions, locale),
     },
     {
       "@type": "PropertyValue",
@@ -751,22 +816,25 @@ export function buildProductGraphJsonLd(
           {
             "@type": "PropertyValue",
             name: isRo ? "Înălțimea tăbliei" : "Высота изголовья",
-            value: product.headboardHeight,
+            value: formatDimension(product.headboardHeight, locale),
           },
         ]
       : []),
-    {
-      "@type": "PropertyValue",
-      name: isRo ? "Adaptare la comandă" : "Индивидуальный размер",
-      value: isRo ? "Pas ±5 cm la comandă" : "Шаг ±5 см на заказ",
-    },
   ];
 
-  const reviewText = verifiedReview
-    ? verifiedReview.originalLang === locale
-      ? verifiedReview.originalText
-      : verifiedReview.translatedText
-    : undefined;
+  const reviewsList = Array.isArray(verifiedReviews)
+    ? verifiedReviews
+    : verifiedReviews
+    ? [verifiedReviews]
+    : [];
+
+  const descriptionText = (product.description[locale] || product.summary[locale]).trim();
+  const materialLabel = isRo
+    ? "PAL, lamele din placaj stratificat, velur / bucle"
+    : "ДСП, фанерные ламели, мебельный велюр / букле";
+  const colorLabel = isRo
+    ? "La alegere (10+ nuanțe)"
+    : "На выбор (10+ оттенков)";
 
   const productNode: Record<string, unknown> = {
     "@type": "Product",
@@ -775,7 +843,7 @@ export function buildProductGraphJsonLd(
     sku: `CRISPOL-${product.slug.toUpperCase()}`,
     mpn: product.slug.toUpperCase(),
     category: categoryPlural,
-    description: product.description[locale],
+    description: descriptionText,
     url: productUrl,
     image: product.renders.map((r) => `${BRAND.siteUrl}${r}`),
     brand: {
@@ -787,8 +855,8 @@ export function buildProductGraphJsonLd(
       "@type": "Country",
       name: "Moldova",
     },
-    material: FABRIC_TEXTURES.map((tex) => tex.name[locale]),
-    color: FABRIC_COLORS.map((col) => col.name[locale]),
+    material: materialLabel,
+    color: colorLabel,
     additionalProperty,
     offers: {
       "@type": "Offer",
@@ -814,14 +882,14 @@ export function buildProductGraphJsonLd(
           "@type": "ShippingDeliveryTime",
           handlingTime: {
             "@type": "QuantitativeValue",
-            minValue: 7,
+            minValue: 1,
             maxValue: 14,
             unitCode: "DAY",
           },
           transitTime: {
             "@type": "QuantitativeValue",
             minValue: 1,
-            maxValue: 2,
+            maxValue: 5,
             unitCode: "DAY",
           },
         },
@@ -829,24 +897,44 @@ export function buildProductGraphJsonLd(
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
         applicableCountry: "MD",
-        returnPolicyCategory: "https://schema.org/MerchantReturnUnspecified",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 14,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
       },
     },
-    ...(verifiedReview && reviewText
+    ...(reviewsList.length > 0
       ? {
-          review: {
+          review: reviewsList.map((rev) => ({
             "@type": "Review",
             author: {
               "@type": "Person",
-              name: verifiedReview.authorName,
+              name: rev.authorName,
             },
+            datePublished: rev.datePublished,
             reviewRating: {
               "@type": "Rating",
-              ratingValue: verifiedReview.rating,
+              ratingValue: rev.rating,
               bestRating: 5,
               worstRating: 1,
             },
-            reviewBody: reviewText,
+            reviewBody:
+              rev.originalLang === locale
+                ? rev.originalText
+                : rev.translatedText,
+          })),
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(
+              (
+                reviewsList.reduce((sum, rev) => sum + rev.rating, 0) /
+                reviewsList.length
+              ).toFixed(1)
+            ),
+            reviewCount: reviewsList.length,
+            bestRating: 5,
+            worstRating: 1,
           },
         }
       : {}),
@@ -869,7 +957,7 @@ export function buildProductGraphJsonLd(
       {
         "@type": "VideoObject",
         "@id": `${productUrl}#video`,
-        name: `${categoryWord} ${product.name} — ${
+        name: `${categoryWord} ${product.name} · ${
           isRo ? "Prezentare video Crispol" : "Видеообзор Crispol"
         }`,
         description: product.summary[locale],
@@ -887,7 +975,7 @@ export function buildProductGraphJsonLd(
 
 export function buildDeliveryGraphJsonLd(locale: Locale): Record<string, unknown> {
   const isRo = locale === "ro";
-  const pageUrl = `${BRAND.siteUrl}${localizePath("/delivery", locale)}`;
+  const pageUrl = buildCanonicalUrl("/delivery", locale);
 
   return {
     "@context": "https://schema.org",
@@ -943,7 +1031,7 @@ export function buildDeliveryGraphJsonLd(locale: Locale): Record<string, unknown
 
 export function buildTechnologiesGraphJsonLd(locale: Locale): Record<string, unknown> {
   const isRo = locale === "ro";
-  const pageUrl = `${BRAND.siteUrl}${localizePath("/technologies", locale)}`;
+  const pageUrl = buildCanonicalUrl("/technologies", locale);
 
   return {
     "@context": "https://schema.org",
@@ -952,7 +1040,7 @@ export function buildTechnologiesGraphJsonLd(locale: Locale): Record<string, unk
         "@type": "WebPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
-        name: isRo ? "Tehnologii și materiale Crispol" : "Технологии и материалы Crispol",
+        name: isRo ? "Producție și tehnologii Crispol" : "Материалы и технологии Crispol",
         inLanguage: getLangCode(locale),
         isPartOf: { "@id": ENTITY_IDS.website },
         about: { "@id": ENTITY_IDS.organization },
@@ -969,7 +1057,7 @@ export function buildTechnologiesGraphJsonLd(locale: Locale): Record<string, unk
       {
         "@type": "ItemList",
         "@id": `${pageUrl}#pillars`,
-        name: isRo ? "Tehnologii Crispol" : "Инженерные стандарты Crispol",
+        name: isRo ? "Structura mobilierului Crispol" : "Как устроена мебель Crispol",
         numberOfItems: TECHNOLOGIES.length,
         itemListElement: TECHNOLOGIES.map((step, idx) => ({
           "@type": "ListItem",
@@ -984,7 +1072,7 @@ export function buildTechnologiesGraphJsonLd(locale: Locale): Record<string, unk
 
 export function buildAboutGraphJsonLd(locale: Locale): Record<string, unknown> {
   const isRo = locale === "ro";
-  const pageUrl = `${BRAND.siteUrl}${localizePath("/about", locale)}`;
+  const pageUrl = buildCanonicalUrl("/about", locale);
 
   return {
     "@context": "https://schema.org",
@@ -1012,7 +1100,7 @@ export function buildAboutGraphJsonLd(locale: Locale): Record<string, unknown> {
 
 export function buildContactsGraphJsonLd(locale: Locale): Record<string, unknown> {
   const isRo = locale === "ro";
-  const pageUrl = `${BRAND.siteUrl}${localizePath("/contacts", locale)}`;
+  const pageUrl = buildCanonicalUrl("/contacts", locale);
 
   return {
     "@context": "https://schema.org",
@@ -1042,6 +1130,59 @@ export function buildContactsGraphJsonLd(locale: Locale): Record<string, unknown
         pageUrl,
         locale
       ),
+    ],
+  };
+}
+
+export function buildReviewsGraphJsonLd(locale: Locale): Record<string, unknown> {
+  const isRo = locale === "ro";
+  const pageUrl = buildCanonicalUrl("/reviews", locale);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#reviewspage`,
+        url: pageUrl,
+        name: isRo
+          ? "Fotografii reale și recenzii ale clienților Crispol"
+          : "Реальные фото и отзывы клиентов Crispol",
+        inLanguage: getLangCode(locale),
+        isPartOf: { "@id": ENTITY_IDS.website },
+        about: { "@id": ENTITY_IDS.organization },
+      },
+      buildBreadcrumbNode(
+        [
+          { name: isRo ? "Acasă" : "Главная", path: "/" },
+          { name: isRo ? "Recenzii" : "Отзывы", path: "/reviews" },
+        ],
+        locale,
+        "breadcrumbs"
+      ),
+      {
+        "@type": "ItemList",
+        "@id": `${pageUrl}#list`,
+        numberOfItems: CLIENT_REVIEWS.length,
+        itemListElement: CLIENT_REVIEWS.map((rev, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "Review",
+            itemReviewed: { "@id": ENTITY_IDS.store },
+            author: { "@type": "Person", name: rev.authorName },
+            datePublished: rev.datePublished,
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: rev.rating,
+              bestRating: 5,
+              worstRating: 1,
+            },
+            reviewBody:
+              rev.originalLang === locale ? rev.originalText : rev.translatedText,
+          },
+        })),
+      },
     ],
   };
 }

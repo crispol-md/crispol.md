@@ -13,11 +13,11 @@ export const FABRIC_TEXTURES: FabricTexture[] = [
     },
     specBadge: "65 000+ Martindale",
     description: {
-      ru: "Бархатистая матовая поверхность с мягким ворсом, устойчивая к истиранию и ежедневному использованию.",
-      ro: "Suprafață catifelată și mată cu fir moale, rezistentă la uzură și utilizare zilnică.",
+      ru: "Мягкая матовая поверхность с коротким ворсом, устойчивая к истиранию и простая в ежедневной чистке.",
+      ro: "Suprafață catifelată și mată cu fir scurt, rezistentă la uzură și ușor de curățat zilnic.",
     },
     careNote: {
-      ru: "Лёгкая влажная чистка",
+      ru: "Простая влажная чистка",
       ro: "Curățare ușoară umedă",
     },
     image: "/media/renders/orion/02.jpg",
@@ -25,8 +25,8 @@ export const FABRIC_TEXTURES: FabricTexture[] = [
   {
     id: "boucle",
     name: {
-      ru: "Букле Architecture",
-      ro: "Bucle Architecture",
+      ru: "Букле",
+      ro: "Bucle",
     },
     shortName: {
       ru: "Букле",
@@ -34,8 +34,8 @@ export const FABRIC_TEXTURES: FabricTexture[] = [
     },
     specBadge: "55 000+ Martindale",
     description: {
-      ru: "Рельефное узелковое плетение, создающее тёплую скульптурную фактуру в современном интерьере.",
-      ro: "Țesătură texturată cu noduri fine, ce oferă un aspect cald și sculptural în interiorul modern.",
+      ru: "Объёмное узелковое плетение, которое хорошо смотрится на мягких скруглённых диванах и кроватях.",
+      ro: "Țesătură texturată cu noduri fine, potrivită pentru canapele și paturi cu forme moi.",
     },
     careNote: {
       ru: "Плотное объёмное плетение",
@@ -46,42 +46,42 @@ export const FABRIC_TEXTURES: FabricTexture[] = [
   {
     id: "rogozhka",
     name: {
-      ru: "Рогожка Nordic",
-      ro: "Stofă tip sac Nordic",
+      ru: "Рогожка",
+      ro: "Rogojină",
     },
     shortName: {
       ru: "Рогожка",
-      ro: "Stofă Nordic",
+      ro: "Rogojină",
     },
     specBadge: "70 000+ Martindale",
     description: {
-      ru: "Натуральная скандинавская фактура с двойным переплетением нитей — дышит, не вытягивается и держит форму.",
-      ro: "Textură scandinavă naturală cu împletire dublă — respirabilă, nu se întinde și își păstrează forma.",
+      ru: "Плотная ткань с двойным переплетением нитей: хорошо дышит, не вытягивается и держит форму.",
+      ro: "Țesătură densă cu împletire dublă: respiră bine, nu se întinde și își păstrează forma.",
     },
     careNote: {
-      ru: "Повышенная плотность каркаса",
-      ro: "Rezistență sporită la tensionare",
+      ru: "Высокая прочность нити",
+      ro: "Rezistență sporită a firului",
     },
     image: "/media/renders/scandi/02.jpg",
   },
   {
     id: "anticlaw",
     name: {
-      ru: "Антикоготь & Waterproof",
-      ro: "Anti-gheare & Waterproof",
+      ru: "Антикоготь и Waterproof",
+      ro: "Anti-gheare și Waterproof",
     },
     shortName: {
       ru: "Антикоготь",
       ro: "Anti-gheare",
     },
-    specBadge: "100 000+ Martindale",
+    specBadge: "100 000+ · +200 MDL/м²",
     description: {
-      ru: "Защитное микроволокно без свободных петель: не боится когтей питомцев и отталкивает пролитую жидкость.",
-      ro: "Microfibră protectoare fără bucle libere: rezistă la ghearele animalelor și respinge lichidele vărsate.",
+      ru: "Плотное микроволокно без свободных петель от когтей питомцев и усиленные водоотталкивающие ткани Waterproof (+200 MDL/м²).",
+      ro: "Microfibră densă fără bucle pentru ghearele animalelor și stofe impermeabile Waterproof (+200 MDL/m²).",
     },
     careNote: {
-      ru: "Водоотталкивающий барьер",
-      ro: "Barieră hidrofobă",
+      ru: "Защита от когтей и влаги",
+      ro: "Protecție gheare și lichide",
     },
     image: "/media/renders/vesta/04.jpg",
   },
@@ -110,7 +110,7 @@ export const FABRIC_COLORS: FabricColor[] = [
     id: "terracotta",
     hex: "#9A6344",
     name: { ru: "Терракотовая бронза", ro: "Bronz teracotă" },
-    family: { ru: "Фирменный акцент", ro: "Accent Crispol" },
+    family: { ru: "Тёплый терракот", ro: "Teracotă caldă" },
   },
   {
     id: "caramel",
@@ -134,13 +134,13 @@ export const FABRIC_COLORS: FabricColor[] = [
     id: "sage",
     hex: "#8E9B87",
     name: { ru: "Шалфейный серый", ro: "Salvie gri" },
-    family: { ru: "Спокойный минерал", ro: "Mineral calm" },
+    family: { ru: "Спокойный серый", ro: "Gri calm" },
   },
   {
     id: "graphite",
     hex: "#47494D",
     name: { ru: "Графитовый камень", ro: "Piatră grafit" },
-    family: { ru: "Урбан серый", ro: "Gri urban" },
+    family: { ru: "Тёмно-серый", ro: "Gri închis" },
   },
   {
     id: "deep-blue",

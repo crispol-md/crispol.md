@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crispol · Сравнение V1 и Signature</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf9f6;color:#26251f;margin:0;padding:3vw 4vw 5vw;font:16px/1.5 system-ui,sans-serif}
+header,form,figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+small,figcaption {color:#605c54}
+h1{font-size:clamp(28px,3vw,54px);line-height:1.15;letter-spacing:-.045em;font-weight:450;margin:0}
+a{color:inherit;text-underline-offset:4px}
+form{margin:28px 0;justify-content:flex-start;border-block:1px solid #dcd9d1;padding-block:18px}
+label{font-size:14px}
+select,button{background:transparent;color:inherit;border:1px solid #c8c4ba;border-radius:7px;font:inherit;padding:10px 12px;min-height:44px;cursor:pointer}
+select{display:block;margin-top:4px;max-width:100%}
+button{align-self:end}
+button:hover{background:#f1eee8}
+#swap{background:#26251f;color:white;margin-left:auto}
+main{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+figure{margin:0;min-width:0}
+figcaption{padding-bottom:12px}
+img{display:block;width:100%;border:1px solid #dcd9d1}
+#clip{position:relative;max-width:100%;margin:auto;--pos:50%}
+#clip img+img{position:absolute;top:0;clip-path:inset(0 0 0 var(--pos))}
+#clip::after{content:"";position:absolute;left:var(--pos);top:0;height:100%;width:2px;background:white;box-shadow:0 0 3px #2228;pointer-events:none}
+#clip input{position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:ew-resize;margin:0}
+#clip:focus-within{outline:3px solid #895337}
+#compare p{text-align:center}
+[hidden]{display:none}
+@media(max-width:780px){main{grid-template-columns:1fr} form{margin:16px 0}label:first-child{width:100%} select{width:100%}}
+</style>
+<header><h1>Crispol Signature</h1><small>Локальные снимки Chrome · 15–16 декабря 2026</small></header>
+<form onsubmit="return false">
+<label>Страница или раздел<select id="page"></select></label>
+<label>Язык<select id="locale"><option value="ru">RU</option><option value="ro">RO</option></select></label>
+<label>Ширина<select id="width"><option>1440</option><option>390</option><option>768</option><option>1920</option></select></label>
+<button id="prev" type="button" aria-label="Назад">←</button><button id="next" type="button" aria-label="Вперёд">→</button>
+<button id="swap" type="button">Наложить снимки</button>
+</form>
+<main id="pair">
+<figure><figcaption>До · V1<a id="old">Оригинал ↗</a></figcaption><img alt="До редизайна"></figure>
+<figure><figcaption>После · Signature<a id="fresh">Оригинал ↗</a></figcaption><img alt="После редизайна"></figure>
+</main>
+<div id="compare" hidden><p>До ← Перетяните разделитель → После</p>
+<div id="clip"><img alt="До"><img alt="После"><input aria-label="Разделитель снимков" type="range" min="0" max="100" value="50"></div></div>
+<script>
+const all={
+home:'Главная · первый экран','home-categories':'Коллекции','home-lookbook':'Подборка моделей','home-materials':'Ткани на главной','home-technologies':'Конструкция','home-video-motion':'Видео','home-reviews':'Истории клиентов','home-about':'Мастерская','home-faq':'Вопросы','home-contacts':'Подвал',
+catalog:'Каталог','catalog-sofas':'Диваны','catalog-beds':'Кровати','catalog-cloud':'Cloud','catalog-siena':'Siena',config:'Настройка Siena',cart:'Корзина',checkout:'Оформление',technologies:'Технологии','technologies-fabrics':'Библиотека тканей',reviews:'Отзывы',delivery:'Доставка',about:'О компании',contacts:'Контакты',404:'404'};
+const $=id=>document.getElementById(id), page=$('page'), w=$('width'), locale=$('locale')
+for(let key of Object.keys(all).sort((a,b)=>Number(a==='404')-Number(b==='404')))page.add(new Option(all[key],key))
+function draw(){
+ const key=page.value,short=key.startsWith('home-')||['cart','config','checkout'].includes(key)
+ for(let opt of w.options)opt.disabled=short&&!['390','1440'].includes(opt.value)
+ if(w.selectedOptions[0].disabled) w.value='1440'
+ const src=w.value+'-'+locale.value+'-'+key+'.jpg'
+ $('old').href='before/'+src
+ $('fresh').href='after/'+src
+ document.querySelectorAll('img').forEach((img,i)=>img.src=i%2?$('fresh').href:$('old').href)
+ $('clip').style.width=w.value+'px'
+}
+document.querySelector('form').onchange=draw
+$('clip').querySelector('input').oninput=e=>$('clip').style.setProperty('--pos',e.target.value+'%')
+$('swap').onclick=()=>{$('pair').hidden=!$('pair').hidden;$('compare').hidden=!$('pair').hidden;$('swap').textContent=$('pair').hidden?'Показать рядом':'Наложить снимки'}
+function move(n){page.selectedIndex=(page.selectedIndex+n+page.length)%page.length;draw()}
+$('next').onclick=()=>move(1)
+$('prev').onclick=()=>move(-1)
+draw()
+</script>
+</html>

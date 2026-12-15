@@ -17,6 +17,7 @@ import {
   Send,
   Star,
 } from "lucide-react";
+import { Heading, More } from "@/components/ui/Signature";
 import { BRAND } from "@/data/brand";
 import type { ClientReview } from "@/data/reviews";
 import { UI_COPY } from "@/data/i18n";
@@ -139,57 +140,26 @@ export function ReviewsExplorer({
   const hasActiveFilter =
     categoryFilter !== "all" || selectedSlug !== "all" || searchQuery.trim() !== "";
 
+  const story = reviews[0];
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pt-26 pb-16 sm:px-6 sm:pt-34">
-      {/* Header */}
-      <header className="border-b border-[#0F0F0F]/10 pb-8">
-        <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
-          {isRo
-            ? "Crispol • Portofoliu și recenzii"
-            : "Crispol • Выполненные заказы"}
-        </span>
-
-        <h1 className="font-display mt-2 text-[34px] leading-[1.12] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[48px]">
-          {isRo
-            ? "Fotografii reale și recenzii ale clienților"
-            : "Реальные фото и отзывы клиентов"}
-        </h1>
-
-        <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-[#5A574F] sm:text-[18px]">
-          {isRo
-            ? "Arătăm canapelele și paturile reale fără retuș, ca să vedeți cum arată mobilierul în realitate."
-            : "Показываем готовые диваны и кровати без ретуши, чтобы вы видели, как мебель выглядит вживую."}
-        </p>
-
-        <div className="mt-5 flex flex-wrap gap-2.5 text-[12.5px] font-medium text-[#0F0F0F]">
-          <span className="glass-light rounded-full px-3.5 py-1.5">
-            {isRo
-              ? `${reviews.length} comenzi cu poze reale`
-              : `${reviews.length} ${
-                  reviews.length % 10 === 1 && reviews.length % 100 !== 11
-                    ? "отзыв"
-                    : reviews.length % 10 >= 2 &&
-                      reviews.length % 10 <= 4 &&
-                      (reviews.length % 100 < 10 || reviews.length % 100 >= 20)
-                    ? "отзыва"
-                    : "отзывов"
-                } с реальными фото`}
-          </span>
-          <span className="glass-light rounded-full px-3.5 py-1.5">
-            {isRo
-              ? `${totalRealPhotos} fotografii din atelier și livrări`
-              : `${totalRealPhotos} реальных фото без ретуши`}
-          </span>
-          <span className="glass-light rounded-full px-3.5 py-1.5">
-            {isRo
-              ? "Chișinău · Bălți · Moldova"
-              : "Кишинёв · Бельцы · Молдова"}
-          </span>
+    <div className="sig-wrap sig-page sig-reviews">
+      <div className="sig-split">
+        <div>
+          <Heading page label={isRo?"Recenzii":"Отзывы"} title={isRo?"Crispol acasă":"Crispol у вас дома"}>
+            <p>{isRo?"Recenzii":"Отзывы"} · {reviews.length} &nbsp; / &nbsp; {isRo?"Fotografii":"Фотографии"} · {totalRealPhotos}</p>
+          </Heading>
+          <blockquote lang={story.originalLang} className="sig-body">{story.originalText}</blockquote>
+          <p className="mt-4 text-sm">{story.authorName} · {story.city[locale]}</p>
+          <More href={localizePath("/catalog/"+story.productSlug,locale)}>{productMetaBySlug[story.productSlug]?.name}</More>
         </div>
-      </header>
+        <button className="sig-frame w-full" onClick={()=>setLightboxState({images:story.realPhotos, activeIndex:Math.min(1,story.realPhotos.length-1),title:story.productSlug})} aria-label={t.product.fullscreen}>
+          <Image fill preload sizes="(max-width:820px) 92vw,45vw" src={story.realPhotos[1]??story.realPhotos[0]} alt={story.productSlug}/>
+          <Expand className="absolute right-4 bottom-4 size-11 bg-white p-3 rounded-full"/>
+        </button>
+      </div>
 
       {/* Filter & Search Bar */}
-      <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="sig-review-filter flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {(
             [
@@ -218,7 +188,7 @@ export function ReviewsExplorer({
               <button
                 key={tab.id}
                 type="button"
-                data-reviews-filter={tab.id}
+                data-reviews-filter={tab.id} aria-pressed={active}
                 onClick={() => {
                   setCategoryFilter(tab.id);
                   setSelectedSlug("all");
@@ -430,8 +400,8 @@ export function ReviewsExplorer({
                 </div>
 
                 {/* Review Text */}
-                <blockquote className="mt-3 flex-1 px-1 text-[14px] leading-relaxed text-[#0F0F0F]/88">
-                  “{displayedText}”
+                <blockquote lang={isTranslated ? locale : review.originalLang} className="mt-3 flex-1 px-1 text-[14px] leading-relaxed text-[#0F0F0F]/88">
+                  {isTranslated && <small className="block">{isRo?"Traducere":"Перевод"}</small>}“{displayedText}”
                 </blockquote>
 
                 {/* Bilingual Toggle Footer */}

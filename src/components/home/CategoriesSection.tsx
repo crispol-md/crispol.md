@@ -48,7 +48,7 @@ export function CategoriesSection({ locale }: CategoriesSectionProps) {
       <h2 className="sr-only">{t.home.categoriesTitle}</h2>
       {categories.map(cat => (
         <Link key={cat.id} href={cat.href}>
-          <Image src={cat.image} alt={cat.title} fill sizes="(max-width: 680px) 94vw, 46vw" />
+          <Image src={cat.image} alt={cat.title} fill sizes="(max-width: 680px) 94vw, 51vw" />
           <div>
             <h3>{cat.title}</h3>
             <p>{cat.meta}</p>

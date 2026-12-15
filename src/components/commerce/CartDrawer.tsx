@@ -42,7 +42,7 @@ export function CartDrawer() {
   } = useApp();
   const t = UI_COPY[locale];
   const cfg = t.product.configurator;
-  const { mounted, isClosing } = useAnimatedPresence(isCartOpen, 320);
+  const { mounted, isClosing } = useAnimatedPresence(isCartOpen, 220);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -181,7 +181,7 @@ export function CartDrawer() {
 
       <aside
         data-cart-drawer
-        className={`checkout-sheet relative z-10 m-2 flex h-[calc(100%-16px)] w-[calc(100%-16px)] max-w-[480px] flex-col overflow-hidden rounded-[26px] transition-[transform,opacity] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:m-0 sm:h-full sm:w-full sm:rounded-[28px] ${
+        className={`checkout-sheet sig-fields relative z-10 m-2 flex h-[calc(100%-16px)] w-[calc(100%-16px)] max-w-[560px] flex-col overflow-hidden rounded-[26px] transition-[transform,opacity] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:m-0 sm:h-full sm:w-full sm:rounded-[28px] ${
           isClosing
             ? "translate-x-10 scale-[0.98] opacity-0"
             : "crispol-slide-next translate-x-0 scale-100 opacity-100"
@@ -292,6 +292,19 @@ export function CartDrawer() {
             </div>
           ) : (
             <div className="space-y-4">
+              <section className="sig-basket">
+                <div>
+                  <span>{hasQuote || hasAnyDistanceDelivery ? cfg.knownAmount : t.cart.totalLabel}</span>
+                  <strong key={totalMdl} className="price-change">{formatPriceMdl(totalMdl)}</strong>
+                </div>
+                <button type="button" className="sig-button" onClick={()=>{
+                  const input=document.getElementById("cart-name");
+                  input?.focus({preventScroll:true});
+                  input?.closest("form")?.scrollIntoView({block:"start"});
+                }}>{locale==="ro"?"Date de contact":"К оформлению"} ↓</button>
+                {hasQuote && <p>{cfg.quoteNote}</p>}
+                {hasAnyDistanceDelivery && <p>{t.cart.distanceNote}</p>}
+              </section>
               <ul className="space-y-3">
                 {items.map((item) => {
                   const color = getColorById(item.colorId);
@@ -351,7 +364,7 @@ export function CartDrawer() {
                             src={item.image}
                             alt={item.name}
                             fill
-                            sizes="96px"
+                            sizes="(max-width:639px) 90vw, 165px"
                             className="object-cover"
                           />
                         </Link>
@@ -430,7 +443,7 @@ export function CartDrawer() {
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                aria-label="-"
+                                aria-label={locale==="ro"?"Scade cantitatea":"Уменьшить количество"}
                                 className="flex h-10 w-10 items-center justify-center rounded-full text-stone-900 transition-colors hover:bg-white active:scale-90"
                               >
                                 <Minus className="h-3.5 w-3.5" />
@@ -441,7 +454,7 @@ export function CartDrawer() {
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                aria-label="+"
+                                aria-label={locale==="ro"?"Crește cantitatea":"Увеличить количество"}
                                 className="flex h-10 w-10 items-center justify-center rounded-full text-stone-900 transition-colors hover:bg-white active:scale-90"
                               >
                                 <Plus className="h-3.5 w-3.5" />
@@ -478,7 +491,7 @@ export function CartDrawer() {
                     <label htmlFor="cart-name" className="mb-1 block text-[13px] font-medium text-stone-600">
                       {t.cart.nameLabel} *
                     </label>
-                    <input id="cart-name" aria-describedby={errorMsg ? "cart-error" : undefined}
+                    <input id="cart-name" autoComplete="name" aria-describedby={errorMsg ? "cart-error" : undefined}
                       type="text"
                       required
                       value={name}
@@ -492,7 +505,7 @@ export function CartDrawer() {
                     <label htmlFor="cart-phone" className="mb-1 block text-[13px] font-medium text-stone-600">
                       {t.cart.phoneLabel} *
                     </label>
-                    <input id="cart-phone" aria-describedby={errorMsg ? "cart-error" : undefined}
+                    <input id="cart-phone" autoComplete="tel" aria-describedby={errorMsg ? "cart-error" : undefined}
                       type="tel"
                       required
                       value={phone}
@@ -506,7 +519,7 @@ export function CartDrawer() {
                     <label htmlFor="cart-address" className="mb-1 block text-[13px] font-medium text-stone-600">
                       {t.cart.addressLabel}
                     </label>
-                    <input id="cart-address" aria-describedby={errorMsg ? "cart-error" : undefined}
+                    <input id="cart-address" autoComplete="street-address" aria-describedby={errorMsg ? "cart-error" : undefined}
                       type="text"
                       data-cart-address-input
                       value={address}

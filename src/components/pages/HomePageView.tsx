@@ -3,10 +3,10 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { CategoriesSection } from "@/components/home/CategoriesSection";
 import { LookbookSection } from "@/components/home/LookbookSection";
 import { TechnologiesSection } from "@/components/home/TechnologiesSection";
-import { HomeLifestyleBanner } from "@/components/home/HomeLifestyleBanner";
+
 import { VideoMotionSection } from "@/components/home/VideoMotionSection";
 import { MaterialsSection } from "@/components/home/MaterialsSection";
-import { MoldovaTestimonialsMap } from "@/components/home/MoldovaTestimonialsMap";
+import { HomeReviews } from "@/components/home/HomeReviews";
 import { FaqSection } from "@/components/home/FaqSection";
 import { ProductionAbout } from "@/components/home/ProductionAbout";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -65,11 +65,11 @@ export function HomePageView({ locale }: HomePageViewProps) {
       <LookbookSection locale={locale} />
       <MaterialsSection locale={locale} />
       <TechnologiesSection locale={locale} />
-      <HomeLifestyleBanner locale={locale} />
+
       <VideoMotionSection locale={locale} items={videoItems} />
-      <MoldovaTestimonialsMap locale={locale} productMetaBySlug={productMetaBySlug} />
-      <FaqSection locale={locale} />
+      <HomeReviews locale={locale} productMetaBySlug={productMetaBySlug} />
       <ProductionAbout locale={locale} />
+      <FaqSection locale={locale} />
     </>
   );
 }

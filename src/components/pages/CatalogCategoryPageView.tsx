@@ -56,7 +56,7 @@ export function CatalogCategoryPageView({
         }}
       />
 
-      <div className="mx-auto max-w-[1200px] px-4 pb-16 sm:px-6">
+      <div className="sig-wrap sig-guide">
         {/* Technical Buying Guide */}
         <section aria-labelledby="category-guide-heading" className="cv-section pt-8 sm:pt-12">
           <Reveal y={18}>
@@ -77,16 +77,16 @@ export function CatalogCategoryPageView({
               <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
                 {content.highlights.map((item) => (
                   <div
-                    key={item.badge}
-                    className="rounded-[18px] border border-[#0F0F0F]/8 bg-white/55 p-4"
+                    key={isRo ? item.badge.replace("Кишинёв и Бельцы","Chișinău și Bălți").replace("Газлифт","Piston cu gaz").replace("м²","m²").replace("см","cm") : item.badge}
+                    className="border-t border-stone-300 py-5"
                   >
-                    <span className="font-mono-tech text-[11px] font-medium text-[#9A6344] uppercase">
-                      {item.badge}
+                    <span className="font-mono-tech text-[14px] font-medium text-[#9A6344] uppercase">
+                      {isRo ? item.badge.replace("Кишинёв и Бельцы","Chișinău și Bălți").replace("Газлифт","Piston cu gaz").replace("м²","m²").replace("см","cm") : item.badge}
                     </span>
                     <h3 className="font-display mt-1.5 text-[19px] font-medium text-[#0F0F0F]">
                       {item.title[locale]}
                     </h3>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5A574F]">
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-[#5A574F]">
                       {item.desc[locale]}
                     </p>
                   </div>
@@ -96,7 +96,7 @@ export function CatalogCategoryPageView({
               <div className="mt-6 flex flex-wrap gap-3 border-t border-[#0F0F0F]/8 pt-5">
                 <Link
                   href={localizePath(sisterContent.ruPath, locale)}
-                  className="glass-btn-dark group inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-[13.5px] font-medium"
+                  className="glass-btn-dark group inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-[15px] font-medium"
                 >
                   <span>
                     {isRo
@@ -107,13 +107,13 @@ export function CatalogCategoryPageView({
                 </Link>
                 <Link
                   href={localizePath("/technologies", locale)}
-                  className="glass-btn-light inline-flex min-h-[44px] items-center rounded-full px-5 text-[13.5px] font-medium"
+                  className="glass-btn-light inline-flex min-h-[44px] items-center rounded-full px-5 text-[15px] font-medium"
                 >
                   {isRo ? "Tehnologii și stofe" : "Технологии и ткани"}
                 </Link>
                 <Link
                   href={localizePath("/delivery", locale)}
-                  className="glass-btn-light inline-flex min-h-[44px] items-center rounded-full px-5 text-[13.5px] font-medium"
+                  className="glass-btn-light inline-flex min-h-[44px] items-center rounded-full px-5 text-[15px] font-medium"
                 >
                   {isRo ? "Livrare în Moldova" : "Доставка по Молдове"}
                 </Link>

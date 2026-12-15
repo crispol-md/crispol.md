@@ -578,7 +578,7 @@ export function MoldovaTestimonialsMap({
   return (
     <section
       ref={sectionRef}
-      id="reviews"
+      id="reviews-map"
       aria-labelledby="moldova-reviews-heading"
       onKeyDown={handleKeyDown}
       className="mx-auto max-w-[1260px] px-4 pt-14 sm:px-6 sm:pt-24 lg:pt-28"

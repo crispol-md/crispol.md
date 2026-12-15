@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useCheckoutDialog } from "@/lib/use-checkout-dialog";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useAnimatedPresence } from "@/lib/use-animated-presence";
@@ -28,6 +29,7 @@ export function LightboxModal({
   onClose,
   onChangeIndex,
 }: LightboxModalProps) {
+  const dialog = useCheckoutDialog(isOpen);
   const [direction, setDirection] = useState(1);
   const { mounted, isClosing } = useAnimatedPresence(isOpen, 260);
 
@@ -57,17 +59,17 @@ export function LightboxModal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0F0F0F]/92 p-4 backdrop-blur-sm transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#23221e]/98 p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 ${
         isClosing ? "opacity-0" : "crispol-fade-in opacity-100"
       }`}
-      role="dialog"
+      role="dialog" ref={dialog} aria-label={title}
       aria-modal="true"
       onClick={onClose}
     >
       {/* Top Bar */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="glass-dark mb-4 flex w-full max-w-5xl items-center justify-between rounded-full px-4 py-2 text-white"
+        className="mb-4 flex w-full max-w-[min(90vw,135vh)] items-center justify-between rounded-full px-4 py-2 text-white"
       >
         <div className="flex items-center gap-3">
           <span className="font-mono-tech text-[13px] text-[#EFE3DA]">
@@ -90,7 +92,7 @@ export function LightboxModal({
       {/* Main 16:9 Frame */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative aspect-video w-full max-w-5xl overflow-hidden rounded-[20px] bg-[#1A1A1A]"
+        className="relative aspect-video w-full max-w-[min(90vw,135vh)] overflow-hidden rounded-lg bg-[#1A1A1A]"
       >
         <div
           key={activeIndex}

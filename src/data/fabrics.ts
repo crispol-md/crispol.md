@@ -77,7 +77,7 @@ export const FABRIC_TEXTURES: FabricTexture[] = [
     specBadge: "100 000+ · +200 MDL/м²",
     description: {
       ru: "Плотное микроволокно без свободных петель от когтей питомцев и усиленные водоотталкивающие ткани Waterproof (+200 MDL/м²).",
-      ro: "Microfibră densă fără bucle pentru ghearele animalelor și stofe impermeabile Waterproof (+200 MDL/m²).",
+      ro: "Microfibră densă fără bucle pentru ghearele animalelor și stofe hidrofuge Waterproof (+200 MDL/m²).",
     },
     careNote: {
       ru: "Защита от когтей и влаги",

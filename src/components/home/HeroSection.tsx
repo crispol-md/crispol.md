@@ -23,8 +23,8 @@ export function HeroSection({ locale, slides, copy }: HeroProps) {
   return (
     <section id="hero-section" className="showroom">
       <Image key={product.slug} src={product.posterImage} alt={product.name}
-        fill unoptimized preload={index === 0} loading={index ? "eager" : undefined}
-        style={{objectPosition: product.slug === "cloud" ? "69% center" : "center"}} />
+        fill unoptimized fetchPriority="high" preload={index === 0} loading={index ? "eager" : undefined}
+        style={{animation: index === 0 ? "none" : undefined, objectPosition: product.slug === "cloud" ? "69% center" : "center"}} />
       <div className="showroom-copy">
         <p className="kicker">{ro ? "Bălți, Moldova · Din 1990" : "Бельцы, Молдова · С 1990 года"}</p>
         <h1>{ro ? "Canapele și paturi" : "Диваны и кровати"}<br/>

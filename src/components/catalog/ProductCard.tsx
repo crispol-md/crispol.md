@@ -22,11 +22,15 @@ interface ProductCardProps {
   index?: number;
 }
 
-export function ProductCard({ product, priority = false, index = 0 }: ProductCardProps) {
+export function ProductCard({
+  product,
+  priority = false,
+  index = 0,
+}: ProductCardProps) {
   const { locale, addItem } = useApp();
   const t = UI_COPY[locale];
   const [justAdded, setJustAdded] = useState(false);
-  const [hoverReady, setHoverReady] = useState(false);
+  const [detail, setDetail] = useState(false);
 
   const href = localizePath(`/catalog/${product.slug}`, locale);
   const categoryWord = getCategoryLabel(product.category, locale);
@@ -35,7 +39,10 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
     primaryColor,
     ...FABRIC_COLORS.filter((c) => c.id !== primaryColor.id),
   ].slice(0, 5);
-  const remainingColors = Math.max(0, FABRIC_COLORS.length - visibleSwatches.length);
+  const remainingColors = Math.max(
+    0,
+    FABRIC_COLORS.length - visibleSwatches.length,
+  );
 
   const handleQuickAdd = () => {
     addItem(product, { openDrawer: false });
@@ -50,51 +57,49 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
       duration={0.26}
       className="cv-card h-full"
     >
-      <article
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") setHoverReady(true);
-        }}
-        className="group flex h-full min-w-0 flex-col"
-      >
-        {/* Lazy-mount second view on pointer entry */}
-        <Link
-          href={href}
-          className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#EFECE4]"
-        >
-          <Image
-            src={product.primaryRender}
-            alt={`${categoryWord} ${product.name}`}
-            fill
-            preload={priority}
-            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1440px) 31vw, 444px"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
-          {product.secondaryRender && hoverReady && (
+      <article className="sig-card flex h-full min-w-0 flex-col">
+        <div className="sig-frame">
+          <Link href={href} prefetch={false} className="absolute inset-0">
             <Image
-              src={product.secondaryRender}
-              alt={`${categoryWord} ${product.name} · 2`}
+              src={product.primaryRender}
+              alt={categoryWord + " " + product.name}
               fill
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1440px) 31vw, 444px"
-              className="object-cover opacity-0 transition-all duration-400 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+              preload={priority}
+              sizes="(max-width:639px) 92vw,(max-width:1279px) 46vw,30vw"
             />
-          )}
-
-          <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-            <span className="glass-pill-photo font-mono-tech rounded-full px-2.5 py-1 text-[11px] font-medium">
-              {categoryWord}
-            </span>
-            {product.hasStorage && (
-              <span className="glass-pill-photo font-mono-tech rounded-full px-2.5 py-1 text-[11px]">
-                {t.catalog.hasStorageTag}
-              </span>
+            {detail && product.secondaryRender && (
+              <Image
+                className="sig-motion"
+                src={product.secondaryRender}
+                alt={product.name + " · 2"}
+                fill
+                sizes="(max-width:639px) 92vw,(max-width:1279px) 46vw,30vw"
+              />
             )}
-          </div>
-        </Link>
-
+          </Link>
+          {product.secondaryRender && (
+            <button
+              className="sig-angle"
+              aria-pressed={detail}
+              aria-label={
+                (locale === "ro" ? "Schimbă fotografia" : "Другой ракурс") +
+                " " +
+                product.name
+              }
+              onClick={() => setDetail(!detail)}
+            >
+              <span>{detail ? "02" : "01"}</span> / 02 ↔
+            </button>
+          )}
+        </div>
+        <p className="mt-4 text-sm text-stone-600">
+          {categoryWord}
+          {product.hasStorage && " · " + t.catalog.hasStorageTag}
+        </p>
         {/* Clean Card Body with Explicit Sleeping Area vs Frame Dimensions */}
-        <div className="flex flex-1 flex-col pt-4">
+        <div className="flex flex-1 flex-col pt-1">
           <div className="flex items-baseline justify-between gap-2">
-            <Link href={href} className="min-w-0">
+            <Link href={href} prefetch={false} className="min-w-0">
               <h3 className="font-display text-[25px] font-medium tracking-[-0.02em] text-[#0F0F0F] transition-colors group-hover:text-[#9A6344]">
                 {product.name}
               </h3>
@@ -107,22 +112,30 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
           {product.category === "beds" ? (
             <div className="mt-1.5 space-y-1 text-[14px] leading-snug text-[#5A574F]">
               <p>
-                <span className="text-[#0F0F0F]/80">{t.catalog.bedSleepingLabel}:</span>{" "}
+                <span className="text-[#0F0F0F]/80">
+                  {t.catalog.bedSleepingLabel}:
+                </span>{" "}
                 {formatDimension(product.sleepingArea, locale)}
               </p>
               <p>
-                <span className="text-[#0F0F0F]/80">{t.catalog.bedFrameLabel}:</span>{" "}
+                <span className="text-[#0F0F0F]/80">
+                  {t.catalog.bedFrameLabel}:
+                </span>{" "}
                 {formatDimension(product.dimensions, locale)}
               </p>
             </div>
           ) : (
             <div className="mt-1.5 space-y-1 text-[14px] leading-snug text-[#5A574F]">
               <p>
-                <span className="text-[#0F0F0F]/80">{t.catalog.sofaDimensionsLabel}:</span>{" "}
+                <span className="text-[#0F0F0F]/80">
+                  {t.catalog.sofaDimensionsLabel}:
+                </span>{" "}
                 {formatDimension(product.dimensions, locale)}
               </p>
               <p>
-                <span className="text-[#0F0F0F]/80">{t.catalog.bedSleepingLabel}:</span>{" "}
+                <span className="text-[#0F0F0F]/80">
+                  {t.catalog.bedSleepingLabel}:
+                </span>{" "}
                 {formatDimension(product.sleepingArea, locale)}
               </p>
             </div>
@@ -154,16 +167,21 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
                 </span>
               )}
             </div>
-
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-300 pt-3">
-            <Link href={href} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium hover:text-[#895337]">
-              {locale === "ro" ? "Configurează" : "Настроить"} <span aria-hidden="true">↗</span>
+            <Link
+              prefetch={false}
+              href={href + "#configure"}
+              className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium hover:text-[#895337]"
+            >
+              {locale === "ro" ? "Configurează" : "Настроить"}{" "}
+              <span aria-hidden="true">↗</span>
             </Link>
             <button
               type="button"
+              aria-live="polite"
               onClick={handleQuickAdd}
-              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium active:scale-95 ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium active:scale-95 ${
                 justAdded ? "glass-btn-accent" : "glass-btn-light"
               }`}
             >

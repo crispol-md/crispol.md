@@ -30,7 +30,7 @@ export function QuickBookModal() {
   const { locale, quickBook, closeQuickBook } = useApp();
   const t = UI_COPY[locale];
   const cfg = t.product.configurator;
-  const { mounted, isClosing } = useAnimatedPresence(quickBook.isOpen, 320);
+  const { mounted, isClosing } = useAnimatedPresence(quickBook.isOpen, 220);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -183,7 +183,7 @@ export function QuickBookModal() {
 
       <div
         data-quickbook-modal
-        className={`checkout-sheet no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[470px] overflow-y-auto rounded-[28px] p-5 transition-[transform,opacity] duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-6 ${
+        className={`checkout-sheet sig-fields no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[550px] overflow-y-auto rounded-[28px] p-5 transition-[transform,opacity] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-6 ${
           isClosing
             ? "translate-y-3 scale-[0.96] opacity-0"
             : "crispol-step-enter translate-y-0 scale-100 opacity-100"
@@ -355,7 +355,7 @@ export function QuickBookModal() {
               <label htmlFor="quick-name" className="mb-1 block text-[13px] font-medium text-stone-600">
                 {t.cart.nameLabel} *
               </label>
-              <input id="quick-name" aria-describedby={errorMsg ? "quick-error" : undefined}
+              <input autoComplete="name" id="quick-name" aria-describedby={errorMsg ? "quick-error" : undefined}
                 type="text"
                 required
                 value={name}
@@ -369,7 +369,7 @@ export function QuickBookModal() {
               <label htmlFor="quick-phone" className="mb-1 block text-[13px] font-medium text-stone-600">
                 {t.cart.phoneLabel} *
               </label>
-              <input id="quick-phone" aria-describedby={errorMsg ? "quick-error" : undefined}
+              <input autoComplete="tel" id="quick-phone" aria-describedby={errorMsg ? "quick-error" : undefined}
                 type="tel"
                 required
                 value={phone}

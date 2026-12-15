@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./signature.css";
 
 @theme {
   /* Colors: Until Labs parchment monograph + Crispol warm terracotta bronze */
@@ -12,8 +13,8 @@
   --color-terracotta-soft: #EFE3DA;
 
   /* Typography: Full Cyrillic + Romanian (ă, â, î, ș, ț) */
-  --font-display: var(--font-onest), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-onest, "Onest"), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter, "Inter"), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
   --radius-card: 12px;

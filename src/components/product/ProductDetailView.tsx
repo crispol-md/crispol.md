@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { SizeStudy } from "./SizeStudy";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -123,8 +124,8 @@ function StepHeader({
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-2.5">
-        <span className="font-mono-tech inline-flex h-6 items-center rounded-full bg-[#0F0F0F] px-2.5 text-[13px] font-medium text-[#F7F5EE]">
-          {stepPrefix} {stepNumber}
+        <span className="sig-step">
+          <span className="sr-only">{stepPrefix} </span>0{stepNumber}
         </span>
         <h2 className="font-display text-[19px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
           {title}
@@ -421,7 +422,7 @@ export function ProductDetailView({
   ];
 
   return (
-    <div className="product-page mx-auto max-w-[1440px] px-5 pt-24 pb-16 sm:px-8 sm:pt-28">
+    <div className="product-page sig-wrap sig-page">
       {/* Breadcrumbs */}
       <Reveal mode="mount" y={10} duration={0.48}>
         <nav
@@ -448,7 +449,7 @@ export function ProductDetailView({
       </Reveal>
 
       {/* Main Sticky Media + Step-by-Step Configurator Showcase */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-x-10 lg:gap-y-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-x-10 lg:gap-y-4">
         <header className="product-heading lg:col-span-5 lg:col-start-8 lg:row-start-1">
           <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
             {fullModelTitle}
@@ -544,6 +545,7 @@ export function ProductDetailView({
               ) : (
                 <div
                   key={activeIndex}
+                  style={{ animation: activeIndex === 0 ? "none" : undefined }}
                   className={`absolute inset-0 ${
                     direction >= 0 ? "crispol-slide-next" : "crispol-slide-prev"
                   }`}
@@ -552,9 +554,9 @@ export function ProductDetailView({
                     src={product.renders[safePhotoIndex]}
                     alt={`${fullModelTitle} · ${safePhotoIndex + 1}`}
                     fill
-                    preload={activeIndex === 0}
+                    fetchPriority="high" preload={activeIndex === 0}
                     quality={85}
-                    sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 55vw, 786px"
+                    sizes="(max-width: 1024px) 92vw, 53vw"
                     onClick={() => setLightboxOpen(true)}
                     className="cursor-zoom-in object-cover"
                   />
@@ -570,7 +572,7 @@ export function ProductDetailView({
                     width={1440}
                     height={803}
                     quality={85}
-                    sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 55vw, 786px"
+                    sizes="(max-width: 1024px) 92vw, 53vw"
                   />
                   {prevPreloadIdx !== nextPreloadIdx && (
                     <Image
@@ -579,7 +581,7 @@ export function ProductDetailView({
                       width={1440}
                       height={803}
                       quality={85}
-                      sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 55vw, 786px"
+                      sizes="(max-width: 1024px) 92vw, 53vw"
                     />
                   )}
                 </div>
@@ -625,7 +627,7 @@ export function ProductDetailView({
                   <button
                     key={src}
                     type="button"
-                    onClick={() => goToIndex(idx)}
+                    aria-pressed={active} onClick={() => goToIndex(idx)}
                     className={`relative aspect-video w-24 shrink-0 overflow-hidden rounded-[12px] border transition-all duration-300 sm:w-28 ${
                       active
                         ? "border-[#9A6344] opacity-100 ring-2 ring-[#9A6344]/35"
@@ -709,20 +711,16 @@ export function ProductDetailView({
         </div>
 
         <div className="configurator min-w-0 space-y-5 lg:col-span-5 lg:col-start-8 lg:row-start-2">
-          <div>
-            <p className="mt-1 text-[14px] font-medium text-[#5A574F]">
-              {t.product.directPriceNote}
-            </p>
-
-            <p className="mt-3 text-[14.5px] leading-relaxed text-[#0F0F0F]/85">
-              {product.description[locale]}
-            </p>
-            {!isBed && (
-              <dl className="mt-4 space-y-1 text-sm">
-                <div className="flex flex-wrap justify-between gap-2"><dt>{t.product.specDimensions}</dt><dd>{dimensionsValue}</dd></div>
-                <div className="flex flex-wrap justify-between gap-2"><dt>{t.product.specSleepingArea}</dt><dd>{sleepingValue}</dd></div>
-              </dl>
-            )}
+          <dl className="sig-specs">
+            <div><dt>{isBed?t.product.specFrameDimensions:t.product.specDimensions}</dt><dd>{dimensionsValue}</dd></div>
+            <div><dt>{t.product.specSleepingArea}</dt><dd>{sleepingValue}</dd></div>
+          </dl>
+          <div className="sig-list">
+            <details>
+              <summary>{isRo?"Despre model":"О модели"}</summary>
+              <p>{product.description[locale]}</p>
+              <p>{t.product.directPriceNote}</p>
+            </details>
           </div>
 
           <div id="configure" className="config-price sticky z-20">
@@ -764,7 +762,7 @@ export function ProductDetailView({
           {isBed && (
             <div className="space-y-3.5">
               <StepHeader stepNumber={1} stepPrefix={cfg.stepPrefix} title={cfg.step1BedTitle} />
-              <div className="space-y-2.5">
+              <div className="sig-beds">
                 <button
                   type="button"
                   data-bed-size="base"
@@ -1012,7 +1010,7 @@ export function ProductDetailView({
                 </span>
               </div>
 
-              <div ref={colorListRef} className="relative mt-3 flex flex-wrap gap-2.5">
+              <div ref={colorListRef} className="sig-palette relative mt-3">
                 <span
                   ref={colorRingRef}
                   aria-hidden="true"
@@ -1380,6 +1378,10 @@ export function ProductDetailView({
           </details>
 
           <div id="config-summary" className="rounded-xl bg-[#f0ede6] p-4 sm:p-6">
+            <div className="sig-choice">
+              <div style={{backgroundColor:activeColor.hex}}/>
+              <div><strong>{product.name} · {selectedSizeSummary}</strong><br/>{selectedFabricSummary}</div>
+            </div>
             <StepHeader
               stepNumber={summaryStepNumber}
               stepPrefix={cfg.stepPrefix}
@@ -1618,6 +1620,7 @@ export function ProductDetailView({
               ))}
             </dl>
 
+            <SizeStudy product={product} locale={locale}/>
             <div className="mt-4 flex items-start gap-3 rounded-[16px] border border-[#9A6344]/30 bg-[#EFE3DA]/70 px-4 py-3.5 text-[13px] leading-relaxed text-[#0F0F0F]">
               <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
               <span>

@@ -37,11 +37,11 @@ export function NotFoundView({ initialLocale }: NotFoundViewProps) {
 
   return (
     <section className="mx-auto flex min-h-[70vh] max-w-[1200px] flex-col items-center justify-center px-4 pt-28 pb-16 text-center sm:px-6">
-      <div className="glass-card-light max-w-lg rounded-[24px] p-8 sm:p-10">
+      <div className="max-w-3xl">
         <span className="font-mono-tech text-[12px] tracking-[0.06em] text-[#9A6344] uppercase">
           {t.eyebrow}
         </span>
-        <h1 className="font-display mt-3 text-[32px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
+        <h1 className="sig-title mt-5">
           {t.title}
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F]">

@@ -20,7 +20,7 @@ import type {
   VideoFeaturedItem,
 } from "@/types/catalog";
 
-const VIDEO_FEATURE_SLUGS = ["siena", "cloud", "trio", "riva"] as const;
+const VIDEO_FEATURE_SLUGS = ["cloud", "siena", "trio", "riva"] as const;
 
 interface HomePageViewProps {
   locale: Locale;
@@ -60,13 +60,13 @@ export function HomePageView({ locale }: HomePageViewProps) {
   return (
     <>
       <JsonLd data={homeLd} />
-      <HeroSection locale={locale} copy={heroCopy} />
+      <HeroSection locale={locale} copy={heroCopy} slides={videoItems} />
       <CategoriesSection locale={locale} />
       <LookbookSection locale={locale} />
+      <MaterialsSection locale={locale} />
       <TechnologiesSection locale={locale} />
       <HomeLifestyleBanner locale={locale} />
       <VideoMotionSection locale={locale} items={videoItems} />
-      <MaterialsSection locale={locale} />
       <MoldovaTestimonialsMap locale={locale} productMetaBySlug={productMetaBySlug} />
       <FaqSection locale={locale} />
       <ProductionAbout locale={locale} />

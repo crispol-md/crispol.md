@@ -23,7 +23,6 @@ import {
   Send,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Star,
   Truck,
   Wrench,
@@ -92,11 +91,7 @@ interface ProductDetailViewProps {
 }
 
 function optionTileClass(active: boolean): string {
-  return `relative w-full rounded-[16px] p-3.5 text-left transition-all duration-200 active:scale-[0.99] ${
-    active
-      ? "border-[1.5px] border-[#0F0F0F] bg-white shadow-[0_8px_22px_rgba(15,15,15,0.08)] ring-1 ring-[#0F0F0F]/8"
-      : "border border-[#0F0F0F]/12 bg-white/55 hover:border-[#0F0F0F]/32 hover:bg-white/88"
-  }`;
+  return "config-option" + (active ? " is-selected" : "");
 }
 
 function SelectionCheck({ active }: { active: boolean }) {
@@ -128,7 +123,7 @@ function StepHeader({
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-2.5">
-        <span className="font-mono-tech inline-flex h-6 items-center rounded-full bg-[#0F0F0F] px-2.5 text-[11px] font-medium text-[#F7F5EE]">
+        <span className="font-mono-tech inline-flex h-6 items-center rounded-full bg-[#0F0F0F] px-2.5 text-[13px] font-medium text-[#F7F5EE]">
           {stepPrefix} {stepNumber}
         </span>
         <h2 className="font-display text-[19px] font-medium tracking-[-0.02em] text-[#0F0F0F]">
@@ -136,7 +131,7 @@ function StepHeader({
         </h2>
       </div>
       {badge && (
-        <span className="font-mono-tech rounded-full bg-[#EFE3DA] px-2.5 py-1 text-[11px] font-medium text-[#9A6344]">
+        <span className="font-mono-tech rounded-full bg-[#EFE3DA] px-2.5 py-1 text-[13px] font-medium text-[#9A6344]">
           {badge}
         </span>
       )}
@@ -312,6 +307,11 @@ export function ProductDetailView({
     deliverySummary: selectedCitySummary,
     totalMdl: pricing.unitTotalMdl,
     hasDistanceDelivery: pricing.hasDistanceDelivery,
+    hasQuoteOptions: pricing.hasQuoteOptions,
+    services: [
+      ...(config.carryUpEnabled ? [cfg.summaryRowCarryUp + " · " + formatPriceMdl(pricing.carryUpPriceMdl)] : []),
+      ...(config.assemblyEnabled ? [cfg.summaryRowAssembly + " · " + formatPriceMdl(pricing.assemblyPriceMdl)] : []),
+    ],
   };
   const directWhatsAppHref = buildProductWhatsAppUrl(inquiryInput);
   const directTelegramHref = buildProductTelegramUrl(inquiryInput);
@@ -323,8 +323,8 @@ export function ProductDetailView({
       ? cfg.assemblyTypeBedLift
       : cfg.assemblyTypeBedNoLift;
 
-  const deliveryStepNumber = isBed ? 4 : 3;
-  const summaryStepNumber = isBed ? 5 : 4;
+  const deliveryStepNumber = isBed ? 4 : 2;
+  const summaryStepNumber = isBed ? 5 : 3;
 
   const handleSelectFabricTier = (tier: FabricTierId) => {
     setConfig((prev) => ({ ...prev, fabricTierId: tier }));
@@ -406,6 +406,7 @@ export function ProductDetailView({
         { label: t.product.specStorage, value: product.storageDescription[locale] },
       ];
 
+  const estimated = pricing.hasQuoteOptions || pricing.hasDistanceDelivery;
   const stickyBreakdownParts = [
     `${cfg.stickyBaseShort} ${formatPriceMdl(pricing.basePriceMdl)}`,
     ...(isBed && pricing.mattressPriceMdl > 0
@@ -420,7 +421,7 @@ export function ProductDetailView({
   ];
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 sm:px-6 sm:pt-32">
+    <div className="product-page mx-auto max-w-[1440px] px-5 pt-24 pb-16 sm:px-8 sm:pt-28">
       {/* Breadcrumbs */}
       <Reveal mode="mount" y={10} duration={0.48}>
         <nav
@@ -447,13 +448,22 @@ export function ProductDetailView({
       </Reveal>
 
       {/* Main Sticky Media + Step-by-Step Configurator Showcase */}
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-9">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-x-10 lg:gap-y-2">
+        <header className="product-heading lg:col-span-5 lg:col-start-8 lg:row-start-1">
+          <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
+            {fullModelTitle}
+          </h1>
+          <div className="mt-3 flex flex-wrap items-baseline gap-3">
+            <span className="text-2xl font-medium tabular-nums">{formatPriceMdl(product.priceMdl)}</span>
+            <span className="text-sm text-stone-600">{cfg.basePriceFrom}</span>
+          </div>
+        </header>
         {/* Left Sticky Column (no transform wrapper so position: sticky works cleanly) */}
         <div
           data-sticky-media-column
-          className="min-w-0 space-y-4 lg:sticky lg:top-28 lg:col-span-7"
+          className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1"
         >
-          <div className="glass-card-light rounded-[20px] p-3 sm:p-4">
+          <div className="product-gallery">
             {/* Media Mode Toggle */}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div
@@ -467,9 +477,9 @@ export function ProductDetailView({
                 />
                 <button
                   type="button"
-                  data-indicator-key="photos"
+                  aria-pressed={!isVideoSlide} data-indicator-key="photos"
                   onClick={() => goToIndex(lastPhotoIndex)}
-                  className={`relative z-10 min-h-[38px] rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
+                  className={`relative z-10 min-h-[44px] rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
                     mediaTab === "photos"
                       ? "text-[#F7F5EE]"
                       : "text-[#5A574F] hover:text-[#0F0F0F]"
@@ -482,9 +492,9 @@ export function ProductDetailView({
                 {hasVideo && (
                   <button
                     type="button"
-                    data-indicator-key="video"
-                    onClick={() => goToIndex(videoSlideIndex, false)}
-                    className={`relative z-10 inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
+                    aria-pressed={isVideoSlide} data-indicator-key="video"
+                    onClick={() => goToIndex(videoSlideIndex, true)}
+                    className={`relative z-10 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors duration-300 ${
                       mediaTab === "video"
                         ? "text-[#F7F5EE]"
                         : "text-[#5A574F] hover:text-[#0F0F0F]"
@@ -500,10 +510,10 @@ export function ProductDetailView({
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="glass-btn-light inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium active:scale-[0.96]"
+                  className="glass-btn-light inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium active:scale-[0.96]"
                 >
                   <Expand className="h-3.5 w-3.5 text-[#9A6344]" />
-                  <span>{t.product.fullscreen}</span>
+                  <span className="max-sm:sr-only">{t.product.fullscreen}</span>
                 </button>
               )}
             </div>
@@ -512,7 +522,7 @@ export function ProductDetailView({
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="group relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#EFECE4]"
+              className="group relative aspect-video w-full overflow-hidden rounded-lg bg-[#EFECE4]"
             >
               {isVideoSlide ? (
                 <div
@@ -542,10 +552,9 @@ export function ProductDetailView({
                     src={product.renders[safePhotoIndex]}
                     alt={`${fullModelTitle} · ${safePhotoIndex + 1}`}
                     fill
-                    preload
-                    fetchPriority="high"
+                    preload={activeIndex === 0}
                     quality={85}
-                    sizes="(max-width: 1024px) 100vw, 680px"
+                    sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 55vw, 786px"
                     onClick={() => setLightboxOpen(true)}
                     className="cursor-zoom-in object-cover"
                   />
@@ -561,7 +570,7 @@ export function ProductDetailView({
                     width={1440}
                     height={803}
                     quality={85}
-                    sizes="(max-width: 1024px) 100vw, 680px"
+                    sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 55vw, 786px"
                   />
                   {prevPreloadIdx !== nextPreloadIdx && (
                     <Image
@@ -570,7 +579,7 @@ export function ProductDetailView({
                       width={1440}
                       height={803}
                       quality={85}
-                      sizes="(max-width: 1024px) 100vw, 680px"
+                      sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 55vw, 786px"
                     />
                   )}
                 </div>
@@ -579,7 +588,7 @@ export function ProductDetailView({
               {!(isVideoSlide && videoActivated) && (
                 <span
                   data-gallery-counter
-                  className="glass-pill-photo font-mono-tech pointer-events-none absolute right-3 bottom-3 z-10 rounded-full px-3 py-1 text-[11px] font-medium"
+                  className="glass-pill-photo font-mono-tech pointer-events-none absolute right-3 bottom-3 z-10 rounded-full px-3 py-1 text-[13px] font-medium"
                 >
                   {String(activeIndex + 1).padStart(2, "0")} /{" "}
                   {String(totalSlides).padStart(2, "0")}
@@ -638,7 +647,7 @@ export function ProductDetailView({
                 <button
                   type="button"
                   data-gallery-video-thumb
-                  onClick={() => goToIndex(videoSlideIndex, false)}
+                  onClick={() => goToIndex(videoSlideIndex, true)}
                   aria-label={t.product.youtubePlayLabel}
                   className={`group/vthumb relative aspect-video w-24 shrink-0 overflow-hidden rounded-[12px] border bg-[#141311] transition-all duration-300 sm:w-28 ${
                     isVideoSlide
@@ -665,30 +674,13 @@ export function ProductDetailView({
               )}
             </div>
 
-            {/* Quick Video Overview Action Below Gallery */}
-            {hasVideo && (
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#0F0F0F]/8 pt-3">
-                <button
-                  type="button"
-                  data-watch-video-btn
-                  onClick={() => goToIndex(videoSlideIndex, true)}
-                  className="glass-btn-light group/vbtn inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-[13px] font-medium active:scale-[0.98]"
-                >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#9A6344] text-white transition-transform duration-300 group-hover/vbtn:scale-105">
-                    <Play className="ml-0.5 h-3 w-3 fill-current" />
-                  </span>
-                  <span>{t.product.watchVideoCta}</span>
-                </button>
-
-                <span className="font-mono-tech text-[11px] text-[#5A574F]">
-                  YouTube · {product.name}
-                </span>
-              </div>
-            )}
           </div>
 
+          <a href="#configure" className="glass-btn-dark flex min-h-12 items-center justify-center gap-2 lg:hidden">
+            {isRo ? "Configurează" : "Настроить"} {product.name} <ArrowDown size={17} />
+          </a>
           {/* Left Column Trust Badge & Quick Link to Reviews / Specs */}
-          <div className="glass-card-light flex flex-wrap items-center justify-between gap-2.5 rounded-[18px] px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 text-[13px] font-medium text-[#0F0F0F]">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#9A6344]" />
               <span>{cfg.leftTrustBadge}</span>
@@ -698,7 +690,7 @@ export function ProductDetailView({
               {verifiedReview && (
                 <a
                   href="#verified-review"
-                  className="glass-btn-light inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-[#0F0F0F]"
+                  className="glass-btn-light inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[#0F0F0F]"
                 >
                   <Star className="h-3.5 w-3.5 fill-[#9A6344] text-[#9A6344]" />
                   <span>{cfg.jumpToReview}</span>
@@ -707,7 +699,7 @@ export function ProductDetailView({
               )}
               <a
                 href="#model-specs"
-                className="glass-btn-light inline-flex min-h-[34px] items-center gap-1 rounded-full px-3 text-[12px] font-medium text-[#5A574F] hover:text-[#0F0F0F]"
+                className="glass-btn-light inline-flex min-h-[40px] items-center gap-1 rounded-full px-3 text-[13px] font-medium text-[#5A574F] hover:text-[#0F0F0F]"
               >
                 <span>{cfg.jumpToSpecs}</span>
                 <ArrowDown className="h-3 w-3" />
@@ -716,77 +708,52 @@ export function ProductDetailView({
           </div>
         </div>
 
-        {/* Right Column: Step-by-Step Apple / Memernity Configurator */}
-        <div className="min-w-0 space-y-4 lg:col-span-5">
-          {/* Model Header */}
-          <div className="glass-card-light rounded-[20px] p-5 sm:p-6">
-            <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
-              Crispol · {categoryWord}
-            </span>
-
-            <h1 className="font-display mt-1.5 text-[32px] leading-[1.12] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[40px]">
-              {fullModelTitle}
-            </h1>
-
-            <div className="mt-3.5 flex flex-wrap items-center gap-2.5 border-b border-[#0F0F0F]/10 pb-3.5">
-              <span className="font-mono-tech text-[26px] font-semibold tracking-tight text-[#0F0F0F] sm:text-[30px]">
-                {formatPriceMdl(product.priceMdl)}
-              </span>
-              <span className="rounded-full bg-[#EFECE4] px-2.5 py-0.5 text-[11px] font-medium text-[#5A574F]">
-                {cfg.basePriceFrom}
-              </span>
-              {verifiedReview && (
-                <a
-                  href="#verified-review"
-                  data-header-review-anchor
-                  className="glass-btn-light ml-auto inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-[#0F0F0F]"
-                >
-                  <Camera className="h-3.5 w-3.5 text-[#9A6344]" />
-                  <span>
-                    {isRo ? "Fotografii reale și recenzie" : "Реальные фото и отзыв"}
-                  </span>
-                  <ArrowDown className="h-3 w-3 text-[#5A574F]" />
-                </a>
-              )}
-            </div>
-
-            <p className="mt-2.5 text-[12.5px] font-medium text-[#5A574F]">
+        <div className="configurator min-w-0 space-y-5 lg:col-span-5 lg:col-start-8 lg:row-start-2">
+          <div>
+            <p className="mt-1 text-[14px] font-medium text-[#5A574F]">
               {t.product.directPriceNote}
             </p>
 
             <p className="mt-3 text-[14.5px] leading-relaxed text-[#0F0F0F]/85">
               {product.description[locale]}
             </p>
+            {!isBed && (
+              <dl className="mt-4 space-y-1 text-sm">
+                <div className="flex flex-wrap justify-between gap-2"><dt>{t.product.specDimensions}</dt><dd>{dimensionsValue}</dd></div>
+                <div className="flex flex-wrap justify-between gap-2"><dt>{t.product.specSleepingArea}</dt><dd>{sleepingValue}</dd></div>
+              </dl>
+            )}
           </div>
 
-          {/* Sticky Live Mini-Total Bar */}
-          <div className="sticky top-[74px] z-20 lg:top-[82px]">
-            <div className="glass-light flex items-center justify-between gap-3 rounded-[18px] px-4 py-3 shadow-[0_12px_30px_rgba(15,15,15,0.08)]">
+          <div id="configure" className="config-price sticky z-20">
+            <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-baseline gap-1.5">
-                  <span className="text-[12px] font-medium text-[#5A574F]">
-                    {cfg.stickyTotalLabel}:
+                  <span className="text-[13px] font-medium text-[#5A574F]">
+                    {estimated ? cfg.knownAmount : cfg.stickyTotalLabel}:
                   </span>
                   <span
+                    aria-live="polite"
                     data-sticky-total
                     className="font-mono-tech text-[19px] font-semibold tracking-tight text-[#0F0F0F]"
                   >
-                    {formatPriceMdl(pricing.unitTotalMdl)}
+                    <span key={pricing.unitTotalMdl} className="price-change">{formatPriceMdl(pricing.unitTotalMdl)}</span>
                   </span>
                   {pricing.hasDistanceDelivery && (
-                    <span className="rounded-full bg-[#EFE3DA] px-2 py-0.5 text-[10.5px] font-medium text-[#9A6344]">
+                    <span className="rounded-full bg-[#EFE3DA] px-2 py-0.5 text-[12px] font-medium text-[#9A6344]">
                       {cfg.plusKmDeliveryShort}
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 truncate text-[11.5px] text-[#5A574F]">
+                {pricing.hasQuoteOptions && <p className="text-[13px] font-medium text-[#80472a]">{cfg.quoteShort}</p>}
+                <p className="mt-0.5 hidden text-[13px] text-[#5A574F] sm:block">
                   {stickyBreakdownParts.join(" • ")}
                 </p>
               </div>
 
               <a
                 href="#config-summary"
-                className="glass-btn-dark inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full px-3.5 text-[12px] font-medium"
+                className="glass-btn-dark inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3.5 text-[13px] font-medium"
               >
                 <span>{cfg.scrollToSummary}</span>
                 <ArrowDown className="h-3 w-3" />
@@ -794,20 +761,15 @@ export function ProductDetailView({
             </div>
           </div>
 
-          {/* STEP 1: Size (Beds) OR Dimensions & Mechanism (Sofas) */}
-          <div className="glass-card-light space-y-3.5 rounded-[20px] p-5">
-            <StepHeader
-              stepNumber={1}
-              stepPrefix={cfg.stepPrefix}
-              title={isBed ? cfg.step1BedTitle : cfg.step1SofaTitle}
-            />
-
-            {isBed ? (
+          {isBed && (
+            <div className="space-y-3.5">
+              <StepHeader stepNumber={1} stepPrefix={cfg.stepPrefix} title={cfg.step1BedTitle} />
               <div className="space-y-2.5">
                 <button
                   type="button"
                   data-bed-size="base"
                   onClick={() => handleSelectBedSize("base")}
+                  aria-pressed={config.bedSizeId === "base"}
                   className={optionTileClass(config.bedSizeId === "base")}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -832,6 +794,7 @@ export function ProductDetailView({
                   type="button"
                   data-bed-size="180x200"
                   onClick={() => handleSelectBedSize("180x200")}
+                  aria-pressed={config.bedSizeId === "180x200"}
                   className={optionTileClass(config.bedSizeId === "180x200")}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -846,7 +809,7 @@ export function ProductDetailView({
                         </span>
                       </div>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[#EFE3DA] px-2.5 py-1 text-[11px] font-medium text-[#9A6344]">
+                    <span className="shrink-0 rounded-full bg-[#EFE3DA] px-2.5 py-1 text-[13px] font-medium text-[#9A6344]">
                       {cfg.bedSize180Badge}
                     </span>
                   </div>
@@ -855,7 +818,7 @@ export function ProductDetailView({
                 <div className={optionTileClass(config.bedSizeId === "custom")}>
                   <button
                     type="button"
-                    data-bed-size="custom"
+                    aria-pressed={config.bedSizeId === "custom"} data-bed-size="custom"
                     onClick={() => handleSelectBedSize("custom")}
                     className="flex w-full items-start justify-between gap-3 text-left"
                   >
@@ -872,19 +835,19 @@ export function ProductDetailView({
                         </span>
                       </div>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[#EFECE4] px-2.5 py-1 text-[11px] font-medium text-[#5A574F]">
+                    <span className="shrink-0 rounded-full bg-[#EFECE4] px-2.5 py-1 text-[13px] font-medium text-[#5A574F]">
                       {cfg.bedSizeCustomBadge}
                     </span>
                   </button>
 
                   {config.bedSizeId === "custom" && (
                     <div className="mt-3 border-t border-[#0F0F0F]/10 pt-3">
-                      <label className="mb-1.5 block text-[12px] font-medium text-[#5A574F]">
+                      <label htmlFor="custom-size" className="mb-1.5 block text-[13px] font-medium text-[#5A574F]">
                         {cfg.bedSizeCustomInputLabel}
                       </label>
                       <input
                         type="text"
-                        data-custom-size-input
+                        id="custom-size" data-custom-size-input
                         value={config.customSizeNote ?? ""}
                         onChange={(e) =>
                           setConfig((prev) => ({
@@ -899,59 +862,25 @@ export function ProductDetailView({
                   )}
                 </div>
               </div>
-            ) : (
-              <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <div className="rounded-[14px] border border-[#0F0F0F]/10 bg-white/65 px-3.5 py-2.5">
-                  <dt className="font-mono-tech text-[10.5px] tracking-wider text-[#5A574F] uppercase">
-                    {t.product.specDimensions}
-                  </dt>
-                  <dd className="mt-0.5 text-[14px] font-medium text-[#0F0F0F]">
-                    {dimensionsValue}
-                  </dd>
-                </div>
-                <div className="rounded-[14px] border border-[#0F0F0F]/10 bg-white/65 px-3.5 py-2.5">
-                  <dt className="font-mono-tech text-[10.5px] tracking-wider text-[#5A574F] uppercase">
-                    {t.product.specSleepingArea}
-                  </dt>
-                  <dd className="mt-0.5 text-[14px] font-medium text-[#0F0F0F]">
-                    {sleepingValue}
-                  </dd>
-                </div>
-                <div className="rounded-[14px] border border-[#0F0F0F]/10 bg-white/65 px-3.5 py-2.5">
-                  <dt className="font-mono-tech text-[10.5px] tracking-wider text-[#5A574F] uppercase">
-                    {t.product.specMechanism}
-                  </dt>
-                  <dd className="mt-0.5 text-[14px] font-medium text-[#0F0F0F]">
-                    {product.mechanism[locale]}
-                  </dd>
-                </div>
-                <div className="rounded-[14px] border border-[#0F0F0F]/10 bg-white/65 px-3.5 py-2.5">
-                  <dt className="font-mono-tech text-[10.5px] tracking-wider text-[#5A574F] uppercase">
-                    {t.product.specStorage}
-                  </dt>
-                  <dd className="mt-0.5 text-[14px] font-medium text-[#0F0F0F]">
-                    {product.storageDescription[locale]}
-                  </dd>
-                </div>
-              </dl>
-            )}
-          </div>
+            </div>
+          )}
 
-          {/* STEP 2: Fabric Category + 10 Base Shades */}
-          <div className="glass-card-light space-y-4 rounded-[20px] p-5">
+          <div className="space-y-4">
             <StepHeader
-              stepNumber={2}
+              stepNumber={isBed ? 2 : 1}
               stepPrefix={cfg.stepPrefix}
               title={cfg.step2Title}
             />
-
+            <Link target="_blank" rel="noopener" href={localizePath("/technologies", locale) + "#fabrics"} className="inline-block text-sm underline underline-offset-4">
+              {isRo ? "Vezi stofele" : "Посмотреть ткани"}
+            </Link>
             {/* 3 Fabric Tier Cards */}
             <div className="space-y-2.5">
               {/* Base Fabrics Card */}
               <div className={optionTileClass(config.fabricTierId === "base")}>
                 <button
                   type="button"
-                  data-fabric-tier="base"
+                  aria-pressed={config.fabricTierId === "base"} data-fabric-tier="base"
                   onClick={() => handleSelectFabricTier("base")}
                   className="flex w-full items-start justify-between gap-3 text-left"
                 >
@@ -961,12 +890,12 @@ export function ProductDetailView({
                       <span className="block text-[14.5px] font-medium text-[#0F0F0F]">
                         {cfg.tierBaseTitle}
                       </span>
-                      <span className="mt-0.5 block text-[12px] text-[#5A574F]">
+                      <span className="mt-0.5 block text-[13px] text-[#5A574F]">
                         {cfg.tierBaseSub}
                       </span>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#EFECE4] px-2.5 py-1 text-[11px] font-medium text-[#0F0F0F]">
+                  <span className="shrink-0 rounded-full bg-[#EFECE4] px-2.5 py-1 text-[13px] font-medium text-[#0F0F0F]">
                     {cfg.tierBaseBadge}
                   </span>
                 </button>
@@ -974,10 +903,10 @@ export function ProductDetailView({
                 {config.fabricTierId === "base" && (
                   <div className="mt-3 border-t border-[#0F0F0F]/10 pt-3">
                     <div className="mb-2 flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-medium text-[#5A574F]">
+                      <span className="text-[13px] font-medium text-[#5A574F]">
                         {cfg.weaveSelectLabel}
                       </span>
-                      <span className="font-mono-tech text-[11px] text-[#9A6344]">
+                      <span className="font-mono-tech text-[13px] text-[#9A6344]">
                         {activeTexture.specBadge}
                       </span>
                     </div>
@@ -991,12 +920,15 @@ export function ProductDetailView({
                           <button
                             key={texId}
                             type="button"
-                            data-base-weave={texId}
+                            aria-pressed={active} data-base-weave={texId}
                             onClick={() => handleSelectBaseWeave(texId)}
-                            className={`min-h-[38px] rounded-full px-2.5 text-[12.5px] font-medium transition-all active:scale-95 ${
+                            className={`overflow-hidden p-1 pb-2 text-[13px] font-medium ${
                               active ? "glass-btn-dark" : "glass-btn-light"
                             }`}
                           >
+                            <span className="relative mb-2 block aspect-[5/3] overflow-hidden rounded">
+                              <Image src={tex.image} alt="" fill sizes="150px" className="object-cover" />
+                            </span>
                             {tex.shortName[locale]}
                           </button>
                         );
@@ -1011,6 +943,7 @@ export function ProductDetailView({
                 type="button"
                 data-fabric-tier="anticlaw"
                 onClick={() => handleSelectFabricTier("anticlaw")}
+                aria-pressed={config.fabricTierId === "anticlaw"}
                 className={optionTileClass(config.fabricTierId === "anticlaw")}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -1020,12 +953,12 @@ export function ProductDetailView({
                       <span className="block text-[14.5px] font-medium text-[#0F0F0F]">
                         {cfg.tierAnticlawTitle}
                       </span>
-                      <span className="mt-0.5 block text-[12px] text-[#5A574F]">
+                      <span className="mt-0.5 block text-[13px] text-[#5A574F]">
                         {cfg.tierAnticlawSub}
                       </span>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#EFE3DA] px-2.5 py-1 text-[11px] font-medium text-[#9A6344]">
+                  <span className="shrink-0 rounded-full bg-[#EFE3DA] px-2.5 py-1 text-[13px] font-medium text-[#9A6344]">
                     {cfg.tierAnticlawBadge}
                   </span>
                 </div>
@@ -1036,6 +969,7 @@ export function ProductDetailView({
                 type="button"
                 data-fabric-tier="waterproof"
                 onClick={() => handleSelectFabricTier("waterproof")}
+                aria-pressed={config.fabricTierId === "waterproof"}
                 className={optionTileClass(config.fabricTierId === "waterproof")}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -1045,19 +979,22 @@ export function ProductDetailView({
                       <span className="block text-[14.5px] font-medium text-[#0F0F0F]">
                         {cfg.tierWaterproofTitle}
                       </span>
-                      <span className="mt-0.5 block text-[12px] text-[#5A574F]">
+                      <span className="mt-0.5 block text-[13px] text-[#5A574F]">
                         {cfg.tierWaterproofSub}
                       </span>
                     </div>
                   </div>
-                  <span className="font-mono-tech shrink-0 rounded-full bg-[#0F0F0F] px-2.5 py-1 text-[11px] font-medium text-[#F7F5EE]">
+                  <span className="font-mono-tech shrink-0 rounded-full bg-[#0F0F0F] px-2.5 py-1 text-[13px] font-medium text-[#F7F5EE]">
                     {cfg.tierWaterproofBadge}
                   </span>
                 </div>
               </button>
             </div>
 
-            {/* 16 Base Shades + Selected Color Name */}
+            <p className="text-sm leading-relaxed text-stone-600">
+              {isRo ? "Nuanțele sunt orientative. Fotografia modelului nu se schimbă odată cu selecția."
+                : "Оттенки на экране примерные. Фото модели при выборе цвета не меняется."}
+            </p>
             <div className="border-t border-[#0F0F0F]/10 pt-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[13px] font-medium text-[#5A574F]">
@@ -1088,11 +1025,11 @@ export function ProductDetailView({
                     <button
                       key={col.id}
                       type="button"
-                      data-indicator-key={col.id}
+                      aria-pressed={active} data-indicator-key={col.id}
                       onClick={() => setSelectedColorId(col.id)}
                       aria-label={col.name[locale]}
                       title={col.name[locale]}
-                      className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#0F0F0F]/25 transition-transform hover:scale-105"
+                      className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#0F0F0F]/25 transition-transform hover:scale-105"
                       style={{ backgroundColor: col.hex }}
                     >
                       {active && (
@@ -1114,16 +1051,12 @@ export function ProductDetailView({
             </div>
           </div>
 
-          {/* STEP 3 (BEDS ONLY): Mattress Bundle Choice */}
           {isBed && (
-            <div className="glass-card-light space-y-3.5 rounded-[20px] p-5">
-              <StepHeader
-                stepNumber={3}
-                stepPrefix={cfg.stepPrefix}
-                title={cfg.step3MattressTitle}
-                badge={cfg.step3MattressBadge}
-              />
-
+            <details className="config-extra">
+              <summary>
+                <StepHeader stepNumber={3} stepPrefix={cfg.stepPrefix} title={cfg.step3MattressTitle} />
+                <span>{activeMattress.name[locale]} · {formatPriceMdl(pricing.mattressPriceMdl)}</span>
+              </summary>
               <div className="space-y-2.5">
                 {MATTRESS_OPTIONS.map((opt) => {
                   const active = config.mattressId === opt.id;
@@ -1133,6 +1066,7 @@ export function ProductDetailView({
                       type="button"
                       data-mattress={opt.id}
                       onClick={() => handleSelectMattress(opt.id)}
+                      aria-pressed={active}
                       className={optionTileClass(active)}
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -1142,11 +1076,11 @@ export function ProductDetailView({
                             <span className="block text-[15px] font-medium text-[#0F0F0F]">
                               {opt.name[locale]}
                             </span>
-                            <span className="mt-0.5 block text-[12px] leading-snug text-[#5A574F]">
+                            <span className="mt-0.5 block text-[13px] leading-snug text-[#5A574F]">
                               {opt.subtitle[locale]}
                             </span>
                             {opt.savingsBadge && (
-                              <span className="mt-1.5 inline-flex items-center rounded-full bg-[#EFE3DA] px-2.5 py-0.5 text-[11px] font-medium text-[#9A6344]">
+                              <span className="mt-1.5 inline-flex items-center rounded-full bg-[#EFE3DA] px-2.5 py-0.5 text-[13px] font-medium text-[#9A6344]">
                                 {opt.savingsBadge[locale]}
                               </span>
                             )}
@@ -1170,277 +1104,282 @@ export function ProductDetailView({
                   );
                 })}
               </div>
-            </div>
+            </details>
           )}
 
-          {/* STEP 4 (BEDS) / STEP 3 (SOFAS): Delivery, Carry-Up & Assembly */}
-          <div className="glass-card-light space-y-4 rounded-[20px] p-5">
-            <StepHeader
-              stepNumber={deliveryStepNumber}
-              stepPrefix={cfg.stepPrefix}
-              title={cfg.stepDeliveryTitle}
-            />
-
-            {/* Delivery City */}
-            <div className="space-y-2">
-              <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#0F0F0F]">
-                <Truck className="h-4 w-4 text-[#9A6344]" />
-                <span>{cfg.deliveryCityLabel}</span>
-              </span>
-
+          <details className="config-extra">
+            <summary>
+              <StepHeader stepNumber={deliveryStepNumber} stepPrefix={cfg.stepPrefix} title={cfg.stepDeliveryTitle} />
+              <span>{selectedCitySummary} · {pricing.hasDistanceDelivery ? cfg.deliveryDistanceNote : "0 MDL"}</span>
+              {inquiryInput.services?.map(label => <span key={label}>{label}</span>)}
+            </summary>
+            <div className="space-y-4">
+              <Link target="_blank" rel="noopener" href={localizePath("/delivery", locale)} className="text-sm underline underline-offset-4">
+                {isRo ? "Condiții de livrare" : "Условия доставки"}
+              </Link>
+              {/* Delivery City */}
               <div className="space-y-2">
-                <button
-                  type="button"
-                  data-delivery-city="chisinau"
-                  onClick={() => handleSelectDeliveryCity("chisinau")}
-                  className={optionTileClass(config.deliveryCity === "chisinau")}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-2.5">
-                      <SelectionCheck active={config.deliveryCity === "chisinau"} />
-                      <div>
-                        <span className="block text-[14.5px] font-medium text-[#0F0F0F]">
-                          {cfg.cityChisinau}
-                        </span>
-                        <span className="mt-0.5 block text-[12px] text-[#5A574F]">
-                          {cfg.cityChisinauSub}
-                        </span>
-                      </div>
-                    </div>
-                    <span className="shrink-0 rounded-full bg-[#EFECE4] px-2.5 py-1 text-[11px] font-semibold text-[#0F0F0F]">
-                      {cfg.cityChisinauBadge}
-                    </span>
-                  </div>
-                </button>
+                <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#0F0F0F]">
+                  <Truck className="h-4 w-4 text-[#9A6344]" />
+                  <span>{cfg.deliveryCityLabel}</span>
+                </span>
 
-                <button
-                  type="button"
-                  data-delivery-city="balti"
-                  onClick={() => handleSelectDeliveryCity("balti")}
-                  className={optionTileClass(config.deliveryCity === "balti")}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-2.5">
-                      <SelectionCheck active={config.deliveryCity === "balti"} />
-                      <div>
-                        <span className="block text-[14.5px] font-medium text-[#0F0F0F]">
-                          {cfg.cityBalti}
-                        </span>
-                        <span className="mt-0.5 block text-[12px] text-[#5A574F]">
-                          {cfg.cityBaltiSub}
-                        </span>
-                      </div>
-                    </div>
-                    <span className="shrink-0 rounded-full bg-[#EFECE4] px-2.5 py-1 text-[11px] font-semibold text-[#0F0F0F]">
-                      {cfg.cityBaltiBadge}
-                    </span>
-                  </div>
-                </button>
-
-                <div className={optionTileClass(config.deliveryCity === "other")}>
+                <div className="space-y-2">
                   <button
                     type="button"
-                    data-delivery-city="other"
-                    onClick={() => handleSelectDeliveryCity("other")}
-                    className="flex w-full items-start justify-between gap-3 text-left"
+                    data-delivery-city="chisinau"
+                    onClick={() => handleSelectDeliveryCity("chisinau")}
+                    aria-pressed={config.deliveryCity === "chisinau"}
+                    className={optionTileClass(config.deliveryCity === "chisinau")}
                   >
-                    <div className="flex items-start gap-2.5">
-                      <SelectionCheck active={config.deliveryCity === "other"} />
-                      <div>
-                        <span className="block text-[14.5px] font-medium text-[#0F0F0F]">
-                          {cfg.cityOther}
-                        </span>
-                        <span className="mt-0.5 block text-[12px] text-[#5A574F]">
-                          {cfg.cityOtherSub}
-                        </span>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-2.5">
+                        <SelectionCheck active={config.deliveryCity === "chisinau"} />
+                        <div>
+                          <span className="block text-[14.5px] font-medium text-[#0F0F0F]">
+                            {cfg.cityChisinau}
+                          </span>
+                          <span className="mt-0.5 block text-[13px] text-[#5A574F]">
+                            {cfg.cityChisinauSub}
+                          </span>
+                        </div>
                       </div>
+                      <span className="shrink-0 rounded-full bg-[#EFECE4] px-2.5 py-1 text-[13px] font-semibold text-[#0F0F0F]">
+                        {cfg.cityChisinauBadge}
+                      </span>
                     </div>
-                    <span className="font-mono-tech shrink-0 rounded-full bg-[#EFE3DA] px-2.5 py-1 text-[11px] font-medium text-[#9A6344]">
-                      {cfg.cityOtherBadge}
-                    </span>
                   </button>
 
-                  {config.deliveryCity === "other" && (
-                    <div className="mt-3 border-t border-[#0F0F0F]/10 pt-3">
-                      <label className="mb-1.5 block text-[12px] font-medium text-[#5A574F]">
-                        {cfg.cityOtherInputLabel}
-                      </label>
-                      <input
-                        type="text"
-                        data-delivery-city-input
-                        value={config.deliveryCityName ?? ""}
-                        onChange={(e) =>
-                          setConfig((prev) => ({
-                            ...prev,
-                            deliveryCityName: e.target.value,
-                          }))
-                        }
-                        placeholder={cfg.cityOtherInputPlaceholder}
-                        className="min-h-[40px] w-full rounded-[12px] border border-[#0F0F0F]/18 bg-[#F7F5EE] px-3 text-[13.5px] text-[#0F0F0F] outline-none placeholder:text-[#5A574F]/60 focus:border-[#0F0F0F]"
-                      />
+                  <button
+                    type="button"
+                    data-delivery-city="balti"
+                    onClick={() => handleSelectDeliveryCity("balti")}
+                    aria-pressed={config.deliveryCity === "balti"}
+                    className={optionTileClass(config.deliveryCity === "balti")}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-2.5">
+                        <SelectionCheck active={config.deliveryCity === "balti"} />
+                        <div>
+                          <span className="block text-[14.5px] font-medium text-[#0F0F0F]">
+                            {cfg.cityBalti}
+                          </span>
+                          <span className="mt-0.5 block text-[13px] text-[#5A574F]">
+                            {cfg.cityBaltiSub}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-[#EFECE4] px-2.5 py-1 text-[13px] font-semibold text-[#0F0F0F]">
+                        {cfg.cityBaltiBadge}
+                      </span>
                     </div>
-                  )}
+                  </button>
+
+                  <div className={optionTileClass(config.deliveryCity === "other")}>
+                    <button
+                      type="button"
+                      aria-pressed={config.deliveryCity === "other"} data-delivery-city="other"
+                      onClick={() => handleSelectDeliveryCity("other")}
+                      className="flex w-full items-start justify-between gap-3 text-left"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <SelectionCheck active={config.deliveryCity === "other"} />
+                        <div>
+                          <span className="block text-[14.5px] font-medium text-[#0F0F0F]">
+                            {cfg.cityOther}
+                          </span>
+                          <span className="mt-0.5 block text-[13px] text-[#5A574F]">
+                            {cfg.cityOtherSub}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="font-mono-tech shrink-0 rounded-full bg-[#EFE3DA] px-2.5 py-1 text-[13px] font-medium text-[#9A6344]">
+                        {cfg.cityOtherBadge}
+                      </span>
+                    </button>
+
+                    {config.deliveryCity === "other" && (
+                      <div className="mt-3 border-t border-[#0F0F0F]/10 pt-3">
+                        <label htmlFor="delivery-city" className="mb-1.5 block text-[13px] font-medium text-[#5A574F]">
+                          {cfg.cityOtherInputLabel}
+                        </label>
+                        <input
+                          type="text"
+                          id="delivery-city" data-delivery-city-input
+                          value={config.deliveryCityName ?? ""}
+                          onChange={(e) =>
+                            setConfig((prev) => ({
+                              ...prev,
+                              deliveryCityName: e.target.value,
+                            }))
+                          }
+                          placeholder={cfg.cityOtherInputPlaceholder}
+                          className="min-h-[40px] w-full rounded-[12px] border border-[#0F0F0F]/18 bg-[#F7F5EE] px-3 text-[13.5px] text-[#0F0F0F] outline-none placeholder:text-[#5A574F]/60 focus:border-[#0F0F0F]"
+                        />
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Carry-Up Toggle + Floor Stepper */}
-            <div className="space-y-2.5 border-t border-[#0F0F0F]/10 pt-4">
-              <span className="block text-[13px] font-medium text-[#0F0F0F]">
-                {cfg.carryUpLabel}
-              </span>
+              {/* Carry-Up Toggle + Floor Stepper */}
+              <div className="space-y-2.5 border-t border-[#0F0F0F]/10 pt-4">
+                <span className="block text-[13px] font-medium text-[#0F0F0F]">
+                  {cfg.carryUpLabel}
+                </span>
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  data-carry-up="off"
-                  onClick={() => handleToggleCarryUp(false)}
-                  className={optionTileClass(!config.carryUpEnabled)}
-                >
-                  <div className="flex items-start gap-2">
-                    <SelectionCheck active={!config.carryUpEnabled} />
-                    <div className="min-w-0">
-                      <span className="block text-[13.5px] font-medium text-[#0F0F0F]">
-                        {cfg.carryUpOffTitle}
-                      </span>
-                      <span className="font-mono-tech mt-0.5 block text-[12px] text-[#5A574F]">
-                        {cfg.carryUpOffBadge}
-                      </span>
-                    </div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  data-carry-up="on"
-                  onClick={() => handleToggleCarryUp(true)}
-                  className={optionTileClass(config.carryUpEnabled)}
-                >
-                  <div className="flex items-start gap-2">
-                    <SelectionCheck active={config.carryUpEnabled} />
-                    <div className="min-w-0">
-                      <span className="block text-[13.5px] font-medium text-[#0F0F0F]">
-                        {cfg.carryUpOnTitle}
-                      </span>
-                      <span className="font-mono-tech mt-0.5 block text-[12px] font-medium text-[#9A6344]">
-                        {cfg.carryUpOnBadge}
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              </div>
-
-              {config.carryUpEnabled && (
-                <div className="rounded-[16px] border border-[#0F0F0F]/14 bg-white/80 p-3.5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <span className="block text-[13px] font-medium text-[#0F0F0F]">
-                        {cfg.floorLabel}:{" "}
-                        <span data-floor-value className="font-mono-tech font-semibold">
-                          {config.carryUpFloor}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    data-carry-up="off"
+                    onClick={() => handleToggleCarryUp(false)}
+                    aria-pressed={!config.carryUpEnabled}
+                    className={optionTileClass(!config.carryUpEnabled)}
+                  >
+                    <div className="flex items-start gap-2">
+                      <SelectionCheck active={!config.carryUpEnabled} />
+                      <div className="min-w-0">
+                        <span className="block text-[13.5px] font-medium text-[#0F0F0F]">
+                          {cfg.carryUpOffTitle}
                         </span>
-                      </span>
-                      <span className="mt-0.5 block text-[11.5px] text-[#5A574F]">
-                        {cfg.floorRuleNote}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <div className="inline-flex items-center rounded-full border border-[#0F0F0F]/15 bg-[#F7F5EE] p-1">
-                        <button
-                          type="button"
-                          data-floor-dec
-                          aria-label="-"
-                          disabled={config.carryUpFloor <= MIN_CARRY_FLOOR}
-                          onClick={() => handleStepFloor(-1)}
-                          className="flex h-8 w-8 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-white disabled:opacity-35"
-                        >
-                          <Minus className="h-3.5 w-3.5" />
-                        </button>
-                        <span className="font-mono-tech min-w-8 text-center text-[14px] font-semibold text-[#0F0F0F]">
-                          {config.carryUpFloor}
+                        <span className="font-mono-tech mt-0.5 block text-[13px] text-[#5A574F]">
+                          {cfg.carryUpOffBadge}
                         </span>
-                        <button
-                          type="button"
-                          data-floor-inc
-                          aria-label="+"
-                          disabled={config.carryUpFloor >= MAX_CARRY_FLOOR}
-                          onClick={() => handleStepFloor(1)}
-                          className="flex h-8 w-8 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-white disabled:opacity-35"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                        </button>
+                      </div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-carry-up="on"
+                    onClick={() => handleToggleCarryUp(true)}
+                    aria-pressed={config.carryUpEnabled}
+                    className={optionTileClass(config.carryUpEnabled)}
+                  >
+                    <div className="flex items-start gap-2">
+                      <SelectionCheck active={config.carryUpEnabled} />
+                      <div className="min-w-0">
+                        <span className="block text-[13.5px] font-medium text-[#0F0F0F]">
+                          {cfg.carryUpOnTitle}
+                        </span>
+                        <span className="font-mono-tech mt-0.5 block text-[13px] font-medium text-[#9A6344]">
+                          {cfg.carryUpOnBadge}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                </div>
+
+                {config.carryUpEnabled && (
+                  <div className="rounded-[16px] border border-[#0F0F0F]/14 bg-white/80 p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <span className="block text-[13px] font-medium text-[#0F0F0F]">
+                          {cfg.floorLabel}:{" "}
+                          <span data-floor-value className="font-mono-tech font-semibold">
+                            {config.carryUpFloor}
+                          </span>
+                        </span>
+                        <span className="mt-0.5 block text-[11.5px] text-[#5A574F]">
+                          {cfg.floorRuleNote}
+                        </span>
                       </div>
 
-                      <span
-                        data-carry-up-price
-                        className="font-mono-tech text-[14px] font-semibold text-[#0F0F0F]"
-                      >
-                        +{formatPriceMdl(pricing.carryUpPriceMdl)}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <div className="inline-flex items-center rounded-full border border-[#0F0F0F]/15 bg-[#F7F5EE] p-1">
+                          <button
+                            type="button"
+                            data-floor-dec
+                            aria-label="-"
+                            disabled={config.carryUpFloor <= MIN_CARRY_FLOOR}
+                            onClick={() => handleStepFloor(-1)}
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-white disabled:opacity-35"
+                          >
+                            <Minus className="h-3.5 w-3.5" />
+                          </button>
+                          <span className="font-mono-tech min-w-8 text-center text-[14px] font-semibold text-[#0F0F0F]">
+                            {config.carryUpFloor}
+                          </span>
+                          <button
+                            type="button"
+                            data-floor-inc
+                            aria-label="+"
+                            disabled={config.carryUpFloor >= MAX_CARRY_FLOOR}
+                            onClick={() => handleStepFloor(1)}
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-white disabled:opacity-35"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+
+                        <span
+                          data-carry-up-price
+                          className="font-mono-tech text-[14px] font-semibold text-[#0F0F0F]"
+                        >
+                          +{formatPriceMdl(pricing.carryUpPriceMdl)}
+                        </span>
+                      </div>
                     </div>
                   </div>
+                )}
+              </div>
+
+              {/* Assembly Toggle */}
+              <div className="space-y-2.5 border-t border-[#0F0F0F]/10 pt-4">
+                <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#0F0F0F]">
+                  <Wrench className="h-3.5 w-3.5 text-[#9A6344]" />
+                  <span>{cfg.assemblyLabel}</span>
+                </span>
+
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    data-assembly="off"
+                    onClick={() => handleToggleAssembly(false)}
+                    aria-pressed={!config.assemblyEnabled}
+                    className={optionTileClass(!config.assemblyEnabled)}
+                  >
+                    <div className="flex items-start gap-2">
+                      <SelectionCheck active={!config.assemblyEnabled} />
+                      <div className="min-w-0">
+                        <span className="block text-[13.5px] font-medium text-[#0F0F0F]">
+                          {cfg.assemblyOffTitle}
+                        </span>
+                        <span className="font-mono-tech mt-0.5 block text-[13px] text-[#5A574F]">
+                          {cfg.assemblyOffBadge}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-assembly="on"
+                    onClick={() => handleToggleAssembly(true)}
+                    aria-pressed={config.assemblyEnabled}
+                    className={optionTileClass(config.assemblyEnabled)}
+                  >
+                    <div className="flex items-start gap-2">
+                      <SelectionCheck active={config.assemblyEnabled} />
+                      <div className="min-w-0">
+                        <span className="block text-[13.5px] font-medium text-[#0F0F0F]">
+                          {cfg.assemblyOnTitle}
+                        </span>
+                        <span className="font-mono-tech mt-0.5 block text-[13px] font-semibold text-[#0F0F0F]">
+                          +{formatPriceMdl(pricing.assemblyUnitPriceMdl)}
+                        </span>
+                        <span className="mt-0.5 block text-[13px] text-[#5A574F]">
+                          {assemblyTypeNote}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
                 </div>
-              )}
-            </div>
-
-            {/* Assembly Toggle */}
-            <div className="space-y-2.5 border-t border-[#0F0F0F]/10 pt-4">
-              <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#0F0F0F]">
-                <Wrench className="h-3.5 w-3.5 text-[#9A6344]" />
-                <span>{cfg.assemblyLabel}</span>
-              </span>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  data-assembly="off"
-                  onClick={() => handleToggleAssembly(false)}
-                  className={optionTileClass(!config.assemblyEnabled)}
-                >
-                  <div className="flex items-start gap-2">
-                    <SelectionCheck active={!config.assemblyEnabled} />
-                    <div className="min-w-0">
-                      <span className="block text-[13.5px] font-medium text-[#0F0F0F]">
-                        {cfg.assemblyOffTitle}
-                      </span>
-                      <span className="font-mono-tech mt-0.5 block text-[12px] text-[#5A574F]">
-                        {cfg.assemblyOffBadge}
-                      </span>
-                    </div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  data-assembly="on"
-                  onClick={() => handleToggleAssembly(true)}
-                  className={optionTileClass(config.assemblyEnabled)}
-                >
-                  <div className="flex items-start gap-2">
-                    <SelectionCheck active={config.assemblyEnabled} />
-                    <div className="min-w-0">
-                      <span className="block text-[13.5px] font-medium text-[#0F0F0F]">
-                        {cfg.assemblyOnTitle}
-                      </span>
-                      <span className="font-mono-tech mt-0.5 block text-[12px] font-semibold text-[#0F0F0F]">
-                        +{formatPriceMdl(pricing.assemblyUnitPriceMdl)}
-                      </span>
-                      <span className="mt-0.5 block text-[11px] text-[#5A574F]">
-                        {assemblyTypeNote}
-                      </span>
-                    </div>
-                  </div>
-                </button>
               </div>
             </div>
-          </div>
+          </details>
 
-          {/* STEP 5 (BEDS) / STEP 4 (SOFAS): Memernity Final Build Card */}
-          <div
-            id="config-summary"
-            className="glass-card-light scroll-mt-28 rounded-[22px] border border-[#0F0F0F]/14 p-5 shadow-[0_14px_38px_rgba(15,15,15,0.08)] sm:p-6"
-          >
+          <div id="config-summary" className="rounded-xl bg-[#f0ede6] p-4 sm:p-6">
             <StepHeader
               stepNumber={summaryStepNumber}
               stepPrefix={cfg.stepPrefix}
@@ -1537,17 +1476,17 @@ export function ProductDetailView({
             {/* Grand Total */}
             <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
               <span className="text-[15px] font-medium text-[#0F0F0F]">
-                {cfg.totalRowLabel}
+                {estimated ? cfg.knownAmount : cfg.totalRowLabel}
               </span>
               <div className="text-right">
                 <span
                   data-config-total
                   className="font-mono-tech text-[28px] font-semibold tracking-tight text-[#0F0F0F]"
                 >
-                  {formatPriceMdl(pricing.unitTotalMdl)}
+                  <span key={pricing.unitTotalMdl} className="price-change">{formatPriceMdl(pricing.unitTotalMdl)}</span>
                 </span>
                 {pricing.hasDistanceDelivery && (
-                  <span className="block text-[12px] font-medium text-[#9A6344]">
+                  <span className="block text-[13px] font-medium text-[#9A6344]">
                     {cfg.plusKmDeliveryShort}
                   </span>
                 )}
@@ -1555,7 +1494,7 @@ export function ProductDetailView({
             </div>
 
             {pricing.hasQuoteOptions && (
-              <p className="mt-2.5 text-[12px] leading-snug text-[#9A6344]">
+              <p className="mt-2.5 text-sm leading-snug text-[#80472a]">
                 {cfg.quoteNote}
               </p>
             )}
@@ -1597,17 +1536,16 @@ export function ProductDetailView({
                 }
                 className="glass-btn-light inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.985]"
               >
-                <Sparkles className="h-4 w-4 text-[#9A6344]" />
                 <span>{cfg.quickBookConfig}</span>
               </button>
             </div>
 
             {/* Direct Channel Strip (WhatsApp #1 Priority) */}
             <div className="mt-4 border-t border-[#0F0F0F]/10 pt-3.5">
-              <span className="font-mono-tech block text-[11px] tracking-wider text-[#5A574F] uppercase">
+              <span className="font-mono-tech block text-[13px] tracking-wider text-[#5A574F] uppercase">
                 {isRo
                   ? "Scrie direct pentru această configurație"
-                  : "Написать напрямую по этой сборке"}
+                  : "Связаться по этой комплектации"}
               </span>
               <div
                 data-direct-messengers
@@ -1617,7 +1555,7 @@ export function ProductDetailView({
                   href={directWhatsAppHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full bg-[#0F0F0F] px-3 text-[12.5px] font-medium text-[#F7F5EE] transition-colors hover:bg-[#9A6344]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#0F0F0F] px-3 text-[12.5px] font-medium text-[#F7F5EE] transition-colors hover:bg-[#9A6344]"
                 >
                   <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                   <span>WhatsApp</span>
@@ -1626,7 +1564,7 @@ export function ProductDetailView({
                   href={directTelegramHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-btn-light inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium"
+                  className="glass-btn-light inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium"
                 >
                   <Send className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
                   <span>Telegram</span>
@@ -1635,14 +1573,14 @@ export function ProductDetailView({
                   href={BRAND.viberUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-btn-light inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium"
+                  className="glass-btn-light inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium"
                 >
                   <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
                   <span>Viber</span>
                 </a>
                 <a
                   href={BRAND.telHref}
-                  className="glass-btn-light inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium"
+                  className="glass-btn-light inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium"
                 >
                   <Phone className="h-3.5 w-3.5 shrink-0 text-[#9A6344]" />
                   <span>{t.contactMethods.phone}</span>
@@ -1670,7 +1608,7 @@ export function ProductDetailView({
                   key={row.label}
                   className="rounded-[16px] border border-white/75 bg-white/55 px-4 py-3 ring-1 ring-[#0F0F0F]/8"
                 >
-                  <dt className="font-mono-tech text-[11px] tracking-wider text-[#5A574F] uppercase">
+                  <dt className="font-mono-tech text-[13px] tracking-wider text-[#5A574F] uppercase">
                     {row.label}
                   </dt>
                   <dd className="mt-1 text-[15px] font-medium text-[#0F0F0F]">
@@ -1700,7 +1638,7 @@ export function ProductDetailView({
                   key={point}
                   className="flex items-start gap-3 text-[15px] leading-relaxed text-[#0F0F0F]/85"
                 >
-                  <span className="font-mono-tech mt-0.5 text-[12px] font-medium text-[#9A6344]">
+                  <span className="font-mono-tech mt-0.5 text-[13px] font-medium text-[#9A6344]">
                     0{index + 1}
                   </span>
                   <span>{point}</span>
@@ -1769,7 +1707,7 @@ export function ProductDetailView({
                     className="cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
 
-                  <span className="glass-pill-photo font-mono-tech pointer-events-none absolute right-2.5 bottom-2.5 rounded-full px-2.5 py-0.5 text-[11px]">
+                  <span className="glass-pill-photo font-mono-tech pointer-events-none absolute right-2.5 bottom-2.5 rounded-full px-2.5 py-0.5 text-[13px]">
                     {safeRevIdx + 1} / {revPhotos.length}
                   </span>
 

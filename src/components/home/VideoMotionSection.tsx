@@ -41,7 +41,7 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
       className="cv-section mx-auto max-w-[1200px] px-4 pt-20 sm:px-6 sm:pt-28"
     >
       <Reveal y={20} className="max-w-2xl">
-        <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
+        <span className="font-mono-tech text-[14px] tracking-[0.08em] text-[#9A6344] uppercase">
           {t.home.videoMotion.eyebrow}
         </span>
         <h2 className="font-display mt-2 text-[30px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[40px]">
@@ -52,16 +52,16 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
         </p>
       </Reveal>
 
-      {/* Unified Condensed Liquid Glass Video Theater */}
+      {/* Video selection */}
       <Reveal
         y={22}
         delay={0.08}
-        className="glass-card-light mt-7 rounded-[24px] p-2.5 sm:mt-8 sm:p-4 lg:p-5"
+        className="mt-7 sm:mt-8"
       >
         <div className="grid gap-3 lg:grid-cols-12 lg:items-stretch lg:gap-5">
           {/* Primary Lazy-Loaded 16:9 Cinema Stage */}
           <div className="flex min-w-0 flex-col justify-between lg:col-span-8">
-            <div className="relative aspect-video w-full overflow-hidden rounded-[18px] bg-[#141311]">
+            <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-[#141311]">
               {isPlaying ? (
                 <div
                   key={`yt-${activeProduct.slug}`}
@@ -102,7 +102,7 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
                     <span className="glass-btn-white flex h-14 w-14 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16">
                       <Play className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6" />
                     </span>
-                    <span className="glass-dark mt-3 rounded-full px-3.5 py-1 text-[12px] font-medium text-white sm:text-[13px]">
+                    <span className="glass-dark mt-3 rounded-full px-3.5 py-1 text-[14px] font-medium text-white sm:text-[13px]">
                       {t.home.videoMotion.watchLabel} · {activeProduct.name}
                     </span>
                   </div>
@@ -128,7 +128,7 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
 
               <Link
                 href={localizePath(`/catalog/${activeProduct.slug}`, locale)}
-                className="glass-btn-light group inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium"
+                className="glass-btn-light group inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium"
               >
                 <span>{t.home.videoMotion.openModelLabel}</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -140,7 +140,7 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
           <div
             role="tablist"
             aria-label={t.home.videoMotion.title}
-            className="grid grid-cols-4 gap-2 lg:hidden"
+            className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:hidden"
           >
             {items.map((product, idx) => {
               const active = product.slug === activeProduct.slug;
@@ -169,7 +169,7 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
                     </span>
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-1 px-0.5">
-                    <span className="font-display truncate text-[12px] font-medium">
+                    <span className="font-display truncate text-[14px] font-medium">
                       {product.name}
                     </span>
                     <span
@@ -202,7 +202,7 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
                   aria-selected={active}
                   data-video-reel-desktop={product.slug}
                   onClick={() => handleSelectModel(product.slug)}
-                  className={`group flex flex-1 items-center gap-3 rounded-[18px] p-2.5 text-left transition-all active:scale-[0.99] ${
+                  className={`group flex flex-1 items-center gap-3 rounded-lg p-2.5 text-left transition-all active:scale-[0.99] ${
                     active ? "glass-btn-dark" : "glass-btn-light"
                   }`}
                 >

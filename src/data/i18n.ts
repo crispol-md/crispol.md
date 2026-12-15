@@ -20,7 +20,7 @@ export const UI_COPY = {
       subtitle:
         "Диваны и кровати напрямую с производства в Бельцах. Прозрачные цены, сроки от 1 до 2 недель и бесплатная доставка в Кишинёв и Бельцы.",
       ctaCatalog: "Смотреть каталог",
-      ctaSelect: "Подобрать модель",
+      ctaSelect: "Помощь в выборе",
     },
     home: {
       categoriesEyebrow: "Коллекции",
@@ -34,9 +34,9 @@ export const UI_COPY = {
       bedsDesc:
         "Любой размер под ваш матрас, упругие фанерные ламели и подъёмник 1200N с коробом для белья.",
       lookbookEyebrow: "Популярные модели",
-      lookbookTitle: "Модели, которые выбирают чаще всего",
+      lookbookTitle: "Для гостиной и спальни",
       lookbookSubtitle:
-        "Проверенные модели для гостиной и спальни. Откройте любую карточку, чтобы увидеть реальные размеры, ткань, видеообзор и точную цену в MDL.",
+        "Сравните размеры и цены. Ткань и цвет можно выбрать в карточке модели.",
       lookbookCta: "Весь каталог",
       techEyebrow: "Производство Crispol",
       techTitle: "Как устроена наша мебель",
@@ -45,7 +45,7 @@ export const UI_COPY = {
         eyebrow: "Crispol на видео",
         title: "Видеообзоры наших моделей",
         subtitle:
-          "Посмотрите со всех сторон, как модель выглядит в комнате, как работает механизм и как устроено хранение внутри.",
+          "Как раскладывается диван и где хранить постельное бельё.",
         watchLabel: "Смотреть обзор",
         openModelLabel: "Открыть модель",
       },
@@ -70,20 +70,20 @@ export const UI_COPY = {
     },
     catalog: {
       eyebrow: "Каталог Crispol",
-      title: "Все модели диванов и кроватей",
+      title: "Диваны и кровати",
       subtitle:
-        "Честные цены в MDL напрямую с производства в Бельцах. Часть моделей есть в наличии, под заказ изготавливаем за 1-2 недели.",
+        "В наличии и под заказ. Срок изготовления — 1–2 недели.",
       tabs: {
         all: "Все",
         sofas: "Диваны",
         beds: "Кровати",
       },
-      searchPlaceholder: "Поиск по названию, например Mars или Siena...",
+      searchPlaceholder: "Найти модель",
       sortLabel: "Сортировка",
       sortFeatured: "Популярные",
       sortPriceAsc: "Сначала дешевле",
       sortPriceDesc: "Сначала дороже",
-      foundCount: "Моделей в каталоге",
+      foundCount: "Найдено моделей",
       emptyTitle: "По вашему запросу модели не найдены",
       emptySubtitle: "Сбросьте фильтр или введите другое название модели.",
       resetFilters: "Сбросить фильтры",
@@ -110,7 +110,7 @@ export const UI_COPY = {
       fabricReassurance:
         "Можно сшить в любой ткани: велюр, букле, рогожка, Антикоготь или Waterproof (+200 MDL/м²). Перед запуском пришлём фото и видео оттенка при дневном свете.",
       addToCart: "Добавить в корзину",
-      quickBook: "Быстрый заказ в 1 клик",
+      quickBook: "Уточнить наличие",
       specsTitle: "Характеристики",
       specDimensions: "Общие габариты",
       specFrameDimensions: "Внешние габариты каркаса",
@@ -195,7 +195,7 @@ export const UI_COPY = {
         assemblyTypeSofa: "Для дивана",
         assemblyTypeBedLift: "Для кровати с подъёмником",
         assemblyTypeBedNoLift: "Для кровати без механизма",
-        stepSummaryTitle: "Ваша сборка",
+        stepSummaryTitle: "Ваша комплектация",
         summaryRowSize: "Размер",
         summaryRowFabric: "Ткань и цвет",
         summaryRowMattress: "Матрас",
@@ -204,16 +204,18 @@ export const UI_COPY = {
         summaryRowAssembly: "Сборка",
         summaryRowBase: "Модель (база)",
         deliveryDistanceNote: "9 MDL/км от Бельц",
-        totalRowLabel: "Итого к расчёту",
+        totalRowLabel: "Сумма",
+        knownAmount: "Учтено",
+        quoteShort: "Доплату уточним",
         quoteNote:
-          "Точную доплату за нестандартный размер или ткань менеджер подтвердит перед запуском в работу.",
+          "Доплата за выбранный размер или ткань не входит в сумму. Менеджер подтвердит её до начала производства.",
         availabilityInStock:
           "В наличии: привезём в ближайший рейс (чт/пт), оплата при получении.",
         availabilityOrder:
           "Под заказ: изготовим за 1-2 недели, предоплата 20%, остаток при получении.",
-        addConfigToCart: "Добавить сборку в корзину",
-        quickBookConfig: "Уточнить наличие / Бронь в 1 клик",
-        quickAddedConfig: "Сборка добавлена",
+        addConfigToCart: "Добавить в корзину",
+        quickBookConfig: "Уточнить наличие",
+        quickAddedConfig: "Добавлено в корзину",
       },
     },
     pages: {
@@ -282,7 +284,7 @@ export const UI_COPY = {
       },
     },
     cart: {
-      title: "Корзина заказа",
+      title: "Корзина",
       emptyTitle: "Корзина пока пуста",
       emptySubtitle:
         "Добавьте понравившийся диван или кровать из каталога, чтобы уточнить наличие, размер и ткань.",
@@ -322,8 +324,8 @@ export const UI_COPY = {
       submitError: "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp.",
     },
     quickBook: {
-      bookTitle: "Быстрый заказ в 1 клик",
-      consultTitle: "Подобрать модель и ткань",
+      bookTitle: "Уточнить наличие",
+      consultTitle: "Помощь в выборе и ткань",
       bookSubtitle:
         "Оставьте телефон: проверим наличие на складе или срок пошива 1-2 недели и вышлем фото ткани при дневном свете.",
       consultSubtitle:
@@ -365,7 +367,7 @@ export const UI_COPY = {
       subtitle:
         "Canapele și paturi direct de la atelierul nostru din Bălți. Prețuri transparente, termen de 1-2 săptămâni și livrare gratuită în Chișinău și Bălți.",
       ctaCatalog: "Vezi catalogul",
-      ctaSelect: "Alege modelul potrivit",
+      ctaSelect: "Cere sfaturi",
     },
     home: {
       categoriesEyebrow: "Colecții",
@@ -379,9 +381,9 @@ export const UI_COPY = {
       bedsDesc:
         "Orice dimensiune pentru salteaua ta, lamele elastice din placaj stratificat și pistoane 1200N cu ladă.",
       lookbookEyebrow: "Modele populare",
-      lookbookTitle: "Modelele alese cel mai des",
+      lookbookTitle: "Pentru living și dormitor",
       lookbookSubtitle:
-        "Modele testate pentru living și dormitor. Deschide orice model pentru a vedea dimensiunile exacte, stofa, prezentarea video și prețul în MDL.",
+        "Compară dimensiunile și prețurile. Alege stofa și culoarea pe pagina modelului.",
       lookbookCta: "Tot catalogul",
       techEyebrow: "Producție Crispol",
       techTitle: "Cum este construit mobilierul nostru",
@@ -390,7 +392,7 @@ export const UI_COPY = {
         eyebrow: "Crispol în video",
         title: "Prezentări video ale modelelor",
         subtitle:
-          "Vezi din toate unghiurile cum arată modelul în cameră, cum funcționează mecanismul și cum este organizată lada.",
+          "Vezi cum se extinde canapeaua și unde poți păstra lenjeria.",
         watchLabel: "Vezi prezentarea",
         openModelLabel: "Deschide modelul",
       },
@@ -415,20 +417,20 @@ export const UI_COPY = {
     },
     catalog: {
       eyebrow: "Catalog Crispol",
-      title: "Toate modelele de canapele și paturi",
+      title: "Canapele și paturi",
       subtitle:
-        "Prețuri corecte în MDL direct de la producția din Bălți. O parte din modele sunt în stoc, la comandă le realizăm în 1-2 săptămâni.",
+        "Din stoc sau la comandă. Producția durează 1–2 săptămâni.",
       tabs: {
         all: "Toate",
         sofas: "Canapele",
         beds: "Paturi",
       },
-      searchPlaceholder: "Caută după nume, de ex. Mars sau Siena...",
+      searchPlaceholder: "Caută un model",
       sortLabel: "Sortare",
       sortFeatured: "Populare",
       sortPriceAsc: "Preț crescător",
       sortPriceDesc: "Preț descrescător",
-      foundCount: "Modele în catalog",
+      foundCount: "Modele găsite",
       emptyTitle: "Nu am găsit modele pentru căutarea dvs.",
       emptySubtitle: "Resetați filtrele sau încercați un alt nume de model.",
       resetFilters: "Resetează filtrele",
@@ -455,7 +457,7 @@ export const UI_COPY = {
       fabricReassurance:
         "Putem tapița în orice stofă: velur, bucle, rogojină, Anti-gheare sau Waterproof (+200 MDL/m²). Vă trimitem poze și video la lumină naturală înainte de producție.",
       addToCart: "Adaugă în coș",
-      quickBook: "Comandă rapidă în 1 click",
+      quickBook: "Verifică disponibilitatea",
       specsTitle: "Caracteristici",
       specDimensions: "Dimensiuni totale",
       specFrameDimensions: "Dimensiuni exterioare cadru",
@@ -550,14 +552,16 @@ export const UI_COPY = {
         summaryRowBase: "Model (bază)",
         deliveryDistanceNote: "9 MDL/km din Bălți",
         totalRowLabel: "Total estimat",
+        knownAmount: "Subtotal",
+        quoteShort: "Supliment de confirmat",
         quoteNote:
-          "Diferența exactă pentru dimensiunea sau stofa aleasă o confirmăm înainte de lansarea în lucru.",
+          "Suplimentul pentru dimensiune sau stofă nu este inclus. Îl confirmăm înainte de producție.",
         availabilityInStock:
           "În stoc: livrăm la următoarea cursă (joi/vineri), achitare la primire.",
         availabilityOrder:
           "La comandă: producem în 1-2 săptămâni, avans 20%, restul la primire.",
-        addConfigToCart: "Adaugă configurația în coș",
-        quickBookConfig: "Verifică stocul / Rezervare 1 click",
+        addConfigToCart: "Adaugă în coș",
+        quickBookConfig: "Verifică disponibilitatea",
         quickAddedConfig: "Configurația adăugată",
       },
     },
@@ -667,7 +671,7 @@ export const UI_COPY = {
       submitError: "Nu am putut trimite cererea. Încercați din nou sau scrieți-ne pe WhatsApp.",
     },
     quickBook: {
-      bookTitle: "Comandă rapidă în 1 click",
+      bookTitle: "Verifică disponibilitatea",
       consultTitle: "Alege modelul și stofa",
       bookSubtitle:
         "Lăsați numărul: verificăm stocul sau termenul de 1-2 săptămâni și vă trimitem poze cu stofa la lumină naturală.",

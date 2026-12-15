@@ -115,7 +115,7 @@ export function LookbookSection({ locale }: LookbookSectionProps) {
             >
               <Link
                 href={href}
-                className={`group relative block h-full w-full overflow-hidden rounded-[20px] border border-[#0F0F0F]/12 bg-[#EFECE4] ${tile.aspectClass}`}
+                className={`group relative block h-full w-full overflow-hidden rounded-lg bg-[#EFECE4] ${tile.aspectClass}`}
               >
                 <Image
                   src={tile.image}
@@ -131,7 +131,7 @@ export function LookbookSection({ locale }: LookbookSectionProps) {
                 />
 
                 {/* Interactive Liquid Glass corner pill */}
-                <div className="glass-dark absolute bottom-3 left-3 flex max-w-[calc(100%-24px)] items-center gap-3 rounded-full px-3.5 py-2 text-white transition-transform duration-300 group-hover:translate-x-0.5 sm:bottom-4 sm:left-4 sm:px-4">
+                <div className="glass-dark absolute bottom-3 left-3 flex max-w-[calc(100%-24px)] items-center gap-3 rounded-lg px-3.5 py-2 text-white transition-transform duration-300 group-hover:translate-x-0.5 sm:bottom-4 sm:left-4 sm:px-4">
                   <div className="min-w-0">
                     <span className="font-mono-tech block text-[10px] tracking-wider text-white/75 uppercase">
                       {categoryWord}

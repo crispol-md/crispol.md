@@ -80,6 +80,8 @@ export function buildOrderSummaryText(
   );
 
   let hasDistanceDelivery = false;
+  let requiresConfirmation = false;
+  const quoteNote = isRo ? "Supliment de confirmat pentru stofă sau dimensiune" : "Доплату за ткань или размер уточним";
 
   if (payload.items.length > 0) {
     lines.push("");
@@ -103,6 +105,10 @@ export function buildOrderSummaryText(
         unitPrice > 0 ? ` (${formatPriceMdl(unitPrice * item.quantity)})` : "";
       lines.push(`• ${modelLabel} × ${item.quantity}${priceSuffix}`);
 
+      if (pricing.hasQuoteOptions) {
+        lines.push("  " + quoteNote);
+        requiresConfirmation = true;
+      }
       const fabricLabel = formatFabricSummary(
         item.textureId,
         item.colorId,
@@ -174,7 +180,10 @@ export function buildOrderSummaryText(
           ? " + livrare pe km"
           : " + доставка по км"
         : "";
-      lines.push(`${isRo ? "Total" : "Итого"}: ${formatPriceMdl(totalMdl)}${distanceNote}`);
+      if (requiresConfirmation) {
+        lines.push(isRo ? "Suplimentele de confirmat nu sunt incluse." : "Несогласованные доплаты в сумму не входят.");
+      }
+      lines.push(`${isRo ? "Total estimat" : "Предварительная сумма"}: ${formatPriceMdl(totalMdl)}${distanceNote}`);
     }
   }
 
@@ -215,6 +224,8 @@ export interface ProductInquiryInput {
   deliverySummary: string;
   totalMdl: number;
   hasDistanceDelivery?: boolean;
+  hasQuoteOptions?: boolean;
+  services?: string[];
 }
 
 export function buildProductInquiryText(input: ProductInquiryInput): string {
@@ -225,15 +236,19 @@ export function buildProductInquiryText(input: ProductInquiryInput): string {
     input.fabricSummary,
     ...(input.mattressSummary ? [input.mattressSummary] : []),
     input.deliverySummary,
+    ...(input.services ?? []),
   ];
+  const quote = input.hasQuoteOptions
+    ? (isRo ? " + supliment de confirmat pentru stofă sau dimensiune" : " + доплата за ткань или размер по расчёту")
+    : "";
   const distanceNote = input.hasDistanceDelivery
     ? isRo
       ? " (+ livrare pe km)"
       : " (+ доставка по км)"
     : "";
   return isRo
-    ? `Bună ziua! Mă interesează ${parts.join(" · ")}. Total estimat: ${formatPriceMdl(input.totalMdl)}${distanceNote}.`
-    : `Здравствуйте! Интересует ${parts.join(" · ")}. Итого: ${formatPriceMdl(input.totalMdl)}${distanceNote}.`;
+    ? `Bună ziua! Mă interesează ${parts.join(" · ")}. Total estimat: ${formatPriceMdl(input.totalMdl)}${distanceNote}${quote}.`
+    : `Здравствуйте! Интересует ${parts.join(" · ")}. Предварительная сумма: ${formatPriceMdl(input.totalMdl)}${distanceNote}${quote}.`;
 }
 
 export function buildProductWhatsAppUrl(input: ProductInquiryInput): string {

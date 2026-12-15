@@ -12,7 +12,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowDownUp, Search, X } from "lucide-react";
 import { ProductCard } from "@/components/catalog/ProductCard";
-import { FullBleedBanner } from "@/components/ui/FullBleedBanner";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { UI_COPY } from "@/data/i18n";
 import { localizePath } from "@/lib/format";
@@ -75,6 +74,7 @@ export function CatalogExplorer({
     setParamCategory(cat);
   }, []);
 
+  const [storage, setStorage] = useState(false);
   const [sort, setSort] = useState<SortOption>("featured");
 
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -98,6 +98,7 @@ export function CatalogExplorer({
 
     const list = products.filter((product) => {
       if (category !== "all" && product.category !== category) return false;
+      if (storage && !product.hasStorage) return false;
       if (!normalizedQuery) return true;
       return product.searchText.includes(normalizedQuery);
     });
@@ -109,40 +110,17 @@ export function CatalogExplorer({
       return [...list].sort((a, b) => b.priceMdl - a.priceMdl);
     }
     return [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
-  }, [products, category, query, sort]);
+  }, [products, category, query, sort, storage]);
 
-  const heroEyebrow = heroOverride?.eyebrow ?? t.catalog.eyebrow;
   const heroTitle = heroOverride?.title ?? t.catalog.title;
   const heroSubtitle = heroOverride?.subtitle ?? t.catalog.subtitle;
-  const heroVideo = heroOverride?.videoSrc ?? "/media/clips/couple-chess.mp4";
-  const heroPoster =
-    heroOverride?.posterSrc ?? "/media/clips/couple-chess-poster.jpg";
 
   return (
     <div className="pb-12">
       <Suspense fallback={null}>
         <CatalogUrlSync onSync={handleUrlSync} />
       </Suspense>
-      {/* Cropped Full-Bleed Atmospheric Video Header */}
-      <FullBleedBanner
-        id="page-hero-banner"
-        videoSrc={heroVideo}
-        posterSrc={heroPoster}
-        imageAlt={heroTitle}
-        eyebrow={heroEyebrow}
-        title={heroTitle}
-        subtitle={heroSubtitle}
-        headingAs="h1"
-        heightClassName="min-h-[300px] sm:min-h-[360px]"
-        rightBadge={
-          <div className="glass-dark font-mono-tech inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12px] text-white">
-            <span>{t.catalog.foundCount}:</span>
-            <strong className="text-[#EFE3DA]">{filteredProducts.length}</strong>
-          </div>
-        }
-      />
-
-      <section className="mx-auto max-w-[1200px] px-4 pt-6 sm:px-6 sm:pt-8">
+      <section className="mx-auto max-w-[1440px] px-5 pt-24 sm:px-8 sm:pt-28">
         {/* Crawl-friendly Breadcrumbs */}
         <nav
           aria-label="Breadcrumb"
@@ -169,9 +147,16 @@ export function CatalogExplorer({
           )}
         </nav>
 
-        {/* Controls Bar */}
-        <Reveal mode="mount" delay={0.12} y={12} duration={0.5}>
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <header className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-9">
+          <div className="max-w-2xl">
+            <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">{heroTitle}</h1>
+            <p className="mt-2 text-[15px] text-[#5a574f] sm:text-base">{heroSubtitle}</p>
+          </div>
+          <span aria-live="polite" className="text-sm tabular-nums">{t.catalog.foundCount} · {filteredProducts.length}</span>
+        </header>
+
+        <Reveal mode="mount" delay={0} y={12} duration={0.5}>
+          <div className="flex flex-col gap-3 border-y border-stone-300 py-4 xl:flex-row xl:items-center xl:justify-between">
             {/* Category Tabs as crawlable SEO Links with sliding indicator */}
             <div
               ref={tabsRef}
@@ -199,7 +184,7 @@ export function CatalogExplorer({
                     scroll={false}
                     aria-current={active ? "page" : undefined}
                     data-indicator-key={tab.id}
-                    className={`relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-[14px] font-medium transition-all active:scale-[0.96] ${
+                    className={`relative z-10 inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2.5 text-[14px] sm:gap-2 sm:px-4 font-medium transition-all active:scale-[0.96] ${
                       active ? "text-[#F7F5EE]" : "glass-btn-light"
                     }`}
                   >
@@ -217,21 +202,27 @@ export function CatalogExplorer({
             </div>
 
             {/* Search + Sort */}
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <div className="relative flex-1 sm:w-64">
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2.5 sm:flex">
+              <label className="flex min-h-10 cursor-pointer items-center gap-2 text-sm">
+                <input type="checkbox" checked={storage} onChange={e => setStorage(e.target.checked)}
+                  className="size-5 accent-stone-800" />
+                {t.catalog.hasStorageTag}
+              </label>
+              <div className="relative min-w-0 flex-1 sm:w-60 max-sm:col-span-2 max-sm:row-start-1">
                 <Search className="pointer-events-none absolute top-1/2 left-3.5 z-10 h-4 w-4 -translate-y-1/2 text-[#5A574F]" />
                 <input
                   type="search"
+                  aria-label={t.catalog.searchPlaceholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t.catalog.searchPlaceholder}
-                  className="glass-input-light min-h-[44px] w-full rounded-full pr-9 pl-10 text-[14px] outline-none placeholder:text-[#5A574F]/75"
+                  className="glass-input-light min-h-[44px] w-full rounded-full pr-9 pl-10 text-base outline-none placeholder:text-[#5A574F]/75"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    aria-label="Clear search"
+                    aria-label={locale === "ru" ? "Очистить поиск" : "Șterge căutarea"}
                     className="absolute top-1/2 right-3 z-10 -translate-y-1/2 text-[#5A574F] hover:text-[#0F0F0F]"
                   >
                     <X className="h-4 w-4" />
@@ -245,7 +236,7 @@ export function CatalogExplorer({
                   aria-label={t.catalog.sortLabel}
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortOption)}
-                  className="glass-input-light h-[44px] w-full appearance-none rounded-full py-0 pr-9 pl-10 text-[14px] leading-[42px] font-medium outline-none sm:w-auto"
+                  className="glass-input-light h-[44px] min-w-0 w-full appearance-none rounded-full py-0 pr-2 pl-10 sm:pr-9 text-[14px] leading-[42px] font-medium outline-none sm:w-auto"
                 >
                   <option value="featured">{t.catalog.sortFeatured}</option>
                   <option value="price-asc">{t.catalog.sortPriceAsc}</option>
@@ -268,6 +259,7 @@ export function CatalogExplorer({
               onClick={() => {
                 setQuery("");
                 setSort("featured");
+                setStorage(false);
                 router.push(tabHrefMap.all, { scroll: false });
               }}
               className="glass-btn-dark mt-6 inline-flex min-h-[44px] items-center rounded-full px-6 text-[14px] font-medium"
@@ -276,7 +268,7 @@ export function CatalogExplorer({
             </button>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product, index) => (
               <ProductCard
                 key={product.slug}

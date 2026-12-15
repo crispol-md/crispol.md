@@ -235,7 +235,7 @@ export function TechnologiesPageView({ locale }: TechnologiesPageViewProps) {
         </section>
 
         {/* 4 Fabrics Comparison */}
-        <section className="cv-section mt-20">
+        <section id="fabrics" className="cv-section mt-20">
           <Reveal y={18}>
             <h2 className="font-display text-[30px] leading-tight font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[38px]">
               {copy.fabricsTitle}

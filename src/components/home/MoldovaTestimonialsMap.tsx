@@ -131,6 +131,7 @@ export function MoldovaTestimonialsMap({
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [translatedIds, setTranslatedIds] = useState<Record<string, boolean>>({});
+  const [autoPlay, setAutoPlay] = useState(false);
   const [paused, setPaused] = useState(false);
   const [sectionInView, setSectionInView] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -218,7 +219,7 @@ export function MoldovaTestimonialsMap({
   }, []);
 
   useEffect(() => {
-    if (!sectionInView || reducedMotion || paused || lightboxOpen) return;
+    if (!autoPlay || !sectionInView || reducedMotion || paused || lightboxOpen) return;
     const id = window.setInterval(() => {
       setSelectedId((prevId) => {
         const curIdx = prevId
@@ -230,7 +231,7 @@ export function MoldovaTestimonialsMap({
       });
     }, 7000);
     return () => window.clearInterval(id);
-  }, [sectionInView, orderedItems, paused, reducedMotion, lightboxOpen]);
+  }, [autoPlay, sectionInView, orderedItems, paused, reducedMotion, lightboxOpen]);
 
   const goToIndex = useCallback(
     (index: number) => {
@@ -597,6 +598,13 @@ export function MoldovaTestimonialsMap({
                 ? "Recenzii din sectoarele Chișinăului"
                 : "Отзывы клиентов из Кишинёва"}
             </h2>
+            {!reducedMotion && (
+              <button className="mt-2 min-h-11 text-sm underline underline-offset-4" aria-pressed={autoPlay}
+                onClick={() => setAutoPlay(value => !value)}>
+                {locale === "ro" ? (autoPlay ? "Oprește derularea" : "Derulare automată")
+                  : (autoPlay ? "Остановить смену отзывов" : "Листать автоматически")}
+              </button>
+            )}
             <p className="mt-1.5 text-[13px] leading-snug text-[#5A574F] sm:mt-2.5 sm:text-[15px] sm:leading-relaxed lg:text-[16px]">
               {isRo
                 ? "Producem la Bălți (str. Pușkin 98), livrăm săptămânal prin punctul Calea Orheiului în toate sectoarele din Chișinău. Alegeți un punct de pe hartă."

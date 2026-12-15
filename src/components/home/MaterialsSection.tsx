@@ -79,7 +79,7 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
       {/* Compact 2x2 Glass Square on Mobile, 4-Up Matrix on Desktop */}
       <Reveal
         y={20}
-        className="glass-card-light mt-7 rounded-[24px] p-2.5 sm:mt-8 sm:p-4"
+        className="mt-7 sm:mt-8"
       >
         <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
           {FABRIC_TEXTURES.map((texture, idx) => {
@@ -105,20 +105,20 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
                     sizes="(max-width: 640px) 44vw, (max-width: 1024px) 45vw, 24vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
-                  <span className="glass-pill-photo font-mono-tech absolute top-1.5 left-1.5 rounded-full px-2 py-0.5 text-[9.5px] font-medium sm:top-2 sm:left-2 sm:px-2.5 sm:text-[10px]">
+                  <span className="glass-pill-photo font-mono-tech absolute top-1.5 left-1.5 rounded-full px-2 py-0.5 text-[9.5px] font-medium sm:top-2 sm:left-2 sm:px-2.5 sm:text-[13px]">
                     0{idx + 1}
                   </span>
-                  <span className="glass-pill-photo font-mono-tech absolute bottom-1.5 left-1.5 max-w-[calc(100%-12px)] truncate rounded-full px-1.5 py-0.5 text-[8.5px] font-medium tracking-[-0.02em] sm:bottom-2 sm:left-2 sm:px-2.5 sm:text-[10px] sm:tracking-normal">
+                  <span className="glass-pill-photo font-mono-tech absolute bottom-1.5 left-1.5 max-w-[calc(100%-12px)] rounded-full px-1.5 py-0.5 text-[12px] font-medium tracking-[-0.02em] sm:bottom-2 sm:left-2 sm:px-2.5 sm:text-[13px] sm:tracking-normal">
                     {texture.specBadge}
                   </span>
                 </div>
 
                 <div className="mt-2 px-0.5 pb-0.5 sm:mt-2.5 sm:px-1">
-                  <h3 className="font-display truncate text-[14px] leading-tight font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[17px]">
+                  <h3 className="font-display text-[14px] leading-tight font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[17px]">
                     <span className="sm:hidden">{texture.shortName[locale]}</span>
                     <span className="hidden sm:inline">{texture.name[locale]}</span>
                   </h3>
-                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-[1.25] text-[#5A574F] sm:mt-1 sm:line-clamp-1 sm:text-[12.5px]">
+                  <p className="mt-0.5 text-[14px] leading-snug text-[#5A574F] sm:mt-1 ">
                     {texture.careNote[locale]}
                   </p>
                 </div>
@@ -207,11 +207,11 @@ export function MaterialsSection({ locale }: MaterialsSectionProps) {
                   <button
                     key={color.id}
                     type="button"
-                    data-indicator-key={color.id}
+                    aria-pressed={active} data-indicator-key={color.id}
                     onClick={() => setSelectedColorId(color.id)}
                     aria-label={color.name[locale]}
                     title={color.name[locale]}
-                    className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#0F0F0F]/20 transition-transform duration-200 hover:scale-[1.08] active:scale-[0.94] sm:h-11 sm:w-11"
+                    className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#0F0F0F]/20 transition-transform duration-200 hover:scale-[1.08] active:scale-[0.94] sm:h-11 sm:w-11"
                     style={{ backgroundColor: color.hex }}
                   >
                     {active && (

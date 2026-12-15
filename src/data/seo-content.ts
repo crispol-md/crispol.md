@@ -267,7 +267,7 @@ export const DELIVERY_PAGE_CONTENT = {
   heroPoster: "/media/clips/family-story-poster.jpg",
   zones: [
     {
-      badge: "0 MDL до подъезда",
+      badge: { ru: "0 MDL до подъезда", ro: "0 MDL până la scară" },
       title: {
         ru: "Кишинёв (рейсы каждый чт-пт)",
         ro: "Chișinău (curse în fiecare joi-vineri)",
@@ -282,7 +282,7 @@ export const DELIVERY_PAGE_CONTENT = {
       },
     },
     {
-      badge: "0 MDL до подъезда",
+      badge: { ru: "0 MDL до подъезда", ro: "0 MDL până la scară" },
       title: {
         ru: "Бельцы (производство и салон)",
         ro: "Bălți (producție și salon)",

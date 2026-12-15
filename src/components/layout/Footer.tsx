@@ -34,7 +34,7 @@ export function Footer() {
     {
       title: isRo ? "Catalog" : "Каталог",
       links: [
-        { label: isRo ? `Toate ${allProducts.length} modele` : `Все ${allProducts.length} моделей`, href: catalogHref },
+        { label: isRo ? `Catalog (${allProducts.length})` : `Каталог (${allProducts.length})`, href: catalogHref },
         {
           label: isRo ? `Canapele (${sofaCount})` : `Диваны (${sofaCount})`,
           href: `${catalogHref}/sofas`,

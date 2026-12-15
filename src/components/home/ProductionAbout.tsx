@@ -71,7 +71,7 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
         <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 sm:py-14">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <Reveal y={22} className="min-w-0 lg:col-span-7">
-              <span className="glass-dark font-mono-tech inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] tracking-[0.08em] text-white/95 uppercase sm:text-[12px]">
+              <span className="inline-flex items-center text-[13px] tracking-[0.08em] text-white/95 uppercase sm:text-[12px]">
                 {t.home.aboutEyebrow}
               </span>
               <h2 className="font-display mt-3 text-[34px] leading-[1.14] font-medium tracking-[-0.03em] text-white sm:text-[46px] lg:text-[52px]">
@@ -88,13 +88,13 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
               className="flex flex-col items-start gap-3 lg:col-span-5 lg:items-end"
             >
               <div className="flex flex-wrap gap-2 text-[11px] text-white/90 sm:justify-end">
-                <span className="glass-dark rounded-full px-3 py-1 font-medium">
+                <span className="border-b border-white/60 py-1 font-medium">
                   {BRAND.legalName}
                 </span>
-                <span className="glass-dark font-mono-tech rounded-full px-3 py-1">
+                <span className="border-b border-white/60 py-1">
                   IDNO {BRAND.idno}
                 </span>
-                <span className="glass-dark rounded-full px-3 py-1">
+                <span className="border-b border-white/60 py-1">
                   {BRAND.factoryAddress[locale]}
                 </span>
               </div>
@@ -117,7 +117,7 @@ export function ProductionAbout({ locale }: ProductionAboutProps) {
                 delay={0.12 + idx * 0.06}
                 y={18}
                 duration={0.58}
-                className="glass-dark rounded-[18px] px-4 py-3.5 text-white sm:px-5 sm:py-4"
+                className="border-t border-white/50 py-4 text-white"
               >
                 <span className="font-display block text-[26px] font-medium tracking-[-0.03em] text-white sm:text-[32px]">
                   {stat.value}

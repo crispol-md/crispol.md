@@ -1,0 +1,25 @@
+.preview:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.preview img.cutout {
+  object-fit: contain;
+  padding: 6%;
+}
+
+.preview img.interior {
+  opacity: 0;
+  transition: none;
+}
+
+.preview a:focus-visible .interior[data-ready="true"],
+.preview .interior[data-ready="true"][data-hovered="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview img.interior {
+    transition: opacity var(--motion-panel);
+  }
+}

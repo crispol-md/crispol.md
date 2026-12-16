@@ -332,6 +332,7 @@ export function CatalogExplorer({
               <ProductCard
                 key={product.slug}
                 product={product}
+                cutoutSrc={`/media/catalog/cutouts/${product.slug}.webp`}
                 priority={index === 0}
                 index={index}
               />

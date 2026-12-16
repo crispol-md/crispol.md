@@ -43,7 +43,7 @@ export function CartDrawer() {
   } = useApp();
   const t = UI_COPY[locale];
   const cfg = t.product.configurator;
-  const { mounted, isClosing } = useAnimatedPresence(isCartOpen, 220);
+  const { mounted, isClosing } = useAnimatedPresence(isCartOpen, 320);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -198,12 +198,9 @@ export function CartDrawer() {
       />
 
       <aside
+        data-closing={isClosing}
         data-cart-drawer
-        className={`checkout-sheet sig-fields relative z-10 m-2 flex h-[calc(100%-16px)] w-[calc(100%-16px)] max-w-[560px] flex-col overflow-hidden rounded-[26px] transition-[transform,opacity] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:m-0 sm:h-full sm:w-full sm:rounded-[28px] ${
-          isClosing
-            ? "translate-x-10 scale-[0.98] opacity-0"
-            : "crispol-slide-next translate-x-0 scale-100 opacity-100"
-        }`}
+        className="checkout-sheet sig-fields relative z-10 m-2 flex h-[calc(100%-16px)] w-[calc(100%-16px)] max-w-[560px] flex-col overflow-hidden rounded-[26px] sm:m-0 sm:h-full sm:w-full sm:rounded-[28px]"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-stone-300 px-5 py-4">
@@ -236,7 +233,7 @@ export function CartDrawer() {
           </div>
         )}
         {/* Body */}
-        <div className="no-scrollbar flex-1 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
+        <div className="no-scrollbar min-h-0 overscroll-contain flex-1 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
           {confirmed ? (
             <div className="glass-card-light rounded-[22px] p-6 text-center text-stone-900">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-stone-300 bg-[#9A6344]/40 text-stone-900 shadow-inner">
@@ -324,7 +321,9 @@ export function CartDrawer() {
                 <button type="button" className="sig-button" onClick={()=>{
                   const input=document.getElementById("cart-name");
                   input?.focus({preventScroll:true});
-                  input?.closest("form")?.scrollIntoView({block:"start"});
+                  const form=input?.closest("form");
+                  const body=form?.closest(".no-scrollbar");
+                  if(body && form) body.scrollBy({top:form.getBoundingClientRect().top-body.getBoundingClientRect().top-12,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
                 }}>{locale==="ro"?"Date de contact":"К оформлению"} ↓</button>
                 {hasQuote && <p>{cfg.quoteNote}</p>}
                 {hasAnyDistanceDelivery && <p>{t.cart.distanceNote}</p>}
@@ -385,11 +384,11 @@ export function CartDrawer() {
                           className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[14px] bg-white ring-1 ring-stone-300"
                         >
                           <Image
-                            src={item.image}
+                            src={"/media/catalog/cutouts/"+item.slug+".webp"}
                             alt={item.name}
                             fill
                             sizes="(max-width:639px) 90vw, 165px"
-                            className="object-cover"
+                            className="object-contain p-2"
                           />
                         </Link>
 

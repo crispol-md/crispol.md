@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Публикация Crispol на GitHub
+
+Когда пользователь просит отправить изменения на GitHub, отправляй готовую версию в `origin/main`. Локальные ветки можно использовать для разработки. Перед отправкой обнови сведения о `origin/main` и включи актуальные изменения из неё. Без просьбы пользователя отправку не выполняй.

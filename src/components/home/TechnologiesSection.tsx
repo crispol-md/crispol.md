@@ -1,7 +1,8 @@
 "use client";
+import { PhotoTransition } from "@/components/ui/PhotoTransition";
 
 import React, { useRef, useState } from "react";
-import Image from "next/image";
+
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -100,12 +101,9 @@ export function TechnologiesSection({ locale }: TechnologiesSectionProps) {
           </div>
         </div>
         <div className="sig-frame">
-          <Image
-            className="sig-motion"
-            key={activeIdx}
+          <PhotoTransition
             src={activeStep.image}
             alt={activeStep.alt[locale]}
-            fill
             sizes="(max-width:820px) 92vw,50vw"
           />
         </div>

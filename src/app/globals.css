@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./signature.css";
 @import "./experience.css";
+@import "./motion.css";
 
 @theme {
   /* Colors: Until Labs parchment monograph + Crispol warm terracotta bronze */
@@ -196,7 +197,7 @@ main > section.cv-section { padding-top: var(--section); }
 }
 
 
-.crispol-mount-reveal, .crispol-inview-reveal[data-revealed=true] {
+.crispol-mount-reveal {
   animation: settle 290ms ease-out;
 }
 @keyframes settle { from {opacity:.82; transform:translateY(4px)} }

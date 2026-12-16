@@ -67,7 +67,7 @@ export function DynamicIslandHeader() {
                 onClick={() => { close(); switchLocale(lang); }}>{lang.toUpperCase()}</button>)}
           </div>
           <button className="store-cart" aria-label={nav.cart} aria-describedby="cart-count" onClick={() => {close(); setCartOpen(true);}}>
-            <ShoppingBag size={21} strokeWidth={1.5}/><span>{nav.cart}</span> <span id="cart-count">({totalCount})</span>
+            <ShoppingBag size={21} strokeWidth={1.5}/><span>{nav.cart}</span> <span key={totalCount} id="cart-count" aria-live="polite">({totalCount})</span>
           </button>
           <button ref={menu} className="store-menu" aria-label={open ? nav.close : nav.menu}
             aria-expanded={open} aria-controls="store-nav" onClick={() => setMenuPath(open ? null : path)}>

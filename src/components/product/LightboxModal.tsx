@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { useCheckoutDialog } from "@/lib/use-checkout-dialog";
-import Image from "next/image";
+import { PhotoTransition } from "@/components/ui/PhotoTransition";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useAnimatedPresence } from "@/lib/use-animated-presence";
 
@@ -63,6 +63,7 @@ export function LightboxModal({
       className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#23221e]/98 p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 ${
         isClosing ? "opacity-0" : "crispol-fade-in opacity-100"
       }`}
+      data-lightbox={isClosing?"closing":"open"}
       role="dialog"
       ref={dialog}
       aria-label={title}
@@ -114,26 +115,16 @@ export function LightboxModal({
           }
         }}
       >
-        <div
-          key={activeIndex}
-          className={`absolute inset-0 ${
-            direction >= 0 ? "crispol-slide-next" : "crispol-slide-prev"
-          }`}
-        >
-          <Image
-            loading="eager"
-            src={images[activeIndex]}
-            alt={`${title} · ${activeIndex + 1}`}
-            fill
-            sizes="100vw"
-            quality={90}
-            className="object-contain"
-            onLoad={(e) => {
-              e.currentTarget.dataset.ready = "true";
-            }}
-            data-gallery-image=""
-          />
-        </div>
+        <PhotoTransition
+          direction={direction}
+          loading="eager"
+          src={images[activeIndex]}
+          alt={`${title} · ${activeIndex + 1}`}
+          sizes="100vw"
+          quality={90}
+          className="object-contain bg-[#1A1A1A]"
+          data-gallery-image=""
+        />
 
         {images.length > 1 && (
           <>

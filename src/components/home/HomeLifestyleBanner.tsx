@@ -1,7 +1,8 @@
 "use client";
+import { PhotoTransition } from "@/components/ui/PhotoTransition";
 
 import React, { useState } from "react";
-import Image from "next/image";
+
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { localizePath } from "@/lib/format";
@@ -64,13 +65,10 @@ export function HomeLifestyleBanner({ locale }: { locale: Locale }) {
         className="sig-frame"
         href={localizePath("/catalog/" + slug, locale)}
       >
-        <Image
-          key={slug}
-          className="sig-motion"
+        <PhotoTransition
           src={slide.src}
           alt={ro ? slide.altRo : slide.altRu}
           sizes="(max-width:820px) 92vw,50vw"
-          fill
         />
       </Link>
       <div className="sig-arrows">

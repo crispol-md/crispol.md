@@ -1,30 +1,136 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import { MountReveal } from "@/components/ui/MountReveal";
 
 export const CRISPOL_EASE = [0.22, 1, 0.36, 1] as const;
 
-let sharedObserver: IntersectionObserver | null = null;
+// No pending opacity state. CSS only runs after the first intersection,
+// leaving SSR, jump links and browsers without an observer fully readable.
+const groups = {
+  heading: ".sig-section .sig-heading,.story-gallery .sig-heading",
+  photo:
+    ".collections > a,.sig-section .sig-frame,.sig-engineering .film-cover,.story-photo",
+  list: ".sig-split .sig-list,.sig-tech > div:first-child,.sig-section .sig-tabs,.story-layout blockquote,.sig-section .sig-row > .sig-more",
+  number: ".sig-steps > div",
+  card: ".crispol-inview-reveal",
+} as const;
 
-function getSharedRevealObserver(): IntersectionObserver | null {
-  if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
-    return null;
+// WebKit can report interpolate-size support but skip the closing transition.
+// Keep native details open during collapse and measure only on activation.
+function enhanceDetails(root: HTMLElement) {
+  if (!Element.prototype.animate) return;
+  const runs = new WeakMap<HTMLDetailsElement, Animation[]>();
+  function toggle(event: MouseEvent) {
+    if (
+      !(event.target instanceof Element) ||
+      event.defaultPrevented ||
+      event.target.closest("button,a,input,select") ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const summary = event.target.closest("summary");
+    const details = summary?.parentElement;
+    if (!summary || !(details instanceof HTMLDetailsElement)) return;
+    event.preventDefault();
+    const previous = runs.get(details);
+    if (previous) {
+      details.toggleAttribute("data-collapsing");
+      previous.forEach((animation) => animation.reverse());
+      return;
+    }
+    const open = !details.open;
+    const start = details.offsetHeight;
+    details.open = open;
+    const end = details.offsetHeight;
+    details.open = true;
+    details.toggleAttribute("data-collapsing", !open);
+    const timing = {
+      duration: 290,
+      easing: "cubic-bezier(.22,.75,.22,1)",
+      fill: "both" as const,
+    };
+    const transition = details.animate(
+      [
+        { height: start + "px", overflow: "hidden" },
+        { height: end + "px", overflow: "hidden" },
+      ],
+      timing,
+    );
+    const fades = Array.from(details.children)
+      .slice(1)
+      .map((child) =>
+        child.animate(
+          [{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }],
+          timing,
+        ),
+      );
+    runs.set(details, [transition, ...fades]);
+    transition.onfinish = () => {
+      details.open = transition.playbackRate > 0 ? open : !open;
+      details.removeAttribute("data-collapsing");
+      transition.cancel();
+      fades.forEach((fade) => fade.cancel());
+      runs.delete(details);
+    };
   }
-  if (!sharedObserver) {
-    sharedObserver = new IntersectionObserver(
+  root.addEventListener("click", toggle);
+  return () => root.removeEventListener("click", toggle);
+}
+
+export function MotionSystem() {
+  useEffect(() => {
+    const root = document.querySelector("main");
+    if (!root || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.revealed = "true";
-            sharedObserver?.unobserve(entry.target);
-          }
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          (target as HTMLElement).dataset.revealed = "true";
         }
       },
-      { threshold: 0.01, rootMargin: "0px 0px -16px 0px" }
+      { rootMargin: "0px 0px 2px" },
     );
-  }
-  return sharedObserver;
+    function register(element: HTMLElement) {
+      for (const [kind, selector] of Object.entries(groups)) {
+        const nodes = [...element.querySelectorAll<HTMLElement>(selector)];
+        if (element.matches(selector)) nodes.push(element);
+        for (const node of nodes) {
+          if (
+            node.dataset.revealed ||
+            node.closest(".journey .sig-frame,.sig-book .sig-frame")
+          )
+            continue;
+          node.dataset.motionKind = kind;
+          observer.observe(node);
+        }
+      }
+    }
+    register(root);
+    const cleanupDetails = enhanceDetails(root);
+    // Streamed segments, filtered results and client-side navigations.
+    const changes = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.removedNodes)
+          if (node instanceof HTMLElement) {
+            observer.unobserve(node);
+            node
+              .querySelectorAll("[data-motion-kind]")
+              .forEach((child) => observer.unobserve(child));
+          }
+        for (const node of record.addedNodes)
+          if (node instanceof HTMLElement) register(node);
+      }
+    });
+    changes.observe(root, { childList: true, subtree: true });
+    return () => {
+      cleanupDetails?.();
+      changes.disconnect();
+      observer.disconnect();
+    };
+  }, []);
+  return null;
 }
 
 interface RevealProps {
@@ -50,25 +156,6 @@ export function Reveal({
   y = 22,
   scale = 1,
 }: RevealProps) {
-  const elRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (mode === "mount") return;
-    const el = elRef.current;
-    if (!el) return;
-
-    const observer = getSharedRevealObserver();
-    if (!observer) {
-      el.dataset.revealed = "true";
-      return;
-    }
-
-    observer.observe(el);
-    return () => {
-      observer.unobserve(el);
-    };
-  }, [mode]);
-
   if (mode === "mount") {
     return (
       <MountReveal
@@ -91,11 +178,7 @@ export function Reveal({
   } as React.CSSProperties;
 
   return (
-    <div
-      ref={elRef}
-      style={style}
-      className={`crispol-inview-reveal ${className}`.trim()}
-    >
+    <div style={style} className={`crispol-inview-reveal ${className}`.trim()}>
       {children}
     </div>
   );

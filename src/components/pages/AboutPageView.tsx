@@ -1,3 +1,4 @@
+import { Statistic } from "@/components/ui/Statistic";
 import { Film } from "@/components/ui/Film";
 import React from "react";
 import Image from "next/image";
@@ -120,7 +121,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
         <div className="sig-wrap sig-steps">
           {t.home.aboutStats.map((stat) => (
             <div key={stat.label}>
-              <h3>{stat.value}</h3>
+              <Statistic value={stat.value} />
               <p>{stat.label}</p>
             </div>
           ))}

@@ -15,33 +15,32 @@ import {
   localizePath,
 } from "@/lib/format";
 import type { CatalogCardItem } from "@/types/catalog";
-import styles from "./ProductCard.module.css";
-
-const cardSizes = "(max-width:639px) 92vw,(max-width:1279px) 46vw,30vw";
 
 interface ProductCardProps {
   product: CatalogCardItem;
-  cutoutSrc?: string;
   priority?: boolean;
   index?: number;
 }
 
 export function ProductCard({
   product,
-  cutoutSrc,
   priority = false,
   index = 0,
 }: ProductCardProps) {
   const { locale, addItem } = useApp();
   const t = UI_COPY[locale];
   const [justAdded, setJustAdded] = useState(false);
-  const [detail, setDetail] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [preview, setPreview] = useState<"idle" | "loading" | "ready">("idle");
-
-  // Keep the interior mounted after first use so leaving can fade back out.
-  function requestPreview() {
-    if (preview === "idle") setPreview("loading");
+  const [preview, setPreview] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [angle, setAngle] = useState(0);
+  const [alternate, setAlternate] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const count = product.secondaryRender ? 3 : 2;
+  const active = angle || (hover ? 1 : 0);
+  const sizes = "(max-width:639px) 92vw,(max-width:1279px) 46vw,30vw";
+  function enter() {
+    setHover(true);
+    setPreview(true);
   }
 
   const href = localizePath(`/catalog/${product.slug}`, locale);
@@ -64,78 +63,83 @@ export function ProductCard({
 
   return (
     <Reveal
-      y={8}
+      y={26}
+      scale={0.98}
       delay={(index % 3) * 0.055}
-      duration={0.26}
+      duration={0.58}
       className="cv-card h-full"
     >
       <article
         className="sig-card flex h-full min-w-0 flex-col"
         onPointerEnter={(event) => {
-          if (!cutoutSrc || event.pointerType !== "mouse") return;
-          setHovered(true);
-          requestPreview();
+          if (event.pointerType === "mouse") enter();
         }}
-        onPointerLeave={() => setHovered(false)}
+        onPointerLeave={() => setHover(false)}
       >
-        <div className={cutoutSrc ? `sig-frame ${styles.preview}` : "sig-frame"}>
+        <div className="sig-frame studio" data-interior={loaded && active > 0}>
           <Link
             href={href}
             prefetch={false}
             className="absolute inset-0"
             onFocus={(event) => {
-              if (cutoutSrc && event.currentTarget.matches(":focus-visible")) {
-                requestPreview();
-              }
+              if (event.currentTarget.matches(":focus-visible")) enter();
             }}
+            onBlur={() => setHover(false)}
           >
             <Image
-              src={cutoutSrc ?? product.primaryRender}
-              unoptimized={!!cutoutSrc}
-              className={cutoutSrc ? styles.cutout : undefined}
+              className="cutout"
+              src={"/media/catalog/cutouts/" + product.slug + ".webp"}
               alt={categoryWord + " " + product.name}
               fill
               preload={priority}
-              sizes={cardSizes}
+              sizes={sizes}
             />
-            {cutoutSrc && preview !== "idle" && (
+            {preview && (
               <Image
-                className={styles.interior}
-                data-ready={preview === "ready"}
-                data-hovered={hovered}
-                src={product.primaryRender}
-                alt=""
+                className="room"
                 fill
+                alt=""
+                src={product.primaryRender}
                 loading="eager"
-                sizes={cardSizes}
-                onLoad={() => setPreview("ready")}
-                onError={() => setPreview("idle")}
+                sizes={sizes}
+                onLoad={() => setLoaded(true)}
               />
             )}
-            {!cutoutSrc && detail && product.secondaryRender && (
+            {alternate && product.secondaryRender && (
               <Image
-                className="sig-motion"
-                src={product.secondaryRender}
-                alt={product.name + " · 2"}
+                className="room alternate"
+                data-active={active === 2}
                 fill
-                sizes={cardSizes}
+                alt=""
+                src={product.secondaryRender}
+                sizes={sizes}
+                loading="eager"
+                onLoad={(e) => {
+                  e.currentTarget.dataset.ready = "true";
+                }}
               />
             )}
           </Link>
-          {!cutoutSrc && product.secondaryRender && (
-            <button
-              className="sig-angle"
-              aria-pressed={detail}
-              aria-label={
-                (locale === "ro" ? "Schimbă fotografia" : "Другой ракурс") +
-                " " +
-                product.name
-              }
-              onClick={() => setDetail(!detail)}
-            >
-              <span>{detail ? "02" : "01"}</span> / 02 ↔
-            </button>
-          )}
+          <button
+            className="sig-angle"
+            aria-label={
+              (locale === "ro" ? "Schimbă fotografia" : "Сменить фото") +
+              " " +
+              product.name +
+              " · " +
+              (active + 1) +
+              " / " +
+              count
+            }
+            onClick={() => {
+              setPreview(true);
+              setHover(false);
+              if (active === 1 && count === 3) setAlternate(true);
+              setAngle((active + 1) % count);
+            }}
+          >
+            <span>0{active + 1}</span> / 0{count} ↔
+          </button>
         </div>
         <p className="mt-4 text-sm text-stone-600">
           {categoryWord}

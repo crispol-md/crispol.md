@@ -106,11 +106,15 @@ function buildActiveDeliveryPath(item: ClientReview): string {
 }
 
 interface MoldovaTestimonialsMapProps {
+  initialId?: string;
+  archive?: boolean;
   locale: Locale;
   productMetaBySlug: Record<string, TestimonialProductMeta>;
 }
 
 export function MoldovaTestimonialsMap({
+  initialId,
+  archive,
   locale,
   productMetaBySlug,
 }: MoldovaTestimonialsMapProps) {
@@ -129,8 +133,9 @@ export function MoldovaTestimonialsMap({
     return [...primary, ...secondary];
   }, [locale]);
 
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialId ?? null);
   const [translatedIds, setTranslatedIds] = useState<Record<string, boolean>>({});
+  const [autoPlay, setAutoPlay] = useState(false);
   const [paused, setPaused] = useState(false);
   const [sectionInView, setSectionInView] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -218,7 +223,7 @@ export function MoldovaTestimonialsMap({
   }, []);
 
   useEffect(() => {
-    if (!sectionInView || reducedMotion || paused || lightboxOpen) return;
+    if (!autoPlay || !sectionInView || reducedMotion || paused || lightboxOpen) return;
     const id = window.setInterval(() => {
       setSelectedId((prevId) => {
         const curIdx = prevId
@@ -230,7 +235,7 @@ export function MoldovaTestimonialsMap({
       });
     }, 7000);
     return () => window.clearInterval(id);
-  }, [sectionInView, orderedItems, paused, reducedMotion, lightboxOpen]);
+  }, [autoPlay, sectionInView, orderedItems, paused, reducedMotion, lightboxOpen]);
 
   const goToIndex = useCallback(
     (index: number) => {
@@ -577,7 +582,7 @@ export function MoldovaTestimonialsMap({
   return (
     <section
       ref={sectionRef}
-      id="reviews"
+      id="reviews-map"
       aria-labelledby="moldova-reviews-heading"
       onKeyDown={handleKeyDown}
       className="mx-auto max-w-[1260px] px-4 pt-14 sm:px-6 sm:pt-24 lg:pt-28"
@@ -597,9 +602,16 @@ export function MoldovaTestimonialsMap({
                 ? "Recenzii din sectoarele Chișinăului"
                 : "Отзывы клиентов из Кишинёва"}
             </h2>
+            {!reducedMotion && (
+              <button className="mt-2 min-h-11 text-sm underline underline-offset-4" aria-pressed={autoPlay}
+                onClick={() => setAutoPlay(value => !value)}>
+                {locale === "ro" ? (autoPlay ? "Oprește derularea" : "Derulare automată")
+                  : (autoPlay ? "Остановить смену отзывов" : "Листать автоматически")}
+              </button>
+            )}
             <p className="mt-1.5 text-[13px] leading-snug text-[#5A574F] sm:mt-2.5 sm:text-[15px] sm:leading-relaxed lg:text-[16px]">
               {isRo
-                ? "Producem la Bălți (str. Pușkin 98), livrăm săptămânal prin punctul Calea Orheiului în toate sectoarele din Chișinău. Alegeți un punct de pe hartă."
+                ? "Producem la Bălți (str. Pușkin 98), livrăm săptămânal prin punctul Calea Orheiului în toate sectoarele din Chișinău. Alege un punct de pe hartă."
                 : "Производим мебель в Бельцах (ул. Пушкина 98), привозим в Кишинёв через точку на Calea Orheiului и доставляем по районам города. Нажмите на точку, чтобы прочитать отзыв."}
             </p>
           </div>
@@ -1130,8 +1142,8 @@ export function MoldovaTestimonialsMap({
                     <div className="min-w-0 flex-1">
                       <span className="block text-[10.5px] font-medium text-[#5A574F] sm:text-[11px]">
                         {isRo
-                          ? "Fotografie reală · Model comandat"
-                          : "Реальное фото · Заказанная модель"}
+                          ? "Fotografie din arhiva Crispol"
+                          : "Фото модели из архива Crispol"}
                       </span>
                       <Link
                         href={localizePath(`/catalog/${activeProduct.slug}`, locale)}
@@ -1204,7 +1216,7 @@ export function MoldovaTestimonialsMap({
       {/* Bottom CTA to Full /reviews Archive */}
       <div className="mt-7 flex justify-center sm:mt-10">
         <Link
-          href={localizePath("/reviews", locale)}
+          href={archive?"#review-list":localizePath("/reviews", locale)}
           data-map-all-reviews-cta
           className="glass-btn-dark group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[14px] font-medium transition-transform hover:-translate-y-px active:scale-[0.98]"
         >

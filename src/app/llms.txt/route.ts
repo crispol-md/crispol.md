@@ -34,9 +34,9 @@ export async function GET() {
 - [Home (RU)](${BRAND.siteUrl}): Direct producer overview, fabrics palette, Chișinău client reviews map, FAQs.
 - [Full Catalog (RU)](${BRAND.siteUrl}/catalog): All ${products.length} models of sofas and beds in MDL.
 - [Sofas in Moldova (RU)](${BRAND.siteUrl}/catalog/sofas): ${sofaCount} models (Eurobook, Pantograph, Dolphin, Book, Click-Clack).
-- [Upholstered Beds in Moldova (RU)](${BRAND.siteUrl}/catalog/beds): ${bedCount} models (any mattress size, plywood slats, 1200N gas lift).
+- [Upholstered Beds in Moldova (RU)](${BRAND.siteUrl}/catalog/beds): ${bedCount} models with or without storage (1200N gas lift on storage beds).
 - [Delivery Across Moldova (RU)](${BRAND.siteUrl}/delivery): Free Thu/Fri delivery to entrance in Bălți & Chișinău, 9 MDL/km nationwide, carry-up & assembly tariffs.
-- [Client Reviews & Real Photos (RU)](${BRAND.siteUrl}/reviews): Verified customer reviews and real photos without retouching from Chișinău, Bălți, and across Moldova.
+- [Client Reviews & Real Photos (RU)](${BRAND.siteUrl}/reviews): Customer reviews and model photographs from the Crispol archive.
 - [Technologies & Fabrics (RU)](${BRAND.siteUrl}/technologies): Frame materials (PAL/PFL/plywood slats/foam/springs), Eurobook & 1200N mechanisms, fabrics.
 - [About Producer (RU)](${BRAND.siteUrl}/about): Making furniture since 1990, 42,000+ pieces, ${BRAND.legalName} credentials.
 - [Contacts (RU)](${BRAND.siteUrl}/contacts): WhatsApp, Telegram, Viber, direct phone, 999.md profile, daylight fabric photo requests.
@@ -45,9 +45,9 @@ export async function GET() {
 - [Acasă (RO)](${BRAND.siteUrl}/ro): Prezentare Crispol Moldova, stofe, hartă recenzii Chișinău, întrebări frecvente.
 - [Catalog complet (RO)](${BRAND.siteUrl}/ro/catalog): Toate cele ${products.length} modele în MDL.
 - [Canapele în Moldova (RO)](${BRAND.siteUrl}/ro/catalog/sofas): ${sofaCount} modele extensibile de la producător.
-- [Paturi tapițate în Moldova (RO)](${BRAND.siteUrl}/ro/catalog/beds): ${bedCount} modele cu lamele stratificate și pistoane pe gaz 1200N.
+- [Paturi tapițate în Moldova (RO)](${BRAND.siteUrl}/ro/catalog/beds): ${bedCount} modele cu sau fără ladă de depozitare.
 - [Livrare în Moldova (RO)](${BRAND.siteUrl}/ro/delivery): Livrare gratuită joi-vineri în Bălți și Chișinău, 9 MDL/km național, urcare și montaj.
-- [Recenzii și poze reale (RO)](${BRAND.siteUrl}/ro/reviews): Recenzii reale și fotografii fără retuș de la clienți din Chișinău, Bălți și toată Moldova.
+- [Recenzii și poze reale (RO)](${BRAND.siteUrl}/ro/reviews): Recenzii și fotografii ale modelelor din arhiva Crispol.
 - [Tehnologii și stofe (RO)](${BRAND.siteUrl}/ro/technologies): Carcasă, mecanisme Eurocarte, pistoane 1200N, stofe Anti-gheare și Waterproof.
 - [Despre noi (RO)](${BRAND.siteUrl}/ro/about): Din 1990, peste 42 000 piese, date oficiale ${BRAND.legalName}.
 - [Contacte (RO)](${BRAND.siteUrl}/ro/contacts): WhatsApp, Telegram, Viber, telefon direct, 999.md.

@@ -1,28 +1,19 @@
 "use client";
 
-import React, { useRef } from "react";
-import Image from "next/image";
-import { CrispolMark } from "@/components/brand/CrispolLogo";
-import {
-  LiquidGlassWordmarkFooter,
-  type GlassFooterLinkGroup,
-} from "@/components/ui/liquid-glass-wordmark-footer";
+import { useState } from "react";
+import Link from "next/link";
+import { CrispolLogo } from "@/components/brand/CrispolLogo";
 import { useApp } from "@/context/AppProviders";
 import { BRAND } from "@/data/brand";
-import { getAllProducts } from "@/data/catalog";
 import { localizePath } from "@/lib/format";
 
-const FOOTER_SCENE_IMAGE = "/media/renders/nova/01.jpg";
-const FOOTER_SCENE_OVERLAY = "rgba(16, 12, 9, 0.48)";
-
-export function Footer() {
+export function Footer({sofaCount, bedCount}: {sofaCount:number; bedCount:number}) {
   const { locale, switchLocale } = useApp();
-  const sceneRef = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<
+    "idle" | "pending" | "success" | "error"
+  >("idle");
 
   const isRo = locale === "ro";
-  const allProducts = getAllProducts();
-  const sofaCount = allProducts.filter((p) => p.category === "sofas").length;
-  const bedCount = allProducts.filter((p) => p.category === "beds").length;
   const homeHref = localizePath("/", locale);
   const catalogHref = localizePath("/catalog", locale);
   const techHref = localizePath("/technologies", locale);
@@ -30,11 +21,16 @@ export function Footer() {
   const contactsHref = localizePath("/contacts", locale);
   const catalog999 = isRo ? BRAND.catalog999Ro : BRAND.catalog999Ru;
 
-  const groups: GlassFooterLinkGroup[] = [
+  const groups = [
     {
       title: isRo ? "Catalog" : "Каталог",
       links: [
-        { label: isRo ? `Toate ${allProducts.length} modele` : `Все ${allProducts.length} моделей`, href: catalogHref },
+        {
+          label: isRo
+            ? `Catalog (${sofaCount + bedCount})`
+            : `Каталог (${sofaCount + bedCount})`,
+          href: catalogHref,
+        },
         {
           label: isRo ? `Canapele (${sofaCount})` : `Диваны (${sofaCount})`,
           href: `${catalogHref}/sofas`,
@@ -49,6 +45,7 @@ export function Footer() {
       title: "Crispol",
       links: [
         { label: isRo ? "Tehnologii" : "Технологии", href: techHref },
+        { label: isRo ? "Stofe" : "Ткани", href: techHref + "#fabrics" },
         {
           label: isRo ? "Recenzii și poze" : "Отзывы и фото",
           href: localizePath("/reviews", locale),
@@ -66,7 +63,11 @@ export function Footer() {
       links: [
         { label: "WhatsApp", href: BRAND.whatsappUrl, external: true },
         { label: "Telegram", href: BRAND.telegramUrl, external: true },
-        { label: isRo ? "Bot Telegram (catalog)" : "Telegram-бот", href: BRAND.telegramBotUrl, external: true },
+        {
+          label: isRo ? "Bot Telegram (catalog)" : "Telegram-бот",
+          href: BRAND.telegramBotUrl,
+          external: true,
+        },
         { label: "Viber", href: BRAND.viberUrl, external: true },
         { label: BRAND.phoneDisplay, href: BRAND.telHref },
         { label: "999.md", href: catalog999, external: true },
@@ -109,137 +110,114 @@ export function Footer() {
   };
 
   return (
-    <section
-      id="contacts"
-      className="relative mt-20 w-full overflow-x-clip sm:mt-28"
-    >
-      {/* Same-origin warm sunlit architectural backdrop sampled by WebGL 3D lettering */}
-      <div
-        ref={sceneRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <Image
-          src={FOOTER_SCENE_IMAGE}
-          alt=""
-          aria-hidden="true"
-          fill
-          loading="lazy"
-          quality={80}
-          sizes="100vw"
-          className="object-cover object-[50%_48%]"
-        />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(16, 12, 9, 0.36) 0%, rgba(16, 12, 9, 0.52) 55%, rgba(12, 9, 7, 0.62) 100%)",
-        }}
-      />
-
-      {/* >= 32px surrounding breathing space on desktop for elastic glass edges */}
-      <div className="relative z-10 mx-auto max-w-[1264px] px-4 pt-12 pb-10 sm:px-10 sm:pt-20 sm:pb-14 lg:px-12">
-        <LiquidGlassWordmarkFooter
-          wordmark="Crispol"
-          brand="Crispol"
-          brandHref={homeHref}
-          brandIcon={<CrispolMark className="h-[18px] w-auto" />}
-          theme="dark"
-          accent="#9A6344"
-          glass={{
-            blur: 14,
-            opacity: 0.22,
-            saturation: 1.35,
-            edge: 0.85,
-            distortion: 36,
-            tint: "#eee9df",
+    <footer id="contacts" className="sig-end">
+      <div className="sig-split">
+        <div>
+          <h2 className="sig-title">
+            {isRo ? "Mobilier din Bălți" : "Мебель из Бельц"}
+          </h2>
+          <p>
+            {BRAND.factoryAddress[locale]} · {BRAND.phoneDisplay}
+            <br />
+            {isRo ? "Ridicare" : "Самовывоз"} · {BRAND.chisinauPickup[locale]}
+          </p>
+        </div>
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (status === "pending") return;
+            const form = e.currentTarget;
+            setStatus("pending");
+            try {
+              await handleCallbackSubmit(
+                String(new FormData(form).get("phone")),
+              );
+              form.reset();
+              setStatus("success");
+            } catch {
+              setStatus("error");
+            }
           }}
-          depth={0.3}
-          motionIntensity={1}
-          rippleStrength={1}
-          cursorSize={32}
-          showCursor={false}
-          refractionImage={FOOTER_SCENE_IMAGE}
-          refractionTargetRef={sceneRef}
-          refractionOverlay={FOOTER_SCENE_OVERLAY}
-          title={
-            isRo
-              ? "Mobilier direct de la atelierul din Bălți."
-              : "Мебель напрямую с производства в Бельцах."
-          }
-          description={
-            isRo
-              ? `Din ${BRAND.foundedYear} în Moldova · ${BRAND.factoryAddress.ro} · Ridicare: ${BRAND.chisinauPickup.ro} · ${BRAND.phoneDisplay}`
-              : `В Молдове с ${BRAND.foundedYear} года · ${BRAND.factoryAddress.ru} · Точка выдачи: ${BRAND.chisinauPickup.ru} · ${BRAND.phoneDisplay}`
-          }
-          groups={groups}
-          inputType="tel"
-          inputName="phone"
-          inputPlaceholder="+373 78 ..."
-          inputLabel={isRo ? "Număr de telefon" : "Номер телефона"}
-          inputAutoComplete="tel"
-          submitAriaLabel={isRo ? "Solicită apel" : "Заказать звонок"}
-          subscriptionNote={
-            isRo
-              ? "Livrare gratuită până la scară în Bălți și Chișinău · Garanție 1,5 ani"
-              : "Бесплатная доставка до подъезда в Бельцы и Кишинёв · Гарантия 1,5 года"
-          }
-          statusMessages={
-            isRo
-              ? {
-                  pending: "Trimitem cererea...",
-                  success: "Mulțumim! Revenim cu un apel în cel mai scurt timp.",
-                  error: "Verificați numărul de telefon și încercați din nou.",
-                }
-              : {
-                  pending: "Отправляем заявку...",
-                  success: "Спасибо! Скоро перезвоним и уточним детали.",
-                  error: "Проверьте номер телефона и повторите попытку.",
-                }
-          }
-          onSubscribe={handleCallbackSubmit}
-          copyright={
-            isRo
-              ? `© 2026 ${BRAND.legalName} · IDNO ${BRAND.idno} · Din ${BRAND.foundedYear}`
-              : `© 2026 ${BRAND.legalName} · IDNO ${BRAND.idno} · С ${BRAND.foundedYear} года`
-          }
-          bottomRight={
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] opacity-80">
-                {isRo ? "Limba" : "Язык"}
-              </span>
-              <div className="inline-flex items-center rounded-full border border-white/20 bg-white/10 p-0.5 text-[11px] font-medium">
-                <button
-                  type="button"
-                  data-footer-lang="ru"
-                  onClick={() => switchLocale("ru")}
-                  className={`rounded-full px-2.5 py-0.5 transition-colors ${
-                    locale === "ru"
-                      ? "bg-[#F7F5EE] text-[#0F0F0F]"
-                      : "text-[#F7F5EE]/75 hover:text-[#F7F5EE]"
-                  }`}
-                >
-                  RU
-                </button>
-                <button
-                  type="button"
-                  data-footer-lang="ro"
-                  onClick={() => switchLocale("ro")}
-                  className={`rounded-full px-2.5 py-0.5 transition-colors ${
-                    locale === "ro"
-                      ? "bg-[#F7F5EE] text-[#0F0F0F]"
-                      : "text-[#F7F5EE]/75 hover:text-[#F7F5EE]"
-                  }`}
-                >
-                  RO
-                </button>
-              </div>
-            </div>
-          }
-        />
+        >
+          <label htmlFor="footer-phone">
+            {isRo
+              ? "Lasă-ne numărul tău de telefon"
+              : "Оставьте номер для обратного звонка"}
+          </label>
+          <div>
+            <input
+              id="footer-phone"
+              type="tel"
+              name="phone"
+              required
+              autoComplete="tel"
+              placeholder="+373"
+            />
+            <button disabled={status === "pending"} className="sig-button">
+              {status === "pending"
+                ? isRo
+                  ? "Trimitem…"
+                  : "Отправляем…"
+                : isRo
+                  ? "Solicită apel"
+                  : "Заказать звонок"}
+            </button>
+          </div>
+          <p role="status">
+            {status === "success"
+              ? isRo
+                ? "Cerere trimisă"
+                : "Заявка отправлена"
+              : status === "error"
+                ? isRo
+                  ? "Verifică numărul și încearcă din nou."
+                  : "Проверьте номер и попробуйте ещё раз."
+                : isRo
+                  ? "Livrare gratuită până la scară în Bălți și Chișinău · Garanție 1,5 ani"
+                  : "Бесплатная доставка до подъезда в Бельцах и Кишинёве · Гарантия 1,5 года"}
+          </p>
+        </form>
       </div>
-    </section>
+      <nav>
+        {groups.map((group) => (
+          <div key={group.title}>
+            <h3>{group.title}</h3>
+            {group.links.map(({ label, href }) =>
+              href.startsWith("/") ? (
+                <Link key={label} href={href}>
+                  {label}
+                </Link>
+              ) : (
+                <a key={label} href={href} target="_blank" rel="noreferrer">
+                  {label}
+                </a>
+              ),
+            )}
+          </div>
+        ))}
+      </nav>
+      <div className="sig-row">
+        <Link href={homeHref} aria-label="Crispol">
+          <CrispolLogo className="w-40" />
+        </Link>
+        <span>
+          © 2026 {BRAND.legalName} · IDNO {BRAND.idno} · {isRo ? "Din" : "С"}{" "}
+          {BRAND.foundedYear}
+        </span>
+        <div>
+          {(["ru", "ro"] as const).map((lang) => (
+            <button
+              key={lang}
+              className="size-11"
+              data-footer-lang={lang}
+              aria-pressed={locale === lang}
+              onClick={() => switchLocale(lang)}
+            >
+              {lang.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      </div>
+    </footer>
   );
 }

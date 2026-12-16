@@ -14,34 +14,34 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "availability-lead-time",
     question: {
-      ru: "Есть ли модель в наличии прямо сейчас, и сколько ждать под заказ?",
-      ro: "Este modelul în stoc acum și cât durează executarea la comandă?",
+      ru: "Когда я смогу получить мебель?",
+      ro: "Când pot primi mobila?",
     },
     answer: {
-      ru: "Часть моделей и ходовых цветов есть готовыми на складе: привезём в ближайший рейс. Если нужной модели или оттенка нет в наличии, изготовим под заказ за 1-2 недели на нашем производстве в Бельцах. Редкие сложные заказы занимают до 3 недель, о чём всегда предупреждаем заранее до оформления.",
-      ro: "O parte din modele și culorile populare sunt gata pe stoc și le livrăm cu următoarea cursă. Dacă modelul sau nuanța dorită nu este în stoc, o producem la comandă în 1-2 săptămâni la atelierul nostru din Bălți. Comenzile rare și complexe durează până la 3 săptămâni, despre care anunțăm întotdeauna din timp.",
+      ru: "Готовую модель привезём ближайшим рейсом. Если на складе нет нужного размера или оттенка, изготовим в Бельцах за 1–2 недели. Сложный заказ может занять до 3 недель. Срок уточним заранее.",
+      ro: "Dacă modelul este în stoc, îl livrăm la următoarea cursă. Pentru altă dimensiune sau nuanță avem nevoie de 1–2 săptămâni. Lucrările complexe pot dura până la 3 săptămâni. Confirmăm termenul din timp.",
     },
   },
   {
     id: "fabrics-daylight",
     question: {
-      ru: "Какие цвета и ткани доступны, как выбрать оттенок из Кишинёва?",
-      ro: "Ce culori și stofe sunt disponibile și cum aleg nuanța din Chișinău?",
+      ru: "Как выбрать обивку из другого города?",
+      ro: "Cum aleg stofa de la distanță?",
     },
     answer: {
-      ru: "Работаем с любыми мебельными тканями: велюр, букле, рогожка, Антикоготь и усиленные водоотталкивающие ткани (Waterproof, +200 MDL/м²). Если вы находитесь в Кишинёве или другом городе, отправляем живые фото и видео нужных образцов при дневном свете в Telegram, WhatsApp или Viber, чтобы цвет не отличался на экране.",
-      ro: "Lucrăm cu orice tip de stofă de mobilier: velur, bucle, rogojină, Anti-gheare și stofe impermeabile întărite (Waterproof, +200 MDL/m²). Dacă sunteți în Chișinău sau în alt oraș, vă trimitem poze și video reale ale mostrelor la lumină naturală pe Telegram, WhatsApp sau Viber.",
+      ru: "Выберите фактуру и оттенок. Пришлём фото или видео образца при дневном свете в WhatsApp, Telegram или Viber. На экране цвет может отличаться. Велюр, рогожка и букле входят в базовую цену. Доплату за Антикоготь уточним отдельно, за Waterproof — 200 MDL/м² по расходу ткани.",
+      ro: "Alege textura și nuanța. Îți trimitem imagini cu mostra la lumină naturală pe WhatsApp, Telegram sau Viber. Culoarea de pe ecran poate diferi. Velurul, rogojina și materialul buclat sunt incluse în prețul de bază. Calculăm separat diferența pentru Anti-gheare, iar pentru Waterproof se adaugă 200 MDL/m² în funcție de consum.",
     },
   },
   {
     id: "bed-sizes",
     question: {
-      ru: "Какие есть размеры кроватей?",
-      ro: "Ce dimensiuni de paturi sunt disponibile?",
+      ru: "Можно заказать кровать под свой матрас?",
+      ro: "Puteți face un pat pe măsura saltelei mele?",
     },
     answer: {
-      ru: "Сделаем любой размер под ваш матрас: односпальную (90×200, 105×200 см), 140×200, 160×200, 180×200 или 200×200 см с любой понравившейся спинкой из нашего каталога. В карточке каждой кровати отдельно указаны размер спального места (под матрас) и внешние габариты каркаса, чтобы кровать точно встала в спальню.",
-      ro: "Executăm orice dimensiune pentru salteaua dvs.: single (90×200, 105×200 cm), 140×200, 160×200, 180×200 sau 200×200 cm cu orice tăblie din catalogul nostru. În fișa fiecărui pat sunt indicate separat dimensiunea spațiului de dormit și dimensiunile exterioare ale cadrului.",
+      ru: "Да. Укажите ширину и длину матраса и выберите изголовье. Делаем кровати 90, 105, 140, 160, 180 и 200 см в ширину при длине 200 см, а также по вашим размерам. До заказа сверьте и внешние габариты каркаса.",
+      ro: "Da. Alege tăblia și spune-ne lățimea și lungimea saltelei. Lucrăm cu lățimi de 90, 105, 140, 160, 180 și 200 cm la lungimea de 200 cm, dar și cu alte dimensiuni la cerere. Verifică și dimensiunile exterioare ale cadrului.",
     },
   },
   {
@@ -51,8 +51,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       ro: "Cât costă livrarea, urcarea la etaj și montajul?",
     },
     answer: {
-      ru: "В Кишинёв машина едет каждую неделю (в четверг или пятницу), заранее даём прямой контакт водителя; также есть точка выдачи и хранения в Кишинёве на Calea Orheiului. Доставка по Бельцам и Кишинёву бесплатная до подъезда. В другие города Молдовы доставка стоит 9 MDL/км в одну сторону (18 MDL/км туда и обратно от Бельц). Подъём в квартиру: 50 MDL за этаж (с лифтом или без). Сборка на месте: диван 200 MDL, кровать без механизма 200 MDL, кровать с подъёмным механизмом 300 MDL.",
-      ro: "Spre Chișinău mașina pleacă săptămânal (joi sau vineri), oferim din timp contactul șoferului; există și punct de ridicare și depozitare în Chișinău pe Calea Orheiului. Livrarea în Bălți și Chișinău este gratuită până la scară. În alte orașe din Moldova costă 9 MDL/km într-un sens (18 MDL/km tur-retur din Bălți). Urcarea în apartament: 50 MDL pe etaj (cu sau fără lift). Montajul la domiciliu: canapea 200 MDL, pat fără mecanism 200 MDL, pat cu mecanism de ridicare 300 MDL.",
+      ru: "В Бельцах и Кишинёве доставляем бесплатно до подъезда. Другие маршруты из Бельц — 9 MDL/км в одну сторону (18 MDL/км туда и обратно от Бельц). Стоимость маршрута уточним до заказа. Подъём с лифтом и без — 50 MDL за этаж. Сборка дивана или кровати без подъёмника — 200 MDL, с подъёмником — 300 MDL.",
+      ro: "În Bălți și Chișinău livrăm gratuit până la scară. Pentru alte localități, tariful din Bălți este de 9 MDL/km într-un sens (18 MDL/km tur-retur din Bălți). Confirmăm suma înainte de comandă. Urcarea costă 50 MDL pe etaj, cu sau fără lift. Montajul costă 200 MDL pentru canapele și paturi fără mecanism de ridicare sau 300 MDL pentru paturi cu mecanism de ridicare.",
     },
   },
   {
@@ -62,30 +62,30 @@ export const FAQ_ITEMS: FaqItem[] = [
       ro: "Este necesar avans?",
     },
     answer: {
-      ru: "Модели, которые есть готовыми в наличии, оплачиваются полностью при получении после осмотра. Изготовление под заказ (в выбранном цвете, ткани или размере) оформляется с предоплатой 20%, а оставшиеся 80% вы оплачиваете при получении после осмотра мебели.",
-      ro: "Modelele aflate gata în stoc se achită integral la livrare, după verificare. Executarea la comandă (în culoarea, stofa sau dimensiunea aleasă) se face cu un avans de 20%, iar restul de 80% se achită la livrare după verificarea mobilierului.",
+      ru: "За готовую мебель платите при получении после осмотра. Для изготовления под заказ нужен аванс 20%. Оставшиеся 80% оплачиваете после осмотра при получении.",
+      ro: "Pentru mobilierul din stoc plătești la primire, după verificare. Pentru producția la comandă achiți un avans de 20% și restul de 80% după ce verifici mobila la livrare.",
     },
   },
   {
     id: "direct-pricing",
     question: {
-      ru: "Почему цены ниже, чем в мебельных салонах Кишинёва?",
-      ro: "De ce prețurile sunt mai mici decât în saloanele din Chișinău?",
+      ru: "Что можно согласовать напрямую с мастерской?",
+      ro: "Ce pot discuta direct cu atelierul?",
     },
     answer: {
-      ru: "У нас полный цикл производства в Бельцах: распил, сборка каркаса, пошив чехлов, обивка и своя доставка. Мы не платим за аренду дорогих выставочных залов в торговых центрах Кишинёва и работаем напрямую без посредников, поэтому вы платите честную цену производителя.",
-      ro: "Avem ciclu complet de producție la Bălți: debitare, asamblare carcasă, croitorie, tapițare și transport propriu. Nu plătim chirii mari pentru showroomuri în centrele comerciale din Chișinău și vindem direct fără intermediari.",
+      ru: "В Бельцах мы раскраиваем плиты, собираем каркас, шьём чехлы и обиваем мебель. С нами можно обсудить размер кровати, сравнить образцы тканей и заранее узнать стоимость выбранной комплектации.",
+      ro: "La Bălți debităm panourile, asamblăm cadrul, coasem husele și tapițăm mobilierul. Poți discuta cu noi despre dimensiunile patului, compara mostrele și afla prețul configurației alese.",
     },
   },
   {
     id: "warranty-company",
     question: {
-      ru: "Какая гарантия и кто производитель?",
-      ro: "Ce garanție oferiți și cine este producătorul?",
+      ru: "На что действует гарантия?",
+      ro: "Ce acoperă garanția?",
     },
     answer: {
-      ru: "Официальная гарантия 1,5 года (18 месяцев) на конструкцию и механизмы при бережной эксплуатации. Производитель: CRISPOL SRL, IDNO 1003602009025. Делаем мебель с 1990 года (официальная регистрация компании в 1997 году). Адрес производства и салона: г. Бельцы, ул. Пушкина 98 (телефон +373 78 128 316).",
-      ro: "Oferim garanție oficială de 1,5 ani (18 luni) pentru structură și mecanisme la exploatare atentă. Producător: CRISPOL SRL, IDNO 1003602009025. Producem mobilier din 1990 (înregistrare oficială în 1997). Adresa atelierului și salonului: Bălți, str. Pușkin 98 (telefon +373 78 128 316).",
+      ru: "Гарантия на конструкцию и механизмы — 18 месяцев при бережной эксплуатации. Производитель CRISPOL SRL, IDNO 1003602009025. Делаем мебель с 1990 года, компания зарегистрирована в 1997 году. Бельцы, ул. Пушкина 98, +373 78 128 316.",
+      ro: "Garanția acoperă structura și mecanismele timp de 18 luni, în condiții de utilizare atentă. Producătorul este CRISPOL SRL, IDNO 1003602009025. Facem mobilă din 1990, iar compania a fost înregistrată în 1997. Bălți, str. Pușkin 98, +373 78 128 316.",
     },
   },
 ];

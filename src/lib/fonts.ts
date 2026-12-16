@@ -1,22 +1,23 @@
 import { Inter, JetBrains_Mono, Onest } from "next/font/google";
 
 const onest = Onest({
-  subsets: ["cyrillic", "latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  subsets: ["cyrillic", "latin"],
+  weight: "variable",
   variable: "--font-onest",
   display: "swap",
 });
 
 const inter = Inter({
-  subsets: ["cyrillic", "latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  preload: false,
+  subsets: ["cyrillic", "latin"],
+  weight: "variable",
   variable: "--font-inter",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["cyrillic", "latin", "latin-ext"],
-  weight: ["400", "500"],
+  subsets: ["cyrillic", "latin"],
+  weight: "variable",
   variable: "--font-jetbrains-mono",
   display: "swap",
   preload: false,

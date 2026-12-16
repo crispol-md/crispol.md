@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Canapele și paturi Crispol direct de la fabrica din Bălți. Peste 30 de ani de experiență, 31 de modele, livrare gratuită în Chișinău și Bălți.",
+    "Din 1990 facem canapele și paturi la Bălți. Alege modelul și tapițeria. Livrare gratuită până la scară în Bălți și Chișinău.",
   alternates: {
     types: {
       "text/plain": `${BRAND.siteUrl}/llms.txt`,

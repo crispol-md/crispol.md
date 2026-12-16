@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
+import { useCheckoutDialog } from "@/lib/use-checkout-dialog";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useAnimatedPresence } from "@/lib/use-animated-presence";
@@ -28,6 +29,8 @@ export function LightboxModal({
   onClose,
   onChangeIndex,
 }: LightboxModalProps) {
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const dialog = useCheckoutDialog(isOpen);
   const [direction, setDirection] = useState(1);
   const { mounted, isClosing } = useAnimatedPresence(isOpen, 260);
 
@@ -57,17 +60,19 @@ export function LightboxModal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0F0F0F]/92 p-4 backdrop-blur-sm transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#23221e]/98 p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 ${
         isClosing ? "opacity-0" : "crispol-fade-in opacity-100"
       }`}
       role="dialog"
+      ref={dialog}
+      aria-label={title}
       aria-modal="true"
       onClick={onClose}
     >
       {/* Top Bar */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="glass-dark mb-4 flex w-full max-w-5xl items-center justify-between rounded-full px-4 py-2 text-white"
+        className="mb-4 flex w-full max-w-[min(90vw,135vh)] items-center justify-between rounded-full px-4 py-2 text-white"
       >
         <div className="flex items-center gap-3">
           <span className="font-mono-tech text-[13px] text-[#EFE3DA]">
@@ -87,10 +92,27 @@ export function LightboxModal({
         </button>
       </div>
 
-      {/* Main 16:9 Frame */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative aspect-video w-full max-w-5xl overflow-hidden rounded-[20px] bg-[#1A1A1A]"
+        className="relative w-full h-[min(79dvh,90vw)] max-w-[min(96vw,150vh)] overflow-hidden rounded-lg bg-[#1A1A1A] max-sm:h-[73dvh]"
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          touch.current =
+            e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+        }}
+        onTouchEnd={(e) => {
+          const start = touch.current;
+          touch.current = null;
+          if (!start || images.length < 2) return;
+          const dx = start.x - e.changedTouches[0].clientX;
+          if (
+            Math.abs(dx) >
+            Math.max(44, 1.4 * Math.abs(start.y - e.changedTouches[0].clientY))
+          ) {
+            const dir = dx > 0 ? 1 : -1;
+            stepTo((activeIndex + dir + images.length) % images.length, dir);
+          }
+        }}
       >
         <div
           key={activeIndex}
@@ -99,12 +121,17 @@ export function LightboxModal({
           }`}
         >
           <Image
+            loading="eager"
             src={images[activeIndex]}
             alt={`${title} · ${activeIndex + 1}`}
             fill
             sizes="100vw"
             quality={90}
             className="object-contain"
+            onLoad={(e) => {
+              e.currentTarget.dataset.ready = "true";
+            }}
+            data-gallery-image=""
           />
         </div>
 

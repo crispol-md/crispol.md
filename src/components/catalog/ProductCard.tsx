@@ -22,11 +22,15 @@ interface ProductCardProps {
   index?: number;
 }
 
-export function ProductCard({ product, priority = false, index = 0 }: ProductCardProps) {
+export function ProductCard({
+  product,
+  priority = false,
+  index = 0,
+}: ProductCardProps) {
   const { locale, addItem } = useApp();
   const t = UI_COPY[locale];
   const [justAdded, setJustAdded] = useState(false);
-  const [hoverReady, setHoverReady] = useState(false);
+  const [detail, setDetail] = useState(false);
 
   const href = localizePath(`/catalog/${product.slug}`, locale);
   const categoryWord = getCategoryLabel(product.category, locale);
@@ -34,8 +38,11 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
   const visibleSwatches = [
     primaryColor,
     ...FABRIC_COLORS.filter((c) => c.id !== primaryColor.id),
-  ].slice(0, 8);
-  const remainingColors = Math.max(0, FABRIC_COLORS.length - visibleSwatches.length);
+  ].slice(0, 5);
+  const remainingColors = Math.max(
+    0,
+    FABRIC_COLORS.length - visibleSwatches.length,
+  );
 
   const handleQuickAdd = () => {
     addItem(product, { openDrawer: false });
@@ -45,57 +52,55 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
 
   return (
     <Reveal
-      y={20}
+      y={8}
       delay={(index % 3) * 0.055}
-      duration={0.55}
+      duration={0.26}
       className="cv-card h-full"
     >
-      <article
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") setHoverReady(true);
-        }}
-        className="glass-card-light group flex h-full flex-col rounded-[20px] p-2.5 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(15,15,15,0.1)]"
-      >
-        {/* Large 4:3 Passe-partout Photo Frame with on-hover lazy mount of 2nd render */}
-        <Link
-          href={href}
-          className="relative block aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]"
-        >
-          <Image
-            src={product.primaryRender}
-            alt={`${categoryWord} ${product.name}`}
-            fill
-            preload={priority}
-            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
-          {product.secondaryRender && hoverReady && (
+      <article className="sig-card flex h-full min-w-0 flex-col">
+        <div className="sig-frame">
+          <Link href={href} prefetch={false} className="absolute inset-0">
             <Image
-              src={product.secondaryRender}
-              alt={`${categoryWord} ${product.name} · 2`}
+              src={product.primaryRender}
+              alt={categoryWord + " " + product.name}
               fill
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
-              className="object-cover opacity-0 transition-all duration-400 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+              preload={priority}
+              sizes="(max-width:639px) 92vw,(max-width:1279px) 46vw,30vw"
             />
-          )}
-
-          <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-            <span className="glass-pill-photo font-mono-tech rounded-full px-2.5 py-1 text-[11px] font-medium">
-              {categoryWord}
-            </span>
-            {product.hasStorage && (
-              <span className="glass-pill-photo font-mono-tech rounded-full px-2.5 py-1 text-[11px]">
-                {t.catalog.hasStorageTag}
-              </span>
+            {detail && product.secondaryRender && (
+              <Image
+                className="sig-motion"
+                src={product.secondaryRender}
+                alt={product.name + " · 2"}
+                fill
+                sizes="(max-width:639px) 92vw,(max-width:1279px) 46vw,30vw"
+              />
             )}
-          </div>
-        </Link>
-
+          </Link>
+          {product.secondaryRender && (
+            <button
+              className="sig-angle"
+              aria-pressed={detail}
+              aria-label={
+                (locale === "ro" ? "Schimbă fotografia" : "Другой ракурс") +
+                " " +
+                product.name
+              }
+              onClick={() => setDetail(!detail)}
+            >
+              <span>{detail ? "02" : "01"}</span> / 02 ↔
+            </button>
+          )}
+        </div>
+        <p className="mt-4 text-sm text-stone-600">
+          {categoryWord}
+          {product.hasStorage && " · " + t.catalog.hasStorageTag}
+        </p>
         {/* Clean Card Body with Explicit Sleeping Area vs Frame Dimensions */}
-        <div className="flex flex-1 flex-col px-2 pt-3.5 pb-2">
+        <div className="flex flex-1 flex-col pt-1">
           <div className="flex items-baseline justify-between gap-2">
-            <Link href={href} className="min-w-0">
-              <h3 className="font-display truncate text-[21px] font-medium tracking-[-0.02em] text-[#0F0F0F] transition-colors group-hover:text-[#9A6344]">
+            <Link href={href} prefetch={false} className="min-w-0">
+              <h3 className="font-display text-[25px] font-medium tracking-[-0.02em] text-[#0F0F0F] transition-colors group-hover:text-[#9A6344]">
                 {product.name}
               </h3>
             </Link>
@@ -105,33 +110,41 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
           </div>
 
           {product.category === "beds" ? (
-            <div className="font-mono-tech mt-1.5 space-y-0.5 text-[11.5px] leading-snug text-[#5A574F]">
-              <p className="truncate">
-                <span className="text-[#0F0F0F]/80">{t.catalog.bedSleepingLabel}:</span>{" "}
+            <div className="mt-1.5 space-y-1 text-[14px] leading-snug text-[#5A574F]">
+              <p>
+                <span className="text-[#0F0F0F]/80">
+                  {t.catalog.bedSleepingLabel}:
+                </span>{" "}
                 {formatDimension(product.sleepingArea, locale)}
               </p>
-              <p className="truncate">
-                <span className="text-[#0F0F0F]/80">{t.catalog.bedFrameLabel}:</span>{" "}
+              <p>
+                <span className="text-[#0F0F0F]/80">
+                  {t.catalog.bedFrameLabel}:
+                </span>{" "}
                 {formatDimension(product.dimensions, locale)}
               </p>
             </div>
           ) : (
-            <div className="font-mono-tech mt-1.5 space-y-0.5 text-[11.5px] leading-snug text-[#5A574F]">
-              <p className="truncate">
-                <span className="text-[#0F0F0F]/80">{t.catalog.sofaDimensionsLabel}:</span>{" "}
+            <div className="mt-1.5 space-y-1 text-[14px] leading-snug text-[#5A574F]">
+              <p>
+                <span className="text-[#0F0F0F]/80">
+                  {t.catalog.sofaDimensionsLabel}:
+                </span>{" "}
                 {formatDimension(product.dimensions, locale)}
               </p>
-              <p className="truncate">
-                <span className="text-[#0F0F0F]/80">{t.catalog.bedSleepingLabel}:</span>{" "}
+              <p>
+                <span className="text-[#0F0F0F]/80">
+                  {t.catalog.bedSleepingLabel}:
+                </span>{" "}
                 {formatDimension(product.sleepingArea, locale)}
               </p>
             </div>
           )}
 
           {/* Real Default Color First + Swatches Preview + Action */}
-          <div className="mt-auto flex items-center justify-between gap-2 pt-3.5">
+          <div className="mt-auto pt-4">
             <div
-              className="flex items-center -space-x-1"
+              className="flex items-center gap-1.5"
               title={`${primaryColor.name[locale]} · ${t.catalog.availableShades}`}
               aria-label={t.catalog.availableShades}
             >
@@ -140,7 +153,7 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
                   key={color.id}
                   data-primary-swatch={sIdx === 0 ? color.id : undefined}
                   title={color.name[locale]}
-                  className={`h-3.5 w-3.5 rounded-full border border-white ${
+                  className={`h-5 w-5 rounded-full border border-white ${
                     sIdx === 0
                       ? "relative z-10 ring-1 ring-[#0F0F0F]/45"
                       : "ring-1 ring-[#0F0F0F]/15"
@@ -149,16 +162,26 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
                 />
               ))}
               {remainingColors > 0 && (
-                <span className="font-mono-tech pl-2 text-[10px] font-medium text-[#5A574F]">
+                <span className="font-mono-tech text-[13px] font-medium text-[#5A574F]">
                   +{remainingColors}
                 </span>
               )}
             </div>
-
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-300 pt-3">
+            <Link
+              prefetch={false}
+              href={href + "#configure"}
+              className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium hover:text-[#895337]"
+            >
+              {locale === "ro" ? "Configurează" : "Настроить"}{" "}
+              <span aria-hidden="true">↗</span>
+            </Link>
             <button
               type="button"
+              aria-live="polite"
               onClick={handleQuickAdd}
-              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium active:scale-95 ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium active:scale-95 ${
                 justAdded ? "glass-btn-accent" : "glass-btn-light"
               }`}
             >
@@ -170,7 +193,7 @@ export function ProductCard({ product, priority = false, index = 0 }: ProductCar
               ) : (
                 <>
                   <Plus className="h-3.5 w-3.5" />
-                  {t.catalog.addToCart}
+                  {locale === "ro" ? "În coș · standard" : "В корзину · база"}
                 </>
               )}
             </button>

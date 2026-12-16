@@ -1,3 +1,4 @@
+import { getAllProducts } from "@/data/catalog";
 import React from "react";
 import "@/app/globals.css";
 import { AppProviders } from "@/context/AppProviders";
@@ -15,6 +16,7 @@ interface RootDocumentProps {
 }
 
 export function RootDocument({ locale, children }: RootDocumentProps) {
+  const models = getAllProducts();
   const globalGraphLd = buildGlobalEntityGraphJsonLd(locale);
 
   return (
@@ -24,7 +26,10 @@ export function RootDocument({ locale, children }: RootDocumentProps) {
         <AppProviders>
           <DynamicIslandHeader />
           <main className="min-h-[75vh]">{children}</main>
-          <Footer />
+          <Footer
+            sofaCount={models.filter((m) => m.category === "sofas").length}
+            bedCount={models.filter((m) => m.category === "beds").length}
+          />
           <DeferredGlobalUI />
         </AppProviders>
       </body>

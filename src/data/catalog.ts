@@ -31,12 +31,12 @@ export const CATALOG: Product[] = [
       ro: "Două lăzi independente laminate",
     },
     summary: {
-      ru: "Большой двухсекционный диван с глубокой посадкой и двумя ящиками для белья.",
-      ro: "Canapea mare din două secțiuni cu șezut adânc și două lăzi pentru lenjerie.",
+      ru: "Глубокая посадка и два ящика для белья.",
+      ro: "Șezut adânc și două lăzi pentru lenjerie.",
     },
     description: {
-      ru: "Диван «Giga» рассчитан на просторную гостиную и ежедневный сон. Глубокое сиденье, мягкие подлокотники и спальное место 2.60 × 1.65 м дополнены двумя раздельными ламинированными ящиками под сиденьем. Основа каркаса выполнена из ЛДСП и ДСП с упругим поролоном высокой плотности и пружинным блоком.",
-      ro: "Canapeaua «Giga» este potrivită pentru un living mare și somn zilnic. Șezutul adânc, cotierele moi și zona de dormit de 2.60 × 1.65 m sunt completate de două lăzi laminate separate sub șezut. Carcasa este realizată din PAL și PAL melaminat, cu burete de densitate înaltă și bloc de arcuri.",
+      ru: "На широком сиденье можно устроиться с ногами. Под каждой секцией свой ящик — одеяло и подушки удобно хранить отдельно.",
+      ro: "Șezutul adânc îți lasă loc să stai cu picioarele strânse. Sub fiecare secțiune ai câte o ladă, una pentru plapumă și alta pentru perne.",
     },
     highlights: {
       ru: [
@@ -75,12 +75,12 @@ export const CATALOG: Product[] = [
       ro: "Fără ladă (accent pe adâncimea de dormit)",
     },
     summary: {
-      ru: "Широкий диван с выкатной системой и спальным местом 1.85 × 2.00 м, как у двуспальной кровати.",
-      ro: "Canapea lată cu sistem extensibil și suprafață de dormit de 1.85 × 2.00 m, ca un pat dublu.",
+      ru: "Два метра вдоль стены, широкое место для сна.",
+      ro: "Doi metri la perete și loc generos pentru somn.",
     },
     description: {
-      ru: "«Nova» даёт спальное место размером 1.85 × 2.00 м при компактной длине дивана 2.00 м. Выкатной механизм рассчитан на ежедневное использование, а мебельный поролон высокой плотности и пружинный блок держат ровную поверхность без провалов.",
-      ro: "Modelul «Nova» oferă o suprafață de dormit de 1.85 × 2.00 m la o lungime totală de 2.00 m. Mecanismul extensibil rezistă la utilizare zilnică, iar buretele de densitate înaltă și blocul de arcuri mențin suprafața uniformă.",
+      ru: "Nova раскладывается вперёд. Для сна получается 185 × 200 см, поэтому перед диваном стоит оставить место для выкатной части.",
+      ro: "Nova se extinde în față și oferă 185 × 200 cm pentru somn. Lasă loc în fața canapelei pentru partea culisantă.",
     },
     highlights: {
       ru: [
@@ -119,12 +119,12 @@ export const CATALOG: Product[] = [
       ro: "Fără ladă de depozitare",
     },
     summary: {
-      ru: "Диван с объёмной простёжкой и длинным выкатным спальным местом 2.25 м.",
-      ro: "Canapea cu matlasare expresivă și spațiu de dormit extensibil cu lungimea de 2.25 m.",
+      ru: "Стёганое сиденье и спальное место длиной 225 см.",
+      ro: "Șezut matlasat și 225 cm lungime pentru somn.",
     },
     description: {
-      ru: "«Orion» легко узнать по простёжке сиденья и глубоким подушкам. При раскладывании вперёд получается длинное спальное место 2.25 × 1.90 м, подходящее даже для высокого роста.",
-      ro: "Modelul «Orion» se distinge prin matlasarea șezutului și pernele adânci de spătar. Extinderea înainte formează un spațiu de dormit lung de 2.25 × 1.90 m, comod chiar și pentru persoane înalte.",
+      ru: "Глубокие подушки задают мягкий силуэт Orion. Сиденье выдвигается вперёд, так что даже при ширине дивана 190 см можно вытянуться во весь рост.",
+      ro: "Pernele adânci rotunjesc conturul canapelei. La o lățime de 190 cm, Orion se extinde în față și îți lasă loc să te întinzi.",
     },
     highlights: {
       ru: [
@@ -163,12 +163,12 @@ export const CATALOG: Product[] = [
       ro: "Fără ladă de depozitare",
     },
     summary: {
-      ru: "Прямой диван с мягкими подлокотниками под наклоном и плотной посадкой.",
-      ro: "Canapea dreaptă cu cotiere moi înclinate și șezut ferm.",
+      ru: "Диван для гостиной или кабинета.",
+      ro: "Canapea pentru living sau birou.",
     },
     description: {
-      ru: "«Prado» хорошо подходит для гостиной и рабочего кабинета. Подлокотники и спинка удобно поддерживают спину, а проверенная «Еврокнижка» за пару секунд раскладывается в спальное место 1.50 × 1.90 м.",
-      ro: "Modelul «Prado» este potrivit atât pentru living, cât și pentru birou. Cotierele și spătarul susțin bine spatele, iar mecanismul «Eurocarte» formează rapid un loc de dormit de 1.50 × 1.90 m.",
+      ru: "У Prado есть подлокотники, на которые можно опереться за чтением. Если гости остаются на ночь, разложите «Еврокнижку» — получится 150 × 190 см.",
+      ro: "Cotierele îți oferă sprijin când citești. Dacă rămân musafiri peste noapte, mecanismul Eurocarte deschide un spațiu de dormit de 150 × 190 cm.",
     },
     highlights: {
       ru: [
@@ -207,12 +207,12 @@ export const CATALOG: Product[] = [
       ro: "Fără ladă de depozitare",
     },
     summary: {
-      ru: "Плавный силуэт со скруглёнными краями без острых углов и раскладкой «Еврокнижка».",
-      ro: "Canapea cu forme rotunjite fără colțuri dure și mecanism «Eurocarte».",
+      ru: "Мягкие торцы и округлый силуэт.",
+      ro: "Capete tapițate și linii rotunjite.",
     },
     description: {
-      ru: "В модели «Luna» нет жёстких торцов и острых углов, поэтому она удобна и безопасна для семей с маленькими детьми. Надёжная «Еврокнижка» раскладывается в спальное место 1.45 × 2.00 м. Особенно удачно смотрится в ткани букле или велюре.",
-      ro: "Modelul «Luna» nu are muchii dure sau colțuri ascuțite, fiind comod și sigur pentru familiile cu copii mici. Mecanismul «Eurocarte» deschide un loc de dormit de 1.45 × 2.00 m. Arată foarte bine în stofă bucle sau velur.",
+      ru: "В букле изгибы Luna выделяет рельеф ткани, в велюре — мягкая игра света. В сложенном виде глубина дивана всего 90 см.",
+      ro: "Buclele scot în evidență curbele canapelei, iar velurul le pune în valoare prin jocul de lumină. Luna are o adâncime de 90 cm când este strânsă.",
     },
     highlights: {
       ru: [
@@ -251,12 +251,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă laminată pentru lenjerie",
     },
     summary: {
-      ru: "Диван длиной 2.10 м с шаговой «Еврокнижкой» (пантограф), которая не царапает пол, и ящиком для белья.",
-      ro: "Canapea cu lungimea de 2.10 m, mecanism «Eurocarte» pantograf ce protejează podeaua și ladă pentru lenjerie.",
+      ru: "Шаговый механизм и короб для постельного белья.",
+      ro: "Mecanism cu pantograf și ladă pentru lenjerie.",
     },
     description: {
-      ru: "В «Polo» установлена шаговая модификация «Еврокнижки»: сиденье приподнимается при раскладывании и не трёт паркет или ковёр. Внутри есть большой ламинированный короб для постельного белья.",
-      ro: "«Polo» folosește o variantă pas cu pas a mecanismului «Eurocarte»: șezutul se ridică ușor la extindere și nu atinge parchetul sau covorul. În interior este integrată o ladă mare laminată pentru lenjerie.",
+      ru: "При раскладывании сиденье приподнимается и делает шаг вперёд. Его не нужно тянуть по ковру. Постель можно убрать в ламинированный короб.",
+      ro: "La deschidere, șezutul se ridică și înaintează fără să alunece pe covor. Dimineața poți pune așternuturile în lada laminată.",
     },
     highlights: {
       ru: [
@@ -295,12 +295,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă sub șezut",
     },
     summary: {
-      ru: "Один из самых популярных диванов Crispol с мягкой посадкой, шаговой «Еврокнижкой» и бельевым ящиком.",
-      ro: "Unul dintre cele mai cerute modele Crispol, cu șezut moale, mecanism «Eurocarte» pantograf și ladă pentru lenjerie.",
+      ru: "Объёмное сиденье и шаговая «Еврокнижка».",
+      ro: "Șezut generos și mecanism Eurocarte cu pantograf.",
     },
     description: {
-      ru: "«Cloud» ценят за мягкое пышное сиденье и простую сборку. Шаговая «Еврокнижка» раскладывает диван в спальное место 2.00 × 1.45 м без трения о пол, а под сиденьем есть полноценный короб из ЛДСП.",
-      ro: "«Cloud» este apreciată pentru șezutul moale și construcția practică. Mecanismul «Eurocarte» pantograf extinde canapeaua într-un pat de 2.00 × 1.45 m fără să atingă podeaua, iar sub șezut se află lada din PAL melaminat.",
+      ru: "Днём Cloud занимает 90 см в глубину. На ночь приподнимите сиденье и выведите его вперёд. Под ним — короб для одеяла и подушек.",
+      ro: "Ziua, Cloud ocupă 90 cm în adâncime. Seara ridici ușor șezutul și îl aduci în față. Dedesubt ai loc pentru plapumă și perne.",
     },
     highlights: {
       ru: [
@@ -339,12 +339,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă adâncă în otomana de colț",
     },
     summary: {
-      ru: "Угловой диван с оттоманкой на газлифте и выкатным спальным местом «Дельфин».",
-      ro: "Colțar practic cu otomană pe gaz și mecanism de dormit «Delfin».",
+      ru: "Угловой диван с коробом в оттоманке.",
+      ro: "Colțar cu ladă sub șezlong.",
     },
     description: {
-      ru: "Угловой диван «Cruz» даёт много места для всей семьи. В угловой оттоманке скрыт глубокий короб с подъёмником на газлифте, а выкатной блок «Дельфин» формирует спальное место 1.40 × 2.00 м.",
-      ro: "Colțarul «Cruz» oferă spațiu generos pentru toată familia. În otomana de colț se află o ladă adâncă asistată de piston pe gaz, iar modulul «Delfin» extinde suprafața de dormit la 1.40 × 2.00 m.",
+      ru: "На оттоманке можно вытянуть ноги, а под ней хранить постель. Поднять крышку помогает газлифт. Для сна выдвигается отдельный блок «Дельфин».",
+      ro: "Pe șezlong îți poți întinde picioarele. Dedesubt se află o ladă cu deschidere asistată de pistoane. Pentru somn, tragi modulul Delfin.",
     },
     highlights: {
       ru: [
@@ -383,12 +383,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă laminată",
     },
     summary: {
-      ru: "Компактный диван шириной 1.75 м, который раскладывается в двуспальное место 1.60 × 2.00 м.",
-      ro: "Canapea compactă de 1.75 m ce se extinde într-un pat dublu de 1.60 × 2.00 m.",
+      ru: "Диван шириной 175 см со спальным местом на двоих.",
+      ro: "Canapea de 175 cm cu loc de dormit pentru doi.",
     },
     description: {
-      ru: "«Neo» экономит место днём за счёт ширины 1.75 м, а ночью даёт полноценное спальное место 1.60 × 2.00 м. Прорезиненные ролики не царапают пол при выкатывании, а внутри предусмотрен ламинированный короб.",
-      ro: "Modelul «Neo» ocupă puțin loc ziua datorită lățimii de 1.75 m și oferă noaptea un pat dublu complet de 1.60 × 2.00 m. Rolele cauciucate protejează podeaua la extindere, iar sub șezut există ladă laminată.",
+      ru: "Для Neo достаточно короткого участка стены. Сиденье выкатывается вперёд на обрезиненных роликах и открывает место для сна 160 × 200 см.",
+      ro: "Neo încape și de-a lungul unui perete scurt. Șezutul glisează în față pe role cauciucate și se transformă într-un pat de 160 × 200 cm.",
     },
     highlights: {
       ru: [
@@ -427,12 +427,12 @@ export const CATALOG: Product[] = [
       ro: "Fără ladă de depozitare",
     },
     summary: {
-      ru: "Компактный диван шириной 1.70 м для студий, спален и детских комнат.",
-      ro: "Canapea compactă de 1.70 m pentru garsoniere, dormitoare și camere de copii.",
+      ru: "Модель шириной 170 см для небольшой комнаты.",
+      ro: "O canapea de 170 cm pentru o cameră mică.",
     },
     description: {
-      ru: "«Vesta» легко встаёт даже в небольшую комнату или студию: ширина дивана всего 1.70 м, а механизм «Еврокнижка» раскладывает его в спальное место 1.70 × 2.00 м. Хорошо сочетается с тканью Антикоготь, если дома есть животные.",
-      ro: "«Vesta» încape ușor chiar și într-o cameră mică sau garsonieră: lățimea totală este de doar 1.70 m, iar mecanismul «Eurocarte» extinde o suprafață de 1.70 × 2.00 m. Recomandată cu stofă Anti-gheare dacă aveți animale.",
+      ru: "В сложенном виде глубина Vesta — 105 см. Если гости остаются на ночь, «Еврокнижка» превращает диван в спальное место 170 × 200 см.",
+      ro: "Vesta are 105 cm în adâncime când este strânsă. Pentru oaspeții care rămân peste noapte, mecanismul Eurocarte oferă un spațiu de 170 × 200 cm.",
     },
     highlights: {
       ru: [
@@ -471,12 +471,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă pentru lenjerie",
     },
     summary: {
-      ru: "Прямой диван с тонкими подлокотниками, деревянными опорами и ящиком для белья.",
-      ro: "Canapea dreaptă cu cotiere subțiri, picioare din lemn și ladă pentru lenjerie.",
+      ru: "Узкие подлокотники и открытые ножки.",
+      ro: "Cotiere înguste și picioare la vedere.",
     },
     description: {
-      ru: "В «Scandi» тонкие подлокотники не съедают ширину сиденья, поэтому модель остаётся компактной (2.00 × 0.95 м), но даёт полноценное спальное место 1.45 × 2.00 м. Под сиденьем есть короб для белья, а ножки позволяют легко убирать под диваном.",
-      ro: "La modelul «Scandi», cotierele subțiri lasă mai mult loc util pe șezut, păstrând formatul compact de 2.00 × 0.95 m și oferind un loc de dormit de 1.45 × 2.00 m. Sub șezut există ladă, iar picioarele înalte ușurează curățenia.",
+      ru: "При ширине два метра тонкие подлокотники оставляют больше места для сиденья. Ножки облегчают уборку, а под сиденьем есть ящик для белья.",
+      ro: "La o lățime de doi metri, cotierele subțiri lasă mai mult loc pentru șezut. Picioarele îți permit să cureți dedesubt, iar în ladă poți păstra lenjeria.",
     },
     highlights: {
       ru: [
@@ -515,12 +515,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă sub șezut",
     },
     summary: {
-      ru: "Хит продаж: простой и выносливый диван-книжка на металлическом каркасе с ящиком для белья.",
-      ro: "Bestseller: canapea simplă și durabilă tip carte pe cadru metalic, cu ladă pentru lenjerie.",
+      ru: "«Книжка» без подлокотников на металлическом каркасе.",
+      ro: "Canapea fără cotiere, cu mecanism Carte și cadru metalic.",
     },
     description: {
-      ru: "«Mars» выбирают за надёжность и честную цену. Прочный металлический каркас, классический механизм «Книжка», упругий поролон с пружиной-змейкой и короб под сиденьем. Модель без лишних подлокотников легко помещается на кухне-студии, в спальне или детской.",
-      ro: "«Mars» este aleasă pentru fiabilitate și preț corect. Cadru metalic rezistent, mecanism clasic tip carte, burete dens cu arc sinusoidal și ladă sub șezut. Fără cotiere voluminoase, încape ușor în bucătărie-studio, dormitor sau birou.",
+      ru: "Сиденье Mars тянется от края до края. Под ним есть место для белья, а упругость посадке придают поролон и пружина-змейка.",
+      ro: "Șezutul se întinde de la un capăt la altul. Spuma și arcurile sinusoidale îi dau elasticitate. Sub șezut ai loc pentru lenjerie.",
     },
     highlights: {
       ru: [
@@ -559,12 +559,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă pentru lenjerie",
     },
     summary: {
-      ru: "Один из самых востребованных диванов длиной 2.20 м по доступной цене с коробом и спальным местом 1.50 × 2.20 м.",
-      ro: "Unul dintre cele mai populare modele de 2.20 m la preț accesibil, cu ladă și pat de 1.50 × 2.20 m.",
+      ru: "Три места для отдыха и 220 см в длину.",
+      ro: "Trei locuri pe o lungime de 220 cm.",
     },
     description: {
-      ru: "«Trio» ценят за лучшее сочетание длины 2.20 м и цены с производства (7 300 MDL). На нём свободно сидят трое взрослых, а выкатная «Еврокнижка» раскладывается в ровное спальное место 1.50 × 2.20 м с коробом внутри.",
-      ro: "«Trio» este apreciată pentru raportul excelent între lungimea de 2.20 m și prețul direct de producție (7 300 MDL). Oferă loc comod pentru trei persoane ziua și un pat de 1.50 × 2.20 m noaptea, plus ladă interioară.",
+      ru: "На Trio можно сесть втроём. Выдвиньте сиденье и опустите спинку, чтобы подготовить постель длиной 220 см. Бельё хранится внутри.",
+      ro: "Pe Trio încap trei persoane. Trage șezutul și coboară spătarul pentru a pregăti un pat de 220 cm lungime. Lenjeria încape în lada de sub șezut.",
     },
     highlights: {
       ru: [
@@ -603,12 +603,12 @@ export const CATALOG: Product[] = [
       ro: "Bază deschisă pe picioare",
     },
     summary: {
-      ru: "Лёгкий диван на ножках с тремя положениями спинки по стартовой цене 5 500 MDL.",
-      ro: "Canapea ușoară pe picioare cu 3 poziții ale spătarului la preț de pornire 5 500 MDL.",
+      ru: "Три положения спинки.",
+      ro: "Spătar cu trei poziții.",
     },
     description: {
-      ru: "«Klick» подходит для первой квартиры, гостевой комнаты, дачи или кабинета. Стальной механизм «Клик-Кляк» фиксирует спинку в трёх положениях (сидя, полулёжа и лёжа), а высокие опоры облегчают уборку.",
-      ro: "«Klick» este o alegere practică pentru prima locuință, cameră de oaspeți sau birou. Mecanismul din oțel «Clic-Clac» blochează spătarul în trei poziții (șezut, relaxare și dormit), iar picioarele înalte permit curățarea ușoară.",
+      ru: "Оставьте спинку вертикальной для разговора, наклоните для отдыха или разложите диван для сна. Механизм «Клик-Кляк» фиксирует каждое положение.",
+      ro: "Poți sta drept pentru o conversație, înclina spătarul pentru odihnă sau întinde canapeaua pentru somn. Mecanismul Clic-Clac fixează fiecare poziție.",
     },
     highlights: {
       ru: [
@@ -650,12 +650,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă de depozitare pe tot perimetrul",
     },
     summary: {
-      ru: "Кровать с высоким мягким изголовьем 1.40 м с крупными прямоугольными блоками и подъёмником 1200N.",
-      ro: "Pat cu tăblie înaltă de 1.40 m din panouri dreptunghiulare mari și pistoane 1200N.",
+      ru: "Изголовье высотой 140 см с крупными мягкими секциями.",
+      ro: "Tăblie de 140 cm cu panouri mari, tapițate.",
     },
     description: {
-      ru: "«Domino» выбирают, когда хочется высокое мягкое изголовье (1.40 м) с крупными квадратными и прямоугольными подушками. Надёжный каркас из ЛДСП и ДСП дополнен упругими фанерными ламелями, мощным газлифтом 1200N и коробом на всю площадь кровати.",
-      ro: "«Domino» este ales pentru tăblia înaltă de 1.40 m cu segmente geometrice mari. Carcasa solidă din PAL și PAL melaminat este completată cu lamele din placaj stratificat, pistoane pe gaz 1200N și ladă pe toată baza patului.",
+      ru: "Квадратные и прямоугольные подушки Domino занимают часть стены над кроватью. Под основанием с ламелями — короб во всю площадь кровати.",
+      ro: "Pernele pătrate și dreptunghiulare dau ritm peretelui din spatele patului. Lada de sub somiera cu lamele ocupă întreaga suprafață a patului.",
     },
     highlights: {
       ru: [
@@ -695,12 +695,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă adâncă laminată",
     },
     summary: {
-      ru: "Одна из самых популярных кроватей Crispol: мягкое изголовье из двух панелей с аккуратным кантом, фанерные ламели и газлифт 1200N.",
-      ro: "Unul dintre cele mai alese paturi Crispol: tăblie din două panouri moi cu bordură fină, lamele stratificate și ridicare pe gaz 1200N.",
+      ru: "Две мягкие панели с тонким кантом.",
+      ro: "Două panouri moi, conturate cu paspoal.",
     },
     description: {
-      ru: "«Siena» сочетает сдержанное мягкое изголовье из двух панелей с аккуратным кантом и прочный каркас с большим коробом для хранения. Металлическая рама с упругими фанерными ламелями и газлифтами 1200N поднимается легко одной рукой.",
-      ro: "«Siena» combină o tăblie moale din două panouri cu bordură curată și o carcasă rigidă cu ladă mare de depozitare. Rama metalică cu lamele din placaj stratificat și pistoane 1200N se ridică ușor cu o singură mână.",
+      ru: "Кант очерчивает каждую половину изголовья. Под металлической рамой с ламелями помещаются и подушки, и запасное одеяло. Поднимать основание помогают газлифты.",
+      ro: "Paspoalul urmărește conturul fiecărei jumătăți de tăblie. Sub somiera metalică cu lamele ai loc pentru perne și o plapumă de rezervă. Pistoanele ajută la ridicare.",
     },
     highlights: {
       ru: [
@@ -740,12 +740,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă pe întreaga bază",
     },
     summary: {
-      ru: "Популярная кровать с мягким изголовьем из двух широких подушек, фанерными ламелями и газлифтом 1200N.",
-      ro: "Pat apreciat cu tăblie din două panouri moi confortabile, lamele din placaj stratificat și ridicare 1200N.",
+      ru: "Мягкая опора для спины и ламинированный короб.",
+      ro: "Tăblie moale și ladă laminată.",
     },
     description: {
-      ru: "В кровати «Riva» удобно опираться на мягкое изголовье перед сном, когда читаете или смотрите фильм. Надёжная рама с упругими фанерными ламелями легко поднимается на газлифтах 1200N и открывает большой ламинированный короб.",
-      ro: "Pe patul «Riva» este foarte comod să te sprijini de tăblia moale când citești sau lucrezi la laptop. Somiera cu lamele din placaj stratificat se ridică ușor pe pistoane 1200N, deschizând o ladă mare laminată.",
+      ru: "Устройтесь с книгой, опираясь на мягкое изголовье. Чтобы достать из короба плед, достаточно поднять основание на газлифтах.",
+      ro: "Te poți sprijini de tăblia moale când citești. Pentru a lua o pătură din ladă, ridici somiera cu ajutorul pistoanelor pe gaz.",
     },
     highlights: {
       ru: [
@@ -785,12 +785,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă pentru lenjerie",
     },
     summary: {
-      ru: "Кровать с ромбовидной стяжкой на мягком изголовье и подъёмным механизмом 1200N.",
-      ro: "Pat cu tăblie matlasată în romburi și mecanism de ridicare pe gaz 1200N.",
+      ru: "Ромбовидная стяжка и глубокий короб.",
+      ro: "Tăblie capitonată în romburi și ladă adâncă.",
     },
     description: {
-      ru: "«Verona» объединяет классическую ромбовидную стяжку без лишних деталей и прочную конструкцию с газлифтом 1200N. Внутри предусмотрен глубокий короб, а рама собрана с упругими фанерными ламелями.",
-      ro: "«Verona» combină matlasarea clasică în romburi fără decorațiuni excesive cu o carcasă solidă și pistoane 1200N. Include ladă adâncă și somieră cu lamele din placaj stratificat.",
+      ru: "Свет и тень подчёркивают ромбы на изголовье Verona. Вещи, которые нужны только в сезон, можно убрать под подъёмное основание.",
+      ro: "Lumina scoate în relief romburile de pe tăblie. Sub somiera rabatabilă poți păstra lucrurile pe care le folosești doar în anumite anotimpuri.",
     },
     highlights: {
       ru: [
@@ -830,12 +830,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă completă sub somieră",
     },
     summary: {
-      ru: "Кровать с глубокой квадратной стёжкой изголовья и подъёмным механизмом 1200N.",
-      ro: "Pat cu tăblie matlasată în pătrate voluminoase și ridicare pe gaz 1200N.",
+      ru: "Объёмные квадраты на изголовье и бортах.",
+      ro: "Pătrate în relief pe tăblie și pe cadru.",
     },
     description: {
-      ru: "Модель «Cube» выделяется глубокими мягкими квадратами на изголовье и царге. Прочный каркас комплектуется рамой с фанерными ламелями и газлифтами 1200N. Делаем под матрас 140×200, 160×200, 180×200 или 200×200 см.",
-      ro: "Modelul «Cube» se recunoaște după pătratele adânci și moi de pe tăblie și cadru. Structura rezistentă are somieră cu lamele din placaj stratificat și pistoane 1200N. Executăm pentru saltea 140×200, 160×200, 180×200 sau 200×200 cm.",
+      ru: "Мягкие квадраты повторяются от изголовья до края кровати. Укажите ширину матраса — мы уточним, сколько места займёт готовый каркас.",
+      ro: "Pătratele moi se repetă de la tăblie până la marginea patului. Spune-ne lățimea saltelei și îți confirmăm cât loc va ocupa cadrul.",
     },
     highlights: {
       ru: [
@@ -875,22 +875,22 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă pentru lenjerie",
     },
     summary: {
-      ru: "Хит продаж: кровать с вертикальной стёжкой на изголовье и царге, мягкими боками и газлифтом 1200N.",
-      ro: "Model foarte ales: pat cu linii verticale pe tăblie și cadru, margini moi și pistoane 1200N.",
+      ru: "Вертикальная строчка на изголовье и в изножье.",
+      ro: "Cusături verticale pe tăblie și la picioarele patului.",
     },
     description: {
-      ru: "«Linea» имеет ровную вертикальную стёжку и на изголовье, и на передней царге. Мягкие обитые борта безопасны для детей, а подъёмник 1200N с фанерными ламелями открывает большой бельевой короб.",
-      ro: "«Linea» are cusături verticale uniforme atât pe tăblie, cât și pe partea frontală. Lateralele moi sunt sigure pentru copii, iar pistoanele 1200N cu lamele din placaj stratificat deschid o ladă mare.",
+      ru: "Вертикальные линии Linea видны и со стороны изножья. За мягкими бортами скрыт бельевой короб с подъёмным основанием.",
+      ro: "Liniile verticale se văd și de la picioarele patului. În spatele marginilor tapițate se află o ladă accesibilă prin ridicarea somierei.",
     },
     highlights: {
       ru: [
         "Вертикальная простёжка на изголовье и царге в едином ритме",
-        "Мягкие безопасные борта и прочный каркас без скрипа",
+        "Мягкие обитые борта и прочный каркас",
         "Газовый подъёмный механизм 1200N и фанерные ламели",
       ],
       ro: [
         "Matlasare verticală unitară pe tăblie și pe laterale",
-        "Margini moi sigure și structură solidă fără scârțâit",
+        "Margini moi și structură solidă",
         "Sistem de ridicare 1200N și lamele din placaj stratificat",
       ],
     },
@@ -920,12 +920,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă pentru lenjerie",
     },
     summary: {
-      ru: "Кровать с высоким изголовьем в геометрических гранях и подъёмным механизмом 1200N.",
-      ro: "Pat cu tăblie geometrică în fațete și mecanism de ridicare pe gaz 1200N.",
+      ru: "Геометрия изголовья и скрытое хранение.",
+      ro: "Tăblie geometrică și spațiu de depozitare ascuns.",
     },
     description: {
-      ru: "Дизайн «Vertex» построен на строгих геометрических линиях изголовья. Модель укомплектована газлифтом 1200N, рамой с упругими фанерными ламелями и большим коробом для хранения вещей.",
-      ro: "Designul «Vertex» mizează pe linii geometrice clare pe tăblie. Modelul este dotat cu pistoane pe gaz 1200N, somieră cu lamele din placaj stratificat și ladă adâncă de depozitare.",
+      ru: "Чёткие линии на мягком изголовье задают рисунок всей кровати. Под рамой с ламелями остаётся место для объёмных вещей.",
+      ro: "Liniile clare de pe tăblia tapițată definesc forma patului. Sub cadrul cu lamele rămâne loc pentru obiecte voluminoase.",
     },
     highlights: {
       ru: [
@@ -965,12 +965,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă ascunsă pe tot perimetrul",
     },
     summary: {
-      ru: "Хит продаж: кровать с широкой мягкой царгой, скрытыми опорами и подъёмником 1200N.",
-      ro: "Model popular: pat cu margini late moi, bază retrasă și mecanism de ridicare 1200N.",
+      ru: "Широкий мягкий подиум на скрытых опорах.",
+      ro: "Platformă lată, tapițată, cu picioare ascunse.",
     },
     description: {
-      ru: "«Como» (Koma) выбирают за широкий мягкий подиум, округлые безопасные края и скрытые опоры. Под ортопедической рамой с фанерными ламелями и газлифтами 1200N расположен вместительный короб для белья.",
-      ro: "«Como» este apreciat pentru rama lată moale, marginile rotunjite și picioarele retrase. Sub somiera cu lamele din placaj stratificat și pistoane 1200N se află o ladă încăpătoare pentru lenjerie.",
+      ru: "Мягкие края Como выступают за матрас. Для базового спального места 160 × 200 см предусмотрите в комнате 185 × 220 см и место для прохода.",
+      ro: "Marginile rotunjite depășesc conturul saltelei. Pentru varianta de 160 × 200 cm rezervă 185 × 220 cm în cameră și lasă loc de trecere.",
     },
     highlights: {
       ru: [
@@ -1010,12 +1010,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă pentru lenjerie",
     },
     summary: {
-      ru: "Кровать с двумя объёмными подушками на изголовье и подъёмным механизмом 1200N.",
-      ro: "Pat cu două perne moi integrate în tăblie și mecanism de ridicare 1200N.",
+      ru: "Две объёмные подушки вместо плоского изголовья.",
+      ro: "Două perne voluminoase în locul unei tăblii plate.",
     },
     description: {
-      ru: "«Monza» создана для тех, кто любит читать или работать с ноутбуком в кровати. Две пышные подушки изголовья удобно поддерживают спину, а под рамой с фанерными ламелями скрыт глубокий ящик на газлифте 1200N.",
-      ro: "Modelul «Monza» este gândit pentru cei care citesc sau lucrează seara din pat. Cele două perne moi din tăblie susțin comod spatele, iar sub somiera cu lamele stratificate este integrată o ladă mare pe gaz 1200N.",
+      ru: "На подушки изголовья удобно опереться за чтением. Запасной комплект белья можно держать под рамой, в глубоком коробе.",
+      ro: "Pernele tăbliei îți sprijină spatele când citești. În lada adâncă de sub somieră poți păstra un set de lenjerie de rezervă.",
     },
     highlights: {
       ru: [
@@ -1055,12 +1055,12 @@ export const CATALOG: Product[] = [
       ro: "Ladă spațioasă sub somiera ortopedică",
     },
     summary: {
-      ru: "Одна из самых популярных кроватей с мягким изголовьем в спокойную вертикальную полосу и газлифтом 1200N.",
-      ro: "Unul dintre cele mai căutate paturi cu tăblie moale în dungi verticale și pistoane pe gaz 1200N.",
+      ru: "Гладкое мягкое изголовье и подъёмная рама.",
+      ro: "Tăblie netedă, tapițată și somieră rabatabilă.",
     },
     description: {
-      ru: "«Alba» ценят за мягкое ровное изголовье, просторный короб для белья и доступную цену 8 700 MDL. Рама с упругими фанерными ламелями поднимается на газлифтах 1200N, а размеры спального места можно выбрать под любой матрас.",
-      ro: "«Alba» este apreciată pentru tăblia moale simplă, lada mare de depozitare și prețul corect de 8 700 MDL. Somiera cu lamele din placaj stratificat se ridică pe pistoane 1200N, iar patul se execută pentru orice saltea.",
+      ru: "На ровном изголовье хорошо видна фактура ткани. Под основанием есть короб для белья. Проверьте ширину каркаса — у базовой версии она составляет 195 см.",
+      ro: "Pe tăblia netedă se vede textura stofei. Sub somieră ai o ladă pentru lenjerie. Verifică lățimea cadrului, de 195 cm în varianta de bază.",
     },
     highlights: {
       ru: [
@@ -1100,22 +1100,22 @@ export const CATALOG: Product[] = [
       ro: "Spațiu liber sub pat pentru ventilare",
     },
     summary: {
-      ru: "Кровать с невысоким изголовьем 1.05 м и открытым просветом под основанием для лёгкой уборки.",
-      ro: "Pat cu tăblie joasă de 1.05 m și spațiu deschis sub cadru pentru curățare ușoară.",
+      ru: "Изголовье высотой 105 см и открытое пространство снизу.",
+      ro: "Tăblie de 105 cm și spațiu liber sub pat.",
     },
     description: {
-      ru: "«Plana» часто выбирают в комнаты с окнами, картинами или невысокими стенами. Изголовье высотой 1.05 м не перегружает спальню, фанерные ламели обеспечивают ровную поддержку матраса, а под кроватью свободно проходит уборка.",
-      ro: "Modelul «Plana» este ales des pentru dormitoare cu ferestre, tablouri sau pereți mai joși. Tăblia de 1.05 m păstrează camera aerisită, lamelele din placaj stratificat susțin bine salteaua, iar dedesubt se curăță ușor.",
+      ru: "Если над кроватью висит картина, измерьте расстояние от пола до её нижнего края. У Plana верхняя кромка изголовья находится на высоте 105 см.",
+      ro: "Dacă ai un tablou deasupra patului, măsoară de la podea până la marginea lui de jos. Tăblia Plana ajunge la 105 cm.",
     },
     highlights: {
       ru: [
         "Невысокое изголовье 1.05 м удобно встаёт под окнами или картинами",
-        "Усиленный каркас с упругими фанерными ламелями без скрипа",
+        "Усиленный каркас с упругими фанерными ламелями",
         "Свободный доступ под кроватью для уборки и вентиляции матраса",
       ],
       ro: [
         "Tăblie joasă de 1.05 m potrivită sub ferestre sau tablouri",
-        "Carcasă întărită cu lamele din placaj stratificat fără scârțâit",
+        "Carcasă întărită cu lamele din placaj stratificat",
         "Acces liber sub pat pentru curățare și ventilarea saltelei",
       ],
     },
@@ -1145,12 +1145,12 @@ export const CATALOG: Product[] = [
       ro: "Spațiu liber sub pat",
     },
     summary: {
-      ru: "Кровать с высоким изголовьем 1.75 м и тонким лёгким основанием на высоких ножках.",
-      ro: "Pat cu tăblie înaltă de 1.75 m și cadru subțire pe picioare înalte.",
+      ru: "Высокое изголовье и тонкие борта.",
+      ro: "Tăblie înaltă și margini subțiri.",
     },
     description: {
-      ru: "В модели «Aero» («Airo») высокое мягкое изголовье 1.75 м работает как стеновая панель, а тонкая царга на высоких опорах оставляет пол открытым. Простая и прочная конструкция по прямой цене производства 7 000 MDL.",
-      ro: "La modelul «Aero», tăblia moale înaltă de 1.75 m înlocuiește un panou de perete, iar rama subțire pe picioare înalte lasă podeaua deschisă. Construcție simplă și solidă la preț direct de 7 000 MDL.",
+      ru: "Изголовье высотой 175 см выглядит как мягкая стеновая панель. На контрасте с ним тонкая рама на высоких ножках кажется особенно лёгкой.",
+      ro: "Tăblia de 175 cm seamănă cu un panou tapițat de perete. Prin contrast, cadrul subțire pe picioare înalte pare și mai ușor.",
     },
     highlights: {
       ru: [
@@ -1190,21 +1190,21 @@ export const CATALOG: Product[] = [
       ro: "Fără ladă de depozitare",
     },
     summary: {
-      ru: "Односпальная кровать с вертикальной стёжкой изголовья для детской или гостевой комнаты.",
-      ro: "Pat de o persoană cu linii verticale pe tăblie, potrivit pentru camera copilului sau oaspeți.",
+      ru: "Односпальная кровать с вертикальной строчкой.",
+      ro: "Pat de o persoană cu cusături verticale.",
     },
     description: {
-      ru: "«Lineo»: аккуратная односпальная кровать с мягкими бортами и вертикальной простёжкой. Компактные внешние габариты каркаса 105 × 200 см позволяют поставить её в детскую, подростковую или гостевую комнату.",
-      ro: "«Lineo» este un pat practic de o persoană cu margini moi și matlasare verticală. Dimensiunile exterioare compacte ale cadrului de 105 × 200 cm îl fac ușor de așezat în camera copilului sau pentru oaspeți.",
+      ru: "У Lineo мягкие борта и узкие вертикальные секции. Перед заказом укажите размер матраса, чтобы мы сверили внешние размеры кровати с местом в комнате.",
+      ro: "Lineo are margini tapițate și panouri verticale înguste. Spune-ne dimensiunea saltelei ca să putem verifica împreună cât loc va ocupa patul.",
     },
     highlights: {
       ru: [
-        "Односпальный формат с мягкой безопасной обивкой для детской",
+        "Односпальный формат с мягкой обивкой для детской",
         "Прочное основание с упругими фанерными ламелями",
         "Любой цвет и фактура ткани на выбор",
       ],
       ro: [
-        "Format single cu tapițerie moale sigură pentru camera copilului",
+        "Format single cu tapițerie moale pentru camera copilului",
         "Bază rezistentă cu lamele din placaj stratificat",
         "Orice culoare și textură de stofă la alegere",
       ],
@@ -1235,12 +1235,12 @@ export const CATALOG: Product[] = [
       ro: "Spațiu liber sub somieră",
     },
     summary: {
-      ru: "Односпальная кровать с невысоким изголовьем 0.88 м для мансард, ниш и детских.",
-      ro: "Pat compact de o persoană cu tăblie joasă de 0.88 m pentru mansarde și camere de tineret.",
+      ru: "Низкое изголовье для комнаты со скосом потолка.",
+      ro: "Tăblie joasă pentru o cameră cu tavan înclinat.",
     },
     description: {
-      ru: "«Urban» рассчитан на комнаты со скошенными потолками, нишами или низкими подоконниками. Низкое мягкое изголовье 0.88 м, ровные борта и прочные ножки делают модель практичной для ежедневного сна.",
-      ro: "Modelul «Urban» este gândit pentru camere cu tavane înclinate, nișe sau ferestre joase. Tăblia joasă de 0.88 m, lateralele drepte și picioarele solide îl fac foarte practic.",
+      ru: "Высота мягкой спинки Urban — 88 см. Сравните её с высотой подоконника или началом скоса над кроватью.",
+      ro: "Tăblia tapițată are 88 cm. Compară înălțimea ei cu cea a pervazului sau cu punctul de unde începe panta tavanului.",
     },
     highlights: {
       ru: [
@@ -1280,22 +1280,22 @@ export const CATALOG: Product[] = [
       ro: "Bază deschisă pe picioare",
     },
     summary: {
-      ru: "Односпальная кровать с ультранизким мягким изголовьем 0.82 м для небольших комнат.",
-      ro: "Pat de o persoană cu tăblie joasă de 0.82 m pentru camere mici și mansarde.",
+      ru: "Односпальная модель с изголовьем 82 см.",
+      ro: "Pat de o persoană cu tăblie de 82 cm.",
     },
     description: {
-      ru: "«Loft»: простая односпальная кровать с низким изголовьем 0.82 м. Она не загромождает маленькую комнату и даёт прочную опору под матрас на упругих фанерных ламелях.",
-      ro: "«Loft» este un pat simplu de o persoană cu tăblie joasă de 0.82 m. Nu încarcă vizual camera și oferă susținere solidă pentru saltea pe lamele din placaj stratificat.",
+      ru: "Низкая спинка оставляет стену над кроватью открытой. Матрас опирается на упругие фанерные ламели.",
+      ro: "Tăblia joasă lasă liber peretele de deasupra patului. Salteaua se sprijină pe lamele elastice din placaj.",
     },
     highlights: {
       ru: [
         "Компактный размер каркаса 105 × 200 см и низкое изголовье 0.82 м",
-        "Основание на фанерных ламелях без скрипа",
+        "Основание на фанерных ламелях",
         "Фиксированная цена производства 6 000 MDL",
       ],
       ro: [
         "Cadru exterior compact de 105 × 200 cm și tăblie joasă de 0.82 m",
-        "Somieră pe lamele din placaj stratificat fără scârțâit",
+        "Somieră pe lamele din placaj stratificat",
         "Preț fix de producție: 6 000 MDL",
       ],
     },
@@ -1325,12 +1325,12 @@ export const CATALOG: Product[] = [
       ro: "Configurație de bază fără ladă",
     },
     summary: {
-      ru: "Двуспальная кровать с широкими вертикальными панелями изголовья по стартовой цене 5 500 MDL.",
-      ro: "Pat dublu cu panouri verticale late pe tăblie la prețul de pornire de 5 500 MDL.",
+      ru: "Широкие вертикальные панели и основание с ламелями.",
+      ro: "Panouri verticale late și somieră cu lamele.",
     },
     description: {
-      ru: "«Moderna» показывает, что аккуратная двуспальная кровать 160 × 200 см может стоить 5 500 MDL без наценок салона. Широкие мягкие полосы изголовья, прочный каркас из ДСП/ЛДСП и фанерные ламели в комплекте.",
-      ro: "«Moderna» arată că un pat dublu îngrijit de 160 × 200 cm poate costa 5 500 MDL fără adaos de salon. Panouri verticale moi pe tăblie, carcasă solidă din PAL și lamele din placaj stratificat incluse.",
+      ru: "Мягкие панели задают спокойный ритм изголовья. В базовой версии под матрас 160 × 200 см кровать занимает 170 × 210 см.",
+      ro: "Panourile late conturează tăblia tapițată. În varianta de bază, pentru o saltea de 160 × 200 cm, patul ocupă 170 × 210 cm.",
     },
     highlights: {
       ru: [
@@ -1370,23 +1370,23 @@ export const CATALOG: Product[] = [
       ro: "Configurație de bază fără ladă",
     },
     summary: {
-      ru: "Компактная двуспальная кровать с минимальной внешней шириной каркаса 165 см под матрас 160 × 200 см.",
-      ro: "Pat dublu compact cu lățime exterioară a cadrului de doar 165 cm pentru saltea 160 × 200 cm.",
+      ru: "Каркас шириной 165 см под матрас 160 см.",
+      ro: "Cadru de 165 cm pentru o saltea de 160 cm.",
     },
     description: {
-      ru: "«Ligna» сделана максимально узкой по внешним габаритам каркаса: всего 165 × 210 см при стандартном спальном месте 160 × 200 см. Она свободно помещается в спальню, куда не проходят широкие кровати-подиумы.",
-      ro: "«Ligna» are dimensiuni exterioare reduse ale cadrului: doar 165 × 210 cm pentru o saltea standard de 160 × 200 cm. Încape ușor în dormitoare unde paturile cu margini late nu au loc.",
+      ru: "Когда у стены мало места, важен каждый сантиметр. В базовой версии каркас Ligna всего на 5 см шире матраса.",
+      ro: "Când ai puțin loc lângă perete, fiecare centimetru contează. În varianta de bază, cadrul Ligna este cu doar 5 cm mai lat decât salteaua.",
     },
     highlights: {
       ru: [
         "Внешняя ширина каркаса всего 165 см при спальном месте 160 × 200 см",
-        "Прочный каркас из ДСП/ЛДСП с фанерными ламелями без скрипа",
-        "Честная стартовая цена 5 500 MDL напрямую с производства",
+        "Прочный каркас из ДСП/ЛДСП с фанерными ламелями",
+        "Базовая цена 5 500 MDL напрямую с производства",
       ],
       ro: [
         "Lățime exterioară a cadrului de doar 165 cm pentru saltea 160 × 200 cm",
-        "Carcasă solidă fără scârțâit cu lamele din placaj stratificat",
-        "Preț accesibil de 5 500 MDL direct de la atelier",
+        "Carcasă solidă cu lamele din placaj stratificat",
+        "Preț de bază de 5 500 MDL direct de la atelier",
       ],
     },
     renders: buildRenders("ligna", [1, 2, 3, 6, 4, 5]),

@@ -235,6 +235,7 @@ export async function sendStructuredAdminLead(
 
   let firstProductUrl = "";
   let hasDistanceDelivery = false;
+  let hasQuote = false;
 
   if (payload.items.length > 0) {
     lines.push("");
@@ -311,11 +312,16 @@ export async function sendStructuredAdminLead(
         }`
       );
 
+      if (pricing.hasQuoteOptions) {
+        hasQuote = true;
+        detailLines.push("  Доплата за ткань или размер требует подтверждения.");
+      }
       lines.push(detailLines.join("\n"));
     }
     lines.push("");
+    if (hasQuote) lines.push("Доплаты по согласованию не входят в сумму.");
     lines.push(
-      `💰 <b>Итого по заявке:</b> <code>${escapeHtml(formatPriceMdl(totalMdl))}</code>${
+      `💰 <b>Предварительная сумма:</b> <code>${escapeHtml(formatPriceMdl(totalMdl))}</code>${
         hasDistanceDelivery ? " (+ доставка по км от Бельц)" : ""
       }`
     );

@@ -3,10 +3,10 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { CategoriesSection } from "@/components/home/CategoriesSection";
 import { LookbookSection } from "@/components/home/LookbookSection";
 import { TechnologiesSection } from "@/components/home/TechnologiesSection";
-import { HomeLifestyleBanner } from "@/components/home/HomeLifestyleBanner";
+
 import { VideoMotionSection } from "@/components/home/VideoMotionSection";
 import { MaterialsSection } from "@/components/home/MaterialsSection";
-import { MoldovaTestimonialsMap } from "@/components/home/MoldovaTestimonialsMap";
+import { HomeReviews } from "@/components/home/HomeReviews";
 import { FaqSection } from "@/components/home/FaqSection";
 import { ProductionAbout } from "@/components/home/ProductionAbout";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -20,17 +20,32 @@ import type {
   VideoFeaturedItem,
 } from "@/types/catalog";
 
-const VIDEO_FEATURE_SLUGS = ["siena", "cloud", "trio", "riva"] as const;
+const VIDEO_FEATURE_SLUGS = ["cloud", "siena", "trio", "riva"] as const;
 
 interface HomePageViewProps {
   locale: Locale;
 }
 
 export function HomePageView({ locale }: HomePageViewProps) {
+  const selection = ["trio", "siena", "cloud", "mars", "alba", "luna", "linea"]
+    .map(getProductBySlug)
+    .flatMap((model) =>
+      model
+        ? [
+            {
+              slug: model.slug,
+              name: model.name,
+              category: model.category,
+              priceMdl: model.priceMdl,
+              poster: model.renders[0],
+            },
+          ]
+        : [],
+    );
   const heroCopy = UI_COPY[locale].hero;
 
   const videoItems: VideoFeaturedItem[] = VIDEO_FEATURE_SLUGS.map((slug) =>
-    getProductBySlug(slug)
+    getProductBySlug(slug),
   )
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .map((p) => ({
@@ -60,16 +75,18 @@ export function HomePageView({ locale }: HomePageViewProps) {
   return (
     <>
       <JsonLd data={homeLd} />
-      <HeroSection locale={locale} copy={heroCopy} />
+      <HeroSection locale={locale} copy={heroCopy} slides={videoItems} />
       <CategoriesSection locale={locale} />
-      <LookbookSection locale={locale} />
-      <TechnologiesSection locale={locale} />
-      <HomeLifestyleBanner locale={locale} />
-      <VideoMotionSection locale={locale} items={videoItems} />
+      {selection.length > 0 && (
+        <LookbookSection locale={locale} selection={selection} />
+      )}
       <MaterialsSection locale={locale} />
-      <MoldovaTestimonialsMap locale={locale} productMetaBySlug={productMetaBySlug} />
-      <FaqSection locale={locale} />
+      <TechnologiesSection locale={locale} />
+
+      <VideoMotionSection locale={locale} items={videoItems} />
+      <HomeReviews locale={locale} productMetaBySlug={productMetaBySlug} />
       <ProductionAbout locale={locale} />
+      <FaqSection locale={locale} />
     </>
   );
 }

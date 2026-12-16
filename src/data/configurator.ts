@@ -244,6 +244,12 @@ export function sanitizeProductConfiguration(
   };
 }
 
+export function requiresQuote(category: ProductCategory, config: ProductConfiguration) {
+  return config.fabricTierId !== "base" ||
+    (category === "beds" &&
+      (config.bedSizeId === "180x200" || config.bedSizeId === "custom"));
+}
+
 export function calculateConfigurationPricing(
   product: {
     priceMdl: number;
@@ -269,10 +275,7 @@ export function calculateConfigurationPricing(
     basePriceMdl + mattressPriceMdl + carryUpPriceMdl + assemblyPriceMdl;
 
   const hasDistanceDelivery = config.deliveryCity === "other";
-  const hasQuoteOptions =
-    config.fabricTierId !== "base" ||
-    (product.category === "beds" &&
-      (config.bedSizeId === "180x200" || config.bedSizeId === "custom"));
+  const hasQuoteOptions = requiresQuote(product.category, config);
 
   return {
     basePriceMdl,

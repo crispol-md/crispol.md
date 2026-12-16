@@ -30,16 +30,15 @@ export default function GlobalNotFound() {
           <Link href="/" aria-label="Crispol" className="mb-8 text-[#0F0F0F]">
             <CrispolLogo className="h-4 w-auto" />
           </Link>
-          <div className="glass-card-light max-w-lg rounded-[24px] p-8 sm:p-10">
+          <div className="max-w-3xl">
             <span className="font-mono-tech text-[12px] tracking-[0.06em] text-[#9A6344] uppercase">
               404 · Pagina nu a fost găsită / Страница не найдена
             </span>
-            <h1 className="font-display mt-3 text-[30px] leading-[1.14] font-medium tracking-[-0.03em] text-[#0F0F0F] sm:text-[36px]">
+            <h1 className="sig-title mt-5">
               Такой модели или страницы нет
             </h1>
             <p className="mt-3 text-[15px] leading-relaxed text-[#5A574F]">
-              Откройте каталог Crispol: диваны и кровати с производства в Бельцах
-              с доставкой по всей Молдове.
+              Pagina nu a fost găsită. Alege un model din catalog.
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
               <Link

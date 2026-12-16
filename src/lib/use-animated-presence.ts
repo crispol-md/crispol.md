@@ -14,7 +14,7 @@ export function useAnimatedPresence(open: boolean, exitMs = 340) {
 
   useEffect(() => {
     if (!exiting) return;
-    const timer = window.setTimeout(() => setExiting(false), exitMs);
+    const timer = window.setTimeout(() => setExiting(false), window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : exitMs);
     return () => window.clearTimeout(timer);
   }, [exiting, exitMs]);
 

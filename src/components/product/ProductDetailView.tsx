@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { FloorInput } from "@/components/ui/FloorInput";
 import { SizeStudy } from "./SizeStudy";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -266,8 +267,6 @@ export function ProductDetailView({
       : "Кровати";
   const fullModelTitle = `${categoryWord} ${product.name}`;
 
-  const activeTexture =
-    FABRIC_TEXTURES.find((tex) => tex.id === selectedTextureId) ?? FABRIC_TEXTURES[0];
   const activeColor =
     FABRIC_COLORS.find((col) => col.id === selectedColorId) ?? FABRIC_COLORS[0];
 
@@ -711,6 +710,8 @@ export function ProductDetailView({
         </div>
 
         <div className="configurator min-w-0 space-y-5 lg:col-span-5 lg:col-start-8 lg:row-start-2">
+          <p className="model-lead">{product.summary[locale]}</p>
+          {isBed && config.bedSizeId!=="base" && <p className="size-note">{isRo?"Dimensiunile de mai jos sunt pentru varianta de bază. Confirmăm cadrul pentru":"Ниже размеры базовой модели. Габариты каркаса уточним для варианта"} {selectedSizeSummary}.</p>}
           <dl className="sig-specs">
             <div><dt>{isBed?t.product.specFrameDimensions:t.product.specDimensions}</dt><dd>{dimensionsValue}</dd></div>
             <div><dt>{t.product.specSleepingArea}</dt><dd>{sleepingValue}</dd></div>
@@ -743,6 +744,7 @@ export function ProductDetailView({
                     </span>
                   )}
                 </div>
+                {isBed && config.bedSizeId!=="base" && <p className="text-[13px]">{selectedSizeSummary}</p>}
                 {pricing.hasQuoteOptions && <p className="text-[13px] font-medium text-[#80472a]">{cfg.quoteShort}</p>}
                 <p className="mt-0.5 hidden text-[13px] text-[#5A574F] sm:block">
                   {stickyBreakdownParts.join(" • ")}
@@ -905,7 +907,7 @@ export function ProductDetailView({
                         {cfg.weaveSelectLabel}
                       </span>
                       <span className="font-mono-tech text-[13px] text-[#9A6344]">
-                        {activeTexture.specBadge}
+                        {isRo ? "Inclus" : "В цене"}
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-2">
@@ -1288,20 +1290,18 @@ export function ProductDetailView({
                           <button
                             type="button"
                             data-floor-dec
-                            aria-label="-"
+                            aria-label={isRo?"Mai jos":"Этажом ниже"}
                             disabled={config.carryUpFloor <= MIN_CARRY_FLOOR}
                             onClick={() => handleStepFloor(-1)}
                             className="flex h-8 w-8 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-white disabled:opacity-35"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="font-mono-tech min-w-8 text-center text-[14px] font-semibold text-[#0F0F0F]">
-                            {config.carryUpFloor}
-                          </span>
+                          <FloorInput locale={locale} min={MIN_CARRY_FLOOR} floor={config.carryUpFloor} change={carryUpFloor=>setConfig(prev=>({...prev,carryUpFloor}))}/>
                           <button
                             type="button"
                             data-floor-inc
-                            aria-label="+"
+                            aria-label={isRo?"Mai sus":"Этажом выше"}
                             disabled={config.carryUpFloor >= MAX_CARRY_FLOOR}
                             onClick={() => handleStepFloor(1)}
                             className="flex h-8 w-8 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-white disabled:opacity-35"
@@ -1620,6 +1620,7 @@ export function ProductDetailView({
               ))}
             </dl>
 
+            {isBed && config.bedSizeId!=="base" && <p className="size-note">{isRo?"Date pentru patul de bază. Ai ales":"Характеристики базовой кровати. Ваш выбор"} · {selectedSizeSummary}</p>}
             <SizeStudy product={product} locale={locale}/>
             <div className="mt-4 flex items-start gap-3 rounded-[16px] border border-[#9A6344]/30 bg-[#EFE3DA]/70 px-4 py-3.5 text-[13px] leading-relaxed text-[#0F0F0F]">
               <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6344]" />
@@ -1672,8 +1673,8 @@ export function ProductDetailView({
               <div>
                 <span className="font-mono-tech text-[11.5px] tracking-[0.08em] text-[#9A6344] uppercase">
                   {isRo
-                    ? "Fotografii reale fără retuș"
-                    : "Реальные фото без ретуши"}
+                    ? "Fotografii din arhiva Crispol"
+                    : "Фото модели из архива Crispol"}
                 </span>
                 <h2
                   id="verified-review-heading"

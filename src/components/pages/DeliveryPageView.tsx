@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 import { DeliveryStudy } from "@/components/ui/DeliveryStudy";
 import { Heading, More } from "@/components/ui/Signature";
@@ -31,10 +32,23 @@ export function DeliveryPageView({ locale }: DeliveryPageViewProps) {
             page
             label={isRo ? "Moldova" : "Молдова"}
             title={isRo ? "Livrare și montaj" : "Доставка и сборка"}
-          />
-          <More href="#warranty">{isRo ? "Garanție" : "Гарантия"}</More>
+          >
+            <p>
+              {isRo
+                ? "În Bălți și Chișinău livrăm gratuit până la scară. Pentru alte adrese, confirmăm tariful pe traseu din Bălți."
+                : "В Бельцах и Кишинёве до подъезда бесплатно. Для других городов уточним стоимость по маршруту из Бельц."}
+            </p>
+          </Heading>
+          <div className="flex flex-wrap gap-5">
+            <More href="#routes">{isRo ? "Tarife" : "Тарифы"}</More>
+            <More href="#warranty">{isRo ? "Garanție" : "Гарантия"}</More>
+          </div>
         </div>
-        <div className="sig-split items-start">
+        <DeliveryStudy locale={locale} />
+        <div id="routes" className="sig-split sig-section items-start">
+          <Heading title={isRo ? "Unde livrăm" : "Куда доставляем"}>
+            <p>{content.subtitle[locale]}</p>
+          </Heading>
           <div>
             <div className="sig-list">
               {content.zones.map((zone, i) => (
@@ -48,22 +62,36 @@ export function DeliveryPageView({ locale }: DeliveryPageViewProps) {
                 </details>
               ))}
             </div>
-            <p className="sig-body">{content.subtitle[locale]}</p>
+
             <div className="mt-6">
               <ConsultActionButton
                 label={isRo ? "Întreabă despre livrare" : "Уточнить доставку"}
               />
             </div>
           </div>
-          <DeliveryStudy locale={locale} />
         </div>
         <section className="sig-section">
           <Heading
             title={isRo ? "De la comandă la livrare" : "От заказа до доставки"}
           />
-          <div className="sig-steps">
-            {content.steps.map((step) => (
+          <div className="sig-steps journey">
+            {content.steps.map((step, i) => (
               <div key={step.step}>
+                <div className="sig-frame">
+                  <Image
+                    fill
+                    sizes="(max-width:600px) 42vw,22vw"
+                    alt=""
+                    src={
+                      [
+                        "/media/renders/cloud/02.jpg",
+                        "/media/renders/siena/02.jpg",
+                        "/media/renders/plana/03.jpg",
+                        "/media/renders/trio/01.jpg",
+                      ][i]
+                    }
+                  />
+                </div>
                 <span>{step.step}</span>
                 <h3>{step.title[locale]}</h3>
                 <p>{step.desc[locale]}</p>
@@ -75,9 +103,13 @@ export function DeliveryPageView({ locale }: DeliveryPageViewProps) {
           <div>
             <Heading
               label={BRAND.legalName + " · IDNO " + BRAND.idno}
-              title={isRo ? "Garanție de 1,5 ani" : "Гарантия 1,5 года"}
+              title={isRo ? "Garanție de 18 luni" : "Гарантия 18 месяцев"}
             >
               <p>
+                {isRo
+                  ? "Pentru structură și mecanisme, în condiții de utilizare atentă."
+                  : "На конструкцию и механизмы при бережной эксплуатации."}
+                <br />
                 {BRAND.factoryAddress[locale]} · {BRAND.chisinauPickup[locale]}
                 <br />
                 {BRAND.workingHours[locale]} · {BRAND.phoneDisplay}

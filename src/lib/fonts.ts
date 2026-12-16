@@ -8,6 +8,7 @@ const onest = Onest({
 });
 
 const inter = Inter({
+  preload: false,
   subsets: ["cyrillic", "latin"],
   weight: "variable",
   variable: "--font-inter",

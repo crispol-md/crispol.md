@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crispol Signature · До и после</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#2b2925;background:#f8f6f1;--line:#d6d0c7;--accent:#854930}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(18px,3vw,48px);max-width:2200px}
+header,.controls,.step,figcaption,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+header b,figcaption span{font:500 12px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+header b{color:var(--accent)}
+header div{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap}
+h1{font-weight:450;font-size:clamp(28px,3vw,52px);line-height:1.1;letter-spacing:-.055em;margin:0}
+small,footer,figcaption a,label{color:#615c54;font-size:14px;line-height:1.4}
+a{color:inherit;text-underline-offset:4px}
+button,select{font:inherit;padding:0 14px;min-height:44px;background:#fffdf8;border:1px solid var(--line);color:inherit;border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.controls{justify-content:flex-start;margin:24px 0 32px;align-items:flex-end}
+label{display:grid;gap:5px}
+select{font-size:16px;color:#26231f;max-width:100%;padding-right:26px}
+.step{margin-left:auto;gap:8px}
+.step button{font-size:21px;width:48px;padding:0}
+#count{font-variant-numeric:tabular-nums;margin-right:10px}
+#board{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:clamp(14px,2vw,36px);margin:auto}
+figure{margin:0;min-width:0}
+figcaption{margin-bottom:12px}
+figcaption span{display:flex;align-items:center;gap:12px}
+figcaption span:before{content:"";width:28px;height:1px;background:currentColor}
+figure:last-child figcaption span{color:var(--accent)}
+figure>a{display:block}
+img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #34281016,0 8px 22px #39291508;border-radius:4px}
+footer{margin-top:32px;border-top:1px solid var(--line);padding:20px 0;line-height:1.6}
+@media(max-width:760px){#board{grid-template-columns:1fr;max-width:var(--shot-width)!important}.controls{gap:12px;margin:18px 0 22px}.step{margin-left:0}.controls label:first-child{width:100%}label{flex:auto}.step{flex:1 0 auto;justify-content:flex-end}#count{font-size:14px}}
+@media(max-width:510px){.step{width:100%;justify-content:start}#count{margin-right:auto}#board{gap:32px}}
+</style>
+</head>
+<body>
+<header>
+<div><b>Crispol Signature</b><h1>До и после</h1></div>
+<small>Локальная проверка · 16 декабря 2026</small>
+</header>
+<div class="controls">
+<label>Страница или действие<select id="view"></select></label>
+<label>Язык<select id="lang"><option value="ru">RU</option><option value="ro">RO</option></select></label>
+<label>Экран<select id="size"></select></label>
+<label>Сравнение<select id="mode"><option value="pair">Рядом</option><option value="before">До</option><option value="after">После</option></select></label>
+<div class="step"><span id="count" aria-live="polite"></span><button id="prev" aria-label="Предыдущий кадр">←</button><button id="next" aria-label="Следующий кадр">→</button></div>
+</div>
+<main id="board" aria-label="Снимки экранов"></main>
+<footer><span id="hint"></span><span>Откройте снимок для просмотра в полном размере.</span></footer>
+<noscript>Для переключения нужен JavaScript. Снимки доступны в папках <a href="before/">до</a> и <a href="after/">после</a>.</noscript>
+<script>
+const scenes=[
+ ['home','Главная',4],['menu','Меню',1],['cloth','Главная · обивка'],['film','Главная · видео'],
+ ['stories','Главная · истории'],['workshop','Главная · мастерская'],['faq','Главная · ответы'],
+ ['catalog','Каталог',4],['catalog-sofas','Диваны',4],['catalog-beds','Кровати',4],['zero','Пустой поиск'],
+ ['catalog-cloud','Cloud',4],['study','Cloud · размеры'],['quick','Cloud · консультация'],
+ ['catalog-siena','Siena',4],['services','Siena · услуги',0],
+ ['technologies','Технологии',4],['anatomy','Устройство Riva'],['technologies-fabrics','Библиотека тканей',4],
+ ['reviews','Отзывы',4],['delivery','Доставка',4],['facade','Подъём на 3-й этаж'],['about','О компании',4],['contacts','Контакты',4],
+ ['empty','Пустая корзина'],['mixed','Корзина · две модели'],['undo','Отмена удаления',0],['checkout','Оформление'],['404','Страница 404',4]
+]
+const byId=id=>document.getElementById(id)
+const [view,lang,size,mode,board]=['view','lang','size','mode','board'].map(byId)
+const heights={390:844,768:1024,1440:900,1920:1080}
+for(const [slug,title] of scenes)view.add(new Option(title,slug))
+const [initial,locale,width,compare]=location.hash.slice(1).split('/')
+if(scenes.some(([slug])=>slug===initial))view.value=initial
+if(locale==='ro')lang.value=locale
+if(['before','after'].includes(compare))mode.value=compare
+let requested=Object.hasOwn(heights,width)?Number(width):(innerWidth<880?390:1440)
+function render(){
+ const n=view.selectedIndex
+ const [slug,label,scope]=scenes[n]
+ const widths=scope===4?[390,768,1440,1920]:scope===1?[390]:[390,1440]
+ const w=widths.includes(requested)?requested:requested<900||scope===1?390:1440
+ size.replaceChildren(...widths.map(x=>new Option(x+' × '+heights[x],String(x),false,x===w)))
+ const choices=scope===0?['after']:mode.value==='pair'?['before','after']:[mode.value]
+ mode.parentElement.hidden=scope===0
+ mode.parentElement.style.display=scope===0?'none':'grid'
+ byId('hint').textContent=scope===0?'Для этого действия сохранён только новый экран.':'Переход между кадрами клавишами ← и →.'
+ byId('count').textContent=String(n+1).padStart(2,'0')+' / '+scenes.length
+ board.style.setProperty('--cols',choices.length)
+ board.style.setProperty('--shot-width',w+'px')
+ board.style.maxWidth=(w*choices.length+(choices.length-1)*26)+'px'
+ const images=choices.map(stage=>{
+  const figure=document.createElement('figure')
+  const file=stage+'/'+w+'-'+lang.value+'-'+slug+'.jpg'
+  const alt=(stage==='before'?'До':'После')+' · '+label+' · '+lang.value.toUpperCase()+' · '+w
+  const link=()=>{const a=document.createElement('a');a.href=file;a.target='_blank';a.rel='noopener';return a}
+  const caption=document.createElement('figcaption'),title=document.createElement('span'),open=link()
+  title.textContent=stage==='before'?'До':'После'
+  open.textContent='Оригинал ↗';open.setAttribute('aria-label',alt)
+  caption.append(title,open)
+  const full=link(),image=new Image(w,heights[w]);image.src=file;image.alt=alt;full.append(image)
+  figure.append(caption,full)
+  return figure
+ })
+ board.replaceChildren(...images)
+ try{history.replaceState(null,'','#'+[slug,lang.value,w,mode.value].join('/'))}catch{}
+}
+function step(by){view.selectedIndex=(view.selectedIndex+by+scenes.length)%scenes.length;render()}
+byId('prev').onclick=()=>step(-1)
+byId('next').onclick=()=>step(1)
+for(const el of [view,lang,size,mode])el.onchange=()=>{if(el===size)requested=Number(size.value);render()}
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+})
+render()
+</script>
+</body>
+</html>

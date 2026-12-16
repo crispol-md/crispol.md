@@ -20,6 +20,25 @@ import type { CatalogCardItem, Locale, ProductCategory } from "@/types/catalog";
 type CategoryFilter = "all" | ProductCategory;
 type SortOption = "featured" | "price-asc" | "price-desc";
 
+function normalizeSearch(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/ё/g, "е")
+    .replace(/[×хx]/g, "x")
+    .replace(/(\d)[,\.](\d)/g, "$1.$2")
+    .replace(/\s*x\s*/g, "x");
+}
+
+function filterParams(query: string, storage: boolean, sort: SortOption) {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (storage) params.set("storage", "1");
+  if (sort !== "featured") params.set("sort", sort);
+  return params;
+}
+
 interface CatalogHeroOverride {
   eyebrow: string;
   title: string;
@@ -39,7 +58,12 @@ interface CatalogExplorerProps {
 function CatalogUrlSync({
   onSync,
 }: {
-  onSync: (q: string, category: CategoryFilter | null) => void;
+  onSync: (
+    q: string,
+    category: CategoryFilter | null,
+    storage: boolean,
+    sort: SortOption,
+  ) => void;
 }) {
   const searchParams = useSearchParams();
   const q = searchParams.get("q") ?? "";
@@ -47,9 +71,16 @@ function CatalogUrlSync({
   const parsedCat: CategoryFilter | null =
     cat === "sofas" || cat === "beds" ? cat : null;
 
+  const storage = searchParams.get("storage") === "1";
+  const sort = searchParams.get("sort");
   useEffect(() => {
-    onSync(q, parsedCat);
-  }, [q, parsedCat, onSync]);
+    onSync(
+      q,
+      parsedCat,
+      storage,
+      sort === "price-desc" || sort === "price-asc" ? sort : "featured",
+    );
+  }, [q, parsedCat, storage, sort, onSync]);
 
   return null;
 }
@@ -70,14 +101,36 @@ export function CatalogExplorer({
   const [query, setQuery] = useState("");
   const category: CategoryFilter = initialCategory ?? paramCategory ?? "all";
 
-  const handleUrlSync = useCallback((q: string, cat: CategoryFilter | null) => {
-    setQuery(q);
-    setParamCategory(cat);
-  }, []);
-
   const [storage, setStorage] = useState(false);
   const [sort, setSort] = useState<SortOption>("featured");
 
+  const handleUrlSync = useCallback(
+    (
+      q: string,
+      cat: CategoryFilter | null,
+      hasStorage: boolean,
+      order: SortOption,
+    ) => {
+      setStorage(hasStorage);
+      setSort(order);
+      setQuery(q);
+      setParamCategory(cat);
+    },
+    [],
+  );
+
+  function updateFilters(q: string, hasStorage: boolean, order: SortOption) {
+    setQuery(q);
+    setStorage(hasStorage);
+    setSort(order);
+    const url = new URL(window.location.href);
+    for (const key of ["q", "storage", "sort"]) url.searchParams.delete(key);
+    filterParams(q, hasStorage, order).forEach((value, key) =>
+      url.searchParams.set(key, value),
+    );
+    window.history.replaceState(null, "", url);
+  }
+  const search = filterParams(query, storage, sort).toString();
   const tabHrefMap: Record<CategoryFilter, string> = {
     all: localizePath("/catalog", locale),
     sofas: localizePath("/catalog/sofas", locale),
@@ -91,13 +144,17 @@ export function CatalogExplorer({
   }, [products]);
 
   const filteredProducts = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+    const normalizedQuery = normalizeSearch(query.trim());
 
     const list = products.filter((product) => {
       if (category !== "all" && product.category !== category) return false;
       if (storage && !product.hasStorage) return false;
       if (!normalizedQuery) return true;
-      return product.searchText.includes(normalizedQuery);
+      return normalizeSearch(
+        [product.searchText, product.dimensions, product.sleepingArea].join(
+          " ",
+        ),
+      ).includes(normalizedQuery);
     });
 
     if (sort === "price-asc") {
@@ -109,7 +166,8 @@ export function CatalogExplorer({
     return [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
   }, [products, category, query, sort, storage]);
 
-  const heroTitle = breadcrumbCategoryLabel ?? heroOverride?.title ?? t.catalog.title;
+  const heroTitle =
+    breadcrumbCategoryLabel ?? heroOverride?.title ?? t.catalog.title;
   const heroSubtitle = heroOverride?.subtitle ?? t.catalog.subtitle;
 
   return (
@@ -182,10 +240,7 @@ export function CatalogExplorer({
                 return (
                   <Link
                     key={tab.id}
-                    href={
-                      tabHrefMap[tab.id] +
-                      (query ? "?q=" + encodeURIComponent(query) : "")
-                    }
+                    href={tabHrefMap[tab.id] + (search ? "?" + search : "")}
                     scroll={false}
                     aria-current={active ? "page" : undefined}
                     data-indicator-key={tab.id}
@@ -203,7 +258,7 @@ export function CatalogExplorer({
                 <input
                   type="checkbox"
                   checked={storage}
-                  onChange={(e) => setStorage(e.target.checked)}
+                  onChange={(e) => updateFilters(query, e.target.checked, sort)}
                   className="size-5 accent-stone-800"
                 />
                 {t.catalog.hasStorageTag}
@@ -214,14 +269,14 @@ export function CatalogExplorer({
                   type="search"
                   aria-label={t.catalog.searchPlaceholder}
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => updateFilters(e.target.value, storage, sort)}
                   placeholder={t.catalog.searchPlaceholder}
                   className="glass-input-light min-h-[44px] w-full rounded-full pr-9 pl-10 text-base outline-none placeholder:text-[#5A574F]/75"
                 />
                 {query && (
                   <button
                     type="button"
-                    onClick={() => setQuery("")}
+                    onClick={() => updateFilters("", storage, sort)}
                     aria-label={
                       locale === "ru" ? "Очистить поиск" : "Șterge căutarea"
                     }
@@ -237,7 +292,9 @@ export function CatalogExplorer({
                 <select
                   aria-label={t.catalog.sortLabel}
                   value={sort}
-                  onChange={(e) => setSort(e.target.value as SortOption)}
+                  onChange={(e) =>
+                    updateFilters(query, storage, e.target.value as SortOption)
+                  }
                   className="glass-input-light h-[44px] min-w-0 w-full appearance-none rounded-full py-0 pr-2 pl-10 sm:pr-9 text-[14px] leading-[42px] font-medium outline-none sm:w-auto"
                 >
                   <option value="featured">{t.catalog.sortFeatured}</option>
@@ -261,9 +318,7 @@ export function CatalogExplorer({
             <button
               type="button"
               onClick={() => {
-                setQuery("");
-                setSort("featured");
-                setStorage(false);
+                updateFilters("", false, "featured");
                 router.push(tabHrefMap.all, { scroll: false });
               }}
               className="glass-btn-dark mt-6 inline-flex min-h-[44px] items-center rounded-full px-6 text-[14px] font-medium"

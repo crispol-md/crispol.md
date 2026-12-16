@@ -1,3 +1,4 @@
+import { Film } from "@/components/ui/Film";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -61,7 +62,7 @@ export function CatalogCategoryPageView({
         <section aria-labelledby="category-guide-heading" className="cv-section pt-8 sm:pt-12">
           <Reveal y={18}>
             <div className="glass-card-light rounded-[24px] p-6 sm:p-8">
-              <span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
+              <div className="sig-split"><div><span className="font-mono-tech text-[12px] tracking-[0.08em] text-[#9A6344] uppercase">
                 {content.guideEyebrow[locale]}
               </span>
               <h2
@@ -72,7 +73,7 @@ export function CatalogCategoryPageView({
               </h2>
               <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#5A574F] sm:text-[16px]">
                 {content.guideBody[locale]}
-              </p>
+              </p></div><Film name={category==="sofas"?"couple-chess":"cat-bedroom"} title={content.breadcrumbLabel[locale]} locale={locale}/></div>
 
               <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
                 {content.highlights.map((item) => (

@@ -36,6 +36,7 @@ export function SizeStudy({
             {ro ? "Spațiu de dormit" : "Спальное место"}
           </button>
         </div>
+        <p>{ro ? "Schița arată varianta de bază. Verifică separat trecerea, cursa mecanismului și dimensiunile la comandă." : "Схема базовой модели. Место для механизма, проходы и размеры под заказ проверьте отдельно."}</p>
         <svg
           viewBox="0 0 400 305"
           role="img"
@@ -89,11 +90,7 @@ export function SizeStudy({
               : "Не хватает"}{" "}
           · {Math.abs(wall - width)} {unit}
         </output>
-        <p>
-          {ro
-            ? "Schița arată dimensiunile de bază. Verifică separat spațiul pentru mecanism, trecere și dimensiuni la comandă."
-            : "Схема базовой модели. Место для механизма, проходы и размеры под заказ проверьте отдельно."}
-        </p>
+
       </details>
     </div>
   );

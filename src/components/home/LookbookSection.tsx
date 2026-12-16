@@ -4,21 +4,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Heading, More } from "@/components/ui/Signature";
-import { getCategoryLabel, getProductBySlug } from "@/data/catalog";
-import { formatPriceMdl, localizePath } from "@/lib/format";
-import type { Locale } from "@/types/catalog";
 
-const selection = [
-  "trio",
-  "siena",
-  "cloud",
-  "mars",
-  "alba",
-  "luna",
-  "linea",
-].map((slug) => getProductBySlug(slug)!);
+import { getCategoryLabel, formatPriceMdl, localizePath } from "@/lib/format";
+import type { Locale, Product } from "@/types/catalog";
 
-export function LookbookSection({ locale }: { locale: Locale }) {
+type Selection = Pick<Product, "name" | "slug" | "category" | "priceMdl"> & {
+  poster: string;
+};
+export function LookbookSection({
+  locale,
+  selection,
+}: {
+  locale: Locale;
+  selection: Selection[];
+}) {
   const [index, setIndex] = useState(0);
   const ro = locale === "ro";
   const item = selection[index];
@@ -37,7 +36,7 @@ export function LookbookSection({ locale }: { locale: Locale }) {
           <Image
             key={item.slug}
             className="sig-motion"
-            src={item.renders[0]}
+            src={item.poster}
             alt={item.name}
             fill
             sizes="(max-width:820px) 92vw, 58vw"

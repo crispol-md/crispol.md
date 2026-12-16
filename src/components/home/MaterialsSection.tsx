@@ -24,6 +24,13 @@ export function MaterialsSection({
   );
   const [zoom, setZoom] = useState(false);
   const [filter, setFilter] = useState("all");
+  const visible = (group: string) =>
+    FABRIC_COLORS.filter((c) => group === "all" || c.group === group);
+  function changeFilter(group: string) {
+    setFilter(group);
+    const options = visible(group);
+    if (options.length && !options.includes(color)) setColor(options[0]);
+  }
   return (
     <section
       className="sig-section sig-fabric"
@@ -34,7 +41,7 @@ export function MaterialsSection({
           <button
             className="sig-frame"
             aria-pressed={zoom}
-            aria-label={ro ? "Mărește detaliul" : "Приблизить деталь"}
+            aria-label={zoom ? (ro?"Micșorează imaginea":"Уменьшить фото") : (ro ? "Mărește detaliul" : "Приблизить деталь")}
             onClick={() => setZoom(!zoom)}
             onPointerMove={(e) => {
               if (!zoom || e.pointerType !== "mouse") return;
@@ -52,7 +59,7 @@ export function MaterialsSection({
               key={texture.id}
               src={texture.image}
               fill
-              sizes="(max-width:820px) 92vw,48vw"
+              sizes={zoom ? "1440px" : "(max-width:820px) 92vw,48vw"}
               alt={ro ? "Detaliu de tapițerie" : "Фрагмент обивки"}
             />
             {zoom ? <ZoomOut /> : <ZoomIn />}
@@ -60,8 +67,8 @@ export function MaterialsSection({
           <div data-live-swatch style={{ backgroundColor: color.hex }} />
           <figcaption>
             {ro
-              ? "Imagine ilustrativă. Nuanța de pe ecran poate diferi de mostră."
-              : "На фото пример обивки. Цвет на экране может отличаться от образца."}
+              ? "Imagine orientativă. Banda arată culoarea aleasă. Verificăm nuanța pe o mostră din stofa dorită."
+              : "На изображении пример обивки. Полоса показывает выбранный цвет. Сочетание ткани и оттенка уточним по образцу."}
           </figcaption>
         </figure>
         <div>
@@ -88,19 +95,14 @@ export function MaterialsSection({
           <div className="sig-motion" key={texture.id}>
             <h3>{texture.name[locale]}</h3>
             <p>{texture.description[locale]}</p>
-            {library && (
-              <p>
-                {texture.careNote[locale]} ·{" "}
-                {texture.specBadge.replace("м²", ro ? "m²" : "м²")}
-              </p>
-            )}
+            {library && <p>{texture.careNote[locale]}</p>}
           </div>
           <div className="sig-shade">
             <strong aria-live="polite">{color.name[locale]}</strong>
             {library && (
               <select
                 value={filter}
-                onChange={(e) => setFilter(e.target.value)}
+                onChange={(e) => changeFilter(e.target.value)}
                 aria-label={ro ? "Filtru de culoare" : "Фильтр оттенков"}
               >
                 <option value="all">
@@ -113,28 +115,24 @@ export function MaterialsSection({
             )}
           </div>
           <div className="sig-colors">
-            {FABRIC_COLORS.map((c, i) =>
-              filter === "all" ||
-              filter ===
-                (i < 4 || i > 13 ? "neutral" : i < 9 ? "warm" : "accent") ? (
-                <button
-                  key={c.id}
-                  aria-pressed={c === color}
-                  aria-label={c.name[locale]}
-                  title={c.name[locale]}
-                  data-indicator-key={c.id}
-                  onClick={() => setColor(c)}
-                  style={{ backgroundColor: c.hex }}
-                />
-              ) : null,
-            )}
+            {visible(filter).map((c) => (
+              <button
+                key={c.id}
+                aria-pressed={c === color}
+                aria-label={c.name[locale]}
+                title={c.name[locale]}
+                data-indicator-key={c.id}
+                onClick={() => setColor(c)}
+                style={{ backgroundColor: c.hex }}
+              />
+            ))}
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <button
               className="sig-button"
               onClick={() => openConsultation(texture.id, color.id)}
             >
-              {ro ? "Cere o fotografie" : "Запросить фото ткани"}
+              {ro ? "Cere o poză a mostrei" : "Запросить фото ткани"}
               <ArrowRight size={18} />
             </button>
             {!library && (

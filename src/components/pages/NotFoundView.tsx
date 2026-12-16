@@ -18,9 +18,9 @@ const NOT_FOUND_COPY = {
   },
   ro: {
     eyebrow: "404 · Pagina nu a fost găsită",
-    title: "Acest model sau pagină nu există",
+    title: "Pagina nu a fost găsită",
     subtitle:
-      "Este posibil ca linkul să fie vechi. Deschideți catalogul pentru a vedea toate cele 31 de modele Crispol.",
+      "Este posibil ca linkul să fie vechi. Deschide catalogul pentru a vedea modelele Crispol.",
     backHome: "Acasă",
     toCatalog: "Deschide catalogul",
   },

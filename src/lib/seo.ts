@@ -174,8 +174,8 @@ export function buildHomeMetadata(locale: Locale): Metadata {
     ? "Crispol | Canapele și paturi de la producător în Moldova"
     : "Crispol | Диваны и кровати от производителя в Молдове";
   const description = isRo
-    ? "Canapele și paturi Crispol direct de la fabrica din Bălți. Peste 30 de ani de experiență, 31 de modele, livrare gratuită în Chișinău și Bălți."
-    : "Диваны и кровати Crispol напрямую с фабрики в Бельцах. Более 30 лет опыта, 31 модель, бесплатная доставка в Кишинёв и Бельцы, гарантия 1,5 года.";
+    ? "Din 1990 facem canapele și paturi la Bălți. Alege modelul și tapițeria. Livrare gratuită până la scară în Bălți și Chișinău."
+    : "С 1990 года делаем диваны и кровати в Бельцах. Выберите модель и обивку. В Бельцах и Кишинёве доставим бесплатно до подъезда.";
 
   return {
     title,
@@ -214,8 +214,8 @@ export function buildCatalogMetadata(locale: Locale): Metadata {
     ? "Catalog canapele și paturi în Moldova | Crispol"
     : "Каталог диванов и кроватей в Молдове | Crispol";
   const description = isRo
-    ? `Catalog complet Crispol: ${count} modele de canapele și paturi de la 5 500 MDL. Termen 1-2 săptămâni, livrare gratuită în Chișinău și Bălți.`
-    : `Полный каталог Crispol: ${count} ${pluralRu(count, "модель", "модели", "моделей")} диванов и кроватей от 5 500 MDL. Срок 1-2 недели, бесплатная доставка до подъезда в Кишинёв и Бельцы.`;
+    ? `Compară dimensiunile și prețurile. ${count} modele de canapele și paturi de la 5 500 MDL. Termen 1–2 săptămâni, livrare gratuită în Chișinău și Bălți.`
+    : `Сравните размеры и цены. ${count} ${pluralRu(count, "модель", "модели", "моделей")} диванов и кроватей от 5 500 MDL. Срок 1–2 недели, бесплатная доставка до подъезда в Кишинёв и Бельцы.`;
 
   return {
     title,
@@ -264,8 +264,8 @@ export function buildCategoryMetadata(
         ? `Canapele Crispol de la fabrica din Bălți: ${count} modele de la 5 500 MDL. Eurocarte, stofe Anti-gheare și Waterproof, livrare gratuită în Chișinău.`
         : `Диваны Crispol с фабрики в Бельцах: ${count} ${pluralRu(count, "модель", "модели", "моделей")} от 5 500 MDL. Еврокнижка, ткани Антикоготь и Waterproof, бесплатная доставка в Кишинёв и Бельцы.`
       : isRo
-      ? `Paturi tapițate Crispol: ${count} modele de la 5 500 MDL cu lamele stratificate și pistoane 1200N. Orice dimensiune, livrare gratuită în Chișinău.`
-      : `Мягкие кровати Crispol: ${count} ${pluralRu(count, "модель", "модели", "моделей")} от 5 500 MDL с фанерными ламелями и газлифтом 1200N. Любой размер матраса, доставка в Кишинёв и Бельцы.`;
+      ? `Paturi tapițate Crispol: ${count} modele de la 5 500 MDL cu sau fără ladă. Dimensiuni la comandă, livrare gratuită în Chișinău.`
+      : `Мягкие кровати Crispol: ${count} ${pluralRu(count, "модель", "модели", "моделей")} от 5 500 MDL с коробом и без. Выбор обивки, доставка в Кишинёв и Бельцы.`;
 
   const imagePath =
     category === "sofas"
@@ -323,11 +323,11 @@ export function buildTechnologiesMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
   const canonical = buildCanonicalUrl("/technologies", locale);
   const title = isRo
-    ? "Cum construim mobilierul | Materiale | Crispol"
-    : "Как устроена мебель Crispol | Материалы и ткани";
+    ? "Stofe, mecanisme și dimensiuni | Crispol"
+    : "Обивка и механизмы диванов и кроватей | Crispol";
   const description = isRo
-    ? "Carcasă din PAL și PFL, lamele stratificate, burete dens și arcuri, Eurocarte, pistoane 1200N, stofe Anti-gheare și Waterproof (+200 MDL/m²)."
-    : "Каркас из ДСП и ДВП, фанерные ламели, плотный поролон и пружинный блок, Еврокнижка, газлифт 1200N, ткани Антикоготь и Waterproof (+200 MDL/м²).";
+    ? "Compară texturile, alege o nuanță și cere o fotografie la lumină naturală. Vezi cum se extind canapelele și cum se ridică somiera."
+    : "Сравните обивку, выберите оттенок и запросите фото при дневном свете. Узнайте, как раскладываются диваны и открывается короб кровати.";
 
   return {
     title,
@@ -346,11 +346,11 @@ export function buildAboutMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
   const canonical = buildCanonicalUrl("/about", locale);
   const title = isRo
-    ? "Producție de mobilă din 1990 în Moldova | Crispol"
-    : "Производство мебели в Молдове с 1990 | Crispol";
+    ? "Atelierul de mobilă din Bălți | Crispol"
+    : "Мастерская Crispol в Бельцах с 1990 года";
   const description = isRo
-    ? "CRISPOL SRL (IDNO 1003602009025, Bălți, str. Pușkin 98): producem canapele și paturi din 1990. Peste 42 000 piese realizate, garanție 1,5 ani."
-    : "CRISPOL SRL (IDNO 1003602009025, Бельцы, ул. Пушкина 98): делаем диваны и кровати с 1990 года. Свыше 42 000 изделий, гарантия 1,5 года.";
+    ? "Din 1990 facem canapele și paturi la Bălți. Află cum alegem dimensiunile, coasem husele și livrăm mobila în Moldova."
+    : "С 1990 года делаем диваны и кровати в Бельцах. Как мы согласуем размеры, шьём чехлы и доставляем мебель по Молдове.";
 
   return {
     title,
@@ -366,11 +366,11 @@ export function buildReviewsMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
   const canonical = buildCanonicalUrl("/reviews", locale);
   const title = isRo
-    ? "Fotografii reale și recenzii clienți | Crispol"
-    : "Реальные фото и отзывы клиентов | Crispol";
+    ? "Recenzii și fotografii ale modelelor | Crispol"
+    : "Отзывы покупателей и фото мебели | Crispol";
   const description = isRo
-    ? `${CLIENT_REVIEWS.length} recenzii și fotografii reale fără retuș cu canapele și paturi Crispol din Chișinău, Bălți și Moldova. Vedeți modelele pe viu acasă.`
-    : `${CLIENT_REVIEWS.length} ${pluralRu(CLIENT_REVIEWS.length, "реальный отзыв", "реальных отзыва", "реальных отзывов")} и фото диванов и кроватей Crispol без ретуши из Кишинёва, Бельц и других городов Молдовы. Смотрите мебель вживую.`;
+    ? `${CLIENT_REVIEWS.length} recenzii despre canapelele și paturile Crispol. Citește experiențele clienților și vezi fotografiile modelelor.`
+    : `${CLIENT_REVIEWS.length} ${pluralRu(CLIENT_REVIEWS.length, "реальный отзыв", "реальных отзыва", "реальных отзывов")} о диванах и кроватях Crispol. Читайте истории покупателей и смотрите фотографии моделей.`;
 
   return {
     title,
@@ -395,8 +395,8 @@ export function buildContactsMetadata(locale: Locale): Metadata {
   const isRo = locale === "ro";
   const canonical = buildCanonicalUrl("/contacts", locale);
   const title = isRo
-    ? "Contacte fabrică Bălți și Chișinău | Crispol"
-    : "Контакты фабрики в Бельцах и Кишинёве | Crispol";
+    ? "Contacte și program în Bălți și Chișinău | Crispol"
+    : "Мастерская в Бельцах и самовывоз в Кишинёве | Crispol";
   const description = isRo
     ? "Fabrica Crispol în Bălți (str. Pușkin 98) și punctul din Chișinău (Calea Orheiului): +373 78 128 316, WhatsApp, Telegram, Viber, 999.md."
     : "Фабрика Crispol в Бельцах (ул. Пушкина 98) и точка выдачи в Кишинёве (Calea Orheiului): +373 78 128 316, WhatsApp, Telegram, Viber, 999.md.";
@@ -422,8 +422,8 @@ export function buildProductMetadata(product: Product, locale: Locale): Metadata
 
   const description = clampMetaDescription(
     isRo
-      ? `${categoryWord} ${product.name} de la Crispol (${formattedPrice} MDL). Spațiu de dormit ${formatDimension(product.sleepingArea, "ro")}, dimensiuni ${formatDimension(product.dimensions, "ro")}. Termen 1-2 săptămâni, livrare în Chișinău.`
-      : `${categoryWord} ${product.name} от Crispol (${formattedPrice} MDL). Спальное место ${product.sleepingArea}, габариты ${product.dimensions}. Срок 1-2 недели, доставка в Кишинёв и Бельцы.`
+      ? `${categoryWord} ${product.name} de la Crispol (${formattedPrice} MDL). Spațiu de dormit ${formatDimension(product.sleepingArea, "ro")}, dimensiuni ${formatDimension(product.dimensions, "ro")}. Alege tapițeria și verifică stocul.`
+      : `${categoryWord} ${product.name} от Crispol (${formattedPrice} MDL). Спальное место ${product.sleepingArea}, габариты ${product.dimensions}. Выберите ткань и уточните наличие.`
   );
 
   return {

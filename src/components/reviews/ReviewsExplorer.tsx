@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import dynamic from "next/dynamic";
+import { LightboxModal } from "@/components/product/LightboxModal";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -17,17 +17,12 @@ import {
   Send,
   Star,
 } from "lucide-react";
-import { Heading, More } from "@/components/ui/Signature";
+import { HomeReviews } from "@/components/home/HomeReviews";
 import { BRAND } from "@/data/brand";
 import type { ClientReview } from "@/data/reviews";
 import { UI_COPY } from "@/data/i18n";
 import { formatPriceMdl, getCategoryLabel, localizePath } from "@/lib/format";
 import type { Locale, ProductCategory, TestimonialProductMeta } from "@/types/catalog";
-
-const LightboxModal = dynamic(
-  () => import("@/components/product/LightboxModal").then((m) => m.LightboxModal),
-  { ssr: false }
-);
 
 interface ReviewsExplorerProps {
   locale: Locale;
@@ -55,10 +50,10 @@ export function ReviewsExplorer({
     activeIndex: number;
     title: string;
   } | null>(null);
-  const [lightboxActivated, setLightboxActivated] = useState(false);
-
-  if (lightboxState && !lightboxActivated) {
-    setLightboxActivated(true);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  function openImage(data: NonNullable<typeof lightboxState>) {
+    setLightboxState(data);
+    setLightboxOpen(true);
   }
 
   const sofaCount = useMemo(
@@ -140,26 +135,11 @@ export function ReviewsExplorer({
   const hasActiveFilter =
     categoryFilter !== "all" || selectedSlug !== "all" || searchQuery.trim() !== "";
 
-  const story = reviews[0];
   return (
     <div className="sig-wrap sig-page sig-reviews">
-      <div className="sig-split">
-        <div>
-          <Heading page label={isRo?"Recenzii":"Отзывы"} title={isRo?"Crispol acasă":"Crispol у вас дома"}>
-            <p>{isRo?"Recenzii":"Отзывы"} · {reviews.length} &nbsp; / &nbsp; {isRo?"Fotografii":"Фотографии"} · {totalRealPhotos}</p>
-          </Heading>
-          <blockquote lang={story.originalLang} className="sig-body">{story.originalText}</blockquote>
-          <p className="mt-4 text-sm">{story.authorName} · {story.city[locale]}</p>
-          <More href={localizePath("/catalog/"+story.productSlug,locale)}>{productMetaBySlug[story.productSlug]?.name}</More>
-        </div>
-        <button className="sig-frame w-full" onClick={()=>setLightboxState({images:story.realPhotos, activeIndex:Math.min(1,story.realPhotos.length-1),title:story.productSlug})} aria-label={t.product.fullscreen}>
-          <Image fill preload sizes="(max-width:820px) 92vw,45vw" src={story.realPhotos[1]??story.realPhotos[0]} alt={story.productSlug}/>
-          <Expand className="absolute right-4 bottom-4 size-11 bg-white p-3 rounded-full"/>
-        </button>
-      </div>
-
-      {/* Filter & Search Bar */}
-      <div className="sig-review-filter flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+      <HomeReviews page locale={locale} productMetaBySlug={productMetaBySlug}
+        count={isRo ? `${reviews.length} recenzii · ${totalRealPhotos} fotografii` : `Отзывы · ${reviews.length} / Фотографии · ${totalRealPhotos}`} />
+      <div id="review-list" className="sig-review-filter flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {(
             [
@@ -259,7 +239,7 @@ export function ReviewsExplorer({
           </p>
           <p className="mt-2 text-[14.5px] text-[#5A574F]">
             {isRo
-              ? "Resetați filtrele pentru a vedea toate cele 21 de modele cu fotografii reale."
+              ? "Resetează filtrele ca să vezi toate fotografiile."
               : "Сбросьте фильтр, чтобы увидеть все модели с реальными фотографиями."}
           </p>
           <button
@@ -302,12 +282,12 @@ export function ReviewsExplorer({
                 {/* Interactive Real Photo Mini-Gallery */}
                 <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#EFECE4]">
                   <Image
-                    src={activePhotoSrc}
+                    key={activePhotoSrc} src={activePhotoSrc}
                     alt={`${modelTitle} (${review.city[locale]})`}
                     fill
                     sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 360px"
                     onClick={() =>
-                      setLightboxState({
+                      openImage({
                         images: review.realPhotos,
                         activeIndex: activePhotoIdx,
                         title: `${modelTitle} · ${review.city[locale]}`,
@@ -324,7 +304,7 @@ export function ReviewsExplorer({
                     type="button"
                     aria-label={t.product.fullscreen}
                     onClick={() =>
-                      setLightboxState({
+                      openImage({
                         images: review.realPhotos,
                         activeIndex: activePhotoIdx,
                         title: `${modelTitle} · ${review.city[locale]}`,
@@ -443,12 +423,12 @@ export function ReviewsExplorer({
               </span>
             </div>
             <h2 className="font-display mt-3 text-[24px] font-medium tracking-[-0.02em] text-[#0F0F0F] sm:text-[28px]">
-              {isRo ? "Aveți deja mobilier Crispol?" : "Уже купили мебель Crispol?"}
+              {isRo ? "Ai deja mobilier Crispol?" : "Уже купили мебель Crispol?"}
             </h2>
             <p className="mt-1.5 text-[15px] leading-relaxed text-[#5A574F]">
               {isRo
-                ? "Trimiteți poze pe WhatsApp, Telegram sau Viber și vom adăuga recenzia dvs. pe site."
-                : "Пришлите фото в WhatsApp, Telegram или Viber, и мы добавим ваш отзыв на сайт."}
+                ? "Trimite-ne fotografii pe WhatsApp, Telegram sau Viber și spune-ne dacă le putem publica."
+                : "Пришлите фото в WhatsApp, Telegram или Viber и укажите, можно ли опубликовать его вместе с отзывом."}
             </p>
           </div>
 
@@ -484,17 +464,17 @@ export function ReviewsExplorer({
         </div>
       </section>
 
-      {/* Deferred Lightbox for Multi-Photo Viewing */}
-      {lightboxActivated && lightboxState && (
+      {/* Lightbox for Multi-Photo Viewing */}
+      {lightboxState && (
         <LightboxModal
-          isOpen={Boolean(lightboxState)}
+          isOpen={lightboxOpen}
           images={lightboxState.images}
           activeIndex={lightboxState.activeIndex}
           title={lightboxState.title}
           closeLabel={t.product.closeLightbox}
           prevLabel={t.product.prevPhoto}
           nextLabel={t.product.nextPhoto}
-          onClose={() => setLightboxState(null)}
+          onClose={() => setLightboxOpen(false)}
           onChangeIndex={(nextIdx) =>
             setLightboxState((prev) =>
               prev ? { ...prev, activeIndex: nextIdx } : prev

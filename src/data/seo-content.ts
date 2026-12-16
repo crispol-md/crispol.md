@@ -38,8 +38,8 @@ export const CATEGORY_SEO_CONTENT: Record<ProductCategory, CategorySeoContent> =
       ro: "Canapele de la producător în Moldova (14 modele)",
     },
     subtitle: {
-      ru: "Прямые, угловые и компактные диваны с «Еврокнижкой» для ежедневного сна, с прочной основой из ДСП/ЛДСП и бесплатной доставкой до подъезда в Кишинёв и Бельцы.",
-      ro: "Canapele drepte, colțare și modele compacte cu mecanism «Eurocarte» pentru somn zilnic, carcasă solidă din PAL și livrare gratuită până la scară în Chișinău și Bălți.",
+      ru: "Сравните габариты дивана и размер спального места. Нужен ящик для белья? Выберите «С коробом».",
+      ro: "Compară dimensiunile canapelei cu spațiul de dormit. Dacă vrei loc pentru lenjerie, filtrează modelele cu ladă.",
     },
     breadcrumbLabel: {
       ru: "Диваны",
@@ -48,16 +48,16 @@ export const CATEGORY_SEO_CONTENT: Record<ProductCategory, CategorySeoContent> =
     heroVideo: "/media/clips/couple-chess.mp4",
     heroPoster: "/media/clips/couple-chess-poster.jpg",
     guideEyebrow: {
-      ru: "Как мы делаем диваны Crispol",
-      ro: "Cum producem canapelele Crispol",
+      ru: "Перед заказом",
+      ro: "Înainte de comandă",
     },
     guideTitle: {
-      ru: "Честная цена производства без наценки кишинёвских салонов",
-      ro: "Preț corect de producție fără adaosul saloanelor din Chișinău",
+      ru: "Куда будет раскладываться диван?",
+      ro: "În ce direcție se deschide canapeaua?",
     },
     guideBody: {
-      ru: "Все 14 моделей диванов Crispol делаем полным циклом в Бельцах (CRISPOL SRL, ул. Пушкина 98, работаем с 1990 года). Внутри прочный каркас из ДСП, ЛДСП и ДВП, упругие фанерные ламели, поролон высокой плотности и пружинный блок (в ряде моделей пружина-змейка). Есть готовые модели на складе и пошив под заказ за 1-2 недели.",
-      ro: "Toate cele 14 modele de canapele Crispol sunt fabricate în ciclu complet la Bălți (CRISPOL SRL, str. Pușkin 98, din 1990). La interior folosim PAL, PAL melaminat și PFL, lamele din placaj stratificat, burete de densitate înaltă și bloc de arcuri. Avem modele pe stoc și execuție la comandă în 1-2 săptămâni.",
+      ru: "Измерьте свободное место перед сиденьем. У Nova спальная часть выдвигается вперёд, у Cloud сиденье делает шаг и освобождает место для спинки. Уточните полный размер разложенной модели с учётом подлокотников.",
+      ro: "Măsoară locul liber din fața șezutului. Nova se extinde în față, iar la Cloud șezutul se ridică și înaintează ca să facă loc spătarului. Verifică dimensiunile totale cu tot cu cotiere.",
     },
     highlights: [
       {
@@ -78,14 +78,14 @@ export const CATEGORY_SEO_CONTENT: Record<ProductCategory, CategorySeoContent> =
           ro: "Orice stofe cu poze la lumină naturală",
         },
         desc: {
-          ru: "Велюр, букле, рогожка, Антикоготь и усиленные водоотталкивающие ткани Waterproof (+200 MDL/м²). Высылаем фото и видео ткани при дневном свете.",
-          ro: "Velur, bucle, rogojină, Anti-gheare și stofe impermeabile Waterproof (+200 MDL/m²). Trimitem poze și video ale stofei la lumină naturală.",
+          ru: "Велюр, букле, рогожка, Антикоготь и Waterproof (+200 MDL/м²). Высылаем фото и видео ткани при дневном свете.",
+          ro: "Velur, bucle, rogojină, Anti-gheare și Waterproof (+200 MDL/m²). Trimitem poze și video ale stofei la lumină naturală.",
         },
       },
       {
         badge: "0 MDL · Кишинёв и Бельцы",
         title: {
-          ru: "Своя доставка и честные условия",
+          ru: "Когда платить за мебель",
           ro: "Livrare proprie și condiții transparente",
         },
         desc: {
@@ -121,8 +121,8 @@ export const CATEGORY_SEO_CONTENT: Record<ProductCategory, CategorySeoContent> =
           ro: "Aveți canapele în stoc sau cât durează la comandă?",
         },
         answer: {
-          ru: "Часть диванов есть готовыми на складе (привезём в ближайший рейс с оплатой при получении). Под заказ в выбранной ткани шьём за 1-2 недели с предоплатой 20%.",
-          ro: "O parte din canapele sunt gata în stoc și le livrăm la următoarea cursă cu plată la primire. La comandă în stofa aleasă producem în 1-2 săptămâni cu avans 20%.",
+          ru: "Часть диванов есть готовыми на складе (привезём в ближайший рейс с оплатой при получении). Под заказ в выбранной ткани шьём за 1–2 недели с предоплатой 20%.",
+          ro: "O parte din canapele sunt gata în stoc și le livrăm la următoarea cursă cu plată la primire. La comandă în stofa aleasă producem în 1–2 săptămâni cu avans 20%.",
         },
       },
       {
@@ -145,12 +145,12 @@ export const CATEGORY_SEO_CONTENT: Record<ProductCategory, CategorySeoContent> =
       ro: "Paturi Crispol · Moldova",
     },
     title: {
-      ru: "Мягкие кровати с подъёмным механизмом (17 моделей)",
-      ro: "Paturi tapițate cu mecanism de ridicare (17 modele)",
+      ru: "Кровати с мягким изголовьем, с коробом и без",
+      ro: "Paturi cu tăblie tapițată, cu sau fără ladă",
     },
     subtitle: {
-      ru: "Сделаем любой размер под ваш матрас (односпальную, 140×200, 160×200, 180×200, 200×200 см) с любым изголовьем из каталога. Упругие фанерные ламели и газлифт 1200N.",
-      ro: "Executăm orice dimensiune pentru salteaua dvs. (single, 140×200, 160×200, 180×200, 200×200 cm) cu orice tăblie din catalog. Lamele din placaj stratificat și pistoane 1200N.",
+      ru: "Сначала выберите размер матраса. Сравните ширину каркасов, чтобы оставить место для тумб и прохода.",
+      ro: "Pornește de la dimensiunea saltelei. Compară lățimea cadrelor ca să rămână loc pentru noptiere și pentru trecere.",
     },
     breadcrumbLabel: {
       ru: "Кровати",
@@ -163,12 +163,12 @@ export const CATEGORY_SEO_CONTENT: Record<ProductCategory, CategorySeoContent> =
       ro: "Construcția paturilor Crispol",
     },
     guideTitle: {
-      ru: "Отдельно указываем спальное место и внешние габариты каркаса",
-      ro: "Indicăm separat spațiul de dormit și dimensiunile exterioare ale cadrului",
+      ru: "Сколько места займёт кровать?",
+      ro: "Cât loc va ocupa patul?",
     },
     guideBody: {
-      ru: "В каталоге 17 моделей кроватей: популярные Siena, Linea, Como, Riva, Alba, Plana, Aero и компактные односпальные Lineo, Urban, Loft. Прочный каркас из ДСП, ЛДСП и ДВП, упругие фанерные ламели и газлифт 1200N с коробом для белья. Гарантия производителя 1,5 года.",
-      ro: "Catalogul include 17 modele de paturi: popularele Siena, Linea, Como, Riva, Alba, Plana, Aero și modelele single Lineo, Urban, Loft. Carcasă solidă din PAL și PFL, lamele elastice din placaj stratificat și pistoane 1200N cu ladă. Garanție 1,5 ani.",
+      ru: "Для одного матраса 160 × 200 см подойдут разные каркасы. Ширина Ligna — 165 см, Siena — 175 см, Como — 185 см. Для другого размера матраса уточните внешние габариты до заказа.",
+      ro: "Pentru aceeași saltea de 160 × 200 cm poți alege cadre diferite. Ligna are 165 cm lățime, Siena 175 cm, iar Como 185 cm. Pentru altă saltea, verifică dimensiunile exterioare înainte de comandă.",
     },
     highlights: [
       {
@@ -189,8 +189,8 @@ export const CATEGORY_SEO_CONTENT: Record<ProductCategory, CategorySeoContent> =
           ro: "Orice dimensiune pentru saltea",
         },
         desc: {
-          ru: "Собираем односпальные кровати, 140×200, 160×200, 180×200 и 200×200 см с любой понравившейся спинкой из каталога за 1-2 недели.",
-          ro: "Producem paturi single, 140×200, 160×200, 180×200 și 200×200 cm cu orice tăblie din catalog în 1-2 săptămâni.",
+          ru: "Собираем односпальные кровати, 140×200, 160×200, 180×200 и 200×200 см с любой понравившейся спинкой из каталога за 1–2 недели.",
+          ro: "Producem paturi single, 140×200, 160×200, 180×200 și 200×200 cm cu orice tăblie din catalog în 1–2 săptămâni.",
         },
       },
       {
@@ -233,7 +233,7 @@ export const CATEGORY_SEO_CONTENT: Record<ProductCategory, CategorySeoContent> =
         },
         answer: {
           ru: "Да. Сделаем любой размер под ваш матрас: односпальную, 140×200, 160×200, 180×200 или 200×200 см с любой понравившейся спинкой из каталога.",
-          ro: "Da. Putem realiza orice dimensiune pentru salteaua dvs.: single, 140×200, 160×200, 180×200 sau 200×200 cm cu orice tăblie din catalog.",
+          ro: "Da. Putem realiza orice dimensiune pentru salteaua ta: single, 140×200, 160×200, 180×200 sau 200×200 cm cu orice tăblie din catalog.",
         },
       },
       {
@@ -260,8 +260,8 @@ export const DELIVERY_PAGE_CONTENT = {
     ro: "Tarife transparente de livrare și montaj în toată Moldova",
   },
   subtitle: {
-    ru: "Бесплатная доставка до подъезда в Бельцы и Кишинёв каждую неделю (чт-пт). По Молдове 9 MDL/км в одну сторону (18 MDL/км туда-обратно от Бельц).",
-    ro: "Livrare gratuită până la scară în Bălți și Chișinău săptămânal (joi-vineri). În restul Moldovei 9 MDL/km într-un sens (18 MDL/km tur-retur din Bălți).",
+    ru: "За пределами Бельц и Кишинёва доставку считаем по маршруту и согласуем с вами до заказа.",
+    ro: "Pentru alte localități calculăm costul în funcție de traseu și îl confirmăm înainte de comandă.",
   },
   heroVideo: "/media/clips/family-story.mp4",
   heroPoster: "/media/clips/family-story-poster.jpg",
@@ -269,12 +269,12 @@ export const DELIVERY_PAGE_CONTENT = {
     {
       badge: { ru: "0 MDL до подъезда", ro: "0 MDL până la scară" },
       title: {
-        ru: "Кишинёв (рейсы каждый чт-пт)",
-        ro: "Chișinău (curse în fiecare joi-vineri)",
+        ru: "Кишинёв",
+        ro: "Chișinău",
       },
       areas: {
-        ru: "Все сектора Кишинёва и пригород. Машина выезжает из Бельц каждую неделю в четверг или пятницу, заранее даём прямой контакт водителя. Есть точка выдачи и хранения на Calea Orheiului.",
-        ro: "Toate sectoarele din Chișinău și suburbiile. Mașina pleacă din Bălți săptămânal joi sau vineri, oferim din timp numărul șoferului. Avem și punct de ridicare și depozitare pe Calea Orheiului.",
+        ru: "Едем из Бельц каждый четверг или пятницу. Заранее сообщим номер водителя. Самовывоз и хранение — на Calea Orheiului. По пригороду уточните адрес.",
+        ro: "Plecăm din Bălți joi sau vineri, în fiecare săptămână. Îți dăm din timp numărul șoferului. Poți păstra sau ridica mobila pe Calea Orheiului. Pentru suburbii, confirmă adresa cu noi.",
       },
       note: {
         ru: "Подъём в квартиру: 50 MDL/этаж (с лифтом или без). Сборка дивана или кровати без механизма: 200 MDL, кровать с подъёмником: 300 MDL.",
@@ -288,8 +288,8 @@ export const DELIVERY_PAGE_CONTENT = {
         ro: "Bălți (producție și salon)",
       },
       areas: {
-        ru: "Бесплатная доставка по всем районам г. Бельцы до подъезда. Можно также приехать лично на производство и в салон по адресу: г. Бельцы, ул. Пушкина 98 (Пн-Вс 09:00-20:00).",
-        ro: "Livrare gratuită în toate sectoarele mun. Bălți până la scară. Puteți vizita producția și salonul pe adresa: Bălți, str. Pușkin 98 (Lun-Dum 09:00-20:00).",
+        ru: "Можно забрать мебель из мастерской по договорённости. Адрес салона — ул. Пушкина 98, ежедневно с 09:00 до 20:00.",
+        ro: "Poți ridica mobila de la atelier cu o programare. Salonul de pe str. Pușkin 98 este deschis zilnic între 09:00 și 20:00.",
       },
       note: {
         ru: "Подъём на этаж: 50 MDL/этаж. Возможен самовывоз с производства по договорённости.",
@@ -319,8 +319,8 @@ export const DELIVERY_PAGE_CONTENT = {
     {
       step: "01",
       title: {
-        ru: "Наличие или заказ и фото тканей",
-        ro: "Stoc sau comandă și poze cu stofa",
+        ru: "Выбор обивки",
+        ro: "Alegerea stofei",
       },
       desc: {
         ru: "Проверяем наличие готовой модели на складе либо согласуем размер кровати и отправляем фото/видео ткани при дневном свете.",
@@ -330,34 +330,34 @@ export const DELIVERY_PAGE_CONTENT = {
     {
       step: "02",
       title: {
-        ru: "Оплата: наличие 0% аванса, под заказ 20%",
-        ro: "Achitare: din stoc fără avans, la comandă 20%",
+        ru: "Предоплата",
+        ro: "Avansul",
       },
       desc: {
-        ru: "Готовую мебель из наличия оплачиваете при получении. Под заказ (1-2 недели, редкие сложные до 3 недель) оформляем с предоплатой 20%.",
-        ro: "Mobilierul din stoc îl achitați la primire. La comandă (1-2 săptămâni, cazuri rare până la 3 săptămâni) cu avans de 20%.",
+        ru: "Из наличия — без аванса. Под заказ — 20% до начала работы. Срок изготовления 1–2 недели, до 3 недель для сложных заказов.",
+        ro: "Din stoc, fără avans. La comandă, 20% înainte de producție. Termenul este de 1–2 săptămâni, până la 3 pentru lucrări complexe.",
       },
     },
     {
       step: "03",
       title: {
-        ru: "Рейс и контакт водителя",
-        ro: "Cursă și contactul șoferului",
+        ru: "День доставки",
+        ro: "Ziua livrării",
       },
       desc: {
         ru: "В Кишинёв машина ходит каждую неделю в четверг или пятницу. Заранее даём контакт водителя, чтобы вам было удобно встретить груз.",
-        ro: "Spre Chișinău mașina pleacă săptămânal joi sau vineri. Vă oferim din timp contactul șoferului pentru a coordona preluarea.",
+        ro: "Spre Chișinău plecăm joi sau vineri. Îți dăm numărul șoferului ca să stabiliți ora.",
       },
     },
     {
       step: "04",
       title: {
-        ru: "Осмотр, остаток оплаты и гарантия 1,5 года",
-        ro: "Verificare, rest de plată și garanție 1,5 ani",
+        ru: "Осмотр и оплата",
+        ro: "Verificarea și plata",
       },
       desc: {
-        ru: "Вы осматриваете мебель, при необходимости заказываете подъём (50 MDL/этаж) и сборку (200-300 MDL), после чего оплачиваете остаток.",
-        ro: "Verificați mobila, puteți solicita urcare (50 MDL/etaj) și montaj (200-300 MDL), apoi achitați restul sumei.",
+        ru: "Осмотрите мебель, затем внесите остаток. Гарантия на конструкцию и механизмы — 18 месяцев при бережной эксплуатации.",
+        ro: "Verifică mobila, apoi achită restul. Structura și mecanismele au o garanție de 18 luni în condiții de utilizare atentă.",
       },
     },
   ],
@@ -378,8 +378,8 @@ export const DELIVERY_PAGE_CONTENT = {
         ro: "Este necesar avans înainte de producție?",
       },
       answer: {
-        ru: "Если модель уже готова в наличии на складе, предоплата не нужна: оплачиваете при получении. Если изготавливаем под заказ (1-2 недели), предоплата 20%, остаток 80% при получении после осмотра.",
-        ro: "Dacă modelul este deja gata în stoc, nu este nevoie de avans: achitați la primire. Dacă producem la comandă (1-2 săptămâni), avansul este de 20%, iar restul de 80% la primire după verificare.",
+        ru: "Готовую мебель оплачиваете после осмотра. Под заказ — аванс 20%, остальное при получении после осмотра.",
+        ro: "Pentru mobilierul din stoc plătești după verificare. La comandă achiți un avans de 20%, iar restul la primire, după verificare.",
       },
     },
     {

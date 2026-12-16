@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
 
@@ -25,18 +25,39 @@ export function YouTubeLazyPlayer({
 }: YouTubeLazyPlayerProps) {
   const [internalActivated, setInternalActivated] = useState(false);
   const isActivated =
-    typeof controlledActivated === "boolean" ? controlledActivated : internalActivated;
+    typeof controlledActivated === "boolean"
+      ? controlledActivated
+      : internalActivated;
+
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [offscreen, setOffscreen] = useState(false);
+  const playing = isActivated && !offscreen;
+  useEffect(() => {
+    const element = frame.current;
+    if (!element || !playing || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && !document.fullscreenElement)
+          setOffscreen(true);
+      },
+      { rootMargin: "160px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [playing]);
 
   const handleActivate = () => {
+    setOffscreen(false);
     setInternalActivated(true);
     onActivate?.();
   };
 
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#141311]">
-      {isActivated ? (
+      {playing ? (
         <div className="crispol-fade-in absolute inset-0 h-full w-full">
           <iframe
+            ref={frame}
             src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1&iv_load_policy=3`}
             title={title}
             referrerPolicy="strict-origin-when-cross-origin"

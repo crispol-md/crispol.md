@@ -27,10 +27,25 @@ interface HomePageViewProps {
 }
 
 export function HomePageView({ locale }: HomePageViewProps) {
+  const selection = ["trio", "siena", "cloud", "mars", "alba", "luna", "linea"]
+    .map(getProductBySlug)
+    .flatMap((model) =>
+      model
+        ? [
+            {
+              slug: model.slug,
+              name: model.name,
+              category: model.category,
+              priceMdl: model.priceMdl,
+              poster: model.renders[0],
+            },
+          ]
+        : [],
+    );
   const heroCopy = UI_COPY[locale].hero;
 
   const videoItems: VideoFeaturedItem[] = VIDEO_FEATURE_SLUGS.map((slug) =>
-    getProductBySlug(slug)
+    getProductBySlug(slug),
   )
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .map((p) => ({
@@ -62,7 +77,9 @@ export function HomePageView({ locale }: HomePageViewProps) {
       <JsonLd data={homeLd} />
       <HeroSection locale={locale} copy={heroCopy} slides={videoItems} />
       <CategoriesSection locale={locale} />
-      <LookbookSection locale={locale} />
+      {selection.length > 0 && (
+        <LookbookSection locale={locale} selection={selection} />
+      )}
       <MaterialsSection locale={locale} />
       <TechnologiesSection locale={locale} />
 

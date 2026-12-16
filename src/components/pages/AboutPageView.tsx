@@ -1,3 +1,4 @@
+import { Film } from "@/components/ui/Film";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -96,8 +97,8 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
             >
               <p>
                 {isRo
-                  ? "În atelierul nostru, drumul unei canapele începe cu debitarea panourilor. Aici asamblăm structura, coasem husele și tapițăm fiecare piesă."
-                  : "Диван начинается с раскроя плит. Здесь же, в нашей мастерской, мы собираем каркас, шьём чехлы и обиваем каждое изделие."}
+                  ? "Pornim de la dimensiunile camerei tale. Aici, pe strada Pușkin, debităm panourile, asamblăm cadrul și coasem husele. Înainte de a începe, stabilim împreună dimensiunile și tapițeria."
+                  : "Всё начинается с размеров вашей комнаты. Здесь, на улице Пушкина, мы раскраиваем плиты, собираем каркас и шьём чехлы. Прежде чем приступить к работе, сверяем с вами размер и обивку."}
               </p>
             </Heading>
             <div className="mt-6">
@@ -125,16 +126,7 @@ export function AboutPageView({ locale }: AboutPageViewProps) {
           ))}
         </div>
         <section className="sig-section sig-wrap sig-split">
-          <video
-            className="sig-clip"
-            controls
-            muted
-            playsInline
-            preload="none"
-            poster="/media/clips/dad-son-lego-poster.jpg"
-            src="/media/clips/dad-son-lego.mp4"
-            aria-label={isRo ? "Acasă" : "Дома"}
-          />
+          <Film name="dad-son-lego" title={isRo ? "Acasă" : "Дома"} locale={locale} />
           <div>
             <Heading
               title={isRo ? "Cum decurge comanda" : "Как проходит заказ"}

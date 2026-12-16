@@ -5,19 +5,15 @@ import Link from "next/link";
 import { CrispolLogo } from "@/components/brand/CrispolLogo";
 import { useApp } from "@/context/AppProviders";
 import { BRAND } from "@/data/brand";
-import { getAllProducts } from "@/data/catalog";
 import { localizePath } from "@/lib/format";
 
-export function Footer() {
+export function Footer({sofaCount, bedCount}: {sofaCount:number; bedCount:number}) {
   const { locale, switchLocale } = useApp();
   const [status, setStatus] = useState<
     "idle" | "pending" | "success" | "error"
   >("idle");
 
   const isRo = locale === "ro";
-  const allProducts = getAllProducts();
-  const sofaCount = allProducts.filter((p) => p.category === "sofas").length;
-  const bedCount = allProducts.filter((p) => p.category === "beds").length;
   const homeHref = localizePath("/", locale);
   const catalogHref = localizePath("/catalog", locale);
   const techHref = localizePath("/technologies", locale);
@@ -31,8 +27,8 @@ export function Footer() {
       links: [
         {
           label: isRo
-            ? `Catalog (${allProducts.length})`
-            : `Каталог (${allProducts.length})`,
+            ? `Catalog (${sofaCount + bedCount})`
+            : `Каталог (${sofaCount + bedCount})`,
           href: catalogHref,
         },
         {

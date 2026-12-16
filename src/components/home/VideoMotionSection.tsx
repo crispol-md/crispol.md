@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 import { Play } from "lucide-react";
@@ -20,6 +20,20 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
     items[0]?.slug ?? "nova",
   );
   const [isPlaying, setIsPlaying] = useState(false);
+  const film = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const element = film.current;
+    if (!element || !isPlaying || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && !document.fullscreenElement)
+          setIsPlaying(false);
+      },
+      { rootMargin: "160px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [isPlaying]);
 
   const activeIdx = Math.max(
     0,
@@ -59,6 +73,7 @@ export function VideoMotionSection({ locale, items }: VideoMotionSectionProps) {
         <div className="sig-frame">
           {isPlaying ? (
             <iframe
+              ref={film}
               className="size-full"
               title={activeProduct.name}
               src={

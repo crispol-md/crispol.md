@@ -1,6 +1,6 @@
 import { Heading, More } from "@/components/ui/Signature";
 import { HomeLifestyleBanner } from "./HomeLifestyleBanner";
-import { BRAND } from "@/data/brand";
+import { Origin } from "@/components/ui/Origin";
 import { localizePath } from "@/lib/format";
 import type { Locale } from "@/types/catalog";
 
@@ -10,13 +10,13 @@ export function ProductionAbout({ locale }: { locale: Locale }) {
     <section id="about" className="sig-section sig-split sig-wrap">
       <div>
         <Heading
-          label={(ro ? "Din " : "С ") + BRAND.foundedYear}
+          label={<Origin locale={locale} />}
           title={ro ? "Atelierul din Bălți" : "Мастерская в Бельцах"}
         >
           <p>
             {ro
-              ? "De la debitarea panourilor până la cusutul huselor și tapițare, toate etapele au loc în atelierul nostru. Livrăm mobila în toată Moldova."
-              : "Здесь мы раскраиваем плиты, собираем каркасы, шьём чехлы и обиваем мебель. Готовые диваны и кровати доставляем по всей Молдове."}
+              ? "Aici croim husele, asamblăm cadrele și tapițăm mobilierul. Poți discuta direct cu noi despre dimensiunile patului sau despre nuanța stofei."
+              : "Здесь мы собираем каркасы, шьём чехлы и обиваем мебель. С нами можно обсудить размер кровати под ваш матрас или попросить фото ткани при дневном свете."}
           </p>
         </Heading>
         <div className="mt-6">

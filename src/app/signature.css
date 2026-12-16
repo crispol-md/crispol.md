@@ -240,11 +240,11 @@ details[open] > :not(summary) {
   }
 }
 @media (max-width: 1120px) {
-  .store-bar nav[data-open="true"] a {
+  .store-bar nav a {
     font: 400 22px/1.25 var(--font-display);
     letter-spacing: -0.03em;
   }
-  .store-bar nav[data-open="true"] :is(a:nth-child(2), a:nth-child(3)) {
+  .store-bar nav :is(a:nth-child(2), a:nth-child(3)) {
     padding-left: 24px;
     font-size: 18px;
     color: var(--quiet);
@@ -335,7 +335,7 @@ details[open] > :not(summary) {
   stroke-width: 1.5;
 }
 .sig-fabric .sig-frame[aria-pressed="true"] img {
-  transform: scale(1.9);
+  transform: scale(1.36);
   transform-origin: var(--focus, center);
 }
 .sig-fabric [data-live-swatch] {
@@ -488,7 +488,7 @@ details[open] > :not(summary) {
 }
 @media (max-width: 465px) {
   .sig-colors {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 /* Catalogue */
@@ -916,33 +916,6 @@ details[open] > :not(summary) {
   }
 }
 /* Help and customer stories */
-.sig-delivery {
-  display: grid;
-  grid-template-columns: 18% 1fr;
-  align-items: center;
-  gap: var(--space);
-  padding: clamp(20px, 3vw, 50px);
-  background: var(--warm);
-  border-radius: var(--radius);
-}
-.sig-delivery > div {
-  min-width: 0;
-}
-.sig-building {
-  border: 1px solid var(--line);
-  font-size: 12px;
-  text-align: center;
-  color: var(--quiet);
-}
-.sig-building > div {
-  border-bottom: 1px solid var(--line);
-  padding: 3px;
-  transition: background-color var(--ease);
-}
-.sig-building [data-lit="true"] {
-  color: white;
-  background: var(--accent);
-}
 .sig-delivery h2,
 .sig-contact h2,
 .sig-steps h3 {
@@ -1032,24 +1005,10 @@ details[open] > :not(summary) {
   font-size: 16px;
   line-height: 1.6;
 }
-.sig-reviews > section {
+.sig-reviews > section:not(.story-gallery) {
   background: var(--warm);
   border: 0;
   padding: var(--space);
-}
-@media (max-width: 560px) {
-  .sig-delivery {
-    grid-template-columns: 38px 1fr;
-    gap: 14px;
-  }
-}
-@media (max-width: 380px) {
-  .sig-delivery {
-    grid-template-columns: 1fr;
-  }
-  .sig-building {
-    display: none;
-  }
 }
 .sig-contact-form form button[aria-pressed] {
   padding-inline: 4px;

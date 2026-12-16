@@ -23,8 +23,8 @@ const LIFESTYLE_SLIDES: LifestyleSlide[] = [
   },
   {
     src: "/media/renders/vesta/04.jpg",
-    altRu: "Котёнок на диване Vesta в износостойкой ткани Антикоготь",
-    altRo: "Pisoi pe canapeaua Vesta cu stofă rezistentă Anti-gheare",
+    altRu: "Котёнок на диване Vesta",
+    altRo: "Pisoi pe canapeaua Vesta",
     objectPosition: "object-[50%_42%]",
   },
   {
@@ -47,8 +47,8 @@ const LIFESTYLE_SLIDES: LifestyleSlide[] = [
   },
   {
     src: "/media/renders/riva/06.jpg",
-    altRu: "Запас прочности каркаса кровати Riva для активных детских игр",
-    altRo: "Cadru rezistent al patului Riva pentru jocurile copiilor",
+    altRu: "Дети играют на кровати Riva",
+    altRo: "Copii care se joacă pe patul Riva",
     objectPosition: "object-[50%_35%]",
   },
 ];

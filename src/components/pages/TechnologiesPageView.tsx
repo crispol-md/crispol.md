@@ -1,3 +1,5 @@
+import { BedAnatomy } from "@/components/ui/BedAnatomy";
+import { Film } from "@/components/ui/Film";
 import Image from "next/image";
 import { ConsultActionButton } from "@/components/ui/ConsultActionButton";
 import { Heading, More } from "@/components/ui/Signature";
@@ -24,8 +26,8 @@ export function TechnologiesPageView({ locale }: { locale: Locale }) {
           >
             <p>
               {ro
-                ? "Cum alegi structura, mecanismul și stofa potrivită pentru mobilierul tău."
-                : "Каркас, механизмы и ткани. Разберитесь в деталях до выбора модели."}
+                ? "Cum se extinde canapeaua, unde încape lenjeria și ce stofă să alegi dacă ai o pisică."
+                : "Как раскладывается диван, где хранить бельё и какую ткань выбрать, если дома кошка."}
             </p>
           </Heading>
           <div className="flex flex-wrap gap-6 mt-6">
@@ -33,27 +35,16 @@ export function TechnologiesPageView({ locale }: { locale: Locale }) {
             <More href="#mechanisms">{ro ? "Mecanisme" : "Механизмы"}</More>
           </div>
         </div>
-        <video
-          className="sig-clip"
-          controls
-          playsInline
-          preload="none"
-          muted
-          poster="/media/clips/tech-architecture-poster.jpg"
-          src="/media/clips/tech-architecture.mp4"
-          aria-label={copy.title}
+        <Film
+          name="tech-architecture"
+          title={copy.title}
+          locale={locale}
+          priority
         />
       </div>
       <MaterialsSection locale={locale} library />
       <section className="sig-wrap sig-section sig-split">
-        <div className="sig-frame">
-          <Image
-            src={TECHNOLOGIES[0].image}
-            alt={TECHNOLOGIES[0].alt[locale]}
-            fill
-            sizes="(max-width:820px) 92vw,48vw"
-          />
-        </div>
+        <BedAnatomy locale={locale} />
         <Heading label="01" title={TECHNOLOGIES[0].title[locale]}>
           <p>
             {TECHNOLOGIES[0].summary[locale]} {TECHNOLOGIES[0].detail[locale]}
@@ -97,15 +88,10 @@ export function TechnologiesPageView({ locale }: { locale: Locale }) {
         </div>
       </section>
       <section className="sig-wrap sig-section sig-split">
-        <video
-          className="sig-clip"
-          muted
-          controls
-          playsInline
-          preload="none"
-          src="/media/clips/kitten-anticlaw.mp4"
-          poster="/media/clips/kitten-anticlaw-poster.jpg"
-          aria-label={TECHNOLOGIES[2].alt[locale]}
+        <Film
+          name="kitten-anticlaw"
+          title={TECHNOLOGIES[2].alt[locale]}
+          locale={locale}
         />
         <Heading
           label="03"
@@ -133,24 +119,25 @@ export function TechnologiesPageView({ locale }: { locale: Locale }) {
             <ConsultActionButton label={copy.ctaConsult} />
           </div>
         </Heading>
-        <video
-          className="sig-clip"
-          controls
-          playsInline
-          muted
-          preload="none"
-          src="/media/clips/cat-bedroom.mp4"
-          poster="/media/clips/cat-bedroom-poster.jpg"
-          aria-label={copy.customTitle}
-        />
+        <Film name="cat-bedroom" title={copy.customTitle} locale={locale} />
       </section>
-      <section className="sig-wrap sig-section">
-        <Heading label="05" title={TECHNOLOGIES[4].title[locale]}>
-          <p>{TECHNOLOGIES[4].detail[locale]}</p>
-        </Heading>
-        <More href={localizePath("/about", locale)}>
-          {ro ? "Despre noi" : "О нас"}
-        </More>
+      <section className="sig-wrap sig-section sig-split">
+        <div className="sig-frame">
+          <Image
+            fill
+            sizes="(max-width:820px) 92vw,45vw"
+            src={TECHNOLOGIES[4].image}
+            alt={TECHNOLOGIES[4].alt[locale]}
+          />
+        </div>
+        <div>
+          <Heading label="05" title={TECHNOLOGIES[4].title[locale]}>
+            <p>{TECHNOLOGIES[4].detail[locale]}</p>
+          </Heading>
+          <More href={localizePath("/about", locale)}>
+            {ro ? "Despre noi" : "О нас"}
+          </More>
+        </div>
       </section>
     </article>
   );

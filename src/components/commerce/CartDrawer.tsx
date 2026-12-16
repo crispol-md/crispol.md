@@ -35,6 +35,7 @@ export function CartDrawer() {
     totalCount,
     totalMdl,
     updateQuantity,
+    addItem,
     removeItem,
     clearCart,
     isCartOpen,
@@ -50,6 +51,18 @@ export function CartDrawer() {
   const [contactMethod, setContactMethod] = useState<ContactMethod>("whatsapp");
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [removed,setRemoved]=useState<(typeof items)[number] | null>(null);
+  function remove(item:(typeof items)[number]){
+    setRemoved(item);
+    removeItem(item.id);
+  }
+  function restore(){
+    if(!removed) return;
+    const {textureId,colorId,quantity,config}=removed;
+    addItem({...removed,priceMdl:removed.basePriceMdl??removed.priceMdl,defaultTextureId:textureId,defaultColorId:colorId},
+      {textureId,colorId,quantity,config,openDrawer:false});
+    setRemoved(null);
+  }
   const [errorMsg, setErrorMsg] = useState("");
   const [confirmed, setConfirmed] = useState<{
     response: OrderResponse;
@@ -61,6 +74,7 @@ export function CartDrawer() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isCartOpen) {
+        setRemoved(null);
         setCartOpen(false);
       }
     };
@@ -71,6 +85,7 @@ export function CartDrawer() {
   const dialogRef = useCheckoutDialog(isCartOpen);
 
   const handleClose = () => {
+    setRemoved(null);
     setCartOpen(false);
     if (confirmed) {
       setTimeout(() => setConfirmed(null), 250);
@@ -90,7 +105,9 @@ export function CartDrawer() {
     setErrorMsg("");
 
     if (name.trim().length < 2 || phone.replace(/\D/g, "").length < 6) {
-      setErrorMsg(t.cart.validationError);
+      const invalidName=name.trim().length<2;
+      setErrorMsg(invalidName ? (locale==="ro"?"Scrie cel puțin două caractere pentru nume.":"Укажите имя, минимум два символа.") : (locale==="ro"?"Verifică numărul de telefon. Sunt necesare cel puțin 6 cifre.":"Проверьте телефон. Нужно не менее 6 цифр."));
+      document.getElementById(invalidName?"cart-name":"cart-phone")?.focus();
       return;
     }
 
@@ -144,6 +161,7 @@ export function CartDrawer() {
         setErrorMsg(t.cart.submitError);
         return;
       }
+      setRemoved(null);
       setConfirmed({
         response: data,
         summaryPayload,
@@ -211,6 +229,12 @@ export function CartDrawer() {
           </button>
         </div>
 
+        {removed && !confirmed && (
+          <div className="undo-item sig-motion" role="status">
+            <span>{removed.name} · {locale==="ro"?"Eliminat din coș":"Удалено из корзины"}</span>
+            <button type="button" onClick={restore}>{locale==="ro"?"Restabilește":"Вернуть"}</button>
+          </div>
+        )}
         {/* Body */}
         <div className="no-scrollbar flex-1 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
           {confirmed ? (
@@ -380,8 +404,8 @@ export function CartDrawer() {
                             </Link>
                             <button
                               type="button"
-                              onClick={() => removeItem(item.id)}
-                              aria-label={t.cart.remove}
+                              onClick={() => remove(item)}
+                              aria-label={t.cart.remove+" "+item.name}
                               className="rounded-full p-2 text-stone-600 transition-colors hover:bg-white hover:text-stone-900"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -442,13 +466,13 @@ export function CartDrawer() {
                             <div className="inline-flex items-center rounded-full border border-stone-300 bg-white p-0.5">
                               <button
                                 type="button"
-                                onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                onClick={() => item.quantity===1 ? remove(item) : updateQuantity(item.id, item.quantity - 1)}
                                 aria-label={locale==="ro"?"Scade cantitatea":"Уменьшить количество"}
                                 className="flex h-10 w-10 items-center justify-center rounded-full text-stone-900 transition-colors hover:bg-white active:scale-90"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
-                              <span className="font-mono-tech min-w-7 text-center text-[13px] font-medium text-stone-900">
+                              <span key={item.quantity} className="price-change font-mono-tech min-w-7 text-center text-[13px] font-medium text-stone-900">
                                 {item.quantity}
                               </span>
                               <button

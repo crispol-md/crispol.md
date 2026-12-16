@@ -87,7 +87,9 @@ export function QuickBookModal() {
     setErrorMsg("");
 
     if (name.trim().length < 2 || phone.replace(/\D/g, "").length < 6) {
-      setErrorMsg(t.cart.validationError);
+      const invalidName=name.trim().length<2;
+      setErrorMsg(invalidName ? (locale==="ro"?"Scrie cel puțin două caractere pentru nume.":"Укажите имя, минимум два символа.") : (locale==="ro"?"Verifică numărul de telefon. Sunt necesare cel puțin 6 cifre.":"Проверьте телефон. Нужно не менее 6 цифр."));
+      document.getElementById(invalidName?"quick-name":"quick-phone")?.focus();
       return;
     }
 

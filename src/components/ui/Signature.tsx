@@ -8,7 +8,7 @@ export function Heading({
   page,
   children,
 }: {
-  label?: string;
+  label?: ReactNode;
   title: ReactNode;
   page?: boolean;
   children?: ReactNode;

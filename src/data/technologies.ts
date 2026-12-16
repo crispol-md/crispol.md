@@ -29,8 +29,8 @@ export const TECHNOLOGIES: TechnologyStep[] = [
       ro: "Asamblăm o bază rigidă din PAL, PAL melaminat și PFL.",
     },
     detail: {
-      ru: "Внутри диванов и кроватей работают упругие фанерные ламели, мебельный поролон высокой плотности и пружинный блок (в ряде моделей используется пружина-змейка). Такая основа держит форму годами и подходит для ежедневного сна.",
-      ro: "La interior folosim lamele elastice din placaj stratificat, burete de mobilier de densitate înaltă și bloc de arcuri (în anumite modele arc sinusoidal). Structura își păstrează fermitatea ani la rând.",
+      ru: "В кроватях матрас поддерживают упругие фанерные ламели. В диванах за посадку отвечают плотный поролон и пружины. В зависимости от модели это блок или пружина-змейка.",
+      ro: "La paturi, lamelele elastice din placaj susțin salteaua. La canapele, confortul șezutului depinde de spumă și de tipul arcurilor. Folosim blocuri de arcuri sau arcuri sinusoidale, în funcție de model.",
     },
     image: "/media/renders/riva/04.jpg",
     alt: {
@@ -45,12 +45,12 @@ export const TECHNOLOGIES: TechnologyStep[] = [
       ro: "Eurocarte · Pistoane 1200N",
     },
     title: {
-      ru: "Механизмы диванов и кроватей",
-      ro: "Mecanisme pentru canapele și paturi",
+      ru: "Как раскрывается мебель",
+      ro: "Cum se deschide fiecare model",
     },
     summary: {
-      ru: "Простая ежедневная раскладка диванов и лёгкий подъём матраса с доступом к коробу.",
-      ro: "Extindere simplă zilnică pentru canapele și ridicare ușoară a saltelei spre ladă.",
+      ru: "Проверьте, куда выдвигается сиденье и сколько места останется для прохода.",
+      ro: "Verifică în ce direcție se extinde șezutul și cât loc rămâne pentru trecere.",
     },
     detail: {
       ru: "Основной механизм наших диванов: проверенная «Еврокнижка» в разных модификациях (выкатная и шаговый пантограф), а также «Дельфин», «Книжка» и «Клик-Кляк». На кровати с коробом ставим усиленный газлифт 1200N.",
@@ -91,8 +91,8 @@ export const TECHNOLOGIES: TechnologyStep[] = [
   {
     index: "04",
     spec: {
-      ru: "Любой размер кровати · Срок 1-2 недели",
-      ro: "Orice dimensiune pat · Termen 1-2 săptămâni",
+      ru: "Любой размер кровати · Срок 1–2 недели",
+      ro: "Orice dimensiune pat · Termen 1–2 săptămâni",
     },
     title: {
       ru: "Кровать по размеру матраса",
@@ -100,11 +100,11 @@ export const TECHNOLOGIES: TechnologyStep[] = [
     },
     summary: {
       ru: "Сделаем кровать под ваш матрас с любой спинкой из каталога без долгого ожидания.",
-      ro: "Executăm patul după salteaua dvs. cu orice tăblie din catalog, fără așteptare lungă.",
+      ro: "Executăm patul după salteaua ta cu orice tăblie din catalog, fără așteptare lungă.",
     },
     detail: {
-      ru: "Изготавливаем односпальные кровати, 140×200, 160×200, 180×200 и 200×200 см. Часть моделей держим готовыми в наличии, а под заказ шьём за 1-2 недели (редкие сложные заказы до 3 недель, предупреждаем сразу).",
-      ro: "Producem paturi single, 140×200, 160×200, 180×200 și 200×200 cm. O parte din modele sunt pe stoc, iar la comandă le realizăm în 1-2 săptămâni (comenzile complexe rare până la 3 săptămâni, anunțăm din timp).",
+      ru: "Изготавливаем односпальные кровати, 140×200, 160×200, 180×200 и 200×200 см. Часть моделей держим готовыми в наличии, а под заказ шьём за 1–2 недели (редкие сложные заказы до 3 недель, предупреждаем сразу).",
+      ro: "Producem paturi single, 140×200, 160×200, 180×200 și 200×200 cm. O parte din modele sunt pe stoc, iar la comandă le realizăm în 1–2 săptămâni (comenzile complexe rare până la 3 săptămâni, anunțăm din timp).",
     },
     image: "/media/renders/siena/01.jpg",
     alt: {
@@ -157,7 +157,7 @@ export const MECHANISMS_DETAIL: MechanismDetail[] = [
     category: { ru: "Диваны для ежедневного сна", ro: "Canapele pentru somn zilnic" },
     spec: { ru: "Основной механизм", ro: "Mecanism principal" },
     summary: {
-      ru: "Сиденье выдвигается вперёд, а спинка опускается на его место, образуя ровную поверхность без стыков и перепадов.",
+      ru: "Сиденье выдвигается вперёд, а спинка опускается на его место, образуя ровную поверхность для сна.",
       ro: "Șezutul glisează înainte, iar spătarul coboară în locul lui, formând o suprafață dreaptă fără denivelări.",
     },
     bestFor: {

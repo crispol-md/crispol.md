@@ -51,8 +51,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       ro: "Cât costă livrarea, urcarea la etaj și montajul?",
     },
     answer: {
-      ru: "В Бельцах и Кишинёве доставляем бесплатно до подъезда. Другие маршруты из Бельц — 9 MDL/км в одну сторону или 18 MDL/км туда и обратно. Стоимость маршрута уточним до заказа. Подъём с лифтом и без — 50 MDL за этаж. Сборка дивана или кровати без подъёмника — 200 MDL, с подъёмником — 300 MDL.",
-      ro: "În Bălți și Chișinău livrăm gratuit până la scară. Pentru alte localități, tariful din Bălți este de 9 MDL/km într-un sens sau 18 MDL/km tur-retur. Confirmăm suma înainte de comandă. Urcarea costă 50 MDL pe etaj, cu sau fără lift. Montajul costă 200 MDL pentru canapele și paturi simple sau 300 MDL pentru paturi cu mecanism de ridicare.",
+      ru: "В Бельцах и Кишинёве доставляем бесплатно до подъезда. Другие маршруты из Бельц — 9 MDL/км в одну сторону (18 MDL/км туда и обратно от Бельц). Стоимость маршрута уточним до заказа. Подъём с лифтом и без — 50 MDL за этаж. Сборка дивана или кровати без подъёмника — 200 MDL, с подъёмником — 300 MDL.",
+      ro: "În Bălți și Chișinău livrăm gratuit până la scară. Pentru alte localități, tariful din Bălți este de 9 MDL/km într-un sens (18 MDL/km tur-retur din Bălți). Confirmăm suma înainte de comandă. Urcarea costă 50 MDL pe etaj, cu sau fără lift. Montajul costă 200 MDL pentru canapele și paturi fără mecanism de ridicare sau 300 MDL pentru paturi cu mecanism de ridicare.",
     },
   },
   {

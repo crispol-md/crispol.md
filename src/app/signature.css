@@ -598,7 +598,7 @@ details[open] > :not(summary) {
   margin: 0;
   padding: 3px;
 }
-.product-gallery .aspect-video > button {
+.product-gallery .gallery-arrow {
   border-radius: 50%;
   width: 44px;
   height: 44px;

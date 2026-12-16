@@ -543,7 +543,12 @@ export function ProductDetailView({
                   />
                 </div>
               ) : (
-                <button type="button" className="absolute inset-0 cursor-zoom-in" onClick={()=>setLightboxOpen(true)}>
+                <button
+                  type="button"
+                  aria-label={t.product.fullscreen}
+                  className="absolute inset-0 size-full cursor-zoom-in"
+                  onClick={() => setLightboxOpen(true)}
+                >
                   <PhotoTransition
                     direction={direction}
                     src={product.renders[safePhotoIndex]}
@@ -596,7 +601,7 @@ export function ProductDetailView({
                     type="button"
                     onClick={stepPrev}
                     aria-label={t.product.prevPhoto}
-                    className="glass-light absolute top-1/2 left-3 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-[#0F0F0F] transition-transform duration-300 hover:scale-105"
+                    className="gallery-arrow glass-light absolute top-1/2 left-3 z-10 flex -translate-y-1/2 items-center justify-center text-[#0F0F0F] transition-transform duration-300 hover:scale-105"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -604,7 +609,7 @@ export function ProductDetailView({
                     type="button"
                     onClick={stepNext}
                     aria-label={t.product.nextPhoto}
-                    className="glass-light absolute top-1/2 right-3 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-[#0F0F0F] transition-transform duration-300 hover:scale-105"
+                    className="gallery-arrow glass-light absolute top-1/2 right-3 z-10 flex -translate-y-1/2 items-center justify-center text-[#0F0F0F] transition-transform duration-300 hover:scale-105"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>

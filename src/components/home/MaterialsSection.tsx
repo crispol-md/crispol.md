@@ -1,7 +1,8 @@
 "use client";
+import { PhotoTransition } from "@/components/ui/PhotoTransition";
 
 import { useState } from "react";
-import Image from "next/image";
+
 import { ArrowRight, ZoomIn, ZoomOut } from "lucide-react";
 import { Heading, More } from "@/components/ui/Signature";
 import { useApp } from "@/context/AppProviders";
@@ -55,10 +56,8 @@ export function MaterialsSection({
               e.currentTarget.style.removeProperty("--focus")
             }
           >
-            <Image
-              key={texture.id}
+            <PhotoTransition
               src={texture.image}
-              fill
               sizes={zoom ? "1440px" : "(max-width:820px) 92vw,48vw"}
               alt={ro ? "Detaliu de tapițerie" : "Фрагмент обивки"}
             />

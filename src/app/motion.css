@@ -1,0 +1,351 @@
+:root {
+  --motion-enter: 640ms;
+  --motion-stagger: 70ms;
+  --motion-drawer: 320ms var(--motion-curve);
+}
+@keyframes enter-photo {
+  from {
+    opacity: 0.22;
+    clip-path: inset(5% 4% 12% round var(--radius));
+    scale: 0.982;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 round var(--radius));
+    scale: 1;
+  }
+}
+@keyframes enter-copy {
+  from {
+    opacity: 0.08;
+    translate: 0 26px;
+  }
+}
+@keyframes enter-number {
+  from {
+    opacity: 0.12;
+    translate: 0 0.8em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-kind][data-revealed="true"] {
+    animation: enter-copy var(--motion-enter) var(--motion-curve) backwards;
+  }
+  [data-motion-kind="photo"][data-revealed="true"] {
+    animation-name: enter-photo;
+    animation-duration: 820ms;
+  }
+  [data-motion-kind="list"][data-revealed="true"],
+  .collections > a:last-child[data-revealed="true"] {
+    animation-delay: var(--motion-stagger);
+  }
+  [data-motion-kind="card"][data-revealed="true"] {
+    animation: crispol-reveal-in var(--reveal-duration) var(--motion-curve)
+      var(--reveal-delay) backwards;
+  }
+  .sig-steps > div[data-revealed="true"]:nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .sig-steps > div[data-revealed="true"]:nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .sig-steps > div[data-revealed="true"]:nth-child(4) {
+    animation-delay: 210ms;
+  }
+  [data-revealed="true"] .founding i {
+    animation: enter-number var(--motion-story) backwards;
+  }
+}
+.output-count,
+.founding,
+.founding i {
+  font: inherit;
+}
+.output-count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.founding i {
+  display: inline-block;
+}
+.founding {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+}
+
+[data-photo="pending"] {
+  opacity: 0;
+}
+.sig-frame.studio {
+  background: radial-gradient(ellipse at 48% 30%, #faf8f3, #eae5dc);
+}
+.studio img.cutout {
+  object-fit: contain;
+  padding: 7% 6% 13%;
+  filter: drop-shadow(0 9px 6px #34190022);
+  transition: scale var(--motion-story);
+}
+.studio img.room {
+  opacity: 0;
+  scale: 1.045;
+  transition:
+    opacity var(--motion-image),
+    scale var(--motion-story);
+}
+.studio[data-interior="true"] img.cutout {
+  scale: 0.965;
+}
+.studio[data-interior="true"] img.room:not(.alternate),
+.studio[data-interior="true"] img.alternate[data-active="true"][data-ready] {
+  opacity: 1;
+  scale: 1;
+}
+.studio .sig-angle {
+  bottom: 8px;
+  right: 8px;
+  background: #fffcf4ed;
+  color: var(--text);
+  min-height: 38px;
+}
+@media (hover: none) {
+  .studio .sig-angle {
+    min-height: 44px;
+  }
+}
+
+/* Trio 01, original photograph 1.79:1. Match the cutout to the room's
+   object-fit:cover rectangle, independent of the surrounding grid. */
+.trio-study {
+  display: none;
+}
+@keyframes room-light {
+  from {
+    mask-position: 0 100%;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+@keyframes room-arrival {
+  0% {
+    translate: -7% -10%;
+    scale: 0.86;
+  }
+  65%,
+  100% {
+    translate: none;
+    scale: 1;
+  }
+}
+@keyframes room-dissolve {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (width: 1cqw) {
+    .sig-book .sig-frame {
+      view-timeline-name: --interior;
+    }
+    .trio-study {
+      position: absolute;
+      inset: 0;
+      display: block;
+      container-type: size;
+      pointer-events: none;
+      animation: room-dissolve linear both;
+      animation-timeline: --interior;
+      animation-range: entry 85% entry 100%;
+    }
+    .trio-study::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 45% 20%, #fffcf6, #e1d9cb);
+      mask-image: linear-gradient(167deg, transparent 38%, #000 62%);
+      mask-size: 100% 450%;
+      animation: room-light ease-in-out both;
+      animation-timeline: --interior;
+      animation-range: entry 36% entry 99%;
+    }
+    .trio-model {
+      position: absolute;
+      width: max(66.3cqw, 118.9cqh);
+      aspect-ratio: 2.106;
+      left: calc(50% - max(26.2cqw, 47cqh));
+      top: calc(50% - max(8.5cqw, 15.25cqh));
+      filter: drop-shadow(0 14px 10px #3822162b);
+      animation: room-arrival ease-out both;
+      animation-timeline: --interior;
+      animation-range: entry 8% entry 96%;
+    }
+    .sig-book .trio-model img {
+      object-fit: contain;
+      transform: none;
+    }
+    @media (max-width: 820px) {
+      .trio-model {
+        filter: none;
+        animation: none;
+      }
+      .trio-study::before {
+        mask: none;
+        animation: none;
+      }
+      .trio-study {
+        animation-range: entry 25% entry 100%;
+      }
+    }
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes lens-in {
+  from {
+    scale: 0.96;
+    opacity: 0.3;
+  }
+}
+@keyframes count-pulse {
+  40% {
+    scale: 1.18;
+    color: var(--accent);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0.6;
+    translate: 0 8px;
+  }
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    translate: -8px 0;
+  }
+}
+[data-cart-drawer] > div:first-child {
+  flex-shrink: 0;
+}
+[data-cart-drawer][data-closing="true"] {
+  translate: 103% 0;
+}
+[data-cart-drawer] .no-scrollbar {
+  scroll-padding: 12px;
+}
+[data-cart-drawer] form {
+  transition: background-color var(--motion-panel);
+}
+[data-cart-drawer] form:focus-within {
+  background: var(--warm);
+}
+:is(button, a, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-cart-drawer][data-closing="false"] {
+    animation: drawer-in var(--motion-drawer);
+  }
+  [data-cart-drawer][data-closing="true"] {
+    transition: translate var(--motion-drawer);
+  }
+  [data-cart-drawer] .no-scrollbar > div {
+    animation: sig-rise var(--motion-panel);
+  }
+  #cart-count {
+    animation: count-pulse var(--motion-image);
+  }
+  [data-lightbox="open"] > div:nth-child(2) {
+    animation: lens-in var(--motion-panel);
+  }
+  [data-lightbox="closing"] > div:nth-child(2) {
+    scale: 0.96;
+    transition: scale 240ms var(--motion-curve);
+  }
+  main:not(:has(.showroom)) > article,
+  .sig-catalog,
+  .product-heading,
+  .sig-reviews {
+    animation: page-in var(--motion-panel);
+  }
+  .sig-more,
+  .sig-button,
+  .showroom-actions a,
+  .store-bar a,
+  .checkout-sheet button {
+    transition:
+      background-color var(--motion-panel),
+      color var(--motion-touch),
+      scale var(--motion-touch),
+      box-shadow var(--motion-panel);
+  }
+  :is(
+      .sig-more,
+      .sig-button,
+      .store-cart,
+      .sig-arrows button,
+      .step-floor button,
+      .collections a,
+      .glass-btn-light
+    )
+    svg {
+    transition:
+      transform var(--motion-panel),
+      scale var(--motion-panel);
+  }
+  :is(.sig-more, .checkout-sheet button, .store-bar a):active {
+    scale: 0.966;
+  }
+  @media (hover: hover) {
+    .sig-button:hover,
+    .showroom-actions a:first-child:hover {
+      box-shadow: 0 6px 16px #422e1626;
+    }
+    .sig-more:hover svg,
+    .sig-button:hover svg,
+    .collections a:hover svg {
+      scale: 1.13;
+    }
+    .collections a:hover svg {
+      transform: translate(2px, -2px);
+    }
+    .store-cart:hover svg {
+      transform: rotate(-9deg);
+    }
+    .sig-arrows button:hover svg,
+    .step-floor button:not(:disabled):hover svg {
+      scale: 1.18;
+    }
+    .step-floor button:not(:disabled):hover,
+    .sig-tabs button:hover {
+      background: #83533313;
+    }
+    .studio .sig-angle:hover {
+      background: var(--text);
+      color: white;
+    }
+  }
+  @media (max-width: 1120px) {
+    .store-bar nav[data-open="true"] a {
+      animation: nav-in var(--motion-panel) backwards;
+    }
+    .store-bar nav[data-open="true"] a:nth-child(n + 3) {
+      animation-delay: 45ms;
+    }
+    .store-bar nav[data-open="true"] a:nth-child(n + 6) {
+      animation-delay: 85ms;
+    }
+    .store-menu svg {
+      animation: nav-in var(--motion-panel);
+    }
+  }
+}

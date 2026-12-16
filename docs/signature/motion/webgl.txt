@@ -1,0 +1,34 @@
+ru- initial [
+  'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)',
+  564,
+  511,
+  [
+    { time: 311, calls: 100, triangles: 239476 },
+    { time: 333, calls: 46, triangles: 89870 }
+  ]
+]
+flight {
+  frames: 52,
+  elapsed: 848,
+  mid: { time: 2531, calls: 32, triangles: 54706 },
+  peak: 105506
+}
+picked 450 MDL
+PASS ru-
+ro- initial [
+  'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)',
+  525,
+  538,
+  [
+    { time: 374, calls: 100, triangles: 239476 },
+    { time: 399, calls: 50, triangles: 97206 }
+  ]
+]
+flight {
+  frames: 52,
+  elapsed: 846,
+  mid: { time: 2610, calls: 38, triangles: 65114 },
+  peak: 110106
+}
+touch scroll 125
+PASS ro-

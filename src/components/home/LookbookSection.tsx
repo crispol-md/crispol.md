@@ -1,4 +1,5 @@
 "use client";
+import { PhotoTransition } from "@/components/ui/PhotoTransition";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,6 +20,7 @@ export function LookbookSection({
   selection: Selection[];
 }) {
   const [index, setIndex] = useState(0);
+  const [explored, setExplored] = useState(false);
   const ro = locale === "ro";
   const item = selection[index];
   const base = localizePath("/catalog", locale);
@@ -33,14 +35,23 @@ export function LookbookSection({
       </div>
       <div className="sig-split sig-book">
         <Link className="sig-frame" href={base + "/" + item.slug}>
-          <Image
-            key={item.slug}
-            className="sig-motion"
+          <PhotoTransition
             src={item.poster}
             alt={item.name}
-            fill
             sizes="(max-width:820px) 92vw, 58vw"
           />
+          {!explored && item.slug === "trio" && (
+            <div className="trio-study" aria-hidden="true">
+              <div className="trio-model">
+                <Image
+                  src="/media/catalog/cutouts/trio.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width:820px) 80vw,45vw"
+                />
+              </div>
+            </div>
+          )}
           <span>
             {getCategoryLabel(item.category, locale)} {item.name}{" "}
             <ArrowUpRight />
@@ -50,7 +61,10 @@ export function LookbookSection({
           {selection.map((model, i) => (
             <button
               key={model.slug}
-              onClick={() => setIndex(i)}
+              onClick={() => {
+                setExplored(true);
+                setIndex(i);
+              }}
               aria-pressed={i === index}
             >
               <span>{model.name}</span>

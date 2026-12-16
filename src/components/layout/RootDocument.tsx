@@ -3,6 +3,7 @@ import React from "react";
 import "@/app/globals.css";
 import { AppProviders } from "@/context/AppProviders";
 import { DynamicIslandHeader } from "@/components/layout/DynamicIslandHeader";
+import { MotionSystem } from "@/components/ui/MotionReveal";
 import { Footer } from "@/components/layout/Footer";
 import { DeferredGlobalUI } from "@/components/layout/DeferredGlobalUI";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -24,6 +25,7 @@ export function RootDocument({ locale, children }: RootDocumentProps) {
       <body className="min-h-screen bg-[#F7F5EE] text-[#0F0F0F] antialiased">
         <JsonLd data={globalGraphLd} />
         <AppProviders>
+          <MotionSystem />
           <DynamicIslandHeader />
           <main className="min-h-[75vh]">{children}</main>
           <Footer

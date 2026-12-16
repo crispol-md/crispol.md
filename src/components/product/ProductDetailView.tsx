@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { YouTubeLazyPlayer } from "@/components/product/YouTubeLazyPlayer";
+import { PhotoTransition } from "@/components/ui/PhotoTransition";
 import { Reveal } from "@/components/ui/MotionReveal";
 import { useApp } from "@/context/AppProviders";
 import {
@@ -542,24 +543,17 @@ export function ProductDetailView({
                   />
                 </div>
               ) : (
-                <div
-                  key={activeIndex}
-                  style={{ animation: activeIndex === 0 ? "none" : undefined }}
-                  className={`absolute inset-0 ${
-                    direction >= 0 ? "crispol-slide-next" : "crispol-slide-prev"
-                  }`}
-                >
-                  <Image
+                <button type="button" className="absolute inset-0 cursor-zoom-in" onClick={()=>setLightboxOpen(true)}>
+                  <PhotoTransition
+                    direction={direction}
                     src={product.renders[safePhotoIndex]}
                     alt={`${fullModelTitle} · ${safePhotoIndex + 1}`}
-                    fill
                     fetchPriority="high" preload={activeIndex === 0}
                     quality={85}
                     sizes="(max-width: 1024px) 92vw, 53vw"
-                    onClick={() => setLightboxOpen(true)}
-                    className="cursor-zoom-in object-cover"
+                    className="object-cover"
                   />
-                </div>
+                </button>
               )}
 
               {/* Invisible preloading of adjacent slides for 0ms navigation */}

@@ -31,29 +31,7 @@ export function DeliveryStudy({ locale }: { locale: Locale }) {
       : "До подъезда";
   return (
     <section id="lift" className="sig-delivery sig-fields">
-      <div className="facade-scene">
-        <div className="facade-frame">
-          <Facade floor={floor} />
-          {[0, 1, 2, 3, 4].map((row) => {
-            const value = Math.max(5, floor) - row;
-            return (
-              <button
-                key={value}
-                onClick={() => setFloor(value)}
-                aria-label={(ro ? "Etajul " : "Этаж ") + value}
-                style={{ top: ((83 + row * 50) / 426) * 100 + "%" }}
-                aria-pressed={floor === value}
-              />
-            );
-          })}
-          <button
-            style={{ top: "78%" }}
-            onClick={() => setFloor(0)}
-            aria-label={ro ? "Până la scară" : "До подъезда"}
-            aria-pressed={!floor}
-          />
-        </div>
-      </div>
+      <Facade ro={ro} floor={floor} select={setFloor} label={label} />
       <div className="lift-controls">
         <h2>{ro ? "Urcare și montaj" : "Подъём и сборка"}</h2>
         <p>

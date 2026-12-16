@@ -1,4 +1,5 @@
 "use client";
+import { PhotoTransition } from "@/components/ui/PhotoTransition";
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
@@ -94,11 +95,9 @@ export function HomeReviews({
               aria-label={t.fullscreen}
               onClick={() => setExpanded(true)}
             >
-              <Image
-                key={story.realPhotos[photo]}
+              <PhotoTransition
                 src={story.realPhotos[photo]}
                 alt={model.name}
-                fill
                 preload={page && !index && photo === 1}
                 sizes="(max-width:820px) 92vw,50vw"
               />

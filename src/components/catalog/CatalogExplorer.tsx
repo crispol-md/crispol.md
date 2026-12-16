@@ -327,7 +327,7 @@ export function CatalogExplorer({
             </button>
           </div>
         ) : (
-          <div className="sig-grid mt-8 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+          <div key={category+sort+storage} className="sig-grid mt-8 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
             {filteredProducts.map((product, index) => (
               <ProductCard
                 key={product.slug}

@@ -30,7 +30,18 @@ export function ProductCard({
   const { locale, addItem } = useApp();
   const t = UI_COPY[locale];
   const [justAdded, setJustAdded] = useState(false);
-  const [detail, setDetail] = useState(false);
+  const [preview, setPreview] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [angle, setAngle] = useState(0);
+  const [alternate, setAlternate] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const count = product.secondaryRender ? 3 : 2;
+  const active = angle || (hover ? 1 : 0);
+  const sizes = "(max-width:639px) 92vw,(max-width:1279px) 46vw,30vw";
+  function enter() {
+    setHover(true);
+    setPreview(true);
+  }
 
   const href = localizePath(`/catalog/${product.slug}`, locale);
   const categoryWord = getCategoryLabel(product.category, locale);
@@ -52,45 +63,83 @@ export function ProductCard({
 
   return (
     <Reveal
-      y={8}
+      y={26}
+      scale={0.98}
       delay={(index % 3) * 0.055}
-      duration={0.26}
+      duration={0.58}
       className="cv-card h-full"
     >
-      <article className="sig-card flex h-full min-w-0 flex-col">
-        <div className="sig-frame">
-          <Link href={href} prefetch={false} className="absolute inset-0">
+      <article
+        className="sig-card flex h-full min-w-0 flex-col"
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") enter();
+        }}
+        onPointerLeave={() => setHover(false)}
+      >
+        <div className="sig-frame studio" data-interior={loaded && active > 0}>
+          <Link
+            href={href}
+            prefetch={false}
+            className="absolute inset-0"
+            onFocus={(event) => {
+              if (event.currentTarget.matches(":focus-visible")) enter();
+            }}
+            onBlur={() => setHover(false)}
+          >
             <Image
-              src={product.primaryRender}
+              className="cutout"
+              src={"/media/catalog/cutouts/" + product.slug + ".webp"}
               alt={categoryWord + " " + product.name}
               fill
               preload={priority}
-              sizes="(max-width:639px) 92vw,(max-width:1279px) 46vw,30vw"
+              sizes={sizes}
             />
-            {detail && product.secondaryRender && (
+            {preview && (
               <Image
-                className="sig-motion"
-                src={product.secondaryRender}
-                alt={product.name + " · 2"}
+                className="room"
                 fill
-                sizes="(max-width:639px) 92vw,(max-width:1279px) 46vw,30vw"
+                alt=""
+                src={product.primaryRender}
+                loading="eager"
+                sizes={sizes}
+                onLoad={() => setLoaded(true)}
+              />
+            )}
+            {alternate && product.secondaryRender && (
+              <Image
+                className="room alternate"
+                data-active={active === 2}
+                fill
+                alt=""
+                src={product.secondaryRender}
+                sizes={sizes}
+                loading="eager"
+                onLoad={(e) => {
+                  e.currentTarget.dataset.ready = "true";
+                }}
               />
             )}
           </Link>
-          {product.secondaryRender && (
-            <button
-              className="sig-angle"
-              aria-pressed={detail}
-              aria-label={
-                (locale === "ro" ? "Schimbă fotografia" : "Другой ракурс") +
-                " " +
-                product.name
-              }
-              onClick={() => setDetail(!detail)}
-            >
-              <span>{detail ? "02" : "01"}</span> / 02 ↔
-            </button>
-          )}
+          <button
+            className="sig-angle"
+            aria-label={
+              (locale === "ro" ? "Schimbă fotografia" : "Сменить фото") +
+              " " +
+              product.name +
+              " · " +
+              (active + 1) +
+              " / " +
+              count
+            }
+            onClick={() => {
+              setPreview(true);
+              setHover(false);
+              if (active === 1 && count === 3) setAlternate(true);
+              setAngle((active + 1) % count);
+            }}
+          >
+            <span>0{active + 1}</span> / 0{count} ↔
+          </button>
         </div>
         <p className="mt-4 text-sm text-stone-600">
           {categoryWord}
